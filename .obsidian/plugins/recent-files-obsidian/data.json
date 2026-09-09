@@ -1,6 +1,10 @@
 {
   "recentFiles": [
     {
+      "basename": "Emotion-Wave",
+      "path": "_raw/Emotion-Wave.md"
+    },
+    {
       "basename": "index",
       "path": "index.md"
     },
@@ -195,10 +199,6 @@
     {
       "basename": "Research: Claude Code Agent Teams",
       "path": "synthesis/Research: Claude Code Agent Teams.md"
-    },
-    {
-      "basename": "dynamic-require-resolveweak-loading",
-      "path": "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading.md"
     }
   ],
   "omittedPaths": [],
