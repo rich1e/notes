@@ -113,7 +113,7 @@ lifecycle_changed: 2026-07-27
 
 - [[concepts/llm-training-pipeline]]
 - concepts/transformer-architecture
-- dakingrai-mech-interp-papers
+- [[sources/dakingrai-mech-interp-papers]] — 中文 Mechanistic Interpretability 论文清单（二手）
 
 ## Related
 

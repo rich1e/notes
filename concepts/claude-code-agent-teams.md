@@ -161,6 +161,8 @@ project/
 
 ## Related
 
+- [[sources/cnblogs-agent-teams-complete-guide]] — 中文社区教程（二手，与官方 4 字段对齐）
+- [[sources/csdn-agent-teams-multi-process]] — CSDN 多进程通信视角（二手，Opus 4.6 实测）
 - [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] — 视频源（与官方多处矛盾，已修正）
 - [[synthesis/Research: Claude Code Agent Teams]] — 三轮调研综合（10 页）
 - anthropic-claude-code-agent-teams-docs — 官方一手文档（v2.1.178+）

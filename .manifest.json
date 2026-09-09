@@ -1,405 +1,175 @@
 {
-  "version": "1.0",
   "created": "2026-06-29T09:16:46Z",
-  "last_updated": "2026-09-06T16:00:00Z",
-  "sources": {
-    "_raw/2026-09-02-nstextattachment-bounds-overflow.md": {
-      "content_hash": "sha256:f7f20bd63b6d390d9a3bbe6040370ab409b0d0f43a2972a0cbd31b98b0fbf6ca",
-      "last_ingested": "2026-09-03T01:54:05Z",
-      "pages_produced": [
-        "projects/dayfold/skills/nstextattachment-bounds-overflow.md",
-        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md",
-        "references/uikit-nstextattachment-vs-appkit.md"
+  "cross_vault_imports": [
+    {
+      "imported_at": "2026-08-23T00:00:00Z",
+      "lifecycle_state": "draft",
+      "notes": "full mirror from experience vault; this vault now holds an independent copy. Future divergence needs manual reconciliation.",
+      "pages_copied": [
+        "concepts/cpu-undervolting.md",
+        "concepts/throttlestop-fivr-undervolting.md",
+        "concepts/alienware-bios-undervolt-unlock.md",
+        "concepts/throttlestop-options.md",
+        "skills/throttlestop-alienware-thermals.md",
+        "entities/throttlestop.md",
+        "entities/kevin-glynn.md",
+        "entities/smokeless-umaf.md",
+        "references/ultrabookreview-throttlestop-guide-2026.md",
+        "references/techpowerup-m16-r1-undervolt-thread.md",
+        "references/dell-kb-alienware-high-cpu-temp.md",
+        "synthesis/research-throttlestop-alienware-thermals.md"
       ],
-      "source_type": "document",
-      "project": "dayfold",
-      "deleted": true
-    },
-    "_raw/2026-09-02-swiftui-editor-scrollview-vs-attachment.md": {
-      "content_hash": "sha256:2dc0a01c4bc1c069ba5ac4a52c58cc22d6f6146f3cd801274470d4e4e386fe41",
-      "last_ingested": "2026-09-03T01:54:05Z",
-      "pages_produced": [
-        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md"
+      "pages_updated_in_target": [
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
       ],
-      "source_type": "document",
-      "project": "dayfold",
-      "deleted": true
-    },
-    "_raw/2026-09-02-uikit-nstextattachment-imagebounds-api-gap.md": {
-      "content_hash": "sha256:74a869a780dd50114e56efa8603283391105f2774da13753092c8140adc4e6f4",
-      "last_ingested": "2026-09-03T01:54:05Z",
+      "source_vault": "/Users/rich1e/workspace/experience",
+      "topic": "外星人笔记本 ThrottleStop 降压降温"
+    }
+  ],
+  "last_updated": "2026-09-09T03:30:00Z",
+  "notes": {
+    "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
+  },
+  "projects": {
+    "/tmp/gemini-notebook-mcp-cli/README.md": {
+      "content_hash": "sha256:c4eebdcb4e0896c12720a50ee86f2077d3ced72fb94c3d8a7a5009cb6a7b6e7a",
+      "last_ingested": "2026-08-06T00:00:00Z",
       "pages_produced": [
-        "references/uikit-nstextattachment-vs-appkit.md"
+        "entities/gemini-notebook-mcp-cli",
+        "skills/gemini-notebook-mcp-cli-setup",
+        "entities/jacob-bd",
+        "entities/notebooklm",
+        "concepts/cdp-cookie-extraction",
+        "concepts/multi-profile-google-auth",
+        "concepts/mcp-multi-tool-installer",
+        "concepts/auth-status-semantics",
+        "concepts/rpc-drift-hot-patch",
+        "references/gemini-notebook-mcp-cli-tools",
+        "references/gemini-notebook-mcp-cli-known-issues"
       ],
-      "source_type": "document",
-      "project": null,
-      "deleted": true
-    },
-    "_raw/2026-09-06-xcode-multiple-installation.md": {
-      "content_hash": "sha256:291d2ff4ab380375137c4f22509579bde7318e25215200f7d03559a3f73b45bb",
-      "last_ingested": "2026-09-06T14:25:00Z",
-      "pages_produced": [
-        "skills/xcode-multiple-installation.md"
-      ],
-      "source_type": "document",
-      "project": null
-    },
-    "_raw/2026-09-06-ios26-xcode26-required.md": {
-      "content_hash": "sha256:9b422e3eae5678253cf7590b1a9dbf7d606c7f6794d9821ff5632d2e99b0e8fa",
-      "last_ingested": "2026-09-06T14:25:00Z",
-      "pages_produced": [
-        "projects/dayfold/skills/ios26-xcode26-required.md"
-      ],
-      "source_type": "document",
-      "project": "dayfold"
-    },
-    "_raw/2026-09-06-ios-bundle-id-case-sensitivity.md": {
-      "content_hash": "sha256:e4fa1000e012a797191c8168ab2092ab3f1cdd551d4b9bc434a26fa9661fc68d",
-      "last_ingested": "2026-09-06T14:25:00Z",
-      "pages_produced": [
-        "projects/dayfold/skills/ios-bundle-id-case-sensitivity.md"
-      ],
-      "source_type": "document",
-      "project": "dayfold"
-    },
-    "/Users/rich1e/Downloads/iOS 26 — SwiftUI Toolbar Transitions — Morphing in Toolbar - Freedium.mhtml": {
-      "content_hash": "sha256:339840c112cfbd495feeee00ff7737798e65eb747f3503ec8a89272c16ddb8bc",
-      "last_ingested": "2026-09-06T15:15:00Z",
-      "pages_produced": [
-        "references/swiftui-ios26-toolbar-transitions-morphing.md"
-      ],
-      "source_type": "document",
-      "project": null
-    },
-    "https://www.youtube.com/watch?v=W30FV6QBTok": {
-      "content_hash": "sha256:n/a-video-url",
-      "last_ingested": "2026-09-06T14:35:00Z",
-      "pages_produced": [
-        "references/kavsoft-swiftui-custom-keyboard-toolbar.md"
-      ],
-      "source_type": "video",
-      "project": null
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/SwiftUI实现底部工具栏随键盘弹出平滑变形动画的正确方案咨询.md": {
-      "content_hash": "sha256:dd07aa91a077782e494456a5ba7c00babd6fbc0737fcfdea7eebb32f0fdc3556",
-      "last_ingested": "2026-09-06T15:00:00Z",
-      "pages_produced": [
-        "references/volcengine-swiftui-keyboard-toolbar-zstack-offset.md"
-      ],
-      "source_type": "document",
-      "project": null
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Claude Code 省 Token 指南：慎用 1M 上下文，不开新会话或者总是开新会话都不对.md": {
-      "content_hash": "sha256:bdcd82ad58a22efd239ca7fb5b2eb7520616887bfb8f0aa842dde7815052a764",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "skills/claude-code-token-optimization",
-        "concepts/prompt-caching"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南.md": {
-      "ingested_at": "2026-06-29T09:30:00Z",
-      "size_bytes": 41105,
-      "modified_at": "2026-06-29T16:51:54Z",
-      "content_hash": "sha256:5b20360ef72732444708033334d9da85f55148e9cba2f773fcd0abe8a232c9ff",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [],
       "pages_updated": [
-        "skills/claude-code-settings.md"
+        "skills/notebooklm-mcp-setup"
       ],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Claude Code 配置管理完全指南 - 作用域、权限与企业部署.md": {
-      "content_hash": "sha256:acc7e03c02eed9043f14f7cdc2d2b2c033262f06e4b54e5ab57bf0ddc9f850a0",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "skills/claude-code-settings"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Tmux 快捷键 & 速查表 & 简明教程.md": {
-      "ingested_at": "2026-06-29T09:30:00Z",
-      "size_bytes": 7968,
-      "modified_at": "2026-06-29T16:31:36Z",
-      "content_hash": "sha256:0f86b756012f031d0d23e9f9c8ddb9e4332bf985e8ad6bb200009ecd2bc7a966",
-      "source_type": "document",
+      "primary_files": [
+        "README.md",
+        "CLAUDE.md",
+        "pyproject.toml",
+        "docs/MCP_GUIDE.md",
+        "docs/AUTHENTICATION.md",
+        "docs/CLI_GUIDE.md",
+        "docs/KNOWN_ISSUES.md"
+      ],
       "project": null,
+      "repository": "jacob-bd/gemini-notebook-mcp-cli",
+      "repository_version": "v0.9.7",
+      "source_type": "github-repo"
+    },
+    "dayfold": {
+      "last_commit_synced": "28d2f1a730351b28e4a32cef2727f61e2f532bd2",
+      "last_synced": "2026-06-29T11:00:00Z",
+      "pages_in_vault": [
+        "projects/dayfold/dayfold.md",
+        "projects/dayfold/concepts/architecture-overview.md",
+        "projects/dayfold/concepts/core-data-cloudkit-fallback.md",
+        "projects/dayfold/concepts/swiftui-context-propagation.md",
+        "projects/dayfold/concepts/fetchrequest-vs-observedobject.md",
+        "projects/dayfold/concepts/drawer-architecture.md",
+        "projects/dayfold/skills/entry-editor-image-dirty-tracking.md",
+        "projects/dayfold/skills/soft-delete-with-trash.md",
+        "projects/dayfold/skills/warm-theme-tokens.md",
+        "projects/dayfold/skills/swipe-to-delete-row.md",
+        "projects/dayfold/references/source-tree.md"
+      ],
+      "source_cwd": "/Users/rich1e/workspace/code/dayfold"
+    },
+    "figma": {
+      "design_id": "482ad7d4-a010-43d3-8517-078c4701af91",
+      "last_commit_synced": null,
+      "last_synced": "2026-08-23T16:15:00Z",
+      "lifecycle_state": "active",
+      "not_git_repo": true,
+      "pages_in_vault": [
+        "projects/figma/figma.md",
+        "projects/figma/concepts/screen-08-photo-wall.md",
+        "projects/figma/skills/codesign-session-jsonl-recovery.md",
+        "projects/figma/skills/codesign-artifact-vite-scaffold.md"
+      ],
+      "source_cwd": "/Users/rich1e/store/project for X/figma",
+      "sync_method": "wiki-capture + wiki-update (manual session JSONL recovery)"
+    },
+    "figwright": {
+      "last_commit_synced": null,
+      "last_synced": "2026-08-23T00:00:00Z",
+      "notes_origin": "figma-plugin-workspace",
+      "pages_in_vault": [
+        "projects/figwright/figwright.md",
+        "projects/figwright/concepts/loopback-security-host-origin-headers.md",
+        "projects/figwright/concepts/design-context-grounding.md",
+        "projects/figwright/concepts/mcp-local-relay-architecture.md",
+        "projects/figwright/concepts/provider-first-codegen.md",
+        "projects/figwright/skills/figma-codegen-workflow.md",
+        "projects/figwright/references/figwright-tool-taxonomy.md",
+        "projects/figwright/references/figwright-shared-protocol.md"
+      ],
+      "source_cwd": null
+    },
+    "flow-design-system": {
+      "ingested_at": "2026-08-07T15:38:09Z",
+      "pages_in_vault": [
+        "projects/flow-design-system/flow-design-system",
+        "projects/flow-design-system/concepts/triple-repo-component-contract",
+        "projects/flow-design-system/concepts/designable-iframe-component-bridge",
+        "projects/flow-design-system/concepts/ai-component-library-runtime",
+        "projects/flow-design-system/concepts/ai-vs-core-component-source-routing",
+        "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
+        "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
+      ],
+      "source": "_raw/2026-08-07-153809-flowimage-1.txt"
+    },
+    "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/": {
+      "content_hash": "sha256:0be77a8a0a961f8674d3832c7eb5d7a59f563db4067722c0d3bdc4cf621ed1e1",
+      "fetch_note": "Cloudflare challenge blocks live site (defuddle/WebFetch/superpowers-chrome/curl all 403). Fallback to Wayback Machine 2025-05-21 snapshot (200 OK) — distilled to _raw/web-gbatemp-net-threads-612585-neods-bios-menu-20260812.md (5.5KB, 20 posts).",
+      "fetch_strategy": "wayback-fallback",
+      "ingested_at": "2026-08-12T12:50:00Z",
+      "last_ingested": "2026-08-12T12:55:00Z",
       "pages_created": [
-        "skills/tmux.md"
+        "misc/web-gbatemp-net-threads-help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds-612585.md",
+        "skills/neods-bios-menu-access.md"
       ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/弄懂javascript的执行机制事件轮询微任务和宏任务定时器 - javascript学习重点归集 - 周陆军的个人网站.md": {
-      "content_hash": "sha256:a558c84cf54e6af716b2a6040916dc48e7acc1edd42f83316a9877e81de3c635",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "concepts/javascript-event-loop"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/浏览器层面优化前端性能(1)Chrom组件与进程线程模型分析 - webkit - 周陆军的个人网站.md": {
-      "ingested_at": "2026-07-25T08:30:00Z",
-      "size_bytes": 36464,
-      "modified_at": "2026-06-29T16:53:19Z",
-      "content_hash": "sha256:056c4778a5247b8c88a7c4fa5c063d6cb401b1f543547f280240587eded2c638",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [],
       "pages_updated": [
-        "concepts/browser-process-model.md"
+        "entities/neogeo-mame.md",
+        "concepts/mame-rom-to-neods-conversion.md",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
       ],
-      "last_ingested": "2026-07-25T02:55:07.374311+00:00",
-      "pages_produced": [
-        "concepts/browser-process-model.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/前端常见面试-存储缓存篇.md": {
-      "content_hash": "sha256:787d35b30868a248fdbc9bfa0054704c2d682e79b226d210530cfe97c034db21",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "concepts/frontend-storage-cache"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/移动端倒计时不准：手机锁屏熄屏APP后台运行屏幕卡顿 - html5 - 周陆军的个人网站.md": {
-      "ingested_at": "2026-07-25T08:30:00Z",
-      "size_bytes": 8532,
-      "modified_at": "2026-06-29T16:56:39Z",
-      "content_hash": "sha256:435573006e5cdde74b092b5792eb1a3c8c80c11b1c645d67accacc43885ca892",
-      "source_type": "document",
       "project": null,
-      "pages_created": [],
-      "pages_updated": [
-        "concepts/mobile-timer-accuracy.md"
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/",
+      "stub": false
+    },
+    "jrfed-zaxd-mediation-tool": {
+      "last_commit_synced": "bf506f56bff968576f315bf5a34534c9b0881f79",
+      "last_synced": "2026-07-01T12:00:00Z",
+      "pages_in_vault": [
+        "projects/jrfed-zaxd-mediation-tool/jrfed-zaxd-mediation-tool.md",
+        "projects/jrfed-zaxd-mediation-tool/concepts/permission-system.md",
+        "projects/jrfed-zaxd-mediation-tool/concepts/chrome-extension-architecture.md",
+        "projects/jrfed-zaxd-mediation-tool/skills/zustand-chrome-storage.md",
+        "projects/jrfed-zaxd-mediation-tool/skills/sensorsdata-dual-world.md",
+        "projects/jrfed-zaxd-mediation-tool/references/source-tree.md"
       ],
-      "last_ingested": "2026-07-25T02:55:23.425438+00:00",
-      "pages_produced": [
-        "concepts/mobile-timer-accuracy.md"
-      ]
+      "source_cwd": "/Users/rich1e/workspace/code/jrfed-zaxd-mediation-tool"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/如何在终端中优雅地听歌.md": {
-      "content_hash": "sha256:4b99d539502b8f96bc2619a260f9abeb7251185cd9a9ad435b86b90824d538be",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "skills/terminal-music"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Feather 签名工具.md": {
-      "content_hash": "sha256:31f5a7789dfc2548eccdcfa6f43175862cb29912e361489c9907e40d5063accf",
-      "last_ingested": "2026-08-13T01:43:16Z",
-      "pages_produced": [
-        "entities/feather-ios-sideload.md",
-        "skills/ios-sideloading-fundamentals.md"
-      ],
-      "source_type": "document",
-      "ingest_status": "modified"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/NEOGEO.md": {
-      "content_hash": "sha256:c8e621ef1e53ce662a552b849325a152ba418c0509119492dde277d8ae7a7f8a",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "entities/neogeo-mame"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/nds折腾.md": {
-      "content_hash": "sha256:0ff358a01bf1389d52ed177daa3c3f8b2e4780b9bda49ecb10abeed9624166d6",
-      "last_ingested": "2026-08-13T01:43:16Z",
-      "pages_produced": [
-        "journal/nds-flashcard-memories.md"
-      ],
-      "source_type": "document",
-      "ingest_status": "modified"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/电波的电玩记忆-NDS世代 – 电波万事屋.md": {
-      "ingested_at": "2026-07-25T08:30:00Z",
-      "size_bytes": 4988,
-      "modified_at": "2026-06-29T16:31:36Z",
-      "content_hash": "sha256:19e0a77e3b326b1c9c86ea5c808415dcc0fea8a604987b62258410ced55619b9",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [],
-      "pages_updated": [
-        "journal/nds-flashcard-memories.md"
-      ],
-      "last_ingested": "2026-08-13T01:43:16Z",
-      "pages_produced": [
-        "journal/nds-flashcard-memories.md"
-      ],
-      "ingest_status": "modified"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/序章-起承转结.md": {
-      "content_hash": "sha256:9c53610a26c4a615db605caa2476218045aefcd97e3fd88cc694b811541d52ec",
-      "last_ingested": "2026-08-13T01:43:16Z",
-      "pages_produced": [
-        "journal/fire-emblem-new-mystery-prologue.md"
-      ],
-      "source_type": "document",
-      "ingest_status": "modified"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/浅谈 R4iSDHC 用户体验.md": {
-      "ingested_at": "2026-07-25T08:30:00Z",
-      "size_bytes": 2494,
-      "modified_at": "2026-06-29T16:55:43Z",
-      "content_hash": "sha256:efb4fa80666e97c32ea38052438ca8714ddfbfc042a5963b51e655871f5b15eb",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [],
-      "pages_updated": [
-        "entities/nds-flashcard.md"
-      ],
-      "last_ingested": "2026-08-13T01:43:16Z",
-      "pages_produced": [
-        "skills/r4isdhc-user-experience.md"
-      ],
-      "ingest_status": "modified"
-    },
-    "/Users/rich1e/workspace/code/notes/buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub": {
-      "ingested_at": "2026-07-01T00:00:00Z",
-      "size_bytes": 8893916,
-      "modified_at": "2026-03-18T09:22:37Z",
-      "content_hash": "sha256:1baf43141ac11b846882a9c14ce9414ec72f599bbd29e8a075d7ae4bb745e81e",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/ios17-app-development-book.md",
-        "concepts/swift-fundamentals.md",
-        "concepts/swiftui-framework.md",
-        "concepts/arc-memory-management.md",
-        "concepts/swift-concurrency.md",
-        "concepts/ios-app-architecture.md",
-        "skills/ios-data-persistence.md",
-        "skills/ios-networking.md",
-        "skills/ios-multithreading.md",
-        "skills/ios-app-store-publishing.md",
-        "skills/xcode-ide-guide.md",
-        "references/ios-design-patterns.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/buckets/books/DSiSoftware.pdf": {
-      "ingested_at": "2026-07-01T00:00:00Z",
-      "size_bytes": 4718592,
-      "modified_at": "2026-04-29T09:18:00Z",
-      "content_hash": "sha256:295a54a542e4f6de46a0a76aeb4e52e9da9e7f0d18ad2368319d44676dcf5814",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/ique-dsi.md",
-        "entities/nintendo-wansui.md",
-        "skills/ique-dsi-camera.md",
-        "skills/ique-dsi-sound.md",
-        "skills/ique-dsi-wifi-setup.md",
-        "skills/ique-dsi-parental-control.md",
-        "skills/pictochat.md",
-        "skills/ique-ds-download-play.md",
-        "references/ique-dsi-menu-software.md",
-        "references/ique-dsi-system-settings.md",
-        "references/ique-dsi-wifi-glossary.md",
-        "references/ique-dsi-shop.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/DeepSeeK 突然发布 DSpark，让 AI 的回答不再「挤牙膏」.md": {
-      "ingested_at": "2026-07-02T09:18:27Z",
-      "size_bytes": 14387,
-      "modified_at": "2026-07-02T07:24:19Z",
-      "content_hash": "sha256:f6a26262911e42395e94ec8db711fbc34a80569dcb64099ffa55fe876bb14cf6",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "concepts/llm-speculative-decoding.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/ManicEMU iOS 3DS 模拟器教程.md": {
-      "content_hash": "sha256:28d163110747d2ed36955960a19ac860f5e8bbf9c9c7c646ea93a739fe25f129",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "skills/ios-emulator-setup"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/MeloNX iOS Switch 模拟器教程.md": {
-      "ingested_at": "2026-07-02T09:18:27Z",
-      "size_bytes": 10183,
-      "modified_at": "2026-07-02T09:11:03Z",
-      "content_hash": "sha256:5891d9fc6523927b7a2cb4ad3fa7686a14bec0c32b89b2408fe7fcad9bd65ad0",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "skills/ios-emulator-setup.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/iOS 证书、侧载、JIT、SideStore 和 LiveContainer 扫盲.md": {
-      "content_hash": "sha256:48fa7a9b7186a1c83181b45cc3735856449b9378b05cf9b60e48b64aa71e66b9",
-      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
-      "pages_produced": [
-        "skills/ios-sideloading-fundamentals"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Mechanical Watch – Bartosz Ciechanowski.md": {
-      "ingested_at": "2026-07-02T09:18:27Z",
-      "size_bytes": 42153,
-      "modified_at": "2026-06-29T08:51:54Z",
-      "content_hash": "sha256:791f600a277a265f3ea1a779ed30c04c2f5c4834e02016ab0de243dda910b8db",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "references/mechanical-watch-mechanics.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/如何使用 5000 块组装一台顶配 Mac Studio.md": {
-      "ingested_at": "2026-07-02T09:18:27Z",
-      "size_bytes": 36420,
-      "modified_at": "2026-07-01T09:24:08Z",
-      "content_hash": "sha256:262c8ac176178f9001adb00d1c4cef0a66a0256980da05bf17372e7529e2e8bd",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "skills/hackintosh-mini-build.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬.md": {
-      "ingested_at": "2026-07-02T09:18:27Z",
-      "size_bytes": 7109,
-      "modified_at": "2026-07-02T07:24:19Z",
-      "content_hash": "sha256:c0d932a0a388945ad78180006c263d759261b653633399cb78200c662792a193",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "skills/hackintosh-mini-build.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/第1章-マルスの旅立ち.md": {
-      "ingested_at": "2026-07-02T09:18:27Z",
-      "size_bytes": 1759,
-      "modified_at": "2026-07-02T07:24:19Z",
-      "content_hash": "sha256:7b2dc7945646c089b8edaf458068ce4171c31a949d75439bc21ce3d79de35df0",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "journal/fire-emblem-mystery-chapter1.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "_raw/trek.txt": {
-      "ingested_at": "2026-07-02T00:30:00Z",
-      "size_bytes": 0,
-      "modified_at": "2026-07-02T00:00:00Z",
-      "content_hash": "sha256:1e6b6da041569cfa79fc89c1ab04b5288f3de16d103714ba69124766e3f9a1cc",
-      "source_type": "document",
-      "project": "trek",
-      "pages_created": [
+    "trek": {
+      "last_commit_synced": null,
+      "last_synced": "2026-07-02T00:30:00Z",
+      "pages_in_vault": [
         "projects/trek/trek.md",
         "projects/trek/concepts/architecture-overview.md",
         "projects/trek/concepts/addon-system.md",
@@ -409,310 +179,340 @@
         "projects/trek/references/database-schema.md",
         "projects/trek/references/environment-variables.md"
       ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z",
-      "deleted": true
+      "source_cwd": "/Users/rich1e/workspace/code/notes/_raw"
     },
-    "_raw/zustand.txt": {
-      "ingested_at": "2026-07-02T01:00:00Z",
-      "size_bytes": 0,
-      "modified_at": "2026-07-02T00:00:00Z",
-      "content_hash": "sha256:89f5c3e308e5088e13a9a8cb89d68c86dcdbf216e7ec1262eebae5fae7236abe",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/zustand.md",
-        "concepts/zustand-core-architecture.md",
-        "concepts/zustand-middleware-system.md",
-        "concepts/zustand-react-integration.md",
-        "skills/zustand-patterns.md",
-        "skills/zustand-ssr-nextjs.md",
-        "skills/zustand-typescript.md"
+    "xk-ai-talk-desk-ui": {
+      "last_commit_synced": "d2e2c42d26c723d419fc34ce7aa2f346141d2e75",
+      "last_synced": "2026-06-29T10:00:00Z",
+      "pages_in_vault": [
+        "projects/xk-ai-talk-desk-ui/xk-ai-talk-desk-ui.md",
+        "projects/xk-ai-talk-desk-ui/concepts/call-center-sdk-integration.md",
+        "projects/xk-ai-talk-desk-ui/concepts/agent-state-machine.md",
+        "projects/xk-ai-talk-desk-ui/skills/phonebar-call-flow.md"
       ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z",
-      "deleted": true
-    },
-    "https://github.com/Lularible/ptp-book": {
-      "ingested_at": "2026-07-03T08:50:59Z",
-      "size_bytes": 479810,
-      "modified_at": "2026-07-03T08:50:59Z",
-      "content_hash": "gitingest",
-      "source_type": "github_repo",
-      "github_repo": "Lularible/ptp-book",
-      "github_branch": "main",
-      "project": null,
+      "source_cwd": "/Users/rich1e/workspace/xk-dev_1.0.0"
+    }
+  },
+  "research": {
+    "Claude Code Agent Teams": {
       "pages_created": [
-        "references/ptp-book-overview.md",
-        "concepts/ptp-ieee1588.md",
-        "concepts/ptp-bmca.md",
-        "concepts/ptp-clock-types.md",
-        "concepts/ptp-delay-measurement.md",
-        "concepts/ptp-tlv-extension.md",
-        "concepts/ptp-message-types.md",
-        "concepts/ptp-port-state-machine.md",
-        "entities/linuxptp.md",
-        "entities/white-rabbit.md",
-        "skills/ptp-implementation.md",
-        "skills/ptp-troubleshooting.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/a better Cmd+Tab window switcher for macOS.md": {
-      "ingested_at": "2026-07-07T13:50:00Z",
-      "size_bytes": 4311,
-      "modified_at": "2026-07-07T13:41:28Z",
-      "content_hash": "084d089a59df47140bed770887dd900d97f7301eb1f11c7ed480989f632976e4",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/bettercmdtab.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-07T08:48:44.340946+00:00",
-      "pages_produced": [
-        "entities/bettercmdtab.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/AltTab Pro.md": {
-      "ingested_at": "2026-07-07T13:50:00Z",
-      "size_bytes": 3429,
-      "modified_at": "2026-07-07T13:41:29Z",
-      "content_hash": "429bbd89de1ee6dce14720f90f5c508358990ecb2de4b897b2c7423d503aadb7",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/alttab.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-07T08:48:44.406283+00:00",
-      "pages_produced": [
-        "entities/alttab.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Markdown's Big Brother Say Hello to AsciiDoc.md": {
-      "ingested_at": "2026-07-07T13:50:00Z",
-      "size_bytes": 9901,
-      "modified_at": "2026-07-07T16:38:46Z",
-      "content_hash": "2ff2347a3d55749069cb98a2200d52a3290aa53ea5b764c67a2bb9050211de6d",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "concepts/asciidoc-markup.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-07T08:48:44.471628+00:00",
-      "pages_produced": [
-        "concepts/asciidoc-markup.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Radically simpler & faster window switcher for Mac.md": {
-      "ingested_at": "2026-07-07T13:50:00Z",
-      "size_bytes": 2805,
-      "modified_at": "2026-07-07T13:41:29Z",
-      "content_hash": "568837fb03decc26ab32da8a2ad562a2b7f3cbd56cfd5e8dc6d8d34f2bf84db1",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/contexts.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-07T08:48:44.534835+00:00",
-      "pages_produced": [
-        "entities/contexts.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Uneasy about easing functions.md": {
-      "ingested_at": "2026-07-07T13:50:00Z",
-      "size_bytes": 12851,
-      "modified_at": "2026-07-07T16:42:25Z",
-      "content_hash": "295dca68d8b3f50fcce7854fa78692a81d1384d85f61affe97b35e398f06cd28",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "concepts/animation-easing-functions.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-07T08:48:44.597712+00:00",
-      "pages_produced": [
-        "concepts/animation-easing-functions.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Witch.md": {
-      "ingested_at": "2026-07-07T13:50:00Z",
-      "size_bytes": 3315,
-      "modified_at": "2026-07-07T13:41:29Z",
-      "content_hash": "cd7629d1cc383999a5570faae6133c9ee4108603730297ac14368b5b0bbc58af",
-      "source_type": "document",
-      "project": null,
-      "pages_created": [
-        "entities/witch.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-07T08:48:44.663385+00:00",
-      "pages_produced": [
-        "entities/witch.md",
-        "concepts/macos-window-switcher.md",
-        "references/macos-window-switchers.md"
-      ]
-    },
-    "https://github.com/Totoro-jam/battle-tested-patterns": {
-      "ingested_at": "2026-07-08T07:19:50Z",
-      "size_bytes": 4117403,
-      "modified_at": "2026-07-08T07:14:00Z",
-      "content_hash": "sha256:490209e0d35602ae38da76ec8d15c39aded163fa43c2a73c6b8603b1ee9832ba",
-      "source_type": "github_repo",
-      "github_repo": "Totoro-jam/battle-tested-patterns",
-      "github_branch": "main",
-      "project": null,
-      "pages_created": [
-        "entities/battle-tested-patterns.md",
-        "references/pattern-catalog-battle-tested-patterns.md",
-        "concepts/programming-pattern-categories.md",
-        "skills/pattern-study-method.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "https://github.com/danielmiessler/Fabric": {
-      "ingested_at": "2026-07-09T06:45:13Z",
-      "size_bytes": 5055168,
-      "modified_at": "2026-07-09T06:45:13Z",
-      "content_hash": "gitingest",
-      "source_type": "github_repo",
-      "github_repo": "danielmiessler/Fabric",
-      "github_branch": "main",
-      "project": null,
-      "pages_created": [
-        "entities/fabric-ai.md",
-        "concepts/fabric-patterns.md",
-        "skills/fabric-usage-patterns.md",
-        "synthesis/Research: Fabric AI Framework.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z"
-    },
-    "https://www.youtube.com/watch?v=kCjDulwChRQ": {
-      "ingested_at": "2026-07-10T14:30:00Z",
-      "size_bytes": 1712,
-      "modified_at": "2026-07-10T14:30:00Z",
-      "content_hash": "sha256:231141cd21cbb52b36cfa8278a015dd3c6a869f1689b33839592fa1de4cbed86",
-      "source_type": "document",
-      "project": null,
-      "raw_source": "_raw/youtube-20260710-143000.md",
-      "raw_archived": "_raw/_archived/youtube-20260710-143000.md",
-      "pages_created": [
-        "references/cs193p-spring-2025.md"
+        "sources/anthropic-claude-code-agent-teams-docs.md",
+        "sources/cnblogs-agent-teams-complete-guide.md",
+        "sources/csdn-agent-teams-multi-process.md",
+        "concepts/agent-team-display-modes.md",
+        "concepts/agent-team-race-condition-task-claim.md",
+        "concepts/agent-team-mailbox-protocol.md",
+        "concepts/agent-team-cost-overhead.md",
+        "entities/claude-code-agent-teams-feature.md",
+        "synthesis/Research: Claude Code Agent Teams.md"
       ],
       "pages_updated": [
-        "concepts/swift-fundamentals.md",
-        "concepts/swiftui-framework.md",
-        "skills/xcode-ide-guide.md"
+        "concepts/claude-code-agent-teams.md",
+        "concepts/tmux-pane-split-for-agents.md",
+        "concepts/claude-code-three-modes.md",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
       ],
-      "last_ingested": "2026-07-26T03:00:00Z",
-      "deleted": true
-    },
-    "research:kimi-k3:2026-07-23": {
-      "type": "research",
-      "topic": "Kimi K3",
-      "researched_at": "2026-07-23T08:30:00Z",
+      "primary_source": "Anthropic 官方文档 docs.claude.com/en/docs/claude-code/agent-teams（v2.1.178+）+ defuddle 抓取 36KB",
+      "researched_at": "2026-08-05T04:30:00Z",
       "rounds_completed": 3,
-      "sources_fetched": 8,
+      "sources_fetched": 4,
+      "topic": "Claude Code Agent Teams",
+      "type": "research"
+    },
+    "CloudFlare ImgBed": {
       "pages_created": [
-        "entities/kimi-k3.md",
-        "entities/moonshot-ai.md",
-        "concepts/mixture-of-experts.md",
-        "concepts/kimi-delta-attention.md",
-        "references/kimi-k3-technical-overview.md",
-        "references/kimi-k3-geopolitical-context.md",
-        "synthesis/Research: Kimi K3.md"
+        "sources/cloudflare-imgbed-github.md",
+        "sources/cloudflare-imgbed-docs.md",
+        "sources/telegraph-image-github.md",
+        "concepts/serverless-image-hosting.md",
+        "concepts/telegram-as-blob-storage.md",
+        "entities/cloudflare-imgbed.md",
+        "entities/sanyue-imghub.md",
+        "synthesis/Research: CloudFlare ImgBed.md"
+      ],
+      "pages_updated": [
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ],
+      "researched_at": "2026-07-31T06:29:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 4,
+      "topic": "CloudFlare ImgBed",
+      "type": "research"
+    },
+    "DESIGN.md 工作流": {
+      "pages_created": [
+        "sources/awesome-design-md-repo.md",
+        "sources/google-design-md-spec.md",
+        "sources/stitch-design-md-docs.md",
+        "sources/getdesign-md-marketplace.md",
+        "concepts/design-md-format-spec.md",
+        "concepts/design-md-token-interpolation.md",
+        "concepts/design-md-anti-patterns.md",
+        "entities/awesome-design-md.md",
+        "entities/google-labs-code-design.md",
+        "entities/voltagent.md",
+        "synthesis/Research: DESIGN.md 工作流.md"
+      ],
+      "pages_updated": [
+        "concepts/design-system-as-ai-context.md",
+        "skills/claude-code-mcp-auth-patterns.md",
+        "entities/google-stitch.md"
+      ],
+      "researched_at": "2026-07-28T01:00:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 5
+    },
+    "How to Use the SwiftUI Custom Animation Toolbar in iOS 26": {
+      "pages_created": [
+        "synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26.md",
+        "concepts/swiftui-animatablemodifier-pattern.md",
+        "concepts/swiftui-toolbaritem-placement-semantic-vs-positional.md",
+        "references/apple-developer-animatablmodifier-docs.md",
+        "references/swiftui-toolbar-zoom-transition-serialcoder.md"
+      ],
+      "pages_updated": [],
+      "primary_source": "Apple 官方文档 (AnimatableModifier/ToolbarItemPlacement/Toolbars/ProMotion/Rendering) + SerialCoder.dev tutorial + WWDC25 + 5 个 vault 既有 iOS 26 toolbar 集群页面",
+      "researched_at": "2026-09-06T16:00:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 14,
+      "topic": "How to Use the SwiftUI Custom Animation Toolbar in iOS 26",
+      "type": "research"
+    },
+    "OpenCoworkAI/open-codesign": {
+      "pages_created": [
+        "synthesis/Research: open-codesign.md",
+        "references/open-codesign-readme.md",
+        "references/open-codesign-changelog.md",
+        "references/open-codesign-prompt-system-deepwiki.md",
+        "references/pi-coding-agent-session-format.md",
+        "concepts/agentic-design.md",
+        "concepts/jsonl-session-tree.md",
+        "concepts/skill-progressive-disclosure.md",
+        "concepts/design-md-shared-memory.md",
+        "entities/open-codesign.md",
+        "entities/pi-coding-agent.md",
+        "entities/mariozechner.md"
+      ],
+      "pages_updated": [],
+      "primary_source": "GitHub README + CHANGELOG + DeepWiki 4.2 + pi-coding-agent session docs",
+      "researched_at": "2026-08-24T01:30:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 4,
+      "topic": "OpenCoworkAI/open-codesign AI/Skills/Session",
+      "type": "research"
+    },
+    "SwiftUI 中如何实现图文混排": {
+      "pages_created": [
+        "synthesis/Research: SwiftUI 图文混排.md",
+        "references/apple-developer-nstextattachment-docs.md",
+        "skills/uiviewrepresentable-uitextview-rich-text.md",
+        "concepts/swiftui-rich-text-rendering-comparison.md"
       ],
       "pages_updated": [
         "index.md",
         "log.md",
         "hot.md"
       ],
-      "last_ingested": "2026-07-26T03:00:00Z"
+      "primary_source": "Apple Developer Documentation + Stack Overflow consensus + dayfold vault pages",
+      "researched_at": "2026-09-03T03:30:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 15,
+      "topic": "SwiftUI 中如何实现图文混排",
+      "type": "research"
     },
-    "https://www.youtube.com/watch?v=8_JZehVSRAI": {
-      "type": "video",
-      "last_ingested": "2026-07-23T09:00:00Z",
+    "_raw/2026-08-23-inshellisense-reload-isterm-guard.md": {
+      "content_hash": "sha256:310f876d468d3610f8f401f54c7a88ae13a43879b01c22eef3e489fe2ea1fa67",
+      "last_ingested": "2026-08-23T18:30:00Z",
       "pages_produced": [
-        "references/kimi-k3-video-review-lingdu.md"
+        "concepts/inshellisense-reload-compat.md"
+      ],
+      "project": "zsh-extend",
+      "source_type": "document"
+    },
+    "_raw/2026-08-23-trash-wrapper-temp-file-pollution.md": {
+      "content_hash": "sha256:bbc47e62c6fe6a5be85d0f6db4530102a84d62f2f2e009679ba9a5bde0684f01",
+      "last_ingested": "2026-08-23T18:30:00Z",
+      "pages_produced": [
+        "skills/safe-rm-wrapper-design.md"
+      ],
+      "project": "zsh-extend",
+      "source_type": "document"
+    },
+    "_raw/2026-08-23-zsh-config-optimization-patterns.md": {
+      "content_hash": "sha256:0faa293b84cea58f2abe6528d6efad47fe6a493c9e883fe19dbd8c106250f9bb",
+      "last_ingested": "2026-08-23T18:30:00Z",
+      "pages_produced": [
+        "concepts/zsh-shell-config-patterns.md",
+        "concepts/inshellisense-reload-compat.md",
+        "skills/safe-rm-wrapper-design.md"
+      ],
+      "project": "zsh-extend",
+      "source_type": "document"
+    },
+    "_raw/2026-08-24-statusline-chezmoi-template-env-injection.md": {
+      "content_hash": "sha256:635763acadfb7f0fbec6da50cf1e0726f7b29f9d66f90299e775e883a11f3c4c",
+      "last_ingested": "2026-08-23T16:57:00Z",
+      "pages_produced": [
+        "skills/statusline-template-injection-defense.md",
+        "concepts/unrendered-chezmoi-template-env-leak.md",
+        "skills/claude-code-statusline.md",
+        "skills/chezmoi-keyring-template.md",
+        "skills/macos-keychain-getBase64Key.md"
       ],
       "pages_updated": [
-        "entities/kimi-k3.md",
-        "synthesis/Research: Kimi K3.md",
-        "index.md"
+        "concepts/chezmoi-workflow.md"
       ],
-      "source_type": "video"
-    },
-    "https://www.douyin.com/video/7664590818786692402": {
-      "type": "video",
-      "last_ingested": "2026-07-23T10:00:00Z",
-      "pages_produced": [
-        "references/kimi-k3-video-analysis-reportify.md"
-      ],
-      "pages_updated": [
-        "entities/kimi-k3.md",
-        "references/kimi-k3-geopolitical-context.md",
-        "synthesis/Research: Kimi K3.md",
-        "index.md"
-      ],
-      "source_type": "video"
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/归档 用 Chezmoi 管理配置文件.md": {
-      "ingested_at": "2026-07-25T08:30:00Z",
-      "size_bytes": 9483,
-      "modified_at": "2026-07-25T07:55:00Z",
-      "content_hash": "sha256:aa2c601aac1384f1dfccfa273c3d6496ecdb06d995467647a795764041878e5b",
-      "source_type": "document",
       "project": null,
+      "source_type": "document"
+    },
+    "chezmoi": {
       "pages_created": [
-        "references/chezmoi-encryption-backends.md"
-      ],
-      "pages_updated": [
-        "concepts/chezmoi-workflow.md",
+        "references/chezmoi-official-site.md",
+        "references/chezmoi-templating-guide.md",
+        "references/chezmoi-source-state-attributes.md",
+        "references/chezmoi-workflow-discussion.md",
+        "concepts/dotfile-manager.md",
+        "concepts/chezmoi-three-state-model.md",
+        "concepts/chezmoi-attribute-prefixes.md",
         "concepts/chezmoi-templating.md",
-        "entities/gnu-stow.md"
-      ],
-      "last_ingested": "2026-07-25T02:54:45.226916+00:00",
-      "pages_produced": [
         "concepts/chezmoi-workflow.md",
-        "concepts/chezmoi-templating.md",
+        "entities/chezmoi.md",
         "entities/gnu-stow.md",
-        "references/chezmoi-encryption-backends.md"
-      ]
+        "synthesis/Research: chezmoi.md"
+      ],
+      "pages_updated": [],
+      "researched_at": "2026-07-25T02:27:13Z",
+      "rounds_completed": 3,
+      "sources_fetched": 9
     },
-    "https://www.kimi.com/blog/kimi-k3": {
-      "last_ingested": "2026-07-23T12:00:00Z",
-      "content_hash": "sha256:kimi-blog-kimi-k3-official",
-      "source_type": "url",
-      "project": null,
-      "pages_produced": [
-        "references/kimi-k3-official-blog.md"
+    "claude-mem 长期记忆": {
+      "pages_created": [
+        "entities/claude-mem.md",
+        "concepts/claude-mem-memory-architecture.md",
+        "concepts/claude-code-hooks-lifecycle.md",
+        "skills/claude-mem-memory-usage.md",
+        "synthesis/Research: claude-mem 长期记忆.md"
+      ],
+      "pages_updated": [],
+      "primary_source": "本地插件 v13.12.4（一手）+ GitHub README（交叉验证）",
+      "researched_at": "2026-07-29T09:04:00Z",
+      "rounds_completed": 2,
+      "sources_fetched": 2
+    },
+    "n8n": {
+      "pages_created": [
+        "concepts/workflow-automation-platform.md",
+        "concepts/fair-code-license.md",
+        "concepts/ai-agent-node-pattern.md",
+        "entities/n8n.md",
+        "entities/czlonkowski-n8n-mcp.md",
+        "sources/n8n-github-repo.md",
+        "sources/n8n-official-home.md",
+        "sources/n8n-queue-mode.md",
+        "sources/czlonkowski-n8n-mcp.md",
+        "sources/n8n-2-0-release.md",
+        "synthesis/Research: n8n.md"
       ],
       "pages_updated": [
-        "entities/kimi-k3.md",
-        "concepts/kimi-delta-attention.md",
-        "synthesis/Research: Kimi K3.md",
-        "index.md"
-      ]
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ],
+      "researched_at": "2026-07-30T06:45:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 5,
+      "topic": "n8n",
+      "type": "research"
+    },
+    "tmux join-pane & swap-pane 用法": {
+      "pages_created": [
+        "skills/tmux-join-pane-swap-pane.md",
+        "concepts/tmux-pane-layout-rearrangement.md"
+      ],
+      "pages_updated": [
+        "skills/tmux.md",
+        "index.md",
+        "log.md"
+      ],
+      "primary_source": "man.openbsd.org/tmux + man7.org/tmux + tmuxcheatsheet.com + local man tmux",
+      "researched_at": "2026-08-27T00:00:00Z",
+      "rounds_completed": 2,
+      "sources_fetched": 4,
+      "topic": "tmux join-pane & swap-pane 用法",
+      "type": "research"
+    },
+    "学习AI大模型": {
+      "pages_created": [
+        "sources/andrej-karpathy-zero-to-hero.md",
+        "sources/sebastian-raschka-llms-from-scratch-book.md",
+        "sources/stanford-cs336-spring2025.md",
+        "sources/li-hongyi-genai-2025.md",
+        "sources/dakingrai-mech-interp-papers.md",
+        "concepts/llm-training-pipeline.md",
+        "concepts/llm-learning-path.md",
+        "concepts/rag-vs-finetuning.md",
+        "concepts/test-time-compute.md",
+        "concepts/mechanistic-interpretability.md",
+        "entities/andrej-karpathy.md",
+        "entities/sebastian-raschka.md",
+        "entities/li-hongyi.md",
+        "synthesis/Research: 学习AI大模型.md"
+      ],
+      "pages_updated": [],
+      "researched_at": "2026-07-27T07:30:00Z",
+      "rounds_completed": 3,
+      "sources_fetched": 9
+    }
+  },
+  "sources": {
+    "/Users/rich1e/Downloads/iOS 26 — SwiftUI Toolbar Transitions — Morphing in Toolbar - Freedium.mhtml": {
+      "content_hash": "sha256:339840c112cfbd495feeee00ff7737798e65eb747f3503ec8a89272c16ddb8bc",
+      "last_ingested": "2026-09-06T15:15:00Z",
+      "pages_produced": [
+        "references/swiftui-ios26-toolbar-transitions-morphing.md"
+      ],
+      "project": null,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南.md": {
+      "content_hash": "sha256:5b20360ef72732444708033334d9da85f55148e9cba2f773fcd0abe8a232c9ff",
+      "ingested_at": "2026-06-29T09:30:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-06-29T16:51:54Z",
+      "pages_created": [],
+      "pages_updated": [
+        "skills/claude-code-settings.md"
+      ],
+      "project": null,
+      "size_bytes": 41105,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/AltTab Pro.md": {
+      "content_hash": "429bbd89de1ee6dce14720f90f5c508358990ecb2de4b897b2c7423d503aadb7",
+      "ingested_at": "2026-07-07T13:50:00Z",
+      "last_ingested": "2026-07-07T08:48:44.406283+00:00",
+      "modified_at": "2026-07-07T13:41:29Z",
+      "pages_created": [
+        "entities/alttab.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_produced": [
+        "entities/alttab.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 3429,
+      "source_type": "document"
     },
     "/Users/rich1e/workspace/code/notes/Clippings/Chezmoi 部署与拉取教程.md": {
       "content_hash": "f64df38f28a284a4bd51d2d1da47e3c45b3ddc3fed64384c5e88009fe663e4d1",
@@ -721,11 +521,113 @@
         "concepts/chezmoi-workflow"
       ]
     },
+    "/Users/rich1e/workspace/code/notes/Clippings/Claude Code 省 Token 指南：慎用 1M 上下文，不开新会话或者总是开新会话都不对.md": {
+      "content_hash": "sha256:bdcd82ad58a22efd239ca7fb5b2eb7520616887bfb8f0aa842dde7815052a764",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "skills/claude-code-token-optimization",
+        "concepts/prompt-caching"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Claude Code 配置管理完全指南 - 作用域、权限与企业部署.md": {
+      "content_hash": "sha256:acc7e03c02eed9043f14f7cdc2d2b2c033262f06e4b54e5ab57bf0ddc9f850a0",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "skills/claude-code-settings"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/DeepSeeK 突然发布 DSpark，让 AI 的回答不再「挤牙膏」.md": {
+      "content_hash": "sha256:f6a26262911e42395e94ec8db711fbc34a80569dcb64099ffa55fe876bb14cf6",
+      "ingested_at": "2026-07-02T09:18:27Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-02T07:24:19Z",
+      "pages_created": [
+        "concepts/llm-speculative-decoding.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 14387,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Feather 签名工具.md": {
+      "content_hash": "sha256:31f5a7789dfc2548eccdcfa6f43175862cb29912e361489c9907e40d5063accf",
+      "ingest_status": "modified",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "pages_produced": [
+        "entities/feather-ios-sideload.md",
+        "skills/ios-sideloading-fundamentals.md"
+      ],
+      "source_type": "document"
+    },
     "/Users/rich1e/workspace/code/notes/Clippings/From the circle to epicycles.md": {
       "content_hash": "d1605ffa4d71382f78c3bc86329de1912016aab9f77554906f1865c32f1e6406",
       "last_ingested": "2026-07-25T02:58:25.354310+00:00",
       "pages_produced": [
         "concepts/fourier-series"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/ManicEMU iOS 3DS 模拟器教程.md": {
+      "content_hash": "sha256:28d163110747d2ed36955960a19ac860f5e8bbf9c9c7c646ea93a739fe25f129",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "skills/ios-emulator-setup"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Markdown's Big Brother Say Hello to AsciiDoc.md": {
+      "content_hash": "2ff2347a3d55749069cb98a2200d52a3290aa53ea5b764c67a2bb9050211de6d",
+      "ingested_at": "2026-07-07T13:50:00Z",
+      "last_ingested": "2026-07-07T08:48:44.471628+00:00",
+      "modified_at": "2026-07-07T16:38:46Z",
+      "pages_created": [
+        "concepts/asciidoc-markup.md"
+      ],
+      "pages_produced": [
+        "concepts/asciidoc-markup.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 9901,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Mechanical Watch – Bartosz Ciechanowski.md": {
+      "content_hash": "sha256:791f600a277a265f3ea1a779ed30c04c2f5c4834e02016ab0de243dda910b8db",
+      "ingested_at": "2026-07-02T09:18:27Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-06-29T08:51:54Z",
+      "pages_created": [
+        "references/mechanical-watch-mechanics.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 42153,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/MeloNX iOS Switch 模拟器教程.md": {
+      "content_hash": "sha256:5891d9fc6523927b7a2cb4ad3fa7686a14bec0c32b89b2408fe7fcad9bd65ad0",
+      "ingested_at": "2026-07-02T09:18:27Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-02T09:11:03Z",
+      "pages_created": [
+        "skills/ios-emulator-setup.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 10183,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/NEOGEO.md": {
+      "content_hash": "sha256:c8e621ef1e53ce662a552b849325a152ba418c0509119492dde277d8ae7a7f8a",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "entities/neogeo-mame"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/NotebookLM 知识库接入 Claude：MCP 协议的握手与陷阱.md": {
+      "content_hash": "79c3de3a1057d28de85578f67c5701163fb81a245f00b4691689f6131aaebcda",
+      "last_ingested": "2026-07-28T18:30:00.000000+00:00",
+      "pages_produced": [
+        "skills/notebooklm-mcp-setup",
+        "concepts/mcp-server-protocol-quirks"
       ]
     },
     "/Users/rich1e/workspace/code/notes/Clippings/QSLSの站.md": {
@@ -734,6 +636,111 @@
       "pages_produced": [
         "references/chezmoi-patterns-recipes"
       ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Radically simpler & faster window switcher for Mac.md": {
+      "content_hash": "568837fb03decc26ab32da8a2ad562a2b7f3cbd56cfd5e8dc6d8d34f2bf84db1",
+      "ingested_at": "2026-07-07T13:50:00Z",
+      "last_ingested": "2026-07-07T08:48:44.534835+00:00",
+      "modified_at": "2026-07-07T13:41:29Z",
+      "pages_created": [
+        "entities/contexts.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_produced": [
+        "entities/contexts.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 2805,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/SwiftUI实现底部工具栏随键盘弹出平滑变形动画的正确方案咨询.md": {
+      "content_hash": "sha256:dd07aa91a077782e494456a5ba7c00babd6fbc0737fcfdea7eebb32f0fdc3556",
+      "last_ingested": "2026-09-06T15:00:00Z",
+      "pages_produced": [
+        "references/volcengine-swiftui-keyboard-toolbar-zstack-offset.md"
+      ],
+      "project": null,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Tmux 快捷键 & 速查表 & 简明教程.md": {
+      "content_hash": "sha256:0f86b756012f031d0d23e9f9c8ddb9e4332bf985e8ad6bb200009ecd2bc7a966",
+      "ingested_at": "2026-06-29T09:30:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-06-29T16:31:36Z",
+      "pages_created": [
+        "skills/tmux.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 7968,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Uneasy about easing functions.md": {
+      "content_hash": "295dca68d8b3f50fcce7854fa78692a81d1384d85f61affe97b35e398f06cd28",
+      "ingested_at": "2026-07-07T13:50:00Z",
+      "last_ingested": "2026-07-07T08:48:44.597712+00:00",
+      "modified_at": "2026-07-07T16:42:25Z",
+      "pages_created": [
+        "concepts/animation-easing-functions.md"
+      ],
+      "pages_produced": [
+        "concepts/animation-easing-functions.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 12851,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Witch.md": {
+      "content_hash": "cd7629d1cc383999a5570faae6133c9ee4108603730297ac14368b5b0bbc58af",
+      "ingested_at": "2026-07-07T13:50:00Z",
+      "last_ingested": "2026-07-07T08:48:44.663385+00:00",
+      "modified_at": "2026-07-07T13:41:29Z",
+      "pages_created": [
+        "entities/witch.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_produced": [
+        "entities/witch.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 3315,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具.md": {
+      "content_hash": "5f6ecc976095600e735d575fcf4600e591842681585c0b43cd60f6e6a5fa57d5",
+      "last_ingested": "2026-07-26T00:26:52.614326+00:00",
+      "pages_produced": [
+        "skills/zellij-terminal-multiplexer"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/a better Cmd+Tab window switcher for macOS.md": {
+      "content_hash": "084d089a59df47140bed770887dd900d97f7301eb1f11c7ed480989f632976e4",
+      "ingested_at": "2026-07-07T13:50:00Z",
+      "last_ingested": "2026-07-07T08:48:44.340946+00:00",
+      "modified_at": "2026-07-07T13:41:28Z",
+      "pages_created": [
+        "entities/bettercmdtab.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_produced": [
+        "entities/bettercmdtab.md",
+        "concepts/macos-window-switcher.md",
+        "references/macos-window-switchers.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 4311,
+      "source_type": "document"
     },
     "/Users/rich1e/workspace/code/notes/Clippings/chezmoi 使用教程.md": {
       "content_hash": "94107df369d26c64fd9ad636f14346913b3e5630412af9c3ea1fcf4f54dab371",
@@ -763,49 +770,37 @@
         "references/chezmoi-patterns-recipes"
       ]
     },
+    "/Users/rich1e/workspace/code/notes/Clippings/iOS 证书、侧载、JIT、SideStore 和 LiveContainer 扫盲.md": {
+      "content_hash": "sha256:48fa7a9b7186a1c83181b45cc3735856449b9378b05cf9b60e48b64aa71e66b9",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "skills/ios-sideloading-fundamentals"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/nds折腾.md": {
+      "content_hash": "sha256:0ff358a01bf1389d52ed177daa3c3f8b2e4780b9bda49ecb10abeed9624166d6",
+      "ingest_status": "modified",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "pages_produced": [
+        "journal/nds-flashcard-memories.md"
+      ],
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/tmux完全指南：让多个Claude Code Agent同时工作的终端基础.md": {
+      "content_hash": "sha256:d8d9367e2ed41a7fdfc01fbfd101e29e9106948b7d247a60b7d88bb03076f0bd",
+      "ingest_status": "modified",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "pages_produced": [
+        "skills/tmux-agent-teams-pane-workflow.md",
+        "concepts/agent-team-display-modes.md"
+      ],
+      "source_type": "document"
+    },
     "/Users/rich1e/workspace/code/notes/Clippings/一条命令复刻我的 macOS 开发环境：chezmoi + nix-darwin 实战 1.md": {
       "content_hash": "de56cc6b65ae33590152b87746bdb9179da34f4efab5cfc5b8dd2ab14b99823d",
       "last_ingested": "2026-07-25T03:00:10.832945+00:00",
       "pages_produced": [
         "references/chezmoi-nix-darwin-integration"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/多台机器 dotfiles 难同步？chezmoi 模板加密、一条命令还原  X-CMD 一键安装.md": {
-      "content_hash": "568be7ffd29dc4a6cc67d08347504fa42271fb6132e80ab99ed1f540edfcd3e6",
-      "last_ingested": "2026-07-25T03:00:35.915719+00:00",
-      "pages_produced": [
-        "references/chezmoi-patterns-recipes"
-      ]
-    },
-    "https://github.com/LiveContainer/LiveContainer/issues/1456": {
-      "ingested_at": "2026-07-26T03:00:00Z",
-      "source_url": "https://github.com/LiveContainer/LiveContainer/issues/1456",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-github-com-livecontainer-issues-1456.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-26T03:00:00Z",
-      "pages_produced": [
-        "misc/web-github-com-livecontainer-issues-1456.md"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/NotebookLM 知识库接入 Claude：MCP 协议的握手与陷阱.md": {
-      "content_hash": "79c3de3a1057d28de85578f67c5701163fb81a245f00b4691689f6131aaebcda",
-      "last_ingested": "2026-07-28T18:30:00.000000+00:00",
-      "pages_produced": [
-        "skills/notebooklm-mcp-setup",
-        "concepts/mcp-server-protocol-quirks"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具.md": {
-      "content_hash": "5f6ecc976095600e735d575fcf4600e591842681585c0b43cd60f6e6a5fa57d5",
-      "last_ingested": "2026-07-26T00:26:52.614326+00:00",
-      "pages_produced": [
-        "skills/zellij-terminal-multiplexer"
       ]
     },
     "/Users/rich1e/workspace/code/notes/Clippings/使用 chezmoi & vscode, 管理你的 dotfiles.md": {
@@ -816,99 +811,357 @@
         "concepts/chezmoi-workflow"
       ]
     },
-    "https://github.com/sebastienrousseau/dotfiles.github.io": {
-      "ingested_at": "2026-07-27T06:12:35Z",
-      "size_bytes": 4784625,
-      "modified_at": "2026-07-27T06:12:35Z",
-      "content_hash": "sha256:f13cf6b5cfde10175b020ff1c722074edaabcb7bcff5fe235b8fbc676ea0084a",
-      "source_type": "github_repo",
-      "github_repo": "sebastienrousseau/dotfiles.github.io",
-      "github_branch": "main",
-      "project": null,
-      "pages_created": [
-        "entities/sebastienrousseau-dotfiles.md",
-        "entities/trusted-shell-platform.md",
-        "references/dot-cli-commands.md",
-        "concepts/shell-alias-taxonomy.md",
-        "skills/vitepress-multilingual-docs.md"
-      ],
-      "pages_updated": [
-        "entities/chezmoi.md",
-        "concepts/dotfile-manager.md"
-      ],
-      "last_ingested": "2026-07-27T06:16:54Z"
-    },
-    "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a": {
-      "ingested_at": "2026-07-28T00:00:00Z",
-      "source_url": "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-medium-com-devsecops-ai-how-google-stitch-claude-codes-mcp-integration.md",
-        "entities/google-stitch.md",
-        "entities/claude-code.md",
-        "concepts/design-system-as-ai-context.md",
-        "concepts/ai-tool-specialization.md",
-        "skills/claude-code-mcp-auth-patterns.md"
-      ],
-      "pages_updated": [
-        "concepts/mcp-server-protocol-quirks.md",
-        "skills/claude-code-token-optimization.md"
-      ],
-      "last_ingested": "2026-07-28T00:00:00Z"
-    },
-    "https://zhuanlan.zhihu.com/p/2013213227740325799": {
-      "ingested_at": "2026-07-31T00:00:00Z",
-      "source_url": "https://zhuanlan.zhihu.com/p/2013213227740325799",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-zhuanlan-zhihu-com-p-2013213227740325799.md"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-07-31T00:00:00Z"
-    },
-    "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html": {
-      "ingested_at": "2026-07-31T00:00:00Z",
-      "source_url": "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-adamchanadam-github-io-agent-handoff-kit.md"
-      ],
-      "pages_updated": [
-        "concepts/agent-operating-system.md"
-      ],
-      "last_ingested": "2026-07-31T00:00:00Z"
-    },
-    "https://brainz.fun/blog/2026/06/01/mei-guo-zheng-fu-shi-ru-he-mei-shou-da-liang-bi-te-bi-de/": {
-      "last_ingested": "2026-07-30T06:12:00Z",
-      "content_hash": "sha256:brainz-fun-bitcoin-seizure-20260601",
-      "source_type": "url",
-      "project": null,
-      "promotion_status": "misc",
+    "/Users/rich1e/workspace/code/notes/Clippings/前端常见面试-存储缓存篇.md": {
+      "content_hash": "sha256:787d35b30868a248fdbc9bfa0054704c2d682e79b226d210530cfe97c034db21",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
-        "misc/web-brainz-fun-bitcoin-seizure.md",
-        "concepts/weak-rng-key-generation.md",
-        "references/cve-2023-39910.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md"
+        "concepts/frontend-storage-cache"
       ]
     },
-    "_raw/agent-operating-system.txt": {
-      "ingested_at": "2026-07-31T03:00:00Z",
-      "archived_to": "_raw/_archived/agent-operating-system.txt",
-      "source_type": "user_draft",
+    "/Users/rich1e/workspace/code/notes/Clippings/多台机器 dotfiles 难同步？chezmoi 模板加密、一条命令还原  X-CMD 一键安装.md": {
+      "content_hash": "568be7ffd29dc4a6cc67d08347504fa42271fb6132e80ab99ed1f540edfcd3e6",
+      "last_ingested": "2026-07-25T03:00:35.915719+00:00",
+      "pages_produced": [
+        "references/chezmoi-patterns-recipes"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/如何使用 5000 块组装一台顶配 Mac Studio.md": {
+      "content_hash": "sha256:262c8ac176178f9001adb00d1c4cef0a66a0256980da05bf17372e7529e2e8bd",
+      "ingested_at": "2026-07-02T09:18:27Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-01T09:24:08Z",
+      "pages_created": [
+        "skills/hackintosh-mini-build.md"
+      ],
+      "pages_updated": [],
       "project": null,
+      "size_bytes": 36420,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/如何在终端中优雅地听歌.md": {
+      "content_hash": "sha256:4b99d539502b8f96bc2619a260f9abeb7251185cd9a9ad435b86b90824d538be",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "skills/terminal-music"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/姚期智万字长文演讲！解析“ AI 研究的下一个层次”.md": {
+      "content_hash": "sha256:c2404da4d10c0161bc8ee1be91bcb38462716e0660096ed0580f891c5776a53f",
+      "ingest_status": "modified",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "pages_produced": [
+        "concepts/ai-research-direction-yao-qizhi.md",
+        "entities/yao-qizhi.md",
+        "synthesis/Science for AI × AI for Science.md"
+      ],
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/序章-起承转结.md": {
+      "content_hash": "sha256:9c53610a26c4a615db605caa2476218045aefcd97e3fd88cc694b811541d52ec",
+      "ingest_status": "modified",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "pages_produced": [
+        "journal/fire-emblem-new-mystery-prologue.md"
+      ],
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/开源 Claude Code 自动记忆管理插件 Claude-Mem 完整上手攻略.md": {
+      "content_hash": "7343a3a1f8ce8e2c5acf588976fbc6de35aa40ac0045fe77ced2bbf9e68541a3",
+      "last_ingested": "2026-07-31T15:45:55.266643+00:00",
+      "pages_created": [],
+      "pages_produced": [
+        "entities/claude-mem.md",
+        "concepts/claude-mem-memory-architecture.md",
+        "concepts/claude-code-hooks-lifecycle.md"
+      ],
+      "pages_updated": [
+        "entities/claude-mem.md",
+        "concepts/claude-mem-memory-architecture.md",
+        "concepts/claude-code-hooks-lifecycle.md"
+      ],
+      "project": null,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/弄懂javascript的执行机制事件轮询微任务和宏任务定时器 - javascript学习重点归集 - 周陆军的个人网站.md": {
+      "content_hash": "sha256:a558c84cf54e6af716b2a6040916dc48e7acc1edd42f83316a9877e81de3c635",
+      "last_ingested": "2026-07-25T03:01:00.000000+00:00",
+      "pages_produced": [
+        "concepts/javascript-event-loop"
+      ]
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/归档 用 Chezmoi 管理配置文件.md": {
+      "content_hash": "sha256:aa2c601aac1384f1dfccfa273c3d6496ecdb06d995467647a795764041878e5b",
+      "ingested_at": "2026-07-25T08:30:00Z",
+      "last_ingested": "2026-07-25T02:54:45.226916+00:00",
+      "modified_at": "2026-07-25T07:55:00Z",
+      "pages_created": [
+        "references/chezmoi-encryption-backends.md"
+      ],
+      "pages_produced": [
+        "concepts/chezmoi-workflow.md",
+        "concepts/chezmoi-templating.md",
+        "entities/gnu-stow.md",
+        "references/chezmoi-encryption-backends.md"
+      ],
+      "pages_updated": [
+        "concepts/chezmoi-workflow.md",
+        "concepts/chezmoi-templating.md",
+        "entities/gnu-stow.md"
+      ],
+      "project": null,
+      "size_bytes": 9483,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/浅谈 R4iSDHC 用户体验.md": {
+      "content_hash": "sha256:efb4fa80666e97c32ea38052438ca8714ddfbfc042a5963b51e655871f5b15eb",
+      "ingest_status": "modified",
+      "ingested_at": "2026-07-25T08:30:00Z",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "modified_at": "2026-06-29T16:55:43Z",
+      "pages_created": [],
+      "pages_produced": [
+        "skills/r4isdhc-user-experience.md"
+      ],
+      "pages_updated": [
+        "entities/nds-flashcard.md"
+      ],
+      "project": null,
+      "size_bytes": 2494,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/浏览器层面优化前端性能(1)Chrom组件与进程线程模型分析 - webkit - 周陆军的个人网站.md": {
+      "content_hash": "sha256:056c4778a5247b8c88a7c4fa5c063d6cb401b1f543547f280240587eded2c638",
+      "ingested_at": "2026-07-25T08:30:00Z",
+      "last_ingested": "2026-07-25T02:55:07.374311+00:00",
+      "modified_at": "2026-06-29T16:53:19Z",
+      "pages_created": [],
+      "pages_produced": [
+        "concepts/browser-process-model.md"
+      ],
+      "pages_updated": [
+        "concepts/browser-process-model.md"
+      ],
+      "project": null,
+      "size_bytes": 36464,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/电波的电玩记忆-NDS世代 – 电波万事屋.md": {
+      "content_hash": "sha256:19e0a77e3b326b1c9c86ea5c808415dcc0fea8a604987b62258410ced55619b9",
+      "ingest_status": "modified",
+      "ingested_at": "2026-07-25T08:30:00Z",
+      "last_ingested": "2026-08-13T01:43:16Z",
+      "modified_at": "2026-06-29T16:31:36Z",
+      "pages_created": [],
+      "pages_produced": [
+        "journal/nds-flashcard-memories.md"
+      ],
+      "pages_updated": [
+        "journal/nds-flashcard-memories.md"
+      ],
+      "project": null,
+      "size_bytes": 4988,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/移动端倒计时不准：手机锁屏熄屏APP后台运行屏幕卡顿 - html5 - 周陆军的个人网站.md": {
+      "content_hash": "sha256:435573006e5cdde74b092b5792eb1a3c8c80c11b1c645d67accacc43885ca892",
+      "ingested_at": "2026-07-25T08:30:00Z",
+      "last_ingested": "2026-07-25T02:55:23.425438+00:00",
+      "modified_at": "2026-06-29T16:56:39Z",
+      "pages_created": [],
+      "pages_produced": [
+        "concepts/mobile-timer-accuracy.md"
+      ],
+      "pages_updated": [
+        "concepts/mobile-timer-accuracy.md"
+      ],
+      "project": null,
+      "size_bytes": 8532,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/第1章-マルスの旅立ち.md": {
+      "content_hash": "sha256:7b2dc7945646c089b8edaf458068ce4171c31a949d75439bc21ce3d79de35df0",
+      "ingested_at": "2026-07-02T09:18:27Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-02T07:24:19Z",
+      "pages_created": [
+        "journal/fire-emblem-mystery-chapter1.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 1759,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬.md": {
+      "content_hash": "sha256:c0d932a0a388945ad78180006c263d759261b653633399cb78200c662792a193",
+      "ingested_at": "2026-07-02T09:18:27Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-02T07:24:19Z",
+      "pages_created": [
+        "skills/hackintosh-mini-build.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 7109,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/buckets/books/DSiSoftware.pdf": {
+      "content_hash": "sha256:295a54a542e4f6de46a0a76aeb4e52e9da9e7f0d18ad2368319d44676dcf5814",
+      "ingested_at": "2026-07-01T00:00:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-04-29T09:18:00Z",
+      "pages_created": [
+        "entities/ique-dsi.md",
+        "entities/nintendo-wansui.md",
+        "skills/ique-dsi-camera.md",
+        "skills/ique-dsi-sound.md",
+        "skills/ique-dsi-wifi-setup.md",
+        "skills/ique-dsi-parental-control.md",
+        "skills/pictochat.md",
+        "skills/ique-ds-download-play.md",
+        "references/ique-dsi-menu-software.md",
+        "references/ique-dsi-system-settings.md",
+        "references/ique-dsi-wifi-glossary.md",
+        "references/ique-dsi-shop.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 4718592,
+      "source_type": "document"
+    },
+    "/Users/rich1e/workspace/code/notes/buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub": {
+      "content_hash": "sha256:1baf43141ac11b846882a9c14ce9414ec72f599bbd29e8a075d7ae4bb745e81e",
+      "ingested_at": "2026-07-01T00:00:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-03-18T09:22:37Z",
+      "pages_created": [
+        "entities/ios17-app-development-book.md",
+        "concepts/swift-fundamentals.md",
+        "concepts/swiftui-framework.md",
+        "concepts/arc-memory-management.md",
+        "concepts/swift-concurrency.md",
+        "concepts/ios-app-architecture.md",
+        "skills/ios-data-persistence.md",
+        "skills/ios-networking.md",
+        "skills/ios-multithreading.md",
+        "skills/ios-app-store-publishing.md",
+        "skills/xcode-ide-guide.md",
+        "references/ios-design-patterns.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 8893916,
+      "source_type": "document"
+    },
+    "_raw/2026-08-07-153809-flowimage-1.txt": {
+      "archived_to": null,
+      "capture_source": "claude-session",
+      "content_hash": "sha256:3eb2a358157367999a909b1732776d415fb46864df42b557a2d6e4fbe6086dd2",
+      "ingested_at": "2026-08-07T15:38:09Z",
+      "last_ingested": "2026-08-07T15:38:09Z",
+      "modified_at": "2026-08-07T15:38:09Z",
+      "pages_created": [
+        "projects/flow-design-system/flow-design-system",
+        "projects/flow-design-system/concepts/triple-repo-component-contract",
+        "projects/flow-design-system/concepts/designable-iframe-component-bridge",
+        "projects/flow-design-system/concepts/ai-component-library-runtime",
+        "projects/flow-design-system/concepts/ai-vs-core-component-source-routing",
+        "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
+        "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
+      ],
+      "pages_updated": [
+        "concepts/design-system-as-ai-context",
+        "concepts/ai-tool-specialization",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ],
+      "project": "flow-design-system",
+      "raw_missing_after_ingest": "原始 transcript 在 2026-08-07 ingest 后无法定位到磁盘（疑似外力删除/移动）；content_hash 仍保留以证明 distillation 真实发生过；wiki 页 7 张已完整保留。",
+      "size_bytes": 88745,
+      "source_type": "user_draft"
+    },
+    "_raw/2026-09-02-nstextattachment-bounds-overflow.md": {
+      "content_hash": "sha256:f7f20bd63b6d390d9a3bbe6040370ab409b0d0f43a2972a0cbd31b98b0fbf6ca",
+      "deleted": true,
+      "last_ingested": "2026-09-03T01:54:05Z",
+      "pages_produced": [
+        "projects/dayfold/skills/nstextattachment-bounds-overflow.md",
+        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md",
+        "references/uikit-nstextattachment-vs-appkit.md"
+      ],
+      "project": "dayfold",
+      "source_type": "document"
+    },
+    "_raw/2026-09-02-swiftui-editor-scrollview-vs-attachment.md": {
+      "content_hash": "sha256:2dc0a01c4bc1c069ba5ac4a52c58cc22d6f6146f3cd801274470d4e4e386fe41",
+      "deleted": true,
+      "last_ingested": "2026-09-03T01:54:05Z",
+      "pages_produced": [
+        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md"
+      ],
+      "project": "dayfold",
+      "source_type": "document"
+    },
+    "_raw/2026-09-02-uikit-nstextattachment-imagebounds-api-gap.md": {
+      "content_hash": "sha256:74a869a780dd50114e56efa8603283391105f2774da13753092c8140adc4e6f4",
+      "deleted": true,
+      "last_ingested": "2026-09-03T01:54:05Z",
+      "pages_produced": [
+        "references/uikit-nstextattachment-vs-appkit.md"
+      ],
+      "project": null,
+      "source_type": "document"
+    },
+    "_raw/2026-09-06-ios-bundle-id-case-sensitivity.md": {
+      "content_hash": "sha256:e4fa1000e012a797191c8168ab2092ab3f1cdd551d4b9bc434a26fa9661fc68d",
+      "last_ingested": "2026-09-06T14:25:00Z",
+      "pages_produced": [
+        "projects/dayfold/skills/ios-bundle-id-case-sensitivity.md"
+      ],
+      "project": "dayfold",
+      "source_type": "document"
+    },
+    "_raw/2026-09-06-ios26-xcode26-required.md": {
+      "content_hash": "sha256:9b422e3eae5678253cf7590b1a9dbf7d606c7f6794d9821ff5632d2e99b0e8fa",
+      "last_ingested": "2026-09-06T14:25:00Z",
+      "pages_produced": [
+        "projects/dayfold/skills/ios26-xcode26-required.md"
+      ],
+      "project": "dayfold",
+      "source_type": "document"
+    },
+    "_raw/2026-09-06-xcode-multiple-installation.md": {
+      "content_hash": "sha256:291d2ff4ab380375137c4f22509579bde7318e25215200f7d03559a3f73b45bb",
+      "last_ingested": "2026-09-06T14:25:00Z",
+      "pages_produced": [
+        "skills/xcode-multiple-installation.md"
+      ],
+      "project": null,
+      "source_type": "document"
+    },
+    "_raw/_archived/Emotion-Wave.md": {
+      "content_hash": "sha256:176cb327a94bc2f9c172eb034322545c209e7969cc64d1d6af918c70ba338835",
+      "ingested_at": "2026-09-09T03:30:00Z",
+      "mode": "raw",
+      "modified_at": "2026-09-08T09:42:14Z",
+      "pages_created": [
+        "concepts/emotion-wave-visualization.md",
+        "concepts/twelve-emotion-energy-valence-grid.md",
+        "projects/dayfold/concepts/emotion-wave-data-model.md",
+        "projects/dayfold/skills/emotion-wave-component-design.md"
+      ],
+      "pages_updated": [
+        "projects/dayfold/dayfold.md"
+      ],
+      "project": "dayfold",
+      "raw_archived_to": "_raw/_archived/Emotion-Wave.md",
+      "size_bytes": 12456,
+      "source_type": "user_draft"
+    },
+    "_raw/agent-operating-system.txt": {
+      "archived_to": "_raw/_archived/agent-operating-system.txt",
+      "ingested_at": "2026-07-31T03:00:00Z",
       "pages_produced": [
         "concepts/agent-operating-system.md"
       ],
@@ -917,139 +1170,18 @@
         "log.md",
         "hot.md",
         ".manifest.json"
-      ]
-    },
-    "/Users/rich1e/workspace/code/notes/Clippings/开源 Claude Code 自动记忆管理插件 Claude-Mem 完整上手攻略.md": {
-      "content_hash": "7343a3a1f8ce8e2c5acf588976fbc6de35aa40ac0045fe77ced2bbf9e68541a3",
-      "last_ingested": "2026-07-31T15:45:55.266643+00:00",
-      "source_type": "document",
+      ],
       "project": null,
-      "pages_created": [],
-      "pages_updated": [
-        "entities/claude-mem.md",
-        "concepts/claude-mem-memory-architecture.md",
-        "concepts/claude-code-hooks-lifecycle.md"
-      ],
-      "pages_produced": [
-        "entities/claude-mem.md",
-        "concepts/claude-mem-memory-architecture.md",
-        "concepts/claude-code-hooks-lifecycle.md"
-      ]
-    },
-    "https://github.com/kunchenguid/treehouse": {
-      "ingested_at": "2026-08-03T03:15:50Z",
-      "size_bytes": 476423,
-      "modified_at": "2026-08-03T03:15:50Z",
-      "content_hash": "gitingest",
-      "source_type": "github_repo",
-      "github_repo": "kunchenguid/treehouse",
-      "github_branch": "main",
-      "project": null,
-      "pages_created": [
-        "entities/treehouse.md",
-        "concepts/git-worktree-pool-pattern.md",
-        "concepts/worktree-durable-lease.md",
-        "concepts/atomic-state-recovery.md",
-        "concepts/safe-destroy-by-default.md",
-        "concepts/ai-agent-sandbox.md",
-        "skills/treehouse-cli.md",
-        "synthesis/Research: treehouse.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md"
-      ],
-      "last_ingested": "2026-08-03T03:21:09Z"
-    },
-    "https://github.com/clay-good/OpenLore": {
-      "ingested_at": "2026-08-03T03:55:08Z",
-      "size_bytes": 13379028,
-      "modified_at": "2026-08-03T03:55:08Z",
-      "content_hash": "gitingest",
-      "source_type": "github_repo",
-      "github_repo": "clay-good/OpenLore",
-      "github_branch": "main",
-      "project": null,
-      "pages_created": [
-        "entities/openlore.md",
-        "concepts/static-analysis-knowledge-graph.md",
-        "concepts/deterministic-agent-memory.md",
-        "concepts/no-llm-hot-path.md",
-        "concepts/commit-gate-guardrails.md",
-        "skills/openlore-cli.md",
-        "synthesis/Research: OpenLore.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md"
-      ],
-      "last_ingested": "2026-08-03T04:05:01Z"
-    },
-    "https://github.com/gpakosz/.tmux": {
-      "ingested_at": "2026-08-03T16:10:00Z",
-      "size_bytes": 151884,
-      "content_hash": "sha256:42f733fba2bebf85b9a98deba7d1d27275ecae3bb9c4bf0143688d82ccce61db",
-      "source_type": "github_repo",
-      "project": null,
-      "pages_created": [
-        "entities/gpakosz-tmux",
-        "concepts/tmux-prefix-double-binding",
-        "concepts/tmux-local-override-pattern",
-        "concepts/tmux-key-notation-btab",
-        "concepts/tmux-pane-maximize-stateful",
-        "concepts/tmux-config-importance-override",
-        "concepts/tmux-installer-safety-pattern",
-        "skills/tmux-gpakos-config"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-08-03T16:10:00Z"
-    },
-    "https://github.com/Ar9av/obsidian-wiki": {
-      "ingested_at": "2026-08-04T11:35:00Z",
-      "size_bytes": 1544351,
-      "content_hash": "sha256:704d824b1e7e04cc7d3ac78d684f83509fbbe2d9b63b35fe7fd4f23d52fe94b4",
-      "source_type": "github_repo",
-      "project": null,
-      "pages_created": [
-        "entities/obsidian-wiki-framework",
-        "entities/Ar9av",
-        "concepts/obsidian-wiki-vault-structure",
-        "concepts/wiki-framework-self-reference"
-      ],
-      "pages_updated": [],
-      "last_ingested": "2026-08-04T11:35:00Z"
-    },
-    "https://www.youtube.com/watch?v=cSkoaCCmq0w": {
-      "ingested_at": "2026-08-05T03:30:00Z",
-      "source_url": "https://www.youtube.com/watch?v=cSkoaCCmq0w",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-youtube-com-watch-v-cskoa-ccmq0w.md",
-        "concepts/claude-code-three-modes.md",
-        "concepts/claude-code-agent-teams.md",
-        "concepts/tmux-pane-split-for-agents.md"
-      ],
-      "pages_updated": [
-        "entities/claude-code.md",
-        "skills/tmux.md"
-      ],
-      "last_ingested": "2026-08-05T03:30:00Z"
+      "source_type": "user_draft"
     },
     "_raw/github-bmad-code-org-bmad-method.txt": {
-      "ingested_at": "2026-08-05T06:57:06Z",
-      "size_bytes": 2130468,
-      "modified_at": "2026-08-05T06:57:06Z",
-      "content_hash": "sha256:e9576407155b8233e47a601ead20efa87eb8a817d3d78b9a29d2ae4dd7b847f0",
-      "source_type": "github_repo",
-      "github_repo": "bmad-code-org/bmad-method",
-      "github_branch": "main",
       "archived_to": "_raw/_archived/github-bmad-code-org-bmad-method.txt",
-      "project": null,
+      "content_hash": "sha256:e9576407155b8233e47a601ead20efa87eb8a817d3d78b9a29d2ae4dd7b847f0",
+      "github_branch": "main",
+      "github_repo": "bmad-code-org/bmad-method",
+      "ingested_at": "2026-08-05T06:57:06Z",
+      "last_ingested": "2026-08-05T06:57:06Z",
+      "modified_at": "2026-08-05T06:57:06Z",
       "pages_created": [
         "entities/bmad-method.md",
         "entities/bmad-named-agent.md",
@@ -1071,18 +1203,18 @@
         "hot.md",
         ".manifest.json"
       ],
-      "last_ingested": "2026-08-05T06:57:06Z"
+      "project": null,
+      "size_bytes": 2130468,
+      "source_type": "github_repo"
     },
     "_raw/github-code-yeongyu-oh-my-openagent.txt": {
-      "ingested_at": "2026-08-05T07:20:18Z",
-      "size_bytes": 4521485,
-      "modified_at": "2026-08-05T07:20:18Z",
-      "content_hash": "sha256:a2e135e2e0c8832f7467063ed75f9adba1ca1d74a5c3957c09ea7ff69345f2f7",
-      "source_type": "github_repo",
-      "github_repo": "code-yeongyu/oh-my-openagent",
-      "github_branch": "main",
       "archived_to": "_raw/_archived/github-code-yeongyu-oh-my-openagent.txt",
-      "project": null,
+      "content_hash": "sha256:a2e135e2e0c8832f7467063ed75f9adba1ca1d74a5c3957c09ea7ff69345f2f7",
+      "github_branch": "main",
+      "github_repo": "code-yeongyu/oh-my-openagent",
+      "ingested_at": "2026-08-05T07:20:18Z",
+      "last_ingested": "2026-08-05T07:20:18Z",
+      "modified_at": "2026-08-05T07:20:18Z",
       "pages_created": [
         "entities/oh-my-openagent.md",
         "entities/sisyphus-agent.md",
@@ -1105,46 +1237,113 @@
         "hot.md",
         ".manifest.json"
       ],
-      "last_ingested": "2026-08-05T07:20:18Z"
+      "project": null,
+      "size_bytes": 4521485,
+      "source_type": "github_repo"
     },
-    "_raw/2026-08-07-153809-flowimage-1.txt": {
-      "ingested_at": "2026-08-07T15:38:09Z",
-      "size_bytes": 88745,
-      "modified_at": "2026-08-07T15:38:09Z",
-      "content_hash": "sha256:3eb2a358157367999a909b1732776d415fb46864df42b557a2d6e4fbe6086dd2",
-      "source_type": "user_draft",
-      "capture_source": "claude-session",
-      "project": "flow-design-system",
-      "archived_to": null,
-      "raw_missing_after_ingest": "原始 transcript 在 2026-08-07 ingest 后无法定位到磁盘（疑似外力删除/移动）；content_hash 仍保留以证明 distillation 真实发生过；wiki 页 7 张已完整保留。",
+    "_raw/trek.txt": {
+      "content_hash": "sha256:1e6b6da041569cfa79fc89c1ab04b5288f3de16d103714ba69124766e3f9a1cc",
+      "deleted": true,
+      "ingested_at": "2026-07-02T00:30:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-02T00:00:00Z",
       "pages_created": [
-        "projects/flow-design-system/flow-design-system",
-        "projects/flow-design-system/concepts/triple-repo-component-contract",
-        "projects/flow-design-system/concepts/designable-iframe-component-bridge",
-        "projects/flow-design-system/concepts/ai-component-library-runtime",
-        "projects/flow-design-system/concepts/ai-vs-core-component-source-routing",
-        "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
-        "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
+        "projects/trek/trek.md",
+        "projects/trek/concepts/architecture-overview.md",
+        "projects/trek/concepts/addon-system.md",
+        "projects/trek/concepts/mcp-server.md",
+        "projects/trek/concepts/realtime-sync.md",
+        "projects/trek/concepts/auth-system.md",
+        "projects/trek/references/database-schema.md",
+        "projects/trek/references/environment-variables.md"
+      ],
+      "pages_updated": [],
+      "project": "trek",
+      "size_bytes": 0,
+      "source_type": "document"
+    },
+    "_raw/zustand.txt": {
+      "content_hash": "sha256:89f5c3e308e5088e13a9a8cb89d68c86dcdbf216e7ec1262eebae5fae7236abe",
+      "deleted": true,
+      "ingested_at": "2026-07-02T01:00:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-02T00:00:00Z",
+      "pages_created": [
+        "entities/zustand.md",
+        "concepts/zustand-core-architecture.md",
+        "concepts/zustand-middleware-system.md",
+        "concepts/zustand-react-integration.md",
+        "skills/zustand-patterns.md",
+        "skills/zustand-ssr-nextjs.md",
+        "skills/zustand-typescript.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 0,
+      "source_type": "document"
+    },
+    "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html": {
+      "ingested_at": "2026-07-31T00:00:00Z",
+      "last_ingested": "2026-07-31T00:00:00Z",
+      "pages_created": [
+        "misc/web-adamchanadam-github-io-agent-handoff-kit.md"
       ],
       "pages_updated": [
-        "concepts/design-system-as-ai-context",
-        "concepts/ai-tool-specialization",
+        "concepts/agent-operating-system.md"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html",
+      "stub": false
+    },
+    "https://brainz.fun/blog/2026/06/01/mei-guo-zheng-fu-shi-ru-he-mei-shou-da-liang-bi-te-bi-de/": {
+      "content_hash": "sha256:brainz-fun-bitcoin-seizure-20260601",
+      "last_ingested": "2026-07-30T06:12:00Z",
+      "pages_produced": [
+        "misc/web-brainz-fun-bitcoin-seizure.md",
+        "concepts/weak-rng-key-generation.md",
+        "references/cve-2023-39910.md"
+      ],
+      "pages_updated": [
         "index.md",
         "log.md",
-        "hot.md",
-        ".manifest.json"
+        "hot.md"
       ],
-      "last_ingested": "2026-08-07T15:38:09Z"
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url"
+    },
+    "https://developer.apple.com/documentation/swiftui/animatablemodifier": {
+      "content_hash": "apple-docs",
+      "last_ingested": "2026-09-06T16:00:00Z",
+      "pages_produced": [
+        "references/apple-developer-animatablmodifier-docs.md"
+      ],
+      "project": null,
+      "source_type": "web"
+    },
+    "https://fatbobman.com/zh/posts/a-deep-dive-into-swiftui-rich-text-layout/": {
+      "content_hash": "sha256:f14ab444156687bbde3bf90bacfb87cf7b49c3f8efb5f0b95db56518c00983fb",
+      "last_ingested": "2026-09-03T04:10:00Z",
+      "pages_produced": [
+        "references/fatbobman-swiftui-rich-text-layout.md"
+      ],
+      "project": null,
+      "source_type": "url"
+    },
+    "https://fatbobman.com/zh/posts/mixing_text_and_graphics_with_text_in_swiftui/": {
+      "content_hash": "sha256:9ad1d458ec2a994bbe26d982240cd87f89235348143ff0b28f6d126205c4461d",
+      "last_ingested": "2026-09-03T03:50:00Z",
+      "pages_produced": [
+        "misc/web-fatbobman-com-mixing-text-and-graphics-with-text-in-swiftui.md"
+      ],
+      "project": null,
+      "source_type": "url"
     },
     "https://gbatemp.net/threads/dstwo-not-making-proper-contact-with-my-ds-lite.634036/": {
       "ingested_at": "2026-08-12T03:50:00Z",
-      "source_url": "https://gbatemp.net/threads/dstwo-not-making-proper-contact-with-my-ds-lite.634036/",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "raw_source": "Clippings/DSTWO not making proper contact with my DS Lite?.md",
-      "raw_fetch_fallback": "原始 URL 被 Cloudflare challenge 拦截（defuddle/WebFetch/curl 三路 403）；改用 Obsidian Web Clipper 预先存档的本地 markdown 副本（21KB）作为输入。",
+      "last_ingested": "2026-08-12T03:50:00Z",
       "pages_created": [
         "concepts/dstwo-contact-fix",
         "misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036"
@@ -1156,40 +1355,18 @@
         "hot.md",
         ".manifest.json"
       ],
-      "last_ingested": "2026-08-12T03:50:00Z"
-    },
-    "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/": {
-      "ingested_at": "2026-08-12T03:55:00Z",
-      "source_url": "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/",
-      "source_type": "url",
-      "stub": false,
       "project": null,
       "promotion_status": "misc",
-      "raw_source": "session-1786506390286/001-navigate.md (superpowers-chrome MCP 持久 Chrome 捕获)",
-      "raw_fetch_fallback": "Cloudflare challenge 拦截 defuddle/WebFetch/curl 三路 403；改用 superpowers-chrome MCP 真实浏览器 navigate 后导出 markdown（2,165 行）作为输入。",
-      "pages_created": [
-        "concepts/mame-rom-to-neods-conversion",
-        "misc/web-gbatemp-net-threads-neods-a-guide-to-using-one-of-the-greatest-ds-emulators-291225"
-      ],
-      "pages_updated": [
-        "entities/neogeo-mame",
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "last_ingested": "2026-08-12T03:55:00Z"
+      "raw_fetch_fallback": "原始 URL 被 Cloudflare challenge 拦截（defuddle/WebFetch/curl 三路 403）；改用 Obsidian Web Clipper 预先存档的本地 markdown 副本（21KB）作为输入。",
+      "raw_source": "Clippings/DSTWO not making proper contact with my DS Lite?.md",
+      "source_type": "url",
+      "source_url": "https://gbatemp.net/threads/dstwo-not-making-proper-contact-with-my-ds-lite.634036/",
+      "stub": false
     },
     "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/": {
-      "ingested_at": "2026-08-12T12:50:00Z",
-      "source_url": "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "raw_source": "_raw/web-gbatemp-net-threads-612585-neods-bios-menu-20260812.md (Wayback Machine 2025-05-21 快照蒸馏)",
-      "raw_fetch_fallback": "Cloudflare challenge 全路拦截（defuddle/WebFetch/superpowers-chrome/curl 全 403）；改用 Wayback Machine 镜像 200 OK，python html parser 蒸馏 20 帖到 _raw/ 本地副本（5.5KB）。",
       "content_hash": "sha256:0be77a8a0a961f8674d3832c7eb5d7a59f563db4067722c0d3bdc4cf621ed1e1",
+      "ingested_at": "2026-08-12T12:50:00Z",
+      "last_ingested": "2026-08-12T12:55:00Z",
       "pages_created": [
         "misc/web-gbatemp-net-threads-help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds-612585",
         "skills/neods-bios-menu-access"
@@ -1202,162 +1379,145 @@
         "hot.md",
         ".manifest.json"
       ],
-      "last_ingested": "2026-08-12T12:55:00Z"
-    },
-    "https://wiki.gbatemp.net/wiki/DSTwo_Plugin": {
-      "ingested_at": "2026-08-12T13:10:00Z",
-      "source_url": "https://wiki.gbatemp.net/wiki/DSTwo_Plugin",
-      "source_type": "url",
-      "stub": false,
       "project": null,
       "promotion_status": "misc",
-      "raw_source": "_raw/web-wiki-gbatemp-net-wiki-dstwo-plugin-20260812.md (Wayback Machine 2025-03-20 快照蒸馏)",
-      "raw_fetch_fallback": "Cloudflare challenge 全路拦截（defuddle/WebFetch/curl 全 403）；改用 Wayback Machine 镜像 200 OK，python html parser 蒸馏整个 wiki 页面到 _raw/ 本地副本（15KB）。",
-      "content_hash": "sha256:f4104811ee22949c741c5ad4f2704a4a7b71252edac07e5a4b5ba9cbffcb3de6",
+      "raw_fetch_fallback": "Cloudflare challenge 全路拦截（defuddle/WebFetch/superpowers-chrome/curl 全 403）；改用 Wayback Machine 镜像 200 OK，python html parser 蒸馏 20 帖到 _raw/ 本地副本（5.5KB）。",
+      "raw_source": "_raw/web-gbatemp-net-threads-612585-neods-bios-menu-20260812.md (Wayback Machine 2025-05-21 快照蒸馏)",
+      "source_type": "url",
+      "source_url": "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/",
+      "stub": false
+    },
+    "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/": {
+      "ingested_at": "2026-08-12T03:55:00Z",
+      "last_ingested": "2026-08-12T03:55:00Z",
       "pages_created": [
-        "misc/web-wiki-gbatemp-net-wiki-dstwo-plugin",
-        "concepts/dstwo-plugin-system"
-      ],
-      "pages_updated": [
-        "entities/nds-flashcard",
         "concepts/mame-rom-to-neods-conversion",
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "last_ingested": "2026-08-12T13:15:00Z"
-    },
-    "https://www.gamebrew.org/wiki/NeoDS": {
-      "ingested_at": "2026-08-12T13:20:00Z",
-      "source_url": "https://www.gamebrew.org/wiki/NeoDS",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "raw_source": "_raw/web-gamebrew-org-wiki-neods-20260812.md (Wayback Machine 2024-12-26 快照蒸馏,oldid=186632)",
-      "raw_fetch_fallback": "gamebrew.org 服务器 403 拦截；改用 Wayback Machine 镜像 200 OK，python html parser 蒸馏整个 wiki 页面到 _raw/ 本地副本（6.7KB）。",
-      "content_hash": "sha256:28d00b5f9716b0634b67fa71246e4bd801150ce976ea23caf8a0fea31c3e1e54",
-      "pages_created": [
-        "misc/web-gamebrew-org-wiki-neods"
+        "misc/web-gbatemp-net-threads-neods-a-guide-to-using-one-of-the-greatest-ds-emulators-291225"
       ],
       "pages_updated": [
         "entities/neogeo-mame",
-        "concepts/mame-rom-to-neods-conversion",
-        "skills/neods-bios-menu-access",
         "index.md",
         "log.md",
         "hot.md",
         ".manifest.json"
       ],
-      "last_ingested": "2026-08-12T13:20:00Z"
+      "project": null,
+      "promotion_status": "misc",
+      "raw_fetch_fallback": "Cloudflare challenge 拦截 defuddle/WebFetch/curl 三路 403；改用 superpowers-chrome MCP 真实浏览器 navigate 后导出 markdown（2,165 行）作为输入。",
+      "raw_source": "session-1786506390286/001-navigate.md (superpowers-chrome MCP 持久 Chrome 捕获)",
+      "source_type": "url",
+      "source_url": "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/",
+      "stub": false
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/姚期智万字长文演讲！解析“ AI 研究的下一个层次”.md": {
-      "content_hash": "sha256:c2404da4d10c0161bc8ee1be91bcb38462716e0660096ed0580f891c5776a53f",
-      "last_ingested": "2026-08-13T01:43:16Z",
+    "https://github.com/Ar9av/obsidian-wiki": {
+      "content_hash": "sha256:704d824b1e7e04cc7d3ac78d684f83509fbbe2d9b63b35fe7fd4f23d52fe94b4",
+      "ingested_at": "2026-08-04T11:35:00Z",
+      "last_ingested": "2026-08-04T11:35:00Z",
+      "pages_created": [
+        "entities/obsidian-wiki-framework",
+        "entities/Ar9av",
+        "concepts/obsidian-wiki-vault-structure",
+        "concepts/wiki-framework-self-reference"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 1544351,
+      "source_type": "github_repo"
+    },
+    "https://github.com/DaniilL12321/customToolbar_iOS26": {
+      "content_hash": "gitingest",
+      "github_branch": "main",
+      "github_repo": "DaniilL12321/customToolbar_iOS26",
+      "ingested_at": "2026-09-06T15:25:00Z",
+      "modified_at": "2026-09-06T15:25:00Z",
+      "pages_created": [
+        "concepts/swiftui-safeareabar-vs-safeareainset-pattern.md",
+        "references/daniill12321-customtoolbar-ios26-package.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 10908,
+      "source_type": "github_repo"
+    },
+    "https://github.com/LiYanan2004/MarkdownView": {
+      "content_hash": "sha256:9d78d0a474e7c5c3818e7e1f0162788f4bdc144ab501a5d17e5749d7ee585f92",
+      "last_ingested": "2026-09-03T05:10:00Z",
       "pages_produced": [
-        "concepts/ai-research-direction-yao-qizhi.md",
-        "entities/yao-qizhi.md",
-        "synthesis/Science for AI × AI for Science.md"
+        "entities/markdownview.md",
+        "references/markdownview-package.md"
       ],
-      "source_type": "document",
-      "ingest_status": "modified"
+      "project": null,
+      "source_type": "url"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/tmux完全指南：让多个Claude Code Agent同时工作的终端基础.md": {
-      "content_hash": "sha256:d8d9367e2ed41a7fdfc01fbfd101e29e9106948b7d247a60b7d88bb03076f0bd",
-      "last_ingested": "2026-08-13T01:43:16Z",
+    "https://github.com/LiveContainer/LiveContainer/issues/1456": {
+      "ingested_at": "2026-07-26T03:00:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "pages_created": [
+        "misc/web-github-com-livecontainer-issues-1456.md"
+      ],
       "pages_produced": [
-        "skills/tmux-agent-teams-pane-workflow.md",
-        "concepts/agent-team-display-modes.md"
-      ],
-      "source_type": "document",
-      "ingest_status": "modified"
-    },
-    "https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/": {
-      "ingested_at": "2026-08-13T01:54:02Z",
-      "source_url": "https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-xda-developers-com-the-last-generation-of-fully-upgradeable-pcs.md"
+        "misc/web-github-com-livecontainer-issues-1456.md"
       ],
       "pages_updated": [],
-      "content_hash": "sha256-url:28a6eac0b8d81741919352062b4a09f41e3439a4dfa21465eb43d4909cc94231",
-      "last_ingested": "2026-08-13T01:54:02Z"
-    },
-    "https://kashw1n.com/blog/nodejs-2025/": {
-      "ingested_at": "2026-08-13T09:39:13Z",
-      "source_url": "https://kashw1n.com/blog/nodejs-2025/",
-      "source_type": "url",
-      "stub": false,
       "project": null,
       "promotion_status": "misc",
-      "pages_created": [
-        "misc/web-kashw1n-com-blog-nodejs-2025.md"
-      ],
-      "pages_updated": [],
-      "content_hash": "sha256-url:01b028c379ea5c48ed87aa83d9b6d9158e870e290cb201fd6fecbb1fd9759905",
-      "last_ingested": "2026-08-13T09:39:13Z"
-    },
-    "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server": {
-      "ingested_at": "2026-08-13T10:22:03Z",
-      "source_url": "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server",
       "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "pages_created": [
-        "entities/imthenachoman-how-to-secure-a-linux-server.md",
-        "concepts/linux-server-hardening-checklist.md",
-        "skills/ssh-server-hardening.md",
-        "skills/fail2ban-setup.md",
-        "skills/sysctl-kernel-hardening.md",
-        "references/sysctl-hardening-table.md",
-        "concepts/fail2ban-vs-crowdsec.md",
-        "concepts/intrusion-detection-stack.md"
-      ],
-      "pages_updated": [],
-      "content_hash": "sha256-url:a7ea7305d1625eba76c1d7c569379c855d6275d409d61d40d7d8da8eed45e643",
-      "last_ingested": "2026-08-13T10:22:03Z"
+      "source_url": "https://github.com/LiveContainer/LiveContainer/issues/1456",
+      "stub": false
     },
-    "https://github.com/deepseek-ai/deepseek-harness": {
-      "ingested_at": "2026-08-14T01:32:25Z",
-      "source_url": "https://github.com/deepseek-ai/deepseek-harness",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
+    "https://github.com/Lularible/ptp-book": {
+      "content_hash": "gitingest",
+      "github_branch": "main",
+      "github_repo": "Lularible/ptp-book",
+      "ingested_at": "2026-07-03T08:50:59Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-03T08:50:59Z",
       "pages_created": [
-        "entities/deepseek-harness.md",
-        "entities/cordis.md",
-        "concepts/cordis-plugin-framework.md",
-        "concepts/capability-seam.md",
-        "concepts/agent-scope-hierarchy.md",
-        "concepts/turn-step-flow.md",
-        "concepts/durable-session-log.md",
-        "concepts/ralph-loop.md",
-        "skills/deepseek-harness-dev-loop.md",
-        "references/dsh-package-hierarchy.md"
+        "references/ptp-book-overview.md",
+        "concepts/ptp-ieee1588.md",
+        "concepts/ptp-bmca.md",
+        "concepts/ptp-clock-types.md",
+        "concepts/ptp-delay-measurement.md",
+        "concepts/ptp-tlv-extension.md",
+        "concepts/ptp-message-types.md",
+        "concepts/ptp-port-state-machine.md",
+        "entities/linuxptp.md",
+        "entities/white-rabbit.md",
+        "skills/ptp-implementation.md",
+        "skills/ptp-troubleshooting.md"
       ],
       "pages_updated": [],
-      "content_hash": "sha256-url:890a56b0d2aff0c91c90bfee3adfd87e27a25d9e9e9f50e04c210ad01604188a",
-      "last_ingested": "2026-08-14T01:32:25Z"
+      "project": null,
+      "size_bytes": 479810,
+      "source_type": "github_repo"
+    },
+    "https://github.com/Totoro-jam/battle-tested-patterns": {
+      "content_hash": "sha256:490209e0d35602ae38da76ec8d15c39aded163fa43c2a73c6b8603b1ee9832ba",
+      "github_branch": "main",
+      "github_repo": "Totoro-jam/battle-tested-patterns",
+      "ingested_at": "2026-07-08T07:19:50Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-08T07:14:00Z",
+      "pages_created": [
+        "entities/battle-tested-patterns.md",
+        "references/pattern-catalog-battle-tested-patterns.md",
+        "concepts/programming-pattern-categories.md",
+        "skills/pattern-study-method.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 4117403,
+      "source_type": "github_repo"
     },
     "https://github.com/awdr74100/figwright": {
-      "ingested_at": "2026-08-14T08:00:00Z",
-      "source_url": "https://github.com/awdr74100/figwright",
-      "source_type": "github_repo",
-      "github_repo": "awdr74100/figwright",
+      "content_hash": "sha256:8f5e0b590eefde2458b86e89bbac42e6e59451cb006f1ac692c82ffd50aa7f97",
+      "fetch_note": "Public repo gitingest --depth=1 with unset GITHUB_TOKEN; 576 files / 2.4MB / digest 62K lines / AST 1161 nodes / 1342 edges.",
+      "fetch_strategy": "gitingest",
       "github_branch": "main",
       "github_commit": "4eb134065cc63e9851bf5c4058b5facda8851646",
-      "stub": false,
-      "project": "figwright",
-      "promotion_status": "project",
-      "fetch_strategy": "gitingest",
-      "fetch_note": "Public repo gitingest --depth=1 with unset GITHUB_TOKEN; 576 files / 2.4MB / digest 62K lines / AST 1161 nodes / 1342 edges.",
-      "content_hash": "sha256:8f5e0b590eefde2458b86e89bbac42e6e59451cb006f1ac692c82ffd50aa7f97",
+      "github_repo": "awdr74100/figwright",
+      "ingested_at": "2026-08-14T08:00:00Z",
+      "last_ingested": "2026-08-14T08:00:00Z",
       "pages_created": [
         "projects/figwright/figwright.md",
         "entities/figwright.md",
@@ -1376,18 +1536,334 @@
         "log.md",
         "hot.md"
       ],
-      "last_ingested": "2026-08-14T08:00:00Z"
+      "project": "figwright",
+      "promotion_status": "project",
+      "source_type": "github_repo",
+      "source_url": "https://github.com/awdr74100/figwright",
+      "stub": false
     },
-    "https://www.ruanyifeng.com/blog/2020/08/rsync.html": {
-      "ingested_at": "2026-08-14T08:00:00Z",
-      "source_url": "https://www.ruanyifeng.com/blog/2020/08/rsync.html",
-      "source_type": "url",
-      "stub": false,
+    "https://github.com/clay-good/OpenLore": {
+      "content_hash": "gitingest",
+      "github_branch": "main",
+      "github_repo": "clay-good/OpenLore",
+      "ingested_at": "2026-08-03T03:55:08Z",
+      "last_ingested": "2026-08-03T04:05:01Z",
+      "modified_at": "2026-08-03T03:55:08Z",
+      "pages_created": [
+        "entities/openlore.md",
+        "concepts/static-analysis-knowledge-graph.md",
+        "concepts/deterministic-agent-memory.md",
+        "concepts/no-llm-hot-path.md",
+        "concepts/commit-gate-guardrails.md",
+        "skills/openlore-cli.md",
+        "synthesis/Research: OpenLore.md"
+      ],
+      "pages_updated": [
+        "index.md",
+        "log.md",
+        "hot.md"
+      ],
+      "project": null,
+      "size_bytes": 13379028,
+      "source_type": "github_repo"
+    },
+    "https://github.com/danielmiessler/Fabric": {
+      "content_hash": "gitingest",
+      "github_branch": "main",
+      "github_repo": "danielmiessler/Fabric",
+      "ingested_at": "2026-07-09T06:45:13Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-09T06:45:13Z",
+      "pages_created": [
+        "entities/fabric-ai.md",
+        "concepts/fabric-patterns.md",
+        "skills/fabric-usage-patterns.md",
+        "synthesis/Research: Fabric AI Framework.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 5055168,
+      "source_type": "github_repo"
+    },
+    "https://github.com/deepseek-ai/deepseek-harness": {
+      "content_hash": "sha256-url:890a56b0d2aff0c91c90bfee3adfd87e27a25d9e9e9f50e04c210ad01604188a",
+      "ingested_at": "2026-08-14T01:32:25Z",
+      "last_ingested": "2026-08-14T01:32:25Z",
+      "pages_created": [
+        "entities/deepseek-harness.md",
+        "entities/cordis.md",
+        "concepts/cordis-plugin-framework.md",
+        "concepts/capability-seam.md",
+        "concepts/agent-scope-hierarchy.md",
+        "concepts/turn-step-flow.md",
+        "concepts/durable-session-log.md",
+        "concepts/ralph-loop.md",
+        "skills/deepseek-harness-dev-loop.md",
+        "references/dsh-package-hierarchy.md"
+      ],
+      "pages_updated": [],
       "project": null,
       "promotion_status": "misc",
-      "fetch_strategy": "defuddle",
-      "fetch_note": "Live site returned 403 to curl, defuddle parse succeeded (17KB cleaned HTML body).",
+      "source_type": "url",
+      "source_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "stub": false
+    },
+    "https://github.com/gonzalezreal/swift-markdown-ui": {
+      "content_hash": "sha256:04d9e4d8045a6310349928a2f8d2e6c6fe1c41e0c952a800e312800fac9624f9",
+      "last_ingested": "2026-09-03T04:50:00Z",
+      "pages_produced": [
+        "entities/markdownui.md",
+        "references/swift-markdown-ui-package.md"
+      ],
+      "project": null,
+      "source_type": "url"
+    },
+    "https://github.com/gonzalezreal/textual": {
+      "content_hash": "sha256:496aeba323398df389b43149d07945189ddafa226e8dd186832a40a0c5082615",
+      "last_ingested": "2026-09-03T05:00:00Z",
+      "pages_produced": [
+        "entities/textual.md",
+        "references/textual-package.md"
+      ],
+      "project": null,
+      "source_type": "url"
+    },
+    "https://github.com/gpakosz/.tmux": {
+      "content_hash": "sha256:42f733fba2bebf85b9a98deba7d1d27275ecae3bb9c4bf0143688d82ccce61db",
+      "ingested_at": "2026-08-03T16:10:00Z",
+      "last_ingested": "2026-08-03T16:10:00Z",
+      "pages_created": [
+        "entities/gpakosz-tmux",
+        "concepts/tmux-prefix-double-binding",
+        "concepts/tmux-local-override-pattern",
+        "concepts/tmux-key-notation-btab",
+        "concepts/tmux-pane-maximize-stateful",
+        "concepts/tmux-config-importance-override",
+        "concepts/tmux-installer-safety-pattern",
+        "skills/tmux-gpakos-config"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "size_bytes": 151884,
+      "source_type": "github_repo"
+    },
+    "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server": {
+      "content_hash": "sha256-url:a7ea7305d1625eba76c1d7c569379c855d6275d409d61d40d7d8da8eed45e643",
+      "ingested_at": "2026-08-13T10:22:03Z",
+      "last_ingested": "2026-08-13T10:22:03Z",
+      "pages_created": [
+        "entities/imthenachoman-how-to-secure-a-linux-server.md",
+        "concepts/linux-server-hardening-checklist.md",
+        "skills/ssh-server-hardening.md",
+        "skills/fail2ban-setup.md",
+        "skills/sysctl-kernel-hardening.md",
+        "references/sysctl-hardening-table.md",
+        "concepts/fail2ban-vs-crowdsec.md",
+        "concepts/intrusion-detection-stack.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server",
+      "stub": false
+    },
+    "https://github.com/kunchenguid/treehouse": {
+      "content_hash": "gitingest",
+      "github_branch": "main",
+      "github_repo": "kunchenguid/treehouse",
+      "ingested_at": "2026-08-03T03:15:50Z",
+      "last_ingested": "2026-08-03T03:21:09Z",
+      "modified_at": "2026-08-03T03:15:50Z",
+      "pages_created": [
+        "entities/treehouse.md",
+        "concepts/git-worktree-pool-pattern.md",
+        "concepts/worktree-durable-lease.md",
+        "concepts/atomic-state-recovery.md",
+        "concepts/safe-destroy-by-default.md",
+        "concepts/ai-agent-sandbox.md",
+        "skills/treehouse-cli.md",
+        "synthesis/Research: treehouse.md"
+      ],
+      "pages_updated": [
+        "index.md",
+        "log.md",
+        "hot.md"
+      ],
+      "project": null,
+      "size_bytes": 476423,
+      "source_type": "github_repo"
+    },
+    "https://github.com/rztime/RZColorfulSwift": {
+      "content_hash": "sha256:273231945b54753cf7e788c90c0cca92c8c62932ea4b4675b4805985e6203593",
+      "last_ingested": "2026-09-03T05:20:00Z",
+      "pages_produced": [
+        "entities/rzcolorfulswift.md",
+        "references/rzcolorfulswift-package.md"
+      ],
+      "project": null,
+      "source_type": "url"
+    },
+    "https://github.com/sebastienrousseau/dotfiles.github.io": {
+      "content_hash": "sha256:f13cf6b5cfde10175b020ff1c722074edaabcb7bcff5fe235b8fbc676ea0084a",
+      "github_branch": "main",
+      "github_repo": "sebastienrousseau/dotfiles.github.io",
+      "ingested_at": "2026-07-27T06:12:35Z",
+      "last_ingested": "2026-07-27T06:16:54Z",
+      "modified_at": "2026-07-27T06:12:35Z",
+      "pages_created": [
+        "entities/sebastienrousseau-dotfiles.md",
+        "entities/trusted-shell-platform.md",
+        "references/dot-cli-commands.md",
+        "concepts/shell-alias-taxonomy.md",
+        "skills/vitepress-multilingual-docs.md"
+      ],
+      "pages_updated": [
+        "entities/chezmoi.md",
+        "concepts/dotfile-manager.md"
+      ],
+      "project": null,
+      "size_bytes": 4784625,
+      "source_type": "github_repo"
+    },
+    "https://github.com/swiftlang/swift-markdown": {
+      "content_hash": "sha256:bb354f5ee26f97a80bea96da70628d71c97b25e01e4e845afe4f5b1d0b6cf6e2",
+      "last_ingested": "2026-09-03T04:30:00Z",
+      "pages_produced": [
+        "entities/swift-markdown.md",
+        "concepts/persistent-copy-on-write-markup-tree.md",
+        "references/swift-markdown-package.md"
+      ],
+      "project": null,
+      "source_type": "url"
+    },
+    "https://kashw1n.com/blog/nodejs-2025/": {
+      "content_hash": "sha256-url:01b028c379ea5c48ed87aa83d9b6d9158e870e290cb201fd6fecbb1fd9759905",
+      "ingested_at": "2026-08-13T09:39:13Z",
+      "last_ingested": "2026-08-13T09:39:13Z",
+      "pages_created": [
+        "misc/web-kashw1n-com-blog-nodejs-2025.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://kashw1n.com/blog/nodejs-2025/",
+      "stub": false
+    },
+    "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a": {
+      "ingested_at": "2026-07-28T00:00:00Z",
+      "last_ingested": "2026-07-28T00:00:00Z",
+      "pages_created": [
+        "misc/web-medium-com-devsecops-ai-how-google-stitch-claude-codes-mcp-integration.md",
+        "entities/google-stitch.md",
+        "entities/claude-code.md",
+        "concepts/design-system-as-ai-context.md",
+        "concepts/ai-tool-specialization.md",
+        "skills/claude-code-mcp-auth-patterns.md"
+      ],
+      "pages_updated": [
+        "concepts/mcp-server-protocol-quirks.md",
+        "skills/claude-code-token-optimization.md"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a",
+      "stub": false
+    },
+    "https://serialcoder.dev/?p=18226": {
+      "content_hash": "web-url",
+      "last_ingested": "2026-09-06T16:00:00Z",
+      "pages_produced": [
+        "references/swiftui-toolbar-zoom-transition-serialcoder.md"
+      ],
+      "project": null,
+      "source_type": "web"
+    },
+    "https://wiki.gbatemp.net/wiki/DSTwo_Plugin": {
+      "content_hash": "sha256:f4104811ee22949c741c5ad4f2704a4a7b71252edac07e5a4b5ba9cbffcb3de6",
+      "ingested_at": "2026-08-12T13:10:00Z",
+      "last_ingested": "2026-08-12T13:15:00Z",
+      "pages_created": [
+        "misc/web-wiki-gbatemp-net-wiki-dstwo-plugin",
+        "concepts/dstwo-plugin-system"
+      ],
+      "pages_updated": [
+        "entities/nds-flashcard",
+        "concepts/mame-rom-to-neods-conversion",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "raw_fetch_fallback": "Cloudflare challenge 全路拦截（defuddle/WebFetch/curl 全 403）；改用 Wayback Machine 镜像 200 OK，python html parser 蒸馏整个 wiki 页面到 _raw/ 本地副本（15KB）。",
+      "raw_source": "_raw/web-wiki-gbatemp-net-wiki-dstwo-plugin-20260812.md (Wayback Machine 2025-03-20 快照蒸馏)",
+      "source_type": "url",
+      "source_url": "https://wiki.gbatemp.net/wiki/DSTwo_Plugin",
+      "stub": false
+    },
+    "https://www.douyin.com/video/7664590818786692402": {
+      "last_ingested": "2026-07-23T10:00:00Z",
+      "pages_produced": [
+        "references/kimi-k3-video-analysis-reportify.md"
+      ],
+      "pages_updated": [
+        "entities/kimi-k3.md",
+        "references/kimi-k3-geopolitical-context.md",
+        "synthesis/Research: Kimi K3.md",
+        "index.md"
+      ],
+      "source_type": "video",
+      "type": "video"
+    },
+    "https://www.gamebrew.org/wiki/NeoDS": {
+      "content_hash": "sha256:28d00b5f9716b0634b67fa71246e4bd801150ce976ea23caf8a0fea31c3e1e54",
+      "ingested_at": "2026-08-12T13:20:00Z",
+      "last_ingested": "2026-08-12T13:20:00Z",
+      "pages_created": [
+        "misc/web-gamebrew-org-wiki-neods"
+      ],
+      "pages_updated": [
+        "entities/neogeo-mame",
+        "concepts/mame-rom-to-neods-conversion",
+        "skills/neods-bios-menu-access",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "raw_fetch_fallback": "gamebrew.org 服务器 403 拦截；改用 Wayback Machine 镜像 200 OK，python html parser 蒸馏整个 wiki 页面到 _raw/ 本地副本（6.7KB）。",
+      "raw_source": "_raw/web-gamebrew-org-wiki-neods-20260812.md (Wayback Machine 2024-12-26 快照蒸馏,oldid=186632)",
+      "source_type": "url",
+      "source_url": "https://www.gamebrew.org/wiki/NeoDS",
+      "stub": false
+    },
+    "https://www.kimi.com/blog/kimi-k3": {
+      "content_hash": "sha256:kimi-blog-kimi-k3-official",
+      "last_ingested": "2026-07-23T12:00:00Z",
+      "pages_produced": [
+        "references/kimi-k3-official-blog.md"
+      ],
+      "pages_updated": [
+        "entities/kimi-k3.md",
+        "concepts/kimi-delta-attention.md",
+        "synthesis/Research: Kimi K3.md",
+        "index.md"
+      ],
+      "project": null,
+      "source_type": "url"
+    },
+    "https://www.ruanyifeng.com/blog/2020/08/rsync.html": {
       "content_hash": "sha256:71f9c2b4c00e4e802f357eca3f4c4ca9330902c3aa4250f2ee1a565d219ddefe",
+      "fetch_note": "Live site returned 403 to curl, defuddle parse succeeded (17KB cleaned HTML body).",
+      "fetch_strategy": "defuddle",
+      "ingested_at": "2026-08-14T08:00:00Z",
+      "last_ingested": "2026-08-14T08:00:00Z",
       "pages_created": [
         "misc/web-www-ruanyifeng-com-blog-2020-rsync.md",
         "concepts/rsync.md",
@@ -1398,585 +1874,128 @@
         "log.md",
         "hot.md"
       ],
-      "last_ingested": "2026-08-14T08:00:00Z"
-    },
-    "https://fatbobman.com/zh/posts/mixing_text_and_graphics_with_text_in_swiftui/": {
-      "content_hash": "sha256:9ad1d458ec2a994bbe26d982240cd87f89235348143ff0b28f6d126205c4461d",
-      "last_ingested": "2026-09-03T03:50:00Z",
-      "pages_produced": [
-        "misc/web-fatbobman-com-mixing-text-and-graphics-with-text-in-swiftui.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://fatbobman.com/zh/posts/a-deep-dive-into-swiftui-rich-text-layout/": {
-      "content_hash": "sha256:f14ab444156687bbde3bf90bacfb87cf7b49c3f8efb5f0b95db56518c00983fb",
-      "last_ingested": "2026-09-03T04:10:00Z",
-      "pages_produced": [
-        "references/fatbobman-swiftui-rich-text-layout.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://github.com/swiftlang/swift-markdown": {
-      "content_hash": "sha256:bb354f5ee26f97a80bea96da70628d71c97b25e01e4e845afe4f5b1d0b6cf6e2",
-      "last_ingested": "2026-09-03T04:30:00Z",
-      "pages_produced": [
-        "entities/swift-markdown.md",
-        "concepts/persistent-copy-on-write-markup-tree.md",
-        "references/swift-markdown-package.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://github.com/gonzalezreal/swift-markdown-ui": {
-      "content_hash": "sha256:04d9e4d8045a6310349928a2f8d2e6c6fe1c41e0c952a800e312800fac9624f9",
-      "last_ingested": "2026-09-03T04:50:00Z",
-      "pages_produced": [
-        "entities/markdownui.md",
-        "references/swift-markdown-ui-package.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://github.com/gonzalezreal/textual": {
-      "content_hash": "sha256:496aeba323398df389b43149d07945189ddafa226e8dd186832a40a0c5082615",
-      "last_ingested": "2026-09-03T05:00:00Z",
-      "pages_produced": [
-        "entities/textual.md",
-        "references/textual-package.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://github.com/LiYanan2004/MarkdownView": {
-      "content_hash": "sha256:9d78d0a474e7c5c3818e7e1f0162788f4bdc144ab501a5d17e5749d7ee585f92",
-      "last_ingested": "2026-09-03T05:10:00Z",
-      "pages_produced": [
-        "entities/markdownview.md",
-        "references/markdownview-package.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://github.com/rztime/RZColorfulSwift": {
-      "content_hash": "sha256:273231945b54753cf7e788c90c0cca92c8c62932ea4b4675b4805985e6203593",
-      "last_ingested": "2026-09-03T05:20:00Z",
-      "pages_produced": [
-        "entities/rzcolorfulswift.md",
-        "references/rzcolorfulswift-package.md"
-      ],
-      "source_type": "url",
-      "project": null
-    },
-    "https://github.com/DaniilL12321/customToolbar_iOS26": {
-      "ingested_at": "2026-09-06T15:25:00Z",
-      "size_bytes": 10908,
-      "modified_at": "2026-09-06T15:25:00Z",
-      "content_hash": "gitingest",
-      "source_type": "github_repo",
-      "github_repo": "DaniilL12321/customToolbar_iOS26",
-      "github_branch": "main",
       "project": null,
-      "pages_created": [
-        "concepts/swiftui-safeareabar-vs-safeareainset-pattern.md",
-        "references/daniill12321-customtoolbar-ios26-package.md"
-      ],
-      "pages_updated": []
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://www.ruanyifeng.com/blog/2020/08/rsync.html",
+      "stub": false
     },
-    "https://developer.apple.com/documentation/swiftui/animatablemodifier": {
-      "content_hash": "apple-docs",
-      "last_ingested": "2026-09-06T16:00:00Z",
+    "https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/": {
+      "content_hash": "sha256-url:28a6eac0b8d81741919352062b4a09f41e3439a4dfa21465eb43d4909cc94231",
+      "ingested_at": "2026-08-13T01:54:02Z",
+      "last_ingested": "2026-08-13T01:54:02Z",
+      "pages_created": [
+        "misc/web-xda-developers-com-the-last-generation-of-fully-upgradeable-pcs.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/",
+      "stub": false
+    },
+    "https://www.youtube.com/watch?v=8_JZehVSRAI": {
+      "last_ingested": "2026-07-23T09:00:00Z",
       "pages_produced": [
-        "references/apple-developer-animatablmodifier-docs.md"
+        "references/kimi-k3-video-review-lingdu.md"
       ],
-      "source_type": "web",
-      "project": null
+      "pages_updated": [
+        "entities/kimi-k3.md",
+        "synthesis/Research: Kimi K3.md",
+        "index.md"
+      ],
+      "source_type": "video",
+      "type": "video"
     },
-    "https://serialcoder.dev/?p=18226": {
-      "content_hash": "web-url",
-      "last_ingested": "2026-09-06T16:00:00Z",
+    "https://www.youtube.com/watch?v=W30FV6QBTok": {
+      "content_hash": "sha256:n/a-video-url",
+      "last_ingested": "2026-09-06T14:35:00Z",
       "pages_produced": [
-        "references/swiftui-toolbar-zoom-transition-serialcoder.md"
+        "references/kavsoft-swiftui-custom-keyboard-toolbar.md"
       ],
-      "source_type": "web",
-      "project": null
-    }
-  },
-  "research": {
-    "tmux join-pane & swap-pane 用法": {
-      "type": "research",
-      "topic": "tmux join-pane & swap-pane 用法",
-      "researched_at": "2026-08-27T00:00:00Z",
-      "rounds_completed": 2,
-      "sources_fetched": 4,
-      "primary_source": "man.openbsd.org/tmux + man7.org/tmux + tmuxcheatsheet.com + local man tmux",
-      "pages_created": [
-        "skills/tmux-join-pane-swap-pane.md",
-        "concepts/tmux-pane-layout-rearrangement.md"
-      ],
-      "pages_updated": [
-        "skills/tmux.md",
-        "index.md",
-        "log.md"
-      ]
+      "project": null,
+      "source_type": "video"
     },
-    "OpenCoworkAI/open-codesign": {
-      "type": "research",
-      "topic": "OpenCoworkAI/open-codesign AI/Skills/Session",
-      "researched_at": "2026-08-24T01:30:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 4,
-      "primary_source": "GitHub README + CHANGELOG + DeepWiki 4.2 + pi-coding-agent session docs",
+    "https://www.youtube.com/watch?v=cSkoaCCmq0w": {
+      "ingested_at": "2026-08-05T03:30:00Z",
+      "last_ingested": "2026-08-05T03:30:00Z",
       "pages_created": [
-        "synthesis/Research: open-codesign.md",
-        "references/open-codesign-readme.md",
-        "references/open-codesign-changelog.md",
-        "references/open-codesign-prompt-system-deepwiki.md",
-        "references/pi-coding-agent-session-format.md",
-        "concepts/agentic-design.md",
-        "concepts/jsonl-session-tree.md",
-        "concepts/skill-progressive-disclosure.md",
-        "concepts/design-md-shared-memory.md",
-        "entities/open-codesign.md",
-        "entities/pi-coding-agent.md",
-        "entities/mariozechner.md"
-      ],
-      "pages_updated": []
-    },
-    "chezmoi": {
-      "researched_at": "2026-07-25T02:27:13Z",
-      "rounds_completed": 3,
-      "sources_fetched": 9,
-      "pages_created": [
-        "references/chezmoi-official-site.md",
-        "references/chezmoi-templating-guide.md",
-        "references/chezmoi-source-state-attributes.md",
-        "references/chezmoi-workflow-discussion.md",
-        "concepts/dotfile-manager.md",
-        "concepts/chezmoi-three-state-model.md",
-        "concepts/chezmoi-attribute-prefixes.md",
-        "concepts/chezmoi-templating.md",
-        "concepts/chezmoi-workflow.md",
-        "entities/chezmoi.md",
-        "entities/gnu-stow.md",
-        "synthesis/Research: chezmoi.md"
-      ],
-      "pages_updated": []
-    },
-    "学习AI大模型": {
-      "researched_at": "2026-07-27T07:30:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 9,
-      "pages_created": [
-        "sources/andrej-karpathy-zero-to-hero.md",
-        "sources/sebastian-raschka-llms-from-scratch-book.md",
-        "sources/stanford-cs336-spring2025.md",
-        "sources/li-hongyi-genai-2025.md",
-        "sources/dakingrai-mech-interp-papers.md",
-        "concepts/llm-training-pipeline.md",
-        "concepts/llm-learning-path.md",
-        "concepts/rag-vs-finetuning.md",
-        "concepts/test-time-compute.md",
-        "concepts/mechanistic-interpretability.md",
-        "entities/andrej-karpathy.md",
-        "entities/sebastian-raschka.md",
-        "entities/li-hongyi.md",
-        "synthesis/Research: 学习AI大模型.md"
-      ],
-      "pages_updated": []
-    },
-    "DESIGN.md 工作流": {
-      "researched_at": "2026-07-28T01:00:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 5,
-      "pages_created": [
-        "sources/awesome-design-md-repo.md",
-        "sources/google-design-md-spec.md",
-        "sources/stitch-design-md-docs.md",
-        "sources/getdesign-md-marketplace.md",
-        "concepts/design-md-format-spec.md",
-        "concepts/design-md-token-interpolation.md",
-        "concepts/design-md-anti-patterns.md",
-        "entities/awesome-design-md.md",
-        "entities/google-labs-code-design.md",
-        "entities/voltagent.md",
-        "synthesis/Research: DESIGN.md 工作流.md"
-      ],
-      "pages_updated": [
-        "concepts/design-system-as-ai-context.md",
-        "skills/claude-code-mcp-auth-patterns.md",
-        "entities/google-stitch.md"
-      ]
-    },
-    "claude-mem 长期记忆": {
-      "researched_at": "2026-07-29T09:04:00Z",
-      "rounds_completed": 2,
-      "sources_fetched": 2,
-      "primary_source": "本地插件 v13.12.4（一手）+ GitHub README（交叉验证）",
-      "pages_created": [
-        "entities/claude-mem.md",
-        "concepts/claude-mem-memory-architecture.md",
-        "concepts/claude-code-hooks-lifecycle.md",
-        "skills/claude-mem-memory-usage.md",
-        "synthesis/Research: claude-mem 长期记忆.md"
-      ],
-      "pages_updated": []
-    },
-    "n8n": {
-      "type": "research",
-      "topic": "n8n",
-      "researched_at": "2026-07-30T06:45:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 5,
-      "pages_created": [
-        "concepts/workflow-automation-platform.md",
-        "concepts/fair-code-license.md",
-        "concepts/ai-agent-node-pattern.md",
-        "entities/n8n.md",
-        "entities/czlonkowski-n8n-mcp.md",
-        "sources/n8n-github-repo.md",
-        "sources/n8n-official-home.md",
-        "sources/n8n-queue-mode.md",
-        "sources/czlonkowski-n8n-mcp.md",
-        "sources/n8n-2-0-release.md",
-        "synthesis/Research: n8n.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ]
-    },
-    "CloudFlare ImgBed": {
-      "type": "research",
-      "topic": "CloudFlare ImgBed",
-      "researched_at": "2026-07-31T06:29:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 4,
-      "pages_created": [
-        "sources/cloudflare-imgbed-github.md",
-        "sources/cloudflare-imgbed-docs.md",
-        "sources/telegraph-image-github.md",
-        "concepts/serverless-image-hosting.md",
-        "concepts/telegram-as-blob-storage.md",
-        "entities/cloudflare-imgbed.md",
-        "entities/sanyue-imghub.md",
-        "synthesis/Research: CloudFlare ImgBed.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ]
-    },
-    "Claude Code Agent Teams": {
-      "type": "research",
-      "topic": "Claude Code Agent Teams",
-      "researched_at": "2026-08-05T04:30:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 4,
-      "primary_source": "Anthropic 官方文档 docs.claude.com/en/docs/claude-code/agent-teams（v2.1.178+）+ defuddle 抓取 36KB",
-      "pages_created": [
-        "sources/anthropic-claude-code-agent-teams-docs.md",
-        "sources/cnblogs-agent-teams-complete-guide.md",
-        "sources/csdn-agent-teams-multi-process.md",
-        "concepts/agent-team-display-modes.md",
-        "concepts/agent-team-race-condition-task-claim.md",
-        "concepts/agent-team-mailbox-protocol.md",
-        "concepts/agent-team-cost-overhead.md",
-        "entities/claude-code-agent-teams-feature.md",
-        "synthesis/Research: Claude Code Agent Teams.md"
-      ],
-      "pages_updated": [
-        "concepts/claude-code-agent-teams.md",
-        "concepts/tmux-pane-split-for-agents.md",
+        "misc/web-youtube-com-watch-v-cskoa-ccmq0w.md",
         "concepts/claude-code-three-modes.md",
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ]
-    },
-    "_raw/2026-08-23-zsh-config-optimization-patterns.md": {
-      "content_hash": "sha256:0faa293b84cea58f2abe6528d6efad47fe6a493c9e883fe19dbd8c106250f9bb",
-      "last_ingested": "2026-08-23T18:30:00Z",
-      "pages_produced": [
-        "concepts/zsh-shell-config-patterns.md",
-        "concepts/inshellisense-reload-compat.md",
-        "skills/safe-rm-wrapper-design.md"
-      ],
-      "source_type": "document",
-      "project": "zsh-extend"
-    },
-    "_raw/2026-08-23-inshellisense-reload-isterm-guard.md": {
-      "content_hash": "sha256:310f876d468d3610f8f401f54c7a88ae13a43879b01c22eef3e489fe2ea1fa67",
-      "last_ingested": "2026-08-23T18:30:00Z",
-      "pages_produced": [
-        "concepts/inshellisense-reload-compat.md"
-      ],
-      "source_type": "document",
-      "project": "zsh-extend"
-    },
-    "_raw/2026-08-23-trash-wrapper-temp-file-pollution.md": {
-      "content_hash": "sha256:bbc47e62c6fe6a5be85d0f6db4530102a84d62f2f2e009679ba9a5bde0684f01",
-      "last_ingested": "2026-08-23T18:30:00Z",
-      "pages_produced": [
-        "skills/safe-rm-wrapper-design.md"
-      ],
-      "source_type": "document",
-      "project": "zsh-extend"
-    },
-    "_raw/2026-08-24-statusline-chezmoi-template-env-injection.md": {
-      "content_hash": "sha256:635763acadfb7f0fbec6da50cf1e0726f7b29f9d66f90299e775e883a11f3c4c",
-      "last_ingested": "2026-08-23T16:57:00Z",
-      "pages_produced": [
-        "skills/statusline-template-injection-defense.md",
-        "concepts/unrendered-chezmoi-template-env-leak.md",
-        "skills/claude-code-statusline.md",
-        "skills/chezmoi-keyring-template.md",
-        "skills/macos-keychain-getBase64Key.md"
+        "concepts/claude-code-agent-teams.md",
+        "concepts/tmux-pane-split-for-agents.md"
       ],
       "pages_updated": [
-        "concepts/chezmoi-workflow.md"
+        "entities/claude-code.md",
+        "skills/tmux.md"
       ],
-      "source_type": "document",
-      "project": null
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://www.youtube.com/watch?v=cSkoaCCmq0w",
+      "stub": false
     },
-    "SwiftUI 中如何实现图文混排": {
-      "type": "research",
-      "topic": "SwiftUI 中如何实现图文混排",
-      "researched_at": "2026-09-03T03:30:00Z",
-      "rounds_completed": 3,
-      "sources_fetched": 15,
-      "primary_source": "Apple Developer Documentation + Stack Overflow consensus + dayfold vault pages",
+    "https://www.youtube.com/watch?v=kCjDulwChRQ": {
+      "content_hash": "sha256:231141cd21cbb52b36cfa8278a015dd3c6a869f1689b33839592fa1de4cbed86",
+      "deleted": true,
+      "ingested_at": "2026-07-10T14:30:00Z",
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "modified_at": "2026-07-10T14:30:00Z",
       "pages_created": [
-        "synthesis/Research: SwiftUI 图文混排.md",
-        "references/apple-developer-nstextattachment-docs.md",
-        "skills/uiviewrepresentable-uitextview-rich-text.md",
-        "concepts/swiftui-rich-text-rendering-comparison.md"
+        "references/cs193p-spring-2025.md"
+      ],
+      "pages_updated": [
+        "concepts/swift-fundamentals.md",
+        "concepts/swiftui-framework.md",
+        "skills/xcode-ide-guide.md"
+      ],
+      "project": null,
+      "raw_archived": "_raw/_archived/youtube-20260710-143000.md",
+      "raw_source": "_raw/youtube-20260710-143000.md",
+      "size_bytes": 1712,
+      "source_type": "document"
+    },
+    "https://zhuanlan.zhihu.com/p/2013213227740325799": {
+      "ingested_at": "2026-07-31T00:00:00Z",
+      "last_ingested": "2026-07-31T00:00:00Z",
+      "pages_created": [
+        "misc/web-zhuanlan-zhihu-com-p-2013213227740325799.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://zhuanlan.zhihu.com/p/2013213227740325799",
+      "stub": false
+    },
+    "research:kimi-k3:2026-07-23": {
+      "last_ingested": "2026-07-26T03:00:00Z",
+      "pages_created": [
+        "entities/kimi-k3.md",
+        "entities/moonshot-ai.md",
+        "concepts/mixture-of-experts.md",
+        "concepts/kimi-delta-attention.md",
+        "references/kimi-k3-technical-overview.md",
+        "references/kimi-k3-geopolitical-context.md",
+        "synthesis/Research: Kimi K3.md"
       ],
       "pages_updated": [
         "index.md",
         "log.md",
         "hot.md"
-      ]
-    },
-    "How to Use the SwiftUI Custom Animation Toolbar in iOS 26": {
-      "type": "research",
-      "topic": "How to Use the SwiftUI Custom Animation Toolbar in iOS 26",
-      "researched_at": "2026-09-06T16:00:00Z",
+      ],
+      "researched_at": "2026-07-23T08:30:00Z",
       "rounds_completed": 3,
-      "sources_fetched": 14,
-      "primary_source": "Apple 官方文档 (AnimatableModifier/ToolbarItemPlacement/Toolbars/ProMotion/Rendering) + SerialCoder.dev tutorial + WWDC25 + 5 个 vault 既有 iOS 26 toolbar 集群页面",
-      "pages_created": [
-        "synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26.md",
-        "concepts/swiftui-animatablemodifier-pattern.md",
-        "concepts/swiftui-toolbaritem-placement-semantic-vs-positional.md",
-        "references/apple-developer-animatablmodifier-docs.md",
-        "references/swiftui-toolbar-zoom-transition-serialcoder.md"
-      ],
-      "pages_updated": []
-    }
-  },
-  "projects": {
-    "figma": {
-      "source_cwd": "/Users/rich1e/store/project for X/figma",
-      "last_synced": "2026-08-23T16:15:00Z",
-      "last_commit_synced": null,
-      "not_git_repo": true,
-      "sync_method": "wiki-capture + wiki-update (manual session JSONL recovery)",
-      "design_id": "482ad7d4-a010-43d3-8517-078c4701af91",
-      "pages_in_vault": [
-        "projects/figma/figma.md",
-        "projects/figma/concepts/screen-08-photo-wall.md",
-        "projects/figma/skills/codesign-session-jsonl-recovery.md",
-        "projects/figma/skills/codesign-artifact-vite-scaffold.md"
-      ],
-      "lifecycle_state": "active"
-    },
-    "jrfed-zaxd-mediation-tool": {
-      "source_cwd": "/Users/rich1e/workspace/code/jrfed-zaxd-mediation-tool",
-      "last_synced": "2026-07-01T12:00:00Z",
-      "last_commit_synced": "bf506f56bff968576f315bf5a34534c9b0881f79",
-      "pages_in_vault": [
-        "projects/jrfed-zaxd-mediation-tool/jrfed-zaxd-mediation-tool.md",
-        "projects/jrfed-zaxd-mediation-tool/concepts/permission-system.md",
-        "projects/jrfed-zaxd-mediation-tool/concepts/chrome-extension-architecture.md",
-        "projects/jrfed-zaxd-mediation-tool/skills/zustand-chrome-storage.md",
-        "projects/jrfed-zaxd-mediation-tool/skills/sensorsdata-dual-world.md",
-        "projects/jrfed-zaxd-mediation-tool/references/source-tree.md"
-      ]
-    },
-    "dayfold": {
-      "source_cwd": "/Users/rich1e/workspace/code/dayfold",
-      "last_synced": "2026-06-29T11:00:00Z",
-      "last_commit_synced": "28d2f1a730351b28e4a32cef2727f61e2f532bd2",
-      "pages_in_vault": [
-        "projects/dayfold/dayfold.md",
-        "projects/dayfold/concepts/architecture-overview.md",
-        "projects/dayfold/concepts/core-data-cloudkit-fallback.md",
-        "projects/dayfold/concepts/swiftui-context-propagation.md",
-        "projects/dayfold/concepts/fetchrequest-vs-observedobject.md",
-        "projects/dayfold/concepts/drawer-architecture.md",
-        "projects/dayfold/skills/entry-editor-image-dirty-tracking.md",
-        "projects/dayfold/skills/soft-delete-with-trash.md",
-        "projects/dayfold/skills/warm-theme-tokens.md",
-        "projects/dayfold/skills/swipe-to-delete-row.md",
-        "projects/dayfold/references/source-tree.md"
-      ]
-    },
-    "xk-ai-talk-desk-ui": {
-      "source_cwd": "/Users/rich1e/workspace/xk-dev_1.0.0",
-      "last_synced": "2026-06-29T10:00:00Z",
-      "last_commit_synced": "d2e2c42d26c723d419fc34ce7aa2f346141d2e75",
-      "pages_in_vault": [
-        "projects/xk-ai-talk-desk-ui/xk-ai-talk-desk-ui.md",
-        "projects/xk-ai-talk-desk-ui/concepts/call-center-sdk-integration.md",
-        "projects/xk-ai-talk-desk-ui/concepts/agent-state-machine.md",
-        "projects/xk-ai-talk-desk-ui/skills/phonebar-call-flow.md"
-      ]
-    },
-    "trek": {
-      "source_cwd": "/Users/rich1e/workspace/code/notes/_raw",
-      "last_synced": "2026-07-02T00:30:00Z",
-      "last_commit_synced": null,
-      "pages_in_vault": [
-        "projects/trek/trek.md",
-        "projects/trek/concepts/architecture-overview.md",
-        "projects/trek/concepts/addon-system.md",
-        "projects/trek/concepts/mcp-server.md",
-        "projects/trek/concepts/realtime-sync.md",
-        "projects/trek/concepts/auth-system.md",
-        "projects/trek/references/database-schema.md",
-        "projects/trek/references/environment-variables.md"
-      ]
-    },
-    "flow-design-system": {
-      "ingested_at": "2026-08-07T15:38:09Z",
-      "source": "_raw/2026-08-07-153809-flowimage-1.txt",
-      "pages_in_vault": [
-        "projects/flow-design-system/flow-design-system",
-        "projects/flow-design-system/concepts/triple-repo-component-contract",
-        "projects/flow-design-system/concepts/designable-iframe-component-bridge",
-        "projects/flow-design-system/concepts/ai-component-library-runtime",
-        "projects/flow-design-system/concepts/ai-vs-core-component-source-routing",
-        "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
-        "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
-      ]
-    },
-    "/tmp/gemini-notebook-mcp-cli/README.md": {
-      "content_hash": "sha256:c4eebdcb4e0896c12720a50ee86f2077d3ced72fb94c3d8a7a5009cb6a7b6e7a",
-      "last_ingested": "2026-08-06T00:00:00Z",
-      "pages_produced": [
-        "entities/gemini-notebook-mcp-cli",
-        "skills/gemini-notebook-mcp-cli-setup",
-        "entities/jacob-bd",
-        "entities/notebooklm",
-        "concepts/cdp-cookie-extraction",
-        "concepts/multi-profile-google-auth",
-        "concepts/mcp-multi-tool-installer",
-        "concepts/auth-status-semantics",
-        "concepts/rpc-drift-hot-patch",
-        "references/gemini-notebook-mcp-cli-tools",
-        "references/gemini-notebook-mcp-cli-known-issues"
-      ],
-      "pages_updated": [
-        "skills/notebooklm-mcp-setup"
-      ],
-      "source_type": "github-repo",
-      "project": null,
-      "repository": "jacob-bd/gemini-notebook-mcp-cli",
-      "repository_version": "v0.9.7",
-      "primary_files": [
-        "README.md",
-        "CLAUDE.md",
-        "pyproject.toml",
-        "docs/MCP_GUIDE.md",
-        "docs/AUTHENTICATION.md",
-        "docs/CLI_GUIDE.md",
-        "docs/KNOWN_ISSUES.md"
-      ]
-    },
-    "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/": {
-      "ingested_at": "2026-08-12T12:50:00Z",
-      "source_url": "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/",
-      "source_type": "url",
-      "stub": false,
-      "project": null,
-      "promotion_status": "misc",
-      "fetch_strategy": "wayback-fallback",
-      "fetch_note": "Cloudflare challenge blocks live site (defuddle/WebFetch/superpowers-chrome/curl all 403). Fallback to Wayback Machine 2025-05-21 snapshot (200 OK) — distilled to _raw/web-gbatemp-net-threads-612585-neods-bios-menu-20260812.md (5.5KB, 20 posts).",
-      "content_hash": "sha256:0be77a8a0a961f8674d3832c7eb5d7a59f563db4067722c0d3bdc4cf621ed1e1",
-      "pages_created": [
-        "misc/web-gbatemp-net-threads-help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds-612585.md",
-        "skills/neods-bios-menu-access.md"
-      ],
-      "pages_updated": [
-        "entities/neogeo-mame.md",
-        "concepts/mame-rom-to-neods-conversion.md",
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "last_ingested": "2026-08-12T12:55:00Z"
-    },
-    "figwright": {
-      "source_cwd": null,
-      "last_synced": "2026-08-23T00:00:00Z",
-      "pages_in_vault": [
-        "projects/figwright/figwright.md",
-        "projects/figwright/concepts/loopback-security-host-origin-headers.md",
-        "projects/figwright/concepts/design-context-grounding.md",
-        "projects/figwright/concepts/mcp-local-relay-architecture.md",
-        "projects/figwright/concepts/provider-first-codegen.md",
-        "projects/figwright/skills/figma-codegen-workflow.md",
-        "projects/figwright/references/figwright-tool-taxonomy.md",
-        "projects/figwright/references/figwright-shared-protocol.md"
-      ],
-      "notes_origin": "figma-plugin-workspace",
-      "last_commit_synced": null
+      "sources_fetched": 8,
+      "topic": "Kimi K3",
+      "type": "research"
     }
   },
   "stats": {
-    "total_sources_ingested": 107,
-    "total_pages": 529,
+    "last_full_rebuild": null,
+    "total_pages": 533,
     "total_projects": 9,
-    "last_full_rebuild": null
+    "total_sources_ingested": 108
   },
-  "cross_vault_imports": [
-    {
-      "source_vault": "/Users/rich1e/workspace/experience",
-      "topic": "外星人笔记本 ThrottleStop 降压降温",
-      "imported_at": "2026-08-23T00:00:00Z",
-      "pages_copied": [
-        "concepts/cpu-undervolting.md",
-        "concepts/throttlestop-fivr-undervolting.md",
-        "concepts/alienware-bios-undervolt-unlock.md",
-        "concepts/throttlestop-options.md",
-        "skills/throttlestop-alienware-thermals.md",
-        "entities/throttlestop.md",
-        "entities/kevin-glynn.md",
-        "entities/smokeless-umaf.md",
-        "references/ultrabookreview-throttlestop-guide-2026.md",
-        "references/techpowerup-m16-r1-undervolt-thread.md",
-        "references/dell-kb-alienware-high-cpu-temp.md",
-        "synthesis/research-throttlestop-alienware-thermals.md"
-      ],
-      "pages_updated_in_target": [
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "lifecycle_state": "draft",
-      "notes": "full mirror from experience vault; this vault now holds an independent copy. Future divergence needs manual reconciliation."
-    }
-  ],
-  "notes": {
-    "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
-  }
+  "version": "1.0"
 }

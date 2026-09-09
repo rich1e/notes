@@ -21,7 +21,7 @@ lifecycle_changed: 2026-08-03
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
 created: 2026-06-29T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-09-09T03:30:00Z
 ---
 
 # Dayfold
@@ -42,6 +42,7 @@ Container `iCloud.com.Yuqi.dayfold`。
   新机制。
 - [[projects/dayfold/concepts/drawer-architecture]] — `MainTabView` 用 85% 屏宽抽屉而非
   TabBar，`ZStack` 偏移 + `spring(0.38, 0.82)`。
+- [[projects/dayfold/concepts/emotion-wave-data-model]] — 情绪记录数据模型（`MoodEntry` + `Emotion` enum），把每日情绪映射为 Energy/Valence 二维坐标。
 
 ## 模式与技巧
 
@@ -69,6 +70,7 @@ Container `iCloud.com.Yuqi.dayfold`。
 - [[projects/dayfold/skills/ios26-xcode26-required]] — iOS 26 真机调试要求 Xcode 26.x：Xcode 16.x 缺 DDI，`devicectl` 报 `kAMDMobileImageMounterPersonalizedBundleMissingVariantError`。
 - [[projects/dayfold/skills/ios-bundle-id-case-sensitivity]] — `PRODUCT_BUNDLE_IDENTIFIER` 与 Developer 后台 App ID 大小写不一致时，自动签名回退到 wildcard profile，报"不支持 capability"误导性错误。
 - [[skills/xcode-multiple-installation]] — `DEVELOPER_DIR` 环境变量切换多 Xcode 版本，避免 `sudo xcode-select` 的全局副作用与交互密码。
+- [[projects/dayfold/skills/emotion-wave-component-design]] — `EmotionWave` SwiftUI 组件完整设计（5 段式组件树 + Catmull-Rom 平滑曲线 + 12 emoji 节点 + 暖色系协调）。
 
 ## 设计系统（Stitch）
 

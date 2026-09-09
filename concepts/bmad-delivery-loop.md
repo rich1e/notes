@@ -107,6 +107,7 @@ Phase 编号文件夹 collapse 成两条 lane——按字母序对应概念顺�
 ## Related
 
 - [[entities/bmad-method]] — 框架本体
+- [[synthesis/concepts-bmad-delivery-loop × entities-bmad-party-mode|4 阶段时序主轴 × Party 决策并发]] — synthesis
 - [[concepts/bmad-build-workflow]] — Build 阶段详解
 - [[entities/bmad-named-agent]] — 各阶段的主人
 - [[concepts/bmad-advanced-elicitation]] — Learn 阶段的 reasoning 工具

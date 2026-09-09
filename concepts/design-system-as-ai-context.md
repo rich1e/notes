@@ -124,3 +124,4 @@ agent 启动时通过 CLAUDE.md 中的指令读取这份文件。
 ## Related
 
 - [[synthesis/concepts-design-system-as-ai-context × entities-claude-code|设计系统作为 AI 上下文 × Claude Code 消费]] — synthesis
+- [[synthesis/concepts-design-system-as-ai-context × entities-google-stitch|设计系统作为 AI 上下文 × Stitch 出口]] — synthesis

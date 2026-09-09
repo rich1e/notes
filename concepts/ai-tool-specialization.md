@@ -109,3 +109,4 @@ MCP 是专业化分工的**协议基础**——它让"窄而专"的 agent 能以
 - [[synthesis/concepts-ai-tool-specialization × entities-oh-my-openagent]] — synthesis
 
 - [[synthesis/concepts-ai-tool-specialization × entities-bmad-method]] — synthesis
+- [[synthesis/concepts-ai-tool-specialization × entities-bmad-named-agent|范式哲学 × 5 命名 Agent 派发]] — synthesis

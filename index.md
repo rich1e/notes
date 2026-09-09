@@ -135,6 +135,9 @@ title: Wiki Index
 - [[concepts/ai-agent-sandbox]] — AI 编码 agent 的工作树隔离：多 agent 并行写同一仓库所需的 acquire/lease/cache/safe-delete 五件套
 - [[concepts/static-analysis-knowledge-graph]] — 用图算法(import/call/types/tests/IaC/spec)替代 embedding 做代码检索与定位，确定性 + 可重放 + 可追 Evidence
 - [[concepts/deterministic-agent-memory]] — 确定性 agent 记忆：同问题同答案、stale 显式标注、引用可点回源码、与概率型 claude-mem 互补
+- [[concepts/emotion-wave-visualization]] — Emotion Wave 可视化范式:Emoji 节点 + Energy Y 轴 + 平滑曲线连接每日情绪,GitHub Contribution Graph 的情绪化变体
+
+- [[concepts/twelve-emotion-energy-valence-grid]] — 12 情绪映射到 Energy(唤醒度)× Valence(正负性)二维坐标系的语义骨架,支撑 Emotion Wave 与 Emotion Map
 - [[concepts/no-llm-hot-path]] — Hot path 不放 LLM：确定性算法跑 hot,LLM 只在 generate/verify/consolidate 等 cold path opt-in
 - [[concepts/commit-gate-guardrails]] — Commit gate guardrails:drift(代码改了 spec 没改)+ decisions(决策未经人审)+ check_architecture(编辑时 layer 校验)三类独立 opt-in
 - [[concepts/cdp-cookie-extraction]] — CDP cookie extraction:Chrome DevTools Protocol 驱 managed browser,harvest cookies/CSRF/session from logged-in session(无 OAuth 时的唯一可靠路径)
@@ -319,11 +322,11 @@ title: Wiki Index
 - [[synthesis/concepts-agent-team-race-condition-task-claim × concepts-deterministic-agent-memory]] — 文件锁作为 task claim 防 race 是确定性哲学在 _动态调度_ 上的延伸;OpenLore(读时确定性)与 Agent Teams(写时确定性)共享文件系统作为协调总线
 - [[synthesis/concepts-design-md-format-spec × entities-awesome-design-md]] — 规范(8 章节)vs 最大下游样本集(74 站点扩展到 11 章节)的 _校准回路_;awesome 列表是规范的校准数据源,而非单纯参考集合
 
-- [[synthesis/concepts/ai-tool-specialization × entities/bmad-method]] — AI 工具专业化分工 × BMad 方法论 — 协议层范式 × 上层产品化包装:同一个问题('多 agent 协作')从两个方向回答
-- [[synthesis/concepts/cordis-plugin-framework × entities/deepseek-harness]] — Cordis 插件架构 × DeepSeek Harness — 抽象三件套(Service/Event/Effect)与 dsh 的'every is a plugin'具体实现
-- [[synthesis/concepts/ai-tool-specialization × entities/oh-my-openagent]] — AI 工具专业化分工 × Oh-My-OpenAgent — 范式哲学与产品 SKU 化的关系
-- [[synthesis/concepts/auth-status-semantics × entities/gemini-notebook-mcp-cli]] — Auth-Status 语义 × Gemini Notebook MCP CLI — 5 状态认证健康词汇表的来源与价值
-- [[synthesis/concepts/linux-server-hardening-checklist × entities/imthenachoman-how-to-secure-a-linux-server]] — Linux Server Hardening 全栈指南 × 检查清单抽象 — 全栈指南 vs 可执行清单的耦合分工
+- [[synthesis/concepts-ai-tool-specialization × entities-bmad-method]] — AI 工具专业化分工 × BMad 方法论 — 协议层范式 × 上层产品化包装:同一个问题('多 agent 协作')从两个方向回答
+- [[synthesis/concepts-cordis-plugin-framework × entities-deepseek-harness]] — Cordis 插件架构 × DeepSeek Harness — 抽象三件套(Service/Event/Effect)与 dsh 的'every is a plugin'具体实现
+- [[synthesis/concepts-ai-tool-specialization × entities-oh-my-openagent]] — AI 工具专业化分工 × Oh-My-OpenAgent — 范式哲学与产品 SKU 化的关系
+- [[synthesis/concepts-auth-status-semantics × entities-gemini-notebook-mcp-cli]] — Auth-Status 语义 × Gemini Notebook MCP CLI — 5 状态认证健康词汇表的来源与价值
+- [[synthesis/concepts-linux-server-hardening-checklist × entities-imthenachoman-how-to-secure-a-linux-server]] — Linux Server Hardening 全栈指南 × 检查清单抽象 — 全栈指南 vs 可执行清单的耦合分工
 - [[synthesis/ptp-ieee1588 × linuxptp]] — PTP 协议理论 × LinuxPTP 工业实现：协议 vs 实现的工程空白（PI 伺服、PHC 桥接、硬件时间戳三级精度）
 - [[synthesis/trek-auth-system × trek-mcp-server]] — Trek 认证 × MCP 服务器：AI 客户端的认证特化（受众绑定、scope 切分、级联吊销、插件边界）
 - [[synthesis/zustand-core-architecture × zustand]] — Zustand 内部架构 × 库品牌：30 行不是省略，是有意暴露（vanilla 闭包 vs React 包装）
@@ -379,15 +382,17 @@ title: Wiki Index
 - [[synthesis/entities-sqlite × entities-postgresql]] — 同一「数据库替代专用系统」哲学的两个端点：SQLite（进程内，零基础设施）与 PostgreSQL（多用户网络，全功能生态）
 
 ## Projects
-- [[projects/dayfold/dayfold]] — 暖色风格 iOS 日记 App（SwiftUI + Core Data/CloudKit + MapKit + WeatherKit）+ Stitch 设计系统（暖灰深夜阅读室风格）
+- [[projects/dayfold/dayfold]] — 暖色风格 iOS 日记 App（SwiftUI + Core Data/CloudKit + MapKit + WeatherKit）+ Stitch 设计系统（暖灰深夜阅读室风格）+ Emotion Wave 情绪可视化（Spec 已就位）
 - [[projects/dayfold/concepts/architecture-overview]] — 抽屉式根容器 + MVVM + 共享 CoreDataStack 单例
 - [[projects/dayfold/concepts/core-data-cloudkit-fallback]] — CloudKit 134400 降级本地存储实现
 - [[projects/dayfold/concepts/swiftui-context-propagation]] — sheet/cover 必须显式注入 managedObjectContext
 - [[projects/dayfold/concepts/fetchrequest-vs-observedobject]] — 列表增删 vs 行内属性刷新的两套机制
 - [[projects/dayfold/concepts/drawer-architecture]] — 85% 屏宽抽屉 + 0.38/0.82 弹簧贯穿全 App
+- [[projects/dayfold/concepts/emotion-wave-data-model]] — MoodEntry + Emotion Swift 数据模型,Energy/Valence 二维坐标,默认与实际值分离
 - [[projects/dayfold/skills/entry-editor-image-dirty-tracking]] — imagesChanged 脏标记避免 MediaAsset 误删
 - [[projects/dayfold/skills/soft-delete-with-trash]] — deletedAt 时间戳 + FetchRequest predicate 隔离
 - [[projects/dayfold/skills/warm-theme-tokens]] — Color.warmPaper / Font.warmHeadline / .warmCard() 视觉 token
+- [[projects/dayfold/skills/emotion-wave-component-design]] — EmotionWave SwiftUI 组件完整 spec:5 段式组件树 + Catmull-Rom 平滑曲线 + 12 emoji 节点 + dayfold 暖色协调
 - [[projects/dayfold/skills/swipe-to-delete-row]] — 自定义左滑删除 + 速度阈值 + 圆角并入
 - [[projects/dayfold/skills/dayone-photo-library-picker]] — Photos 自研深色多选：组级预热 + opportunistic 缩略图 + ≤2048px 回传 + 附件时间位置采纳
 - [[projects/dayfold/skills/auto-expanding-texteditor-scroll]] — UITextView 关内滚撑高 + 外层 ScrollView（阶段 H 后 imageFlow 与 ScrollViewReader 已移除）

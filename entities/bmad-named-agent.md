@@ -103,3 +103,4 @@ relationships:
 - [[entities/bmad-party-mode]] — 5 agent 进同一房间开会
 - [[skills/bmad-customize-skill]] — 团队定制 agent 行为
 - [[synthesis/concepts-agent-team-mailbox-protocol × entities-bmad-named-agent|Agent Team 邮箱协议 × BMad 命名 Agent 派发]] — synthesis
+- [[synthesis/concepts-ai-tool-specialization × entities-bmad-named-agent|范式哲学 × 5 命名 Agent 派发]] — synthesis

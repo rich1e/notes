@@ -111,4 +111,4 @@ lifecycle_changed: 2026-07-27
 - andrej-karpathy-zero-to-hero
 - sebastian-raschka-llms-from-scratch-book
 - stanford-cs336-spring2025
-- li-hongyi-genai-2025
+- [[sources/li-hongyi-genai-2025]] — 李宏毅 2025《生成式AI导论》中文课程（二手，初级 → 中级路径）

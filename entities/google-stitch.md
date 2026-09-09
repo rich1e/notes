@@ -124,3 +124,4 @@ Claude Code Auto Mode 内置 Stage 2 分类器，会拦截：
 ## Related
 
 - [[synthesis/concepts-mcp-server-protocol-quirks × entities-google-stitch]]
+- [[synthesis/concepts-design-system-as-ai-context × entities-google-stitch|设计系统作为 AI 上下文 × Stitch 出口]] — synthesis

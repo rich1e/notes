@@ -112,3 +112,4 @@ Party Mode 在 v6.10 加了一个 **anti-consensus club** 内置 persona 组（W
 - [[concepts/bmad-party-mode-modes]] — 4 种运行模式详解
 - [[concepts/claude-code-agent-teams]] — 底层 agent teams 模式
 - [[skills/bmad-customize-skill]] — 定制 party 默认
+- [[synthesis/concepts-bmad-delivery-loop × entities-bmad-party-mode|4 阶段时序主轴 × Party 决策并发]] — synthesis
