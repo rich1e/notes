@@ -1,4 +1,3 @@
----
 title: 12 情绪 Energy × Valence 二维坐标系
 category: concepts
 tags:
@@ -23,7 +22,6 @@ tier: supporting
 relationships:
   - target: "[[concepts/emotion-wave-visualization]]"
     type: related_to
----
 
 # 12 情绪 Energy × Valence 二维坐标系
 
@@ -106,7 +104,7 @@ Negative ────────────┼──────────�
 - 同样"兴奋",能量可能在 60-95 之间波动
 - MoodEntry 应保存实际值,而不是 enum 默认
 
-数据模型建议见 `[[projects/dayfold/concepts/emotion-wave-data-model]]`。
+数据模型建议见 [[projects/dayfold/concepts/emotion-wave-data-model]],由 [[projects/dayfold/dayfold]] 项目使用。
 
 ## Related
 

@@ -1,4 +1,3 @@
----
 title: "DaniilL12321/customToolbar_iOS26 仓库参考"
 category: references
 tags:
@@ -27,7 +26,10 @@ base_confidence: 0.82
 lifecycle: draft
 lifecycle_changed: "2026-09-06"
 tier: supporting
----
+relationships:
+  - target: "[[projects/dayfold/dayfold]]"
+    type: related_to
+
 
 # DaniilL12321/customToolbar_iOS26 仓库参考
 
@@ -159,7 +161,7 @@ Image(systemName: isKeyboardActive ? "xmark" : "square.and.pencil")
 ## Vault 价值
 
 - **5 个 iOS 26 API 集中在 189 行** —— 是 vault 现有 Kavsoft/hasanalidev/volcengine 集群的**完美补充**（各自 1-2 个 API，这个集中演示 5 个）
-- **MIT 协议** —— 可直接借鉴代码片段到 dayfold 项目
+- **MIT 协议** —— 可直接借鉴代码片段到 [[projects/dayfold/dayfold]] 项目
 - **`safeAreaBar` 概念** —— vault 缺失的关键 piece（既有 safeAreaInset 是 ScrollView 版本，本 demo 演示非滚动容器版本）
 
 ## Open Questions

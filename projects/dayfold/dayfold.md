@@ -1,4 +1,3 @@
----
 title: Dayfold
 category: project
 tags:
@@ -22,7 +21,10 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 tier: core
 created: 2026-06-29T00:00:00Z
 updated: 2026-09-09T03:30:00Z
----
+relationships:
+  - target: "[[entities/google-stitch]]"
+    type: uses
+
 
 # Dayfold
 
@@ -74,7 +76,7 @@ Container `iCloud.com.Yuqi.dayfold`。
 
 ## 设计系统（Stitch）
 
-- [[projects/dayfold/references/stitch-design-system]] — Google Stitch 设计系统资产索引（Project ID、Asset ID、已生成屏幕目录、本地文件布局）。
+- [[projects/dayfold/references/stitch-design-system]] — [[entities/google-stitch|Google Stitch]] 设计系统资产索引（Project ID、Asset ID、已生成屏幕目录、本地文件布局）。
 
 Stitch Design System Asset ID：`assets/4b1bee32e3894e98a837dda03816a473`
 

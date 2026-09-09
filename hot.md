@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-09-09T03:50:00Z
+updated: 2026-09-09T04:00:00Z
 ---
 
 # Hot Cache
@@ -8,6 +8,8 @@ updated: 2026-09-09T03:50:00Z
 *A ~500-word semantic snapshot of recent activity. Updated after every major write operation.*
 
 ## Recent Activity
+
+- [2026-09-09 04:00] CROSS_LINK — registry 510 页扫描 + 8 个 recent 页面深度扫描(SDAutoLayout + Emotion Wave 4 页 + SwiftUI toolbar 2 references)。**3 个 EXTRACTED inline 修复**(w=4 title 精确匹配):(1) `concepts/twelve-emotion-energy-valence-grid` body 109 加 `[[projects/dayfold/dayfold]]`(此前仅 link 到子页 emotion-wave-data-model,dayfold 项目本体未链);(2) `projects/dayfold/dayfold.md` 设计系统段加 `[[entities/google-stitch|Google Stitch]]` 显式 entity 链接(此前仅 link 到 projects/dayfold/references/stitch-design-system 子页,entity 缺失);(3) `references/daniill12321-customtoolbar-ios26-package` Vault 价值段 'MIT 协议借鉴代码到 dayfold 项目' inline 化 dayfold。**3 个 relationships frontmatter 新增**:twelve-emotion-energy-valence-grid → dayfold (related_to)、dayfold → google-stitch (uses)、daniill12321-customtoolbar-ios26-package → dayfold (related_to)。**No promote candidate**:SDAutoLayout 当前 wikilink-count=2 (<3 阈值),保持 misc。**orphan 仍 3**(全部 self-referential consolidation/cross-link,by-design)。snapshot=`3ded4c7`。QMD skipped(unset)。
 
 - [2026-09-09 03:50] INGEST_URL — gsdios/[SDAutoLayout](https://github.com/gsdios/SDAutoLayout) 仓库 URL 抓取(misc 模式 + affinity 标 dayfold=3)。**核心抽取**(UIView+SDAutoLayout.h 484 行 + .m 1849 行 + UITableView+SDAutoTableViewCellHeight.m 537 行蒸馏):(1) **链式 AutoLayout DSL** — UIView ObjC category 让 `view.sd_layout.leftSpaceToView().topSpaceToView().heightIs()` 一行搞定布局,避免 NSLayoutConstraint 4 行样板;(2) **UITableView cell 高度自动缓存**(2016-03 重构,流畅度 +20%)— 按 indexPath 存 NSCache,滑出屏幕 cell 不重复计算;新 API `tableView:cellHeightForRowAtIndexPath:model:keyPath:` 一行调用;(3) **Flow 网格布局** — `setupAutoWidthFlowItems` + `setupAutoMarginFlowItems` 等宽/边距网格零 viewForIndexPath 编码;(4) **多参照约束** `topSpaceToView(@[view3, view4], 30)` 同时相对多个 view 设置;(5) **修复的痛点列表**(2015-2018 14 条 release notes)是中文 iOS UIKit 时代集体踩坑沉淀。**与 vault 3 概念连接**(`Concepts` 段反链):swiftui-animatablemodifier-pattern(链式 DSL 简化样板的 UIKit 时代版本 vs SwiftUI AnimatableModifier 同思路)+ deterministic-agent-memory(显式约束可被静态分析)+ agent-team-cost-overhead(用结构化 DSL 替代样板 vs 用结构吸收成本)。**base_confidence 0.55**(GitHub repo 桶)。**strong affinity detected**:本页与 dayfold 3+ 概念连接,后续 `/cross-linker` 重算 + 考虑 promotion 到 `projects/dayfold/references/`。vault KG +1 → 536 页。
 
