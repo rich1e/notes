@@ -515,6 +515,7 @@ title: Wiki Index
 - [[misc/web-github-com-livecontainer-issues-1456]] — SideStore 内置 Refresh All 触发 Unable to manage profiles on the device（LiveContainer 3.7.14 Nightly + iPadOS 26.3）；维护者结论：iOS 26+ 必须用 RPPairing 替代旧 Lockdown 配对文件
 - [[misc/web-medium-com-devsecops-ai-how-google-stitch-claude-codes-mcp-integration]] — Google Stitch + Claude Code MCP 协作实操：两种鉴权路径（API key header vs OAuth proxy），`-s user` 等价 `--global`，`.env` 文件干扰 OAuth 的故障清单
 - [[misc/web-brainz-fun-bitcoin-seizure]] — brain-zhang 博文：美国政府大额比特币没收案不是攻破密码算法，而是利用弱私钥生成漏洞（MT19937/CVE-2023-39910），以 2025 DOJ 没收陈志/太子集团 12.7 万 BTC 为中心案例
+- [[misc/web-github-com-gsdios-sdautolayout]] — gsdios/SDAutoLayout:UIKit 一行代码链式 AutoLayout DSL(v2.1.3,2015-2018),view.sd_layout.leftSpaceToView().topSpaceToView().heightIs() 一行搞定;含 UITableView cell 高度自动缓存 + Flow 网格布局
 - [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] — YouTube 教程：Claude Code Opus 4.6 引入 Agent Teams，与 Default/Subagents 形成三模式分工；含 tmux split-pane、race-condition 任务锁、按 agent 模型分级调度、shared memory MD 跨会话桥
 - [[misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036]] — GBAtemp 论坛：DSTWO supercard 在 DS Lite 上接触不良的诊断 + 4 种 fix 路径（清洁卡槽 / microSD 楔片 / PCB 抬升 / 卡槽更换），Cloudflare challenge 拦截下用本地 Clipper 副本蒸馏
 - [[misc/web-gbatemp-net-threads-neods-a-guide-to-using-one-of-the-greatest-ds-emulators-291225]] — GBAtemp NeoDS v0.2.0 完整教程(Nathan Drake 2011):NDS 跑 NeoGeo 街机的 4 阶段流程(下载→MAME ROM 转 .neo→microSD 部署→运行),含 2016 年起的兼容性过时警告 + 第三方 NeoDS Names 映射表
