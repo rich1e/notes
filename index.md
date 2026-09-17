@@ -4,7 +4,7 @@ title: Wiki Index
 
 # Wiki Index
 
-*This index is automatically maintained. Last updated: 2026-09-04T00:00:00Z*
+*This index is automatically maintained. Last **updated**: 2026-09-04T00:00:00Z*
 
 ## Concepts
 - [[concepts/persistent-copy-on-write-markup-tree]] — Apple 不可变 + CoW + visitor 模式,SwiftSyntax/swift-markdown 设计哲学
@@ -404,6 +404,7 @@ title: Wiki Index
 - [[projects/dayfold/skills/ios-bundle-id-case-sensitivity]] — Bundle ID 大小写与 Profile 不匹配：自动签名回退到 wildcard profile，报"不支持某 capability"误导性错误
 - [[projects/dayfold/references/source-tree]] — 源码目录布局与各模块职责
 - [[projects/dayfold/references/stitch-design-system]] — Stitch 设计系统资产索引（Project ID、Asset ID、已生成屏幕、本地文件布局）
+- [[projects/dayfold/references/app-icon-resources-layout]] — Dayfold 5 个图标（1 主 + 4 alternate）的三处资源分布：.appiconset + *Preview.imageset + Info.plist CFBundleAlternateIcons；UIImage(named:) 加载 + setAlternateIconName 切换机制
 - [[projects/figma/figma]] — Photo Album Mobile UI 八屏 React artifact,CoDesign 自包含 JSX 在 iPhone 14/15 Pro/Max 三机型框中预览
 - [[projects/figma/concepts/screen-08-photo-wall]] — 三段分区(07/06/05)+ PaperClip/ThumbPin/Polaroid/WashiTape 四原语,纯内联 SVG
 - [[projects/figma/skills/codesign-session-jsonl-recovery]] — CoDesign session JSONL 作为源码 second source,按 create+str_replace+insert 回放完整重建

@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-09-09T04:00:00Z
+updated: 2026-09-13T07:31:35Z
 ---
 
 # Hot Cache
@@ -8,6 +8,8 @@ updated: 2026-09-09T04:00:00Z
 *A ~500-word semantic snapshot of recent activity. Updated after every major write operation.*
 
 ## Recent Activity
+
+- [2026-09-13 07:31] CAPTURE — 1 page 创建 (`[[projects/dayfold/references/app-icon-resources-layout]]`)。Dayfold 5 个图标(1 主 + 4 alternate)的三处资源分布:**(1) `Assets.xcassets/Icon*.appiconset/`** 系统读取真实图标(16-18 尺寸);**(2) `Assets.xcassets/Icon*Preview.imageset/icon.png`** SwiftUI 选择页预览(绕开 .appiconset 加载限制);**(3) `Info.plist` 的 `CFBundleAlternateIcons`** key 必须与 .appiconset 目录名严格一致。**关键陷阱**:`SwiftUI.Image(_:String)` 不能加载 .appiconset,必须用 `UIImage(named:)` 穿透 imageset(AppIconPickerView line 12-15 注释明确强调)。**切换机制**:`UIApplication.shared.setAlternateIconName(item.id)`,乐观更新+失败回滚,常见失败 = PNG 的 CgBI 编码(iOS 不再接受)。**遗留**:`dayfold/dayfold/AlternateIcons/` IconPixel/IconClassic{1-3}@Nx.png 是早期 `CFBundleIconFiles` 查找目标,当前未参与运行时加载。**新增 alternate icon checklist**:.appiconset + *Preview.imageset + Info.plist + 代码 icons 数组 + 用 ImageMagick 导出非 CgBI 编码。snapshot=N/A(no git)。QMD skipped(unset)。
 
 - [2026-09-09 04:00] CROSS_LINK — registry 510 页扫描 + 8 个 recent 页面深度扫描(SDAutoLayout + Emotion Wave 4 页 + SwiftUI toolbar 2 references)。**3 个 EXTRACTED inline 修复**(w=4 title 精确匹配):(1) `concepts/twelve-emotion-energy-valence-grid` body 109 加 `[[projects/dayfold/dayfold]]`(此前仅 link 到子页 emotion-wave-data-model,dayfold 项目本体未链);(2) `projects/dayfold/dayfold.md` 设计系统段加 `[[entities/google-stitch|Google Stitch]]` 显式 entity 链接(此前仅 link 到 projects/dayfold/references/stitch-design-system 子页,entity 缺失);(3) `references/daniill12321-customtoolbar-ios26-package` Vault 价值段 'MIT 协议借鉴代码到 dayfold 项目' inline 化 dayfold。**3 个 relationships frontmatter 新增**:twelve-emotion-energy-valence-grid → dayfold (related_to)、dayfold → google-stitch (uses)、daniill12321-customtoolbar-ios26-package → dayfold (related_to)。**No promote candidate**:SDAutoLayout 当前 wikilink-count=2 (<3 阈值),保持 misc。**orphan 仍 3**(全部 self-referential consolidation/cross-link,by-design)。snapshot=`3ded4c7`。QMD skipped(unset)。
 
