@@ -5,6 +5,42 @@
       "path": "index.md"
     },
     {
+      "basename": "浅谈 R4iSDHC 用户体验",
+      "path": "Clippings/浅谈 R4iSDHC 用户体验.md"
+    },
+    {
+      "basename": "前端常见面试-存储缓存篇",
+      "path": "Clippings/前端常见面试-存储缓存篇.md"
+    },
+    {
+      "basename": "6個必調設定搞定 Claude Code Terminal Configuration 完整指南",
+      "path": "Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南.md"
+    },
+    {
+      "basename": "Your Recursion Is Lying to You",
+      "path": "Clippings/Your Recursion Is Lying to You.md"
+    },
+    {
+      "basename": "dayfold",
+      "path": "projects/dayfold/dayfold.md"
+    },
+    {
+      "basename": "daniill12321-customtoolbar-ios26-package",
+      "path": "references/daniill12321-customtoolbar-ios26-package.md"
+    },
+    {
+      "basename": "swiftui-safeareabar-vs-safeareainset-pattern",
+      "path": "concepts/swiftui-safeareabar-vs-safeareainset-pattern.md"
+    },
+    {
+      "basename": "log",
+      "path": "log.md"
+    },
+    {
+      "basename": "Pnpm + git-worktree",
+      "path": "Chronicle/2026/Pnpm + git-worktree.md"
+    },
+    {
       "basename": "swiftui-ios26-toolbar-transitions-morphing",
       "path": "references/swiftui-ios26-toolbar-transitions-morphing.md"
     },
@@ -41,16 +77,8 @@
       "path": "Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬.md"
     },
     {
-      "basename": "前端常见面试-存储缓存篇",
-      "path": "Clippings/前端常见面试-存储缓存篇.md"
-    },
-    {
       "basename": "序章-起承转结",
       "path": "Clippings/序章-起承转结.md"
-    },
-    {
-      "basename": "6個必調設定搞定 Claude Code Terminal Configuration 完整指南",
-      "path": "Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南.md"
     },
     {
       "basename": "consolidation-2026-07-30",
@@ -101,10 +129,6 @@
       "path": "concepts/tmux-installer-safety-pattern.md"
     },
     {
-      "basename": "Pnpm + git-worktree",
-      "path": "Chronicle/2026/Pnpm + git-worktree.md"
-    },
-    {
       "basename": "Chezmoi 简明教程",
       "path": "Chronicle/2026/Chezmoi 简明教程.md"
     },
@@ -127,10 +151,6 @@
     {
       "basename": "AGENTS",
       "path": "AGENTS.md"
-    },
-    {
-      "basename": "log",
-      "path": "log.md"
     },
     {
       "basename": "README",
@@ -175,22 +195,6 @@
     {
       "basename": "zustand-core-architecture × zustand",
       "path": "synthesis/zustand-core-architecture × zustand.md"
-    },
-    {
-      "basename": "triple-repo-component-contract",
-      "path": "projects/flow-design-system/concepts/triple-repo-component-contract.md"
-    },
-    {
-      "basename": "ai-component-library-runtime",
-      "path": "projects/flow-design-system/concepts/ai-component-library-runtime.md"
-    },
-    {
-      "basename": "flow-design-system",
-      "path": "projects/flow-design-system/flow-design-system.md"
-    },
-    {
-      "basename": "Research: Claude Code Agent Teams",
-      "path": "synthesis/Research: Claude Code Agent Teams.md"
     }
   ],
   "omittedPaths": [],
