@@ -5,6 +5,10 @@
       "path": "index.md"
     },
     {
+      "basename": "zustand-core-architecture × zustand",
+      "path": "synthesis/zustand-core-architecture × zustand.md"
+    },
+    {
       "basename": "浅谈 R4iSDHC 用户体验",
       "path": "Clippings/浅谈 R4iSDHC 用户体验.md"
     },
@@ -191,10 +195,6 @@
     {
       "basename": "designable-iframe-component-bridge",
       "path": "projects/flow-design-system/concepts/designable-iframe-component-bridge.md"
-    },
-    {
-      "basename": "zustand-core-architecture × zustand",
-      "path": "synthesis/zustand-core-architecture × zustand.md"
     }
   ],
   "omittedPaths": [],
