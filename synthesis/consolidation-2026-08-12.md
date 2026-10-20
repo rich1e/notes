@@ -4,9 +4,8 @@ category: synthesis
 tags: [maintenance, consolidation]
 sources: []
 summary: "wiki-lint --consolidate 自动维护报告：12 处破损链接修复，1 处 orphan rescue，11 页 lifecycle 晋升，4 处 tag alias 规范化，2 处 relationship 类型修复。"
-lifecycle: reviewed
-lifecycle_changed: "2026-10-20"
-lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
+lifecycle: draft
+lifecycle_changed: "2026-08-12"
 tier: peripheral
 base_confidence: 0.9
 created: 2026-08-12T14:20:00Z
