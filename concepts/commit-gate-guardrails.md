@@ -3,7 +3,7 @@ title: Commit gate guardrails — 把 agent 行为关进 CI
 category: concepts
 tags:
   - ci-cd
-  - ai-agent
+  - ai-agents
   - commit-gate
   - safety
   - drift-detection

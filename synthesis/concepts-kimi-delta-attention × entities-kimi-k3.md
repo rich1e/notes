@@ -1,7 +1,7 @@
 ---
 title: Kimi Delta Attention × Kimi K3
 category: synthesis
-tags: [Deepseek, attention, optimization]
+tags: [chinese-ai, attention, optimization]
 sources:
   - "[[concepts/kimi-delta-attention]]"
   - "[[entities/kimi-k3]]"

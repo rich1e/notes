@@ -5,8 +5,6 @@ tags:
   - retro-gaming
   - nds
   - handheld
-  - neogeo
-  - emulator
   - keybinding
 summary: "NeoDS v0.2.0 上进入 uni-bios 通用 BIOS 菜单（切地区/模式）与内置 cheat 菜单的键位组合：ROM 加载瞬间 A+B+X 触发 BIOS，游戏中 R+Start 触发 cheat，与桌面 MAME/NeoGeo 实体的 A+B+C 不同。"
 sources:

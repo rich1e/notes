@@ -14,8 +14,9 @@ provenance:
   inferred: 0.4
   ambiguous: 0.0
 base_confidence: 0.85
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 
 # Skill Runtime Neutrality Grep

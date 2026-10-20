@@ -186,7 +186,7 @@ Button {
 ## 相关页面
 
 - [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] — **核心概念**:`safeAreaInset(edge: .bottom)` 模式的完整抽象(避免 ZStack 浮层 + padding 的反模式),与本教程蒸馏互为表里
-- [[concepts/swiftui-context-propagation]] — SwiftUI 状态注入的通用模式
+- [[projects/dayfold/concepts/swiftui-context-propagation]] — SwiftUI 状态注入的通用模式
 - [[skills/ios-app-store-publishing]] — Xcode 项目配置基础
 - [[projects/dayfold/dayfold]] — 含 [[projects/dayfold/skills/entry-editor-image-dirty-tracking]] 等笔记编辑器相关 skill，本教程的"键盘工具栏 + 自定义格式按钮"模式可迁移到 dayfold 的 [[projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment]] 编辑器场景
 - [[references/swiftui-ios26-toolbar-transitions-morphing]] — **iOS 26 同代姊妹资源**：屏幕间工具栏变形（DefaultToolbarItem + ToolbarSpacer + toolbar(id:)），与本键盘工具栏主题互补

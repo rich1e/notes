@@ -19,8 +19,9 @@ provenance:
   inferred: 0.25
   ambiguous: 0.05
 base_confidence: 0.72
-lifecycle: draft
-lifecycle_changed: "2026-08-06"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[entities/gemini-notebook-mcp-cli]]"

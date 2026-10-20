@@ -6,7 +6,7 @@ tags:
   - omo
   - agent-orchestration
   - persona
-  - architecture
+  - design-patterns
 sources:
   - "[[concepts/bmad-named-agent-architecture]]"
   - "[[concepts/omo-discipline-agents]]"

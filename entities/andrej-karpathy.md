@@ -2,7 +2,7 @@
 title: >-
   Andrej Karpathy
 category: entities
-tags: [Deepseek, education, research]
+tags: [chinese-ai, education, research]
 sources:
   - "https://github.com/karpathy/nn-zero-to-hero"
 created: 2026-07-27T07:30:00Z

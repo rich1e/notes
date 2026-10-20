@@ -6,7 +6,7 @@ tags:
   - ai-architecture
   - determinism
   - infrastructure-simplification
-  - architecture
+  - design-patterns
 sources:
   - "[[concepts/database-as-platform]]"
   - "[[concepts/no-llm-hot-path]]"
@@ -21,8 +21,9 @@ provenance:
   inferred: 0.75
   ambiguous: 0.10
 base_confidence: 0.72
-lifecycle: draft
-lifecycle_changed: "2026-08-27"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 relationships:
   - target: "[[concepts/database-as-platform]]"
     type: derived_from

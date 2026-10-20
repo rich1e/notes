@@ -1,7 +1,7 @@
 ---
 title: 暖色主题色与字体
 category: project
-tags: [mobile, swiftui, design-system]
+tags: [ios, swiftui, design-system]
 relationships:
   - target: "[[concepts/swiftui-framework]]"
     type: uses

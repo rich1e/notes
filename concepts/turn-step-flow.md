@@ -18,8 +18,9 @@ provenance:
   inferred: 0.04
   ambiguous: 0.01
 base_confidence: 0.78
-lifecycle: draft
-lifecycle_changed: "2026-08-14"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[entities/deepseek-harness]]"

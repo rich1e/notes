@@ -2,7 +2,7 @@
 title: >-
   LLM Training Pipeline — 大模型训练三阶段
 category: concepts
-tags: [Deepseek, training, alignment]
+tags: [chinese-ai, training, alignment]
 sources:
   - "https://github.com/karpathy/nn-zero-to-hero"
   - "http://cs336.stanford.edu/spring2025/"

@@ -2,7 +2,7 @@
 title: >-
   Darwin-Skill 9 维评估在 brew-weekly-blog 上的实战
 category: synthesis
-tags: [darwin-skill, skill-optimization, Homebrew, brew-weekly-blog, evaluation-rubric, runtime-neutrality]
+tags: [darwin-skill, skill-optimization, homebrew, brew-weekly-blog, evaluation-rubric, runtime-neutrality]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T13:30:00Z
@@ -14,8 +14,9 @@ provenance:
   inferred: 0.3
   ambiguous: 0.0
 base_confidence: 0.85
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 
 # Darwin-Skill 9 维评估在 brew-weekly-blog 上的实战

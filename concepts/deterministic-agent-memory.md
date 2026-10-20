@@ -3,7 +3,7 @@
 title: 确定性 agent 记忆(非概率的"事实层")
 category: concepts
 tags:
-  - ai-agent
+  - ai-agents
   - memory
   - deterministic
   - ai-safety

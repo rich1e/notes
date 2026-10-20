@@ -21,8 +21,9 @@ created: 2026-08-31T04:27:59Z
 updated: 2026-08-31T04:27:59Z
 summary: 文件锁作为 task claim 防 race 的机制,是确定性 agent 记忆哲学在 _动态调度_ 子系统上的具体落地——同一哲学既能回答"代码事实可重现"也能回答"任务认领不可冲突"。
 tier: supporting
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.80
 provenance:
   extracted: 0.70

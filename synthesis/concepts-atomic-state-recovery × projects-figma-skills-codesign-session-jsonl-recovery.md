@@ -1,7 +1,7 @@
 ---
 title: "Session JSONL 作为 Second Source — 状态破坏时的二次证据路径"
 category: synthesis
-tags: [atomic-state-recovery, session-log, jsonl, codesign, Claude, treehouse, synthesis]
+tags: [atomic-state-recovery, session-log, jsonl, codesign, claude-code, treehouse, synthesis]
 sources:
   - "[[concepts/atomic-state-recovery]]"
   - "[[projects/figma/skills/codesign-session-jsonl-recovery]]"
@@ -15,8 +15,9 @@ provenance:
   extracted: 0.55
   inferred: 0.40
   ambiguous: 0.05
-lifecycle: draft
-lifecycle_changed: 2026-08-24
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[concepts/atomic-state-recovery]]"

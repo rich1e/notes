@@ -5,7 +5,7 @@ tags:
   - tmux
   - gpakosz
   - dotfiles
-  - terminal
+  - cli
   - how-to
 sources:
   - https://github.com/gpakosz/.tmux

@@ -14,8 +14,9 @@ created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: 核心仓（acme-dplatform-flow-v2-core）通过 `DESIGNABLE_INITIALIZE_MESSAGE` 把组件列表（categories/presets/components）一次性 `postMessage` 给设计器父窗，设计器 `useBroadcastEffect` 收消息 → `engine.resource.from()` → 拖拽面板可显示。CORE 源的核心机制。
 tier: core
-lifecycle: draft
-lifecycle_changed: "2026-08-07"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.85
 provenance:
   extracted: 0.88

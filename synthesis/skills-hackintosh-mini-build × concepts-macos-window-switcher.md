@@ -1,7 +1,7 @@
 ---
 title: "黑苹果装机 × macOS 窗口切换器"
 category: synthesis
-tags: [macOS, tools, handheld, design-patterns, develop]
+tags: [macos, tools, handheld, design-patterns, programming]
 sources:
   - "[[skills/hackintosh-mini-build]]"
   - "[[concepts/macos-window-switcher]]"

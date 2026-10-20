@@ -6,7 +6,7 @@ tags:
   - framework
   - tool
   - skill-based
-  - ai-agent
+  - ai-agents
 sources:
   - https://github.com/Ar9av/obsidian-wiki
   - _raw/_archived/github-Ar9av-obsidian-wiki.txt (gitingest export, Ar9av/obsidian-wiki main, 2026-08-04)

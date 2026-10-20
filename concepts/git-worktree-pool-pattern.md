@@ -4,7 +4,7 @@ category: concepts
 tags:
   - git
   - worktree
-  - ai-agent
+  - ai-agents
   - pool-manager
   - treehouse
 sources:

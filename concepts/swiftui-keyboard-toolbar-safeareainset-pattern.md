@@ -7,14 +7,15 @@ tags:
   - keyboard
   - safeareainset
   - ux
-  - mobile
+  - ios
 sources: []
 created: 2026-09-06T17:00:00Z
 updated: 2026-09-06T15:20:00Z
 summary: "编辑器下方工具栏跟随键盘上移的正确做法是把工具栏放进 ScrollView/容器的 safeAreaInset(edge: .bottom)；ZStack 浮层 + padding(.bottom, keyboardHeight) 只能平移工具栏，不能同步让 ScrollView 内容收缩，会出现『工具栏漂浮在中间 + 内容覆盖』。"
 base_confidence: 0.82
-lifecycle: draft
-lifecycle_changed: 2026-09-06
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 provenance:
   extracted: 0.00
@@ -74,6 +75,8 @@ ZStack(alignment: .bottom) {
 - 选中态展开 FormattingToolbar 时,工具栏实际高度变化不会让 ScrollView 重算避让,产生间隙或压字。
 
 **唯一仍需自监听键盘的边界情况**:`safeAreaInset` 在 iOS 14 旧版不自动跟键盘安全区(15+ 起基本一致),若要兼容 iOS 14 需保留 `KeyboardAdaptiveModifier` 但挂在 `safeAreaInset` 的内容上,而非外层 ZStack。
+
+> ⚠️ Contradiction flagged with [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]] — 该教程以 ZStack + offset 为推荐路径，本页主张 safeAreaInset。矛盾未解决。
 
 ## 双倍占位的第二根钉
 

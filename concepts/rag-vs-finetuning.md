@@ -2,7 +2,7 @@
 title: >-
   RAG vs Fine-tuning vs Prompt Engineering — 何时用什么
 category: concepts
-tags: [Deepseek, engineering, rag]
+tags: [chinese-ai, engineering, rag]
 sources:
   - "https://github.com/rasbt/LLMs-from-scratch"
 created: 2026-07-27T07:30:00Z

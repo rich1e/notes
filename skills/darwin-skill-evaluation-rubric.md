@@ -14,8 +14,9 @@ provenance:
   inferred: 0.5
   ambiguous: 0.0
 base_confidence: 0.8
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 
 # Darwin-Skill Evaluation Rubric — 9 维评分框架

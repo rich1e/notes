@@ -130,7 +130,7 @@ tick()
 - [[concepts/browser-process-model]] — 渲染线程与 JS 引擎线程互斥关系
 
 ## Related
-- [[synthesis/ptp-ieee1588]]
+- [[concepts/ptp-ieee1588]]
 - [[projects/figma/concepts/screen-08-photo-wall]]
 - [[projects/figma/figma]]
 

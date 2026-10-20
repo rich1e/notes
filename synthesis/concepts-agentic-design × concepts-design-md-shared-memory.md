@@ -2,7 +2,7 @@
 title: Agentic Design × DESIGN.md Shared Memory
 category: synthesis
 tags:
-  - ai-agent
+  - ai-agents
   - design-system
   - agentic-design
   - shared-memory

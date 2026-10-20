@@ -1,7 +1,7 @@
 ---
 title: "Statusline 防御未渲染 chezmoi 模板注入 — env 启发式 + keychain 回退"
 category: skills
-tags: [Claude, statusline, chezmoi, macos-keychain, gotcha, defense-in-depth]
+tags: [claude-code, statusline, chezmoi, macos-keychain, gotcha, defense-in-depth]
 sources:
   - "rich1e session (2026-08-24)"
 created: 2026-08-24
@@ -11,8 +11,9 @@ base_confidence: 0.85
 provenance:
   extracted: 0.9
   inferred: 0.1
-lifecycle: draft
-lifecycle_changed: 2026-08-24
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[concepts/unrendered-chezmoi-template-env-leak]]"

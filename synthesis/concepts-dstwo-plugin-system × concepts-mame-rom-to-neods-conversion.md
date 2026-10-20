@@ -4,9 +4,7 @@ category: synthesis
 tags:
   - retro-gaming
   - nds
-  - dstwo
-  - neogeo
-  - emulator
+  - flashcard
   - launcher-protocol
 sources:
   - "[[concepts/dstwo-plugin-system]]"

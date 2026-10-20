@@ -1,3 +1,4 @@
+---
 title: 12 情绪 Energy × Valence 二维坐标系
 category: concepts
 tags:
@@ -16,12 +17,14 @@ provenance:
   inferred: 0.15
   ambiguous: 0.03
 base_confidence: 0.75
-lifecycle: draft
-lifecycle_changed: "2026-09-09"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[concepts/emotion-wave-visualization]]"
     type: related_to
+---
 
 # 12 情绪 Energy × Valence 二维坐标系
 

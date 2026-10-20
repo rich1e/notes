@@ -1,14 +1,15 @@
 ---
 title: CoDesign artifact.jsx 在 Vite 上加载的脚手架
 category: skills
-tags: [codesign, vite, react, scaffolding, Bugfix]
+tags: [codesign, vite, react, scaffolding, debugging]
 sources:
   - store/project for X/figma session (2026-08-23)
 created: 2026-08-23T16:15:00Z
 updated: 2026-08-23T16:15:00Z
 base_confidence: 0.85
-lifecycle: draft
-lifecycle_changed: "2026-08-23"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 summary: CoDesign artifact.jsx 用全局 React/ReactDOM + 末尾自挂载,在 Vite 上需要去掉尾部 ReactDOM.createRoot + 加 export default,再用 main.jsx 包一层 createRoot
 ---
 

@@ -19,8 +19,9 @@ provenance:
   inferred: 0.13
   ambiguous: 0.02
 base_confidence: 0.80
-lifecycle: draft
-lifecycle_changed: 2026-09-13
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: peripheral
 created: 2026-09-13T07:31:35Z
 updated: 2026-09-13T07:31:35Z
@@ -115,4 +116,4 @@ IconClassic3Preview.imageset/icon.png
 
 - [[projects/dayfold/dayfold|Dayfold]]
 - [[projects/dayfold/references/source-tree.md|source-tree]]
-- [[concepts/swiftui-context-propagation]] — fullScreenCover/sheet 内需重新注入 context
+- [[projects/dayfold/concepts/swiftui-context-propagation]] — fullScreenCover/sheet 内需重新注入 context

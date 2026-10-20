@@ -2,7 +2,7 @@
 title: AI 编码 agent 的工作树隔离
 category: concepts
 tags:
-  - ai-agent
+  - ai-agents
   - sandbox
   - isolation
   - worktree

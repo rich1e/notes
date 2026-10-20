@@ -3,7 +3,7 @@ title: 数据库即平台 — Database as Platform
 category: concepts
 tags:
   - database
-  - architecture
+  - design-patterns
   - postgresql
   - infrastructure-simplification
 summary: "数据库即平台"是一种基础设施设计哲学：优先用单一数据库（SQLite 或 PostgreSQL）替代专用系统（Elasticsearch/Redis/Kafka/Neo4j），以降低运维复杂度为首要目标。核心原则：先用数据库，遇到真实瓶颈才引入专用工具。SQLite 是进程内极简端，PostgreSQL 是功能丰富多用户端，按需升级。

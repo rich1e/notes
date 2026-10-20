@@ -4,7 +4,7 @@ category: synthesis
 tags:
   - synthesis
   - treehouse
-  - ai-agent
+  - ai-agents
   - worktree
   - cli-design
   - durable-state

@@ -14,8 +14,9 @@ provenance:
   inferred: 0.4
   ambiguous: 0.0
 base_confidence: 0.75
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 relationships:
   - target: "[[journal/2026-08-31-darwin-brew-weekly-optimization]]"
@@ -110,4 +111,4 @@ LLM 在解析时能 step-by-step 匹配,失败后还有第二路径——这是 
 - [[skills/darwin-skill-evaluation-rubric]] — dim3 的评分依据
 - [[synthesis/darwin-skill-brew-weekly-blog-optimization]] — 7 条场景的实战上下文
 - [[concepts/darwin-ratchet-mechanism]] — 触顶信号与三段式的质量关系
-- [[concepts-skill-failure-mode-encoding]] — 抽象层面的失败模式编码理论
+- concepts-skill-failure-mode-encoding — 抽象层面的失败模式编码理论 <!-- broken link: no match found, target page never created -->

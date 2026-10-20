@@ -2,7 +2,7 @@
 title: SQLite 消息队列模式（BEGIN IMMEDIATE）
 category: skills
 tags:
-  - sqlite
+  - persistence
   - queue
   - patterns
   - database

@@ -3,7 +3,7 @@ title: PostgreSQL Queue Pattern × SQLite Queue Pattern
 category: synthesis
 tags:
   - postgresql
-  - sqlite
+  - persistence
   - queue
   - patterns
   - database
@@ -21,8 +21,9 @@ provenance:
   inferred: 0.60
   ambiguous: 0.10
 base_confidence: 0.78
-lifecycle: draft
-lifecycle_changed: "2026-08-27"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 relationships:
   - target: "[[skills/postgres-queue-pattern]]"
     type: derived_from

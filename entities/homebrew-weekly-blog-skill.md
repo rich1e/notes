@@ -2,7 +2,7 @@
 title: >-
   Homebrew Weekly Blog Skill
 category: entities
-tags: [brew-weekly-blog, Homebrew, skill, agent-tooling, content-generation]
+tags: [brew-weekly-blog, homebrew, skill, agent-tooling, content-generation]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T13:55:00Z
@@ -14,8 +14,9 @@ provenance:
   inferred: 0.2
   ambiguous: 0.0
 base_confidence: 0.95
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 relationships:
   - target: "[[concepts/darwin-ratchet-mechanism]]"

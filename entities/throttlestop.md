@@ -28,8 +28,9 @@ sources:
 created: 2026-08-23
 updated: 2026-08-23T08:45:00Z
 base_confidence: 0.8
-lifecycle: draft
-lifecycle_changed: 2026-08-23
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 provenance:
   extracted: 0.6
   inferred: 0.2

@@ -10,8 +10,9 @@ summary: "rm 包装为 trash 后，脚本临时文件删除会污染 ~/.Trash；
 created: 2026-08-23T18:25:00Z
 updated: 2026-08-23T18:25:00Z
 base_confidence: 0.8
-lifecycle: draft
-lifecycle_changed: 2026-08-23
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 sources:
   - "agent:claude-session zsh-extend session (2026-08-23)"

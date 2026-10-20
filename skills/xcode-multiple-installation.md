@@ -8,8 +8,9 @@ created: 2026-09-06
 updated: 2026-09-06
 summary: macOS 并存多个 Xcode 版本时,临时切换工具链首选 `DEVELOPER_DIR` 环境变量而非 `sudo xcode-select -s`,避免交互密码与全局副作用。
 base_confidence: 0.95
-lifecycle: draft
-lifecycle_changed: 2026-09-06
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 provenance:
   extracted: 1.0

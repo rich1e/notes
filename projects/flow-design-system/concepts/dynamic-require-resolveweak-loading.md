@@ -14,8 +14,9 @@ created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: acme-dplatform-flow-v2-core 运行时通过 `require.resolveWeak('@/modules/template/builtin-components/<name>')` 按目录名动态加载业务组件的 `index.ts`，新增组件无需改运行时入口；与 `preview/config.ts` 的 `components` 白名单（设计器可见性）配合实现「零注册中心」组件系统。
 tier: core
-lifecycle: draft
-lifecycle_changed: "2026-08-07"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.85
 provenance:
   extracted: 0.88

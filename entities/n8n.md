@@ -13,8 +13,9 @@ provenance:
   inferred: 0.15
   ambiguous: 0.05
 base_confidence: 0.83
-lifecycle: draft
-lifecycle_changed: "2026-07-30"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
 ---
 

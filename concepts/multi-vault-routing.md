@@ -19,8 +19,9 @@ provenance:
   inferred: 0.13
   ambiguous: 0.02
 base_confidence: 0.9
-lifecycle: draft
-lifecycle_changed: "2026-09-05"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 relationships:
   - target: "[[entities/obsidian-wiki-framework]]"
     type: related_to

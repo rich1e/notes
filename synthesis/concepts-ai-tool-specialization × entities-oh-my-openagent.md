@@ -73,7 +73,7 @@ omo 不是简单的"agent 多就是好",而是把"工具组合"从**协议层实
 - [[entities/oh-my-openagent]]
 - [[entities/bmad-method]]
 - [[concepts/omo-editions-ultimate-vs-light]]
-- [[concepts/omo-install-and-setup]]
+- [[skills/omo-install-and-setup]]
 - [[concepts/omo-discipline-agents]]
 - [[concepts/omo-intent-gate]]
 - [[concepts/omo-hashline-edits]]

@@ -1,7 +1,7 @@
 ---
 title: Xcode IDE 入门
 category: skills
-tags: [xcode, mobile, xcode-cloud]
+tags: [xcode, ios, xcode-cloud]
 sources:
   - "buckets/books/iOS 17 App Development for Beginners.epub"
   - "https://www.youtube.com/watch?v=kCjDulwChRQ"

@@ -8,6 +8,9 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 - **Lowercase and hyphenated** — `core-data` not `CoreData` or `core data`
 - **Prefer broad over narrow** — `networking` not `tcp-ip-layer-4`
 - **Canonical over alias** — always use the canonical form listed here
+- **One canonical row per tag** — a tag is defined exactly once, in exactly one section. Duplicate rows make normalization depend on which one a script happens to read first.
+- **No alias cycles** — if `A` lists `B` as an alias, `B` must never list `A`. Related-but-distinct concepts get their own canonical row instead (e.g. `memory` vs `arc`, `cli` vs `shell`).
+- **Aliases point at synonyms, not narrower terms** — mapping a specific thing onto a broader tag (a vendor name onto a category like `llm`) destroys the distinction that made the tag worth having. Prefer a distinct canonical, or accept the loss explicitly in the cleanup table below.
 
 ---
 
@@ -26,15 +29,14 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `xcode` | `ide`, `simulator`, `playground` | Xcode IDE and toolchain |
 | `xcode-cloud` | — | Xcode Cloud CI/CD |
 | `app-store` | `publishing`, `testflight` | App Store / TestFlight |
-| `app-architecture` | `mvvm`, `mvc`, `viper`, `mvp`, `architecture` | Client/app architecture patterns (iOS/SwiftUI/frontend) |
+| `app-architecture` | `mvvm`, `mvc`, `viper`, `mvp` | Client/app architecture patterns (iOS/SwiftUI/frontend) |
 | `networking` | `urlsession`, `alamofire`, `rest` | iOS networking |
-| `concurrency` | `async-await`, `gcd`, `actor`, `dispatchqueue`, `operation`, `multithreading` | Concurrency and threading |
+| `concurrency` | `async-await`, `gcd`, `dispatchqueue`, `operation`, `multithreading` | Concurrency and threading — the actor model has its own tag |
 | `persistence` | `sqlite`, `userdefaults` | Local storage and persistence |
 | `animation` | — | UI animation |
 | `navigation` | — | App navigation patterns |
 | `state-management` | `state-machine`, `observed-object` | State management patterns |
 | `media` | `audio`, `music`, `camera`, `photography`, `media-asset` | Media handling |
-| `security` | `permission`, `permissions`, `certificate`, `parental-control` | Security and privacy |
 | `sideload` | `feather` | App sideloading tools |
 | `weatherkit` | — | WeatherKit framework |
 
@@ -52,9 +54,9 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `f2e` | `frontend` | Frontend development (general) |
 | `vue` | `vue3` | Vue.js framework |
 | `performance` | `http-cache`, `cookie`, `localstorage` | Web performance |
-| `design-system` | `theming`, `ux`, `ui-pattern`, `declarative-ui` | Design systems and UX patterns |
-| `webrtc` | `sip`, `jssip`, `phonebar` | Real-time communication |
-| `ux` | `design-system` | UX / interaction design |
+| `design-system` | `theming`, `ui-pattern`, `declarative-ui` | Design systems — distinct from `ux` |
+| `webrtc` | `sip`, `jssip` | Real-time communication |
+| `ux` | — | UX / interaction design — distinct from `design-system` |
 | `design-patterns` | `architecture` | Software design patterns (GoF, etc.) |
 | `nestjs` | — | NestJS framework |
 | `pwa` | — | Progressive Web Apps |
@@ -72,11 +74,10 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `git` | — | Git version control |
 | `debugging` | `bugfix`, `Bugfix` | Debugging and bug fixes |
 | `type-system` | — | Type system concepts |
-| `memory` | `reference-counting`, `arc` | Memory management |
-| `networking` | — | Network protocols and concepts |
+| `memory` | `reference-counting` | Memory management — ARC has its own tag |
 | `network-protocol` | — | Specific network protocols (PTP, NTP, etc.) — narrower than `networking` |
 | `time-sync` | — | Time synchronization protocols and concepts |
-| `security` | `rbac` | Security concepts |
+| `security` | `permission`, `permissions`, `certificate`, `parental-control`, `rbac` | Security and privacy concepts |
 | `ptp` | `precision-time-protocol` | Precision Time Protocol (IEEE 1588) — book-cluster anchor |
 | `ieee-1588` | `1588` | IEEE 1588 standard — pairs with `ptp` |
 | `distributed-systems` | — | Distributed systems concepts |
@@ -86,16 +87,16 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `oauth` | — | OAuth protocol |
 | `settings` | — | Configuration / settings management |
 | `extensibility` | — | Plugin systems, addon patterns |
-| `actor` | `concurrency` | Actor model (Swift, Akka) |
-| `arc` | `memory` | ARC (Automatic Reference Counting) |
+| `actor` | — | Actor model (Swift, Akka) — one form of `concurrency` |
+| `arc` | — | ARC (Automatic Reference Counting) — one form of `memory` |
 | `linux` | — | Linux platform |
 | `open-source` | — | Open-source projects and topics |
 | `hardware` | — | Hardware concepts (GPU, network, devices) |
 | `stanford` | — | Stanford University courses/research |
-| `workflow` | `automation` | Workflow automation |
+| `workflow` | — | Workflow design — distinct from `automation` and `workflow-automation` |
 | `semiconductor` | — | Semiconductor industry / chip design |
 | `geopolitics` | — | Geopolitical context (AI competition, etc.) |
-| `workflow-automation` | `low-code`, `no-code` | Workflow automation platforms (n8n, Zapier, Make) — broader than `automation` |
+| `workflow-automation` | `low-code`, `no-code` | Workflow automation platforms (n8n, Zapier, Make) — the platform category, distinct from `workflow` (design) and `automation` (general) |
 | `serverless` | — | Serverless / edge-function architecture |
 | `cloudflare` | — | Cloudflare platform (Pages/Workers/R2/KV/D1) |
 | `image-hosting` | — | Self-hosted image hosting /图床 |
@@ -105,11 +106,11 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 
 | Canonical | Aliases | Usage |
 |-----------|---------|-------|
-| `llm` | `AI`, `Deepseek` | Large language models |
+| `llm` | `AI` | Large language models — the broad category; vendors carry their own tags (`chinese-ai`) |
 | `claude-code` | `Claude` | Claude Code tool and features |
 | `prompt-caching` | — | Prompt caching techniques |
 | `token-optimization` | — | Token usage optimization |
-| `automation` | `workflow` | Automation and workflows |
+| `automation` | — | Automation and workflows — distinct from `workflow` and `workflow-automation` |
 | `prompt-engineering` | — | Prompt engineering techniques and patterns |
 | `ai-tools` | — | AI-powered tools (Cursor, Copilot, Fabric, etc.) |
 | `ai-integration` | — | Integrating AI into products / workflows |
@@ -131,7 +132,7 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | Canonical | Aliases | Usage |
 |-----------|---------|-------|
 | `macos` | `mac`, `macOS` | macOS system and tools |
-| `cli` | `CLI`, `shell`, `terminal` | Command-line tools |
+| `cli` | `CLI`, `terminal` | Command-line tools — distinct from `shell` |
 | `tools` | — | Development tools |
 | `homebrew` | `Homebrew`, `Brew Update` | Homebrew package manager |
 | `tmux` | — | tmux terminal multiplexer |
@@ -141,7 +142,7 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `stow` | — | GNU Stow tool |
 | `github` | — | GitHub-specific pages |
 | `zsh` | — | Zsh shell |
-| `shell` | `cli` | Shell scripting and configuration |
+| `shell` | — | Shell scripting and configuration — distinct from `cli` |
 
 ### Retro Gaming / Hardware
 
@@ -149,19 +150,19 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 |-----------|---------|-------|
 | `game` | `gaming` | Games and gaming |
 | `nintendo` | — | Nintendo platforms and games |
-| `nds` | `NDS`, `dsi`, `DSi` | Nintendo DS family |
+| `nds` | `NDS` | Nintendo DS family — DSi is a distinct console and has its own tag |
 | `ique` | — | iQue Player (Chinese Nintendo) |
 | `retro-gaming` | `emulator`, `neo-geo`, `neogeo`, `NEOGEO`, `MAME`, `download-play`, `pictochat` | Retro gaming and emulation |
 | `fire-emblem` | `Fire-Emblem`, `fire-emblem` | Fire Emblem game series |
 | `flashcard` | `R4`, `DSTWO` | DS flashcard hardware |
-| `handheld` | `hardware`, `virtual-pet` | Portable gaming hardware |
-| `dsi` | `nds` | Nintendo DSi specifically (subset of NDS family) |
+| `handheld` | `virtual-pet` | Portable gaming hardware — the broader `hardware` tag stays separate |
+| `dsi` | — | Nintendo DSi specifically — a distinct console within the NDS family |
 
 ### Business / Work
 
 | Canonical | Aliases | Usage |
 |-----------|---------|-------|
-| `call-center` | `phonebar`, `sensorsdata`, `analytics` | Call center systems |
+| `call-center` | `phonebar`, `sensorsdata` | Call center systems |
 | `fintech` | — | Financial technology |
 | `analytics` | — | Analytics and tracking |
 
@@ -228,7 +229,7 @@ These tags were found in the vault but need normalization:
 | `WebKit` | `browser` | Use category tag |
 | `AI` | `llm` | Use canonical |
 | `Claude` | `claude-code` | Use canonical |
-| `Deepseek` | `llm` | Use canonical |
+| `Deepseek` | `chinese-ai` | Vendor tag — `llm` is too broad, `chinese-ai` already names DeepSeek |
 | `Bugfix` | `debugging` | Use canonical |
 | `Feather` | `sideload` | Use category tag |
 | `Homebrew` | `homebrew` | Lowercase |
@@ -259,7 +260,7 @@ Chrome → browser
 WebKit → browser
 AI → llm
 Claude → claude-code
-Deepseek → llm
+Deepseek → chinese-ai
 Bugfix → debugging
 Feather → sideload
 Homebrew → homebrew

@@ -1,14 +1,15 @@
 ---
 title: 从 CoDesign session JSONL 恢复 artifact.jsx
 category: skills
-tags: [codesign, recovery, jsonl, figma, Bugfix]
+tags: [codesign, recovery, jsonl, figma, debugging]
 sources:
   - store/project for X/figma session (2026-08-23)
 created: 2026-08-23T16:15:00Z
 updated: 2026-08-23T16:15:00Z
 base_confidence: 0.9
-lifecycle: draft
-lifecycle_changed: "2026-08-23"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 summary: CoDesign artifact.jsx 被某次 create 覆盖成占位时,可从 ~/Library/Application Support/@open-codesign/desktop/sessions/<designId>.jsonl 按顺序回放 create + str_replace + insert 完整重建上一版源码
 ---
 

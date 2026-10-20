@@ -6,7 +6,7 @@ tags:
   - agent-orchestration
   - workflow
   - memory
-  - architecture
+  - design-patterns
 sources:
   - "[[concepts/bmad-delivery-loop]]"
   - "[[concepts/agent-operating-system]]"

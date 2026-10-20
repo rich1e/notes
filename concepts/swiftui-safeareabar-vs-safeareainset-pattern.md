@@ -8,7 +8,7 @@ tags:
   - safeareainset
   - ios-26
   - ux
-  - mobile
+  - ios
 sources:
   - "https://github.com/DaniilL12321/customToolbar_iOS26"
 source_url: "https://github.com/DaniilL12321/customToolbar_iOS26"
@@ -16,8 +16,9 @@ created: "2026-09-06T15:25:00Z"
 updated: "2026-09-06T15:25:00Z"
 summary: "iOS 26 新增 .safeAreaBar(edge: .bottom) modifier，专门用于「容器内不滚动 + 需要底部固定栏 + 键盘跟随」场景；与既有 safeAreaInset 互补但语义更清晰。"
 base_confidence: 0.78
-lifecycle: draft
-lifecycle_changed: "2026-09-06"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 provenance:
   extracted: 0.70
@@ -106,6 +107,8 @@ ZStack(alignment: .bottom) {
 | 内容区是 Form | ✅ `safeAreaBar` (iOS 26) |
 | 内容区是 Grid（不滚动）| ✅ `safeAreaBar` (iOS 26) |
 | 旧 iOS 版本兼容（< iOS 26）| ⚠️  只能用 `safeAreaInset` |
+
+> ⚠️ Contradiction flagged with [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]] — 该页以 ZStack + offset 为推荐路径，本页主张 List 容器下该路径同样失败。矛盾未解决。
 
 ## Open Questions
 

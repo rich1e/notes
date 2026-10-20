@@ -4,7 +4,7 @@ category: synthesis
 tags:
   - synthesis
   - agent-os
-  - ai-agent
+  - ai-agents
   - worktree
   - isolation
 sources:

@@ -3,7 +3,7 @@ title: OpenLore — AI 编码 agent 的静态分析记忆层
 category: entities
 tags:
   - cli
-  - ai-agent
+  - ai-agents
   - static-analysis
   - knowledge-graph
   - rag

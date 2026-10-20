@@ -4,7 +4,7 @@ category: synthesis
 tags:
   - synthesis
   - mcp
-  - google-stitch
+  - stitch
   - claude-code
   - auth-pattern
 sources:

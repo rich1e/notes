@@ -2,7 +2,7 @@
 title: >-
   Sebastian Raschka
 category: entities
-tags: [Deepseek, education, book]
+tags: [chinese-ai, education, book]
 sources:
   - "https://github.com/rasbt/LLMs-from-scratch"
   - "https://sebastianraschka.com/"

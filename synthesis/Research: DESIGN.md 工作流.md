@@ -12,8 +12,9 @@ created: "2026-07-28T01:00:00Z"
 updated: "2026-07-28T01:00:00Z"
 summary: "DESIGN.md 三轮研究综合：Google Labs 规范 + VoltAgent 74 个真实样本 + Stitch 自动产出 + Claude Code MCP 集成。提炼出 'YAML tokens + Markdown prose' 二层结构、8 必备章节、{path.to.token} 引用、Do's and Don'ts 反模式机制。"
 base_confidence: 0.85
-lifecycle: draft
-lifecycle_changed: "2026-07-28"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 provenance:
   extracted: 0.80
   inferred: 0.15

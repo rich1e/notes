@@ -3,9 +3,7 @@ title: MAME ROM → NeoDS 转换
 category: concepts
 tags:
   - retro-gaming
-  - neogeo
   - nds
-  - emulator
   - rom-conversion
 sources:
   - "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/"

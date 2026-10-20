@@ -1,7 +1,7 @@
 ---
 title: iOS 模拟器运行时日志抓取与"代码是否真在跑"的验证
 category: skill
-tags: [mobile, xcode, Bugfix, swift]
+tags: [ios, xcode, debugging, swift]
 relationships:
   - target: "[[projects/dayfold/skills/uitextview-intrinsic-width-overflow]]"
     type: related_to

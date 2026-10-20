@@ -4,7 +4,6 @@ category: synthesis
 tags:
   - design-md
   - stitch
-  - google-labs
   - voltagent
   - awesome-list
   - design-system
@@ -21,8 +20,9 @@ created: 2026-08-31T04:27:59Z
 updated: 2026-08-31T04:27:59Z
 summary: DESIGN.md 格式规范是 _what should be_;awesome-design-md 是 _what actually is_——74 个真实站点的精选集反向校准规范:从 8 个必备章节到 11 章节扩展、token 命名冲突、生产站点从不遵循的妥协清单。规范 ↔ 样本集是 DESIGN.md 生态的标准互校准机制。
 tier: supporting
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.82
 provenance:
   extracted: 0.70

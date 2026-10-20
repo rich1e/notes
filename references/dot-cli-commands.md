@@ -1,7 +1,7 @@
 ---
 title: "dot CLI 命令参考"
 category: references
-tags: [dotfiles, cli, CLI, tools]
+tags: [dotfiles, cli, tools]
 sources:
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
   - "https://dotfiles.io"

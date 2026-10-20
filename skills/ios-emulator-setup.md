@@ -1,7 +1,7 @@
 ---
 title: iOS 模拟器安装与配置（ManicEMU / MeloNX）
 category: skills
-tags: [mobile, MAME, Feather]
+tags: [ios, retro-gaming, sideload]
 sources:
   - "https://www.onmyodev.com/2026/05/manicemu/"
   - "https://www.onmyodev.com/2026/05/melonx/"

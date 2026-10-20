@@ -10,8 +10,9 @@ created: "2026-07-28T01:00:00Z"
 updated: "2026-07-28T01:00:00Z"
 summary: "Google Labs 出品的 DESIGN.md 官方规范仓库与 npm CLI（@google/design.md, v0.4.0）。Apache-2.0 许可、26.5K stars，权威定义文件 schema 与 token 语法。"
 tier: core
-lifecycle: draft
-lifecycle_changed: "2026-07-28"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.92
 provenance:
   extracted: 0.95

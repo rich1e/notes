@@ -1,7 +1,7 @@
 ---
 title: "Agent Operating System (AOS)"
 category: concepts
-tags: [ai-agents, arc, handoff, compact, Deepseek]
+tags: [ai-agents, arc, handoff, compact, chinese-ai]
 sources:
   - "_raw/agent-operating-system.txt"
 source_url: "_raw/agent-operating-system.txt"

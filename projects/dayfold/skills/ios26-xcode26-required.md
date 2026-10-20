@@ -8,8 +8,9 @@ created: 2026-09-06
 updated: 2026-09-06
 summary: iOS 26 (含 26.6.x) 真机只能被 Xcode 26.x 识别与调试;Xcode 16.x 报 `kAMDMobileImageMounterPersonalizedBundleMissingVariantError`,且 App Store 不提供 Xcode 26 主程序包更新。
 base_confidence: 0.9
-lifecycle: draft
-lifecycle_changed: 2026-09-06
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 provenance:
   extracted: 0.85

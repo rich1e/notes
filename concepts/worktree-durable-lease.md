@@ -5,7 +5,7 @@ tags:
   - worktree
   - lease
   - concurrency
-  - ai-agent
+  - ai-agents
   - treehouse
 sources:
   - https://github.com/kunchenguid/treehouse

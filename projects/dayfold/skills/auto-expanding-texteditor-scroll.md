@@ -1,7 +1,7 @@
 ---
 title: 自适应撑高 UITextEditor 与外层 ScrollView 复合滚动
 category: project
-tags: [mobile, swiftui, uikit, scrollview, texteditor, app-architecture]
+tags: [ios, swiftui, uikit, scrollview, texteditor, app-architecture]
 relationships:
   - target: "[[projects/dayfold/skills/dayone-photo-library-picker]]"
     type: related_to

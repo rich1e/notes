@@ -13,8 +13,9 @@ provenance:
   extracted: 0.80
   inferred: 0.15
   ambiguous: 0.05
-lifecycle: draft
-lifecycle_changed: 2026-08-24
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[entities/open-codesign]]"

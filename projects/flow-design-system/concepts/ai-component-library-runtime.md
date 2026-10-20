@@ -14,8 +14,9 @@ created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: acme-core-goods-ai（BFF）的 AI 组件库 controller 结构：`library/components/<name>/{config,schema}.ts` 双文件、汇总数组 `components/index.ts` 的 `buildComponents(isLimitUser)`、路由前缀 `/public/v1` + controller 装饰器 `@controller('/component-library')` = 完整路径 `/public/v1/component-library/{query-config,components/query-schema}`。
 tier: core
-lifecycle: draft
-lifecycle_changed: "2026-08-07"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.88
 provenance:
   extracted: 0.92

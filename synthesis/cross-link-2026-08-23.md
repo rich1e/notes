@@ -4,8 +4,9 @@ category: synthesis
 tags: [maintenance, cross-link]
 sources: []
 summary: cross-linker 在 #throttlestop 簇跑通,12 页间补全 25 处缺失链接(11 页被改),全部用 Related 段 + relationships frontmatter 双轨写入
-lifecycle: draft
-lifecycle_changed: "2026-08-23"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: peripheral
 base_confidence: 0.9
 created: 2026-08-23T08:45:00Z

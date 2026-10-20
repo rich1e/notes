@@ -9,8 +9,9 @@ sources:
 created: 2026-08-23T16:15:00Z
 updated: 2026-08-23T16:15:00Z
 base_confidence: 0.85
-lifecycle: draft
-lifecycle_changed: "2026-08-23"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 summary: 三段日期分区(07/06/05)+ Polaroid + WashiTape + ThumbPin + PaperClip 四件套原语,纯内联 SVG 实现,所有原语可复用为屏 N 的贴照片场景基座
 ---
 

@@ -16,8 +16,9 @@ created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: ACME 司 商品中心（保单投保页/落地页）模板组件系统：3 仓协作——核心运行时（flow-v2-core）+ 设计器（flow-v2）+ AI 组件库后端（goods-ai）。新增一个 display 类业务组件需在 3 仓分别注册，组件名与 schema 三方严格对齐。
 tier: core
-lifecycle: draft
-lifecycle_changed: 2026-08-07
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.85
 provenance:
   extracted: 0.75

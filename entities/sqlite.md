@@ -2,7 +2,7 @@
 title: SQLite
 category: entities
 tags:
-  - sqlite
+  - persistence
   - database
   - embedded-database
   - open-source

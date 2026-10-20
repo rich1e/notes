@@ -14,8 +14,9 @@ created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: ACME 司 商品中心新增一个 display 业务组件的 9 步 SOP：核心仓建目录+config/schema/tsx/index/样式、设计器仓注册+索引+分类、AI 后端仓建 config/schema+汇总、最终 ts/curl 验证。三方 `name` 字段与目录名严格对齐。
 tier: core
-lifecycle: draft
-lifecycle_changed: "2026-08-07"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.88
 provenance:
   extracted: 0.90

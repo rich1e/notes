@@ -3,7 +3,7 @@ title: Hot path 不放 LLM — 确定性 + 可选增强
 category: concepts
 tags:
   - ai-architecture
-  - ai-agent
+  - ai-agents
   - hot-path
   - determinism
   - openlore

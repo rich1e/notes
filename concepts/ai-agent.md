@@ -3,7 +3,7 @@ title: AI Agent — 感知-规划-行动闭环的自主系统
 category: concepts
 tags:
   - llm
-  - ai-agent
+  - ai-agents
   - concept
 summary: AI Agent 是以 LLM 为大脑、通过感知-规划-行动循环自主完成目标的系统,核心是工具调用 + 记忆 + 多步推理,把「会聊天」升级为「会办事」。
 sources:

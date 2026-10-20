@@ -2,7 +2,7 @@
 title: 确定性 agent 记忆 × OpenLore — 哲学与其参考实现
 category: synthesis
 tags:
-  - ai-agent
+  - ai-agents
   - memory
   - deterministic
   - openlore
@@ -25,8 +25,9 @@ created: 2026-08-31T04:27:59Z
 updated: 2026-08-31T04:27:59Z
 summary: 确定性 agent 记忆是 vault 的"事实层"哲学(同问同答、显式失败、引用回源码);OpenLore 是它在 2026 年的参考实现——TypeScript + MCP + 静态分析 + hot path 无 LLM。两者的耦合揭示了"哲学 → 实体"对子的成熟路径。
 tier: supporting
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.82
 provenance:
   extracted: 0.55

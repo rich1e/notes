@@ -2,10 +2,10 @@
 title: SQLite 作为文件格式
 category: concepts
 tags:
-  - sqlite
+  - persistence
   - database
   - file-format
-  - architecture
+  - design-patterns
 summary: SQLite 不仅是数据库，更是比原始文件系统更好的通用文件格式：≤100KB blob 读写比文件系统快 35%，原子多文件更新，无崩溃时部分写，单文件备份，「数据库即 fopen()」。
 sources:
   - "https://joecode.com/2026-08-19-sqlite3/"

@@ -5,7 +5,7 @@ tags:
   - static-analysis
   - knowledge-graph
   - code-archaeology
-  - ai-agent
+  - ai-agents
   - openlore
   - rag
 sources:

@@ -3,7 +3,7 @@ title: agent-operating-system × ai-agent
 category: synthesis
 tags:
   - synthesis
-  - ai-agent
+  - ai-agents
   - agent-os
   - memory-architecture
 sources:

@@ -2,7 +2,7 @@
 title: >-
   Obsidian Wiki daily cron 安装（macOS launchd）
 category: skills
-tags: [obsidian-wiki, launchd, workflow, Claude]
+tags: [obsidian-wiki, launchd, workflow, claude-code]
 sources:
   - conversation:2026-08-05
 created: 2026-08-05T02:40:00Z
@@ -14,8 +14,9 @@ provenance:
   inferred: 0.2
   ambiguous: 0.0
 base_confidence: 0.9
-lifecycle: draft
-lifecycle_changed: 2026-08-05
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 
 # Obsidian Wiki daily cron 安装（macOS launchd）

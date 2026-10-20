@@ -19,8 +19,9 @@ provenance:
   inferred: 0.18
   ambiguous: 0.04
 base_confidence: 0.85
-lifecycle: draft
-lifecycle_changed: 2026-09-03
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 ---
 
@@ -63,7 +64,7 @@ tier: supporting
 
 ## Open Questions
 
-- 是否应该把 5 状态语义提议为 MCP 生态的"auth-status"标准?需要 [[entities/claude-code-mcp-auth-patterns]] 进一步研究
+- 是否应该把 5 状态语义提议为 MCP 生态的"auth-status"标准?需要 [[skills/claude-code-mcp-auth-patterns]] 进一步研究
 - stale vs unverified 的区别在 multi-account 场景(用户多 Google 账号)下还能维持吗?
 
 ## Related

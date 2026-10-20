@@ -6,7 +6,7 @@ tags:
   - plugin-framework
   - typescript
   - agent-harness
-  - architecture
+  - design-patterns
   - synthesis
 sources:
   - "[[concepts/cordis-plugin-framework]]"
@@ -19,8 +19,9 @@ provenance:
   inferred: 0.30
   ambiguous: 0.05
 base_confidence: 0.72
-lifecycle: draft
-lifecycle_changed: 2026-09-03
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 ---
 
@@ -72,4 +73,4 @@ dsh 的设计哲学隐含"agent 进程不能依赖全局可变状态,因为 agen
 - [[concepts/cordis-plugin-framework]]
 - [[entities/deepseek-harness]]
 - [[concepts/capability-seam]]
-- [[projects/dsh-package-hierarchy]]
+- [[references/dsh-package-hierarchy]]

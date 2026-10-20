@@ -20,8 +20,9 @@ created: 2026-08-31T04:27:59Z
 updated: 2026-08-31T04:27:59Z
 summary: Agent Teams 启用 env var + 4 组件架构 = 功能上限;每个 teammate 独立 context window + 线性 token 增长 = 经济上限。两个上限相互独立又相互制约,推荐 3-5 teammates 不是"软建议"而是 _硬约束_:再少浪费特性,再多破产成本。
 tier: supporting
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.78
 provenance:
   extracted: 0.68

@@ -1,7 +1,7 @@
 ---
 title: LLM 推测解码（Speculative Decoding）
 category: concepts
-tags: [Deepseek, performance, workflow]
+tags: [chinese-ai, performance, workflow]
 sources:
   - "https://www.ifanr.com/1670249"
   - "https://github.com/deepseek-ai/DeepSpec/blob/main/DSpark_paper.pdf"

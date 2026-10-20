@@ -4,7 +4,7 @@ category: synthesis
 tags:
   - synthesis
   - openlore
-  - ai-agent
+  - ai-agents
   - static-analysis
   - mcp
   - commit-gate

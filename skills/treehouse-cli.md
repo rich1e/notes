@@ -5,7 +5,7 @@ tags:
   - cli
   - worktree
   - treehouse
-  - ai-agent
+  - ai-agents
   - parallel-workflow
 sources:
   - https://github.com/kunchenguid/treehouse

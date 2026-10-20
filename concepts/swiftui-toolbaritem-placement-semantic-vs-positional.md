@@ -16,8 +16,9 @@ created: "2026-09-06T16:00:00Z"
 updated: "2026-09-06T16:00:00Z"
 summary: "Apple ToolbarItemPlacement 枚举的语义 vs 位置双层体系：semantic（让系统决定位置）与 positional（明确指定位置），iOS 26 语义 placement 由系统结合平台约定动态决定。"
 base_confidence: 0.78
-lifecycle: draft
-lifecycle_changed: "2026-09-06"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 provenance:
   extracted: 0.75

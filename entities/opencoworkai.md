@@ -11,8 +11,9 @@ created: "2026-08-24T02:00:00Z"
 updated: "2026-08-24T02:00:00Z"
 summary: "OpenCoworkAI 是发布 Open CoDesign(本机 figma 项目实际依赖的上游)的 MIT 团队,旗下产品定位是 Claude Design / v0 / Lovable / Bolt.new 的开源替代,BYOK + 本地优先。"
 tier: supporting
-lifecycle: draft
-lifecycle_changed: 2026-08-24
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.78
 provenance:
   extracted: 0.72
@@ -65,4 +66,4 @@ OpenCoworkAI 是 GitHub 组织 `github.com/OpenCoworkAI`,旗下旗舰项目是 [
 
 - [[entities/open-codesign]] — OpenCoworkAI 发布的主项目
 - [[entities/pi-coding-agent]] — 依赖的 agent loop 框架
-- [[synthesis/Research: OpenCoworkAI open-codesign]] — 完整研究
+- [[synthesis/Research: open-codesign]] — 完整研究

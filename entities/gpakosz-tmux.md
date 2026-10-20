@@ -4,7 +4,7 @@ category: entities
 tags:
   - tmux
   - dotfiles
-  - terminal
+  - cli
   - multiplexer
   - configuration
   - gpakosz

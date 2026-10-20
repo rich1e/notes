@@ -11,8 +11,9 @@ base_confidence: 0.85
 provenance:
   extracted: 0.9
   inferred: 0.1
-lifecycle: draft
-lifecycle_changed: 2026-08-24
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[concepts/chezmoi-workflow]]"

@@ -12,8 +12,9 @@ sources:
 created: 2026-08-06
 updated: 2026-08-06
 tier: supporting
-lifecycle: draft
-lifecycle_changed: "2026-08-06"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.80
 provenance:
   extracted: 0.75

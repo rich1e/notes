@@ -4,8 +4,7 @@ category: concepts
 tags:
   - retro-gaming
   - nds
-  - dstwo
-  - emulator
+  - flashcard
   - launcher-protocol
 summary: "SuperCard DSTWO 烧录卡的 plugin 启动协议：3 个同名文件 (16bit BMP 40x42 + INI + .nds/.plg) 放 microSD /_dstwoplug/ 目录，由 DSTWO 菜单扫描显示。完整故障模式分类与文件名一致性约束。"
 sources:

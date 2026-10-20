@@ -3,7 +3,7 @@ title: "BMad 架构护栏防多 Agent 冲突"
 category: concepts
 tags:
   - bmad-method
-  - architecture
+  - design-patterns
   - multi-agent
   - adr
   - concept

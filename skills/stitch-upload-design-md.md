@@ -1,15 +1,16 @@
 ---
 title: "Stitch DESIGN.md 上传操作技巧"
 category: skills
-tags: [stitch, ux, Claude, mcp, api-key]
+tags: [stitch, ux, claude-code, mcp, api-key]
 sources:
   - "dayfold/.stitch/designs/stitch-use.txt"
 summary: "通过 Claude Code 把 DESIGN.md 上传到 Google Stitch 项目的完整操作流程，含 Auto Mode 凭证检测问题的解法。"
 created: "2026-07-28T00:00:00Z"
 updated: "2026-07-28T00:00:00Z"
 tier: peripheral
-lifecycle: draft
-lifecycle_changed: "2026-07-28"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.90
 provenance:
   extracted: 0.85

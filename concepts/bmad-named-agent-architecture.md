@@ -3,7 +3,7 @@ title: "BMad 三腿凳：Skill / 命名 Agent / Customization"
 category: concepts
 tags:
   - bmad-method
-  - architecture
+  - design-patterns
   - persona
   - concept
 summary: "BMad 命名 agent 模型由三个原语组成：Skill（能力）/ Named Agent（persona 连续性）/ Customization（个性化）。抽掉任一条腿体验就崩。"
@@ -16,8 +16,9 @@ provenance:
   inferred: 0.06
   ambiguous: 0.04
 base_confidence: 0.72
-lifecycle: draft
-lifecycle_changed: "2026-08-05"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 relationships:
   - target: "[[entities/bmad-named-agent]]"

@@ -20,8 +20,9 @@ created: 2026-08-31T04:27:59Z
 updated: 2026-08-31T04:27:59Z
 summary: 显示模式抽象(in-process / split-panes / auto / tmux / iterm2)的五个值不是平行选项——它们和特性门控 env var、token 成本、tmux 实战 skill 形成一张耦合约束网。理解了耦合就理解了为什么官方推荐 tmux/auto 而非 in-process。
 tier: supporting
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 base_confidence: 0.78
 provenance:
   extracted: 0.65

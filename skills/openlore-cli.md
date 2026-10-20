@@ -4,7 +4,7 @@ category: skills
 tags:
   - cli
   - openlore
-  - ai-agent
+  - ai-agents
   - static-analysis
   - mcp
   - commit-gate

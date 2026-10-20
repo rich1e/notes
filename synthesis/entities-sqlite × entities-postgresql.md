@@ -2,10 +2,10 @@
 title: SQLite × PostgreSQL — 同一哲学的两个端点
 category: synthesis
 tags:
-  - sqlite
+  - persistence
   - postgresql
   - database-as-platform
-  - architecture
+  - design-patterns
   - infrastructure
 sources:
   - "[[entities/sqlite]]"
@@ -22,8 +22,9 @@ provenance:
   inferred: 0.60
   ambiguous: 0.10
 base_confidence: 0.80
-lifecycle: draft
-lifecycle_changed: "2026-08-27"
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 relationships:
   - target: "[[entities/sqlite]]"
     type: derived_from

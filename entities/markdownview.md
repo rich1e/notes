@@ -26,8 +26,9 @@ provenance:
   inferred: 0.08
   ambiguous: 0.02
 base_confidence: 0.88
-lifecycle: draft
-lifecycle_changed: 2026-09-03
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 ---
 
@@ -198,7 +199,7 @@ LiYanan 在 fatbobman 文章详细描述了 MarkdownView 1.0 的实现细节(Lay
 | Text selection | ❌(iOS TextRenderer fails) | ✅ (via RichText) |
 | Production | ❌(limited) | ✅ X/Grok + Hugging Face Chat |
 
-### [[entities/richtext]] (not yet in vault, future)
+### RichText (not yet in vault, future)
 
 **RichText 是 LiYanan 的另一独立 lib**(从 MarkdownView 2.x 抽出):
 - 通用 SwiftUI text editor

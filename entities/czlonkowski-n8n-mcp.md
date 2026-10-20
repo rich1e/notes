@@ -1,7 +1,7 @@
 ---
 title: "czlonkowski/n8n-mcp"
 category: entities
-tags: [mcp, n8n, ai-agents, claude, dev-tools]
+tags: [mcp, n8n, ai-agents, claude-code, dev-tools]
 sources:
   - "https://github.com/czlonkowski/n8n-mcp"
 created: "2026-07-30"

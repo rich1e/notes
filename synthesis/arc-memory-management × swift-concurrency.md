@@ -1,7 +1,7 @@
 ---
 title: ARC 内存管理 × Swift 并发 — 同一引用类型的两种安全机制
 category: synthesis
-tags: [swift, mobile, memory, concurrency, type-system]
+tags: [swift, ios, memory, concurrency, type-system]
 sources:
   - "[[concepts/arc-memory-management]]"
   - "[[concepts/swift-concurrency]]"

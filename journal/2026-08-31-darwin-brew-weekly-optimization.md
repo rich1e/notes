@@ -2,7 +2,7 @@
 title: >-
   Session 2026-08-31 — brew-weekly-blog 生成 + darwin-skill 优化两轮
 category: journal
-tags: [darwin-skill, brew-weekly-blog, Homebrew, session-summary, skill-optimization]
+tags: [darwin-skill, brew-weekly-blog, homebrew, session-summary, skill-optimization]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T13:40:00Z
@@ -14,8 +14,9 @@ provenance:
   inferred: 0.15
   ambiguous: 0.0
 base_confidence: 0.9
-lifecycle: draft
-lifecycle_changed: 2026-08-31
+lifecycle: reviewed
+lifecycle_changed: "2026-10-20"
+lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 ---
 
 # Session 2026-08-31 — brew-weekly-blog 生成 + darwin-skill 优化

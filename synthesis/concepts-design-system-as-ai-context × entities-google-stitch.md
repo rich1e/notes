@@ -5,7 +5,7 @@ tags:
   - ai-coding
   - design-systems
   - ai-context
-  - google-stitch
+  - stitch
   - synthesis
 sources:
   - "[[concepts/design-system-as-ai-context]]"

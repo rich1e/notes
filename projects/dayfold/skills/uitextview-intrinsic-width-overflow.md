@@ -1,7 +1,7 @@
 ---
 title: 非滚动 UITextView 的 intrinsic 宽度反向撑宽 SwiftUI 层级
 category: project
-tags: [mobile, swiftui, Bugfix, xcode, app-architecture]
+tags: [ios, swiftui, debugging, xcode, app-architecture]
 relationships:
   - target: "[[projects/dayfold/skills/auto-expanding-texteditor-scroll]]"
     type: extends

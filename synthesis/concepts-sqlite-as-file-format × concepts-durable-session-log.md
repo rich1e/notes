@@ -2,7 +2,7 @@
 title: SQLite as File Format × Durable Session Log
 category: synthesis
 tags:
-  - sqlite
+  - persistence
   - session-log
   - durability
   - event-sourcing

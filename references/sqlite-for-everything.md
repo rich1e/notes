@@ -2,7 +2,7 @@
 title: "SQLite for Everything — JoeCode"
 category: references
 tags:
-  - sqlite
+  - persistence
   - database
   - reference
   - infrastructure-simplification
