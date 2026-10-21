@@ -123,22 +123,46 @@ README 对此的评价是"A naive approach"。这个自我评价是准确的 ^[e
 
 ## 什么时候不该用这个权衡
 
-本页讨论的全部前提是「宿主不知道外部命令的状态」。**当宿主是 Claude Code 这类自带结构化生命周期的工具时,前提不成立** —— 它有 `Stop` / `PermissionRequest` 等事件,直接订阅即可,不需要任何推断:
+本页讨论的全部前提是「宿主不知道外部命令的状态」。有两条路可以绕开这个前提,二者都属于「订阅事件」,但事件来源不同。
 
-| | 外观轮询(本页) | hook 事件订阅 |
+### 路线 A · 宿主工具的生命周期事件
+
+当宿主是 Claude Code 这类自带结构化生命周期的工具时,它有 `Stop` / `PermissionRequest` 等事件,直接订阅即可,不需要任何推断:
+
+| | 外观轮询(本页) | 宿主工具 hook |
 |---|---|---|
 | 触发源 | pane 渲染内容 | 工具的生命周期事件 |
 | 延迟 | 最多一个轮询周期 | 近乎即时 |
 | 误报/漏报 | 有(见上) | 无 —— 事件即事实 |
 | 适用范围 | 任意 shell 命令 | 仅限有 hook 的工具 |
 
-**分工而非替代**:有 hook 的场景订阅事件严格更优;外观式唯一不可替代的地方,仍然是「无法在执行前插桩」的那三类(命令已在跑、容器内选不了 shell、ssh 但 tmux 在本地)—— 那里宿主工具不在场,没有任何事件可订阅 ^[inferred]。
+见 [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g]]。
+
+### 路线 B · tmux 自带的窗口活动事件
+
+若宿主就是 tmux 本身,**连插件都不必装** —— tmux 内置 `monitor-activity` / `monitor-silence` 与 `set-hook`,可在窗口静默↔活动转换时触发外部命令(如 `notify-send`)。见 [[misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji]]。
+
+**但它同样是外观式的 —— 只是推断发生在 tmux 内部而非插件里**,而且判定口径更宽松:
+
+| | tmux `set-hook` | [[entities/tmux-notify]] |
+|---|---|---|
+| 判定依据 | **有无新输出** | **末两行是否匹配提示符后缀** |
+| 进度条 / spinner | **永远活动态**,`alert-silence` 永不触发 | 正确忽略中间输出,能识别「跑完了」 |
+| 误报 | 高(任何抖动都算活动) | 低 |
+
+这是本页概念的一个反直觉结论:**tmux 的原生方案看起来更「正统」,但在精确度上反而弱于插件** —— 因为「有无新输出」比「最后一行是不是提示符」宽松得多 ^[inferred]。
+
+### 分工而非替代
+
+三条路线各有其位:宿主有 hook 就订阅 hook([[concepts/claude-code-hooks-lifecycle]]);纯 shell 命令且装了插件就用插件;否则 tmux 原生 `set-hook` 是零依赖的兜底。**外观式唯一不可替代的地方,是宿主不在场的那三类**(命令已在跑、容器内选不了 shell、ssh 但 tmux 在本地)—— 那里没有任何事件可订阅 ^[inferred]。
 
 这也让本条概念有了边界:**它是一套降级方案,不是首选方案**。
 
 ## Related
 
 - [[entities/tmux-notify]] — 本概念的参考实现
+- [[misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji]] — tmux 原生路线(判定更宽松但零依赖)
+- [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g]] — 宿主工具事件路线
 - [[concepts/deterministic-agent-memory]] — 显式状态优于运行时推断
 - [[concepts/agent-operating-system]] — 文件作为可观测状态的载体
 - [[skills/tmux]] — tmux 快捷键与插件速查

@@ -29,7 +29,7 @@
       "topic": "外星人笔记本 ThrottleStop 降压降温"
     }
   ],
-  "last_updated": "2026-10-21T04:17:07Z",
+  "last_updated": "2026-10-21T04:25:06Z",
   "notes": {
     "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
   },
@@ -2046,6 +2046,24 @@
         "concepts/claude-code-hooks-lifecycle.md",
         "skills/tmux.md",
         "skills/claude-code-settings.md"
+      ]
+    },
+    "url:https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyuan-bei-qiang-de-jie-jue.html": {
+      "ingested_at": "2026-10-21T04:25:06Z",
+      "source_url": "https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyuan-bei-qiang-de-jie-jue.html",
+      "source_type": "url",
+      "stub": false,
+      "project": null,
+      "promotion_status": "misc",
+      "pages_created": [
+        "misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji.md",
+        "misc/web-zhangjoto-github-io-liferea-proxychains-rss.md"
+      ],
+      "pages_updated": [
+        "concepts/appearance-based-process-completion-detection.md",
+        "entities/tmux-notify.md",
+        "misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g.md",
+        "skills/tmux.md"
       ]
     }
   },

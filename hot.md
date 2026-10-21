@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-21T04:17:17Z
-pages: 1437
+updated: 2026-10-21T04:25:57Z
+pages: 1439
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-21] INGEST source=repo:rickstaa/tmux-notify pages_created=2 pages_updated=2 ...
 - [2026-10-21] QUERY query=tmux-notify插件的热键与gpakosz/.tmux冲突,如何修改? result_pages=4 mode=normal ...
 - [2026-10-21] INGEST_URL source=https://software-dc.com/blog/4-claude-code-tmux-how-i-got-n... pages_created=1 pages_updated=5 ...
+- [2026-10-21] INGEST_URL source=https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyu... pages_created=2 pages_updated=4 ...
 
 ## Active Threads
 
@@ -26,7 +26,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-进程完成通知存在两条路线,且分工明确:宿主工具自带生命周期事件时(Claude Code 的 Stop / PermissionRequest)订阅事件严格更优 —— 无误报、无轮询延迟;外观式轮询(tmux-notify)是不可插桩场景的降级方案,不是首选。事件驱动路线的关键细节是 hook 输出必须显式 > /dev/tty,且 tmux 需 bell-action any 才转发后台 pane。
+进程完成通知现有三条路线,且三者都是「外观式」的变体:宿主工具 hook(事件即事实)、tmux 原生 set-hook(判定有无新输出,零依赖但宽松——进度条会让窗口永动)、插件轮询末两行提示符后缀(判定最精确)。tmux 原生方案看似更正统,精确度反而弱于插件,差别在于推断发生在哪一层。
 
 ## Flagged Contradictions
 

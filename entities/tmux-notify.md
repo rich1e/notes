@@ -121,6 +121,7 @@ if echo "$output" | tail -n2 | grep -e $prompt_suffixes &> /dev/null; then
 - 需要 `notify-send` 或 `osascript`,两者都没有的系统上无通知
 
 ## Related
+- [[misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji|tmux set-hook 机制]] — tmux 原生的窗口活动/静默事件(零依赖,但判定比插件宽松)
 - [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g|Claude Code × tmux 通知 — hook + bell 转发]] — 事件驱动的替代路线(仅限有 hook 的工具);本插件的适用面是「宿主不在场」的降级场景
 
 - [[concepts/appearance-based-process-completion-detection]] — 外观式完成检测的机制与失败模式(本页的核心机制)

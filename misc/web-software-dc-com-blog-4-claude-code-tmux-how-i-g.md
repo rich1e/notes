@@ -115,6 +115,7 @@ Claude Code(后台 pane)
 - **`bell-action any` 在多 session 场景下的语义**:同一 tmux server 下多个 session 是否会重复转发,未提及
 
 ## Related
+- [[misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji|tmux set-hook 机制]] — tmux 原生的窗口活动/静默事件(零依赖,但判定比插件宽松)
 
 - [[concepts/appearance-based-process-completion-detection]] —— 外观式完成检测的机制与失败模式(本篇是其更优替代)
 - [[entities/tmux-notify]] —— 另一条路线:任意命令的轮询通知
