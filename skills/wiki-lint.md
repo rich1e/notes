@@ -47,6 +47,8 @@ tier: supporting
 `--consolidate` 必须：1) 写入前 git snapshot；2) dry-run 输出 planned actions；3) 用户确认；4) 写入完成生成 `synthesis/consolidation-<date>.md` 报告。
 
 ## 相关
+- [[skills/vault-audit-pitfalls|审计本 vault 的三个陷阱]] — tag 归一的 taxonomy 覆盖缺口
+- [[skills/obsidian-wiki-trust-ledger|信任账本]] — consolidate 的 conf>0.7 规则与信任层无关
 
 - `/wiki-lint` 的 SKILL.md 在 `.claude/skills/wiki-lint/`
 - [[synthesis/consolidation-2026-08-24]] — 最近的 --consolidate 运行报告

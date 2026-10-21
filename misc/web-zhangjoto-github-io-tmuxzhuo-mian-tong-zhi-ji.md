@@ -132,6 +132,7 @@ done
 - **跨用户 dbus 的正解**(如 `dbus-launch`、`DISPLAY`/`DBUS_SESSION_BUS_ADDRESS` 转发、或改用不依赖 session bus 的通知后端)
 
 ## Related
+- [[concepts/tmux-hook-semantics|tmux hooks 的数组语义]] — 本页讲 8 个事件类型,那里讲 array key 与排查方法
 
 - [[concepts/appearance-based-process-completion-detection]] —— 三条路线共享的「外观 vs 状态」问题
 - [[entities/tmux-notify]] —— 插件路线,判定更精确但需安装

@@ -168,6 +168,9 @@ set -g @prefix_highlight_show_copy_mode 'on'
 ```
 
 ## 相关页面
+- [[concepts/tmux-hook-semantics|tmux hooks 的数组语义]] — 命名 key 才能共存;`client-attached` 与 `display-time` 陷阱
+- [[concepts/tmux-user-option-pitfalls|user option 的六个静默陷阱]]
+- [[concepts/tmux-statusline-rendering|状态栏渲染]] — 跨 session 可见性与重画门控
 - [[misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji|tmux set-hook 机制]] — tmux 原生的窗口活动/静默事件(零依赖,但判定比插件宽松)
 - [[misc/web-zhangjoto-github-io-liferea-proxychains-rss|Liferea 订阅被墙 RSS]] — feed 来源可设为命令输出,逐源代理而非全局代理
 - [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g|Claude Code × tmux 通知 — hook + bell 转发]] — 事件驱动的替代路线(仅限有 hook 的工具);`bell-action any` + `monitor-bell` + `allow-passthrough` 三项配置

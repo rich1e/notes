@@ -106,3 +106,7 @@ set -g default-terminal "screen-256color"    #!important
 - 实现:[[entities/gpakosz-tmux]]
 - 冲突机制:[[concepts/tmux-config-importance-override]]
 - 类似 dotfiles 哲学对比:[[entities/sebastienrousseau-dotfiles]] —— 后者用 chezmoi,本模式纯 tmux 内置
+
+## Related
+
+- [[concepts/config-load-order-and-override|配置加载顺序法则]] — `.local` 不是最后执行的,插件与主题重算都在它之后

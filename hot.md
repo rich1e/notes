@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-21T04:25:57Z
-pages: 1439
+updated: 2026-10-21T11:02:50Z
+pages: 1449
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-21] QUERY query=tmux-notify插件的热键与gpakosz/.tmux冲突,如何修改? result_pages=4 mode=normal ...
 - [2026-10-21] INGEST_URL source=https://software-dc.com/blog/4-claude-code-tmux-how-i-got-n... pages_created=1 pages_updated=5 ...
 - [2026-10-21] INGEST_URL source=https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyu... pages_created=2 pages_updated=4 ...
+- [2026-10-21] INGEST source=raw:batch-2026-10-21 (10 files) pages_created=9 pages_updated=8 ...
 
 ## Active Threads
 
@@ -23,12 +23,15 @@ generated_by: obsidian-wiki memory hot
 - **t8** 验证 FIVR offset 稳定性悬崖的真实位置:同一颗 CPU 上 offset 从 0 扫到 -150mV(步进 5mV),记录 WHEA 事件并做 idle/wake 循环,看悬崖是落在 0.7-0.9V 预测... — synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting.md (touched 2026-10-20)
 - **t9** skills/tmux-gpakos-config.md 第 6 节自相矛盾:第 135 行示例写了 set -g @plugin 'tmux-plugins/tpm',第 140 行警告说不要写(主 conf 已自带... — skills/tmux-gpakos-config.md (touched 2026-10-21)
 - **t10** 实测 tmux-notify 的假阴性/假阳性:(1) starship 或 oh-my-zsh 的 pane 里跑 sleep 300 后按 prefix + m,看 5 分钟后是否通知(自定义提示符 → 应不通知)... — concepts/appearance-based-process-completion-detection.md (touched 2026-10-21)
+- **t11** tmux-whistle: 在 tmux 里 prefix+r 激活插件并跑 doctor；macOS 需先给 Script Editor 通知授权 — tmux-whistle (touched 2026-10-21)
 
 ## Key Takeaways
 
-进程完成通知现有三条路线,且三者都是「外观式」的变体:宿主工具 hook(事件即事实)、tmux 原生 set-hook(判定有无新输出,零依赖但宽松——进度条会让窗口永动)、插件轮询末两行提示符后缀(判定最精确)。tmux 原生方案看似更正统,精确度反而弱于插件,差别在于推断发生在哪一层。
+批量提升 10 个 _raw 草稿为 9 页。最大收获是一条贯穿法则:配置覆盖由执行顺序决定而非优先级标记——gpakosz 的 #!important 只是提前 source 的 pass,抢不过 run -b 后台加载的 TPM 插件;oh-my-tmux 主题重算在 .local 之后覆盖状态栏补丁;starship 在 oh-my-zsh 之后整体丢弃主题 PROMPT。正解不是抢顺序而是自愈(在真正需要生效时幂等地补)。另一组是 tmux 内部 API 的静默失败族:hooks 是数组、无 key 的 set-hook 会清空他人条目;user option 跨作用域影子遮蔽;show 不带 -v 读回整行。
 
 ## Flagged Contradictions
 
+- [[concepts/config-load-order-and-override]] contradicts [[concepts/tmux-config-importance-override]]
+- [[concepts/tmux-hook-semantics]] contradicts [[concepts/config-load-order-and-override]]
 - [[concepts/swiftui-safeareabar-vs-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]
 - [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]

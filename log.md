@@ -213,3 +213,4 @@ title: Wiki Log
 - [2026-10-21T02:41:24Z] QUERY query=tmux-notify插件的热键与gpakosz/.tmux冲突,如何修改? result_pages=4 mode=normal escalated=false candidates_seen=6 candidates_used=4 dropped=2
 - [2026-10-21T04:17:16Z] INGEST_URL source=https://software-dc.com/blog/4-claude-code-tmux-how-i-got-notifications-working pages_created=1 pages_updated=5 mode=misc
 - [2026-10-21T04:25:57Z] INGEST_URL source=https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyuan-bei-qiang-de-jie-jue.html pages_created=2 pages_updated=4 mode=misc
+- [2026-10-21T11:02:49Z] INGEST source="raw:batch-2026-10-21 (10 files)" pages_created=9 pages_updated=8 mode=raw

@@ -117,6 +117,8 @@ cp .tmux/.tmux.conf.local ~/.tmux.conf.local
 - [[skills/terminal-music]] / [[skills/claude-code-settings]] —— 上层"tmux 在哪个工作流里用"
 
 ## 相关
+- [[concepts/config-load-order-and-override|配置加载顺序法则]] — 本仓库的 `run -b` 插件加载与主题重算时序
+- [[skills/tpm-plugin-loading|tpm 插件加载机制]] — `*.tmux` 当可执行文件;`clean_plugins` 会删未声明目录
 
 - 仓库:[github.com/gpakosz/.tmux](https://github.com/gpakosz/.tmux)
 - 自述:[README.md](https://github.com/gpakosz/.tmux/blob/master/README.md)

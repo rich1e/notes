@@ -108,6 +108,8 @@ obsidian-wiki memory todo add "<线索原文>" --origin "hot.md <日期> <事件
 > `_meta/.memory-adopted`(带 `adopted:` 时间戳)的存在说明迁移**已经发生过**。对已采用的 vault 再跑 sync 不会二次丢失,**只有首次迁移有风险**。若该文件存在而 `hot.md` 仍是旧格式,说明迁移被跳过了 —— 此时手工跑 sync **才是危险动作**,应先把旧 `hot.md` 的手写段落抄进 `todos.md`。
 
 ## Related
+- [[skills/vault-audit-pitfalls|审计本 vault 的三个陷阱]] — 同类:指标口径错了而数字看着精确
+- [[skills/obsidian-wiki-trust-ledger|信任账本]] — 漂移基线 vs 晋级闸门
 
 - [[skills/wiki-token-threshold-mechanics]] —— 同类"指标口径误报",假警报的识别方法可直接借用
 - [[concepts/obsidian-wiki-vault-structure]] —— `hot.md` / `_meta/todos.md` 在结构中的位置与职责边界

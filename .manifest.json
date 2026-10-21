@@ -2065,6 +2065,77 @@
         "misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g.md",
         "skills/tmux.md"
       ]
+    },
+    "_raw/_archived/2026-10-21-config-layering-gotchas.md": {
+      "content_hash": "edcc21edaf85e374e056095a436632644963db8c9c216319a1a022fba5f2893e",
+      "last_ingested": "2026-10-21T11:02:40.881078+00:00",
+      "pages_produced": [
+        "concepts/config-load-order-and-override.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-oh-my-tmux-status-line-integration.md": {
+      "content_hash": "a50f240860a5ff2fa59ac53cef9d3e79b667acf454bd85030514e9e4592cabab",
+      "last_ingested": "2026-10-21T11:02:40.982117+00:00",
+      "pages_produced": [
+        "concepts/config-load-order-and-override.md",
+        "concepts/tmux-statusline-rendering.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-tmux-hook-named-array-keys.md": {
+      "content_hash": "af308d3e190a31f593935f00adbef94ab2f71b9a7c32f7cfa41fec2bbb3626d3",
+      "last_ingested": "2026-10-21T11:02:41.079401+00:00",
+      "pages_produced": [
+        "concepts/tmux-hook-semantics.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-tmux-client-attached-hooks.md": {
+      "content_hash": "a4d58903710a1460b4ea8db23028c828f19ffc288c5f6b1a733e3a308ef83424",
+      "last_ingested": "2026-10-21T11:02:41.172766+00:00",
+      "pages_produced": [
+        "concepts/tmux-hook-semantics.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-tmux-user-option-pitfalls.md": {
+      "content_hash": "cde31ca53c939fda1a6ca2cd536bae43cf08e8a5f61f1d25e779710a3fe864fd",
+      "last_ingested": "2026-10-21T11:02:41.259134+00:00",
+      "pages_produced": [
+        "concepts/tmux-user-option-pitfalls.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-tpm-plugin-layout-and-clean.md": {
+      "content_hash": "de05625c0994d7ea4bb680ed5b870388ff39f6be614a888983153ceab7e6218d",
+      "last_ingested": "2026-10-21T11:02:41.343354+00:00",
+      "pages_produced": [
+        "skills/tpm-plugin-loading.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-posix-sh-bats-silent-traps.md": {
+      "content_hash": "7e930d45b991a0f654263916cdd163e2ec7576332cbc1c462dcc8a60ce96eef6",
+      "last_ingested": "2026-10-21T11:02:41.426617+00:00",
+      "pages_produced": [
+        "skills/posix-sh-bats-pitfalls.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-claude-code-hooks-notifications.md": {
+      "content_hash": "3c7fd1ea580ed48de23871a89f121af1b37cc380c7a512d7e71b631ac0e2c10c",
+      "last_ingested": "2026-10-21T11:02:41.528000+00:00",
+      "pages_produced": [
+        "skills/claude-code-hook-notification-fields.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-obsidian-wiki-trust-ledger-semantics.md": {
+      "content_hash": "91f0e80e7772fb53de9bd3262269c983c426658ef77fd6c6d54bdad668733730",
+      "last_ingested": "2026-10-21T11:02:41.612766+00:00",
+      "pages_produced": [
+        "skills/obsidian-wiki-trust-ledger.md"
+      ]
+    },
+    "_raw/_archived/2026-10-21-vault-audit-pitfalls.md": {
+      "content_hash": "eea608911f7f2bc5a48351b63c7c9ca95dbbb5a49f928fdc4b715d05a0dbd1d7",
+      "last_ingested": "2026-10-21T11:02:41.702112+00:00",
+      "pages_produced": [
+        "skills/vault-audit-pitfalls.md"
+      ]
     }
   },
   "stats": {
