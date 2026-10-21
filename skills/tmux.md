@@ -168,6 +168,7 @@ set -g @prefix_highlight_show_copy_mode 'on'
 ```
 
 ## 相关页面
+- [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g|Claude Code × tmux 通知 — hook + bell 转发]] — 事件驱动的替代路线(仅限有 hook 的工具);`bell-action any` + `monitor-bell` + `allow-passthrough` 三项配置
 
 - [[skills/claude-code-settings]] — Tmux 与 Claude Code session 配合使用
 - [[skills/terminal-music]] — 终端中优雅听歌

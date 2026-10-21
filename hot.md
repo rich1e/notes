@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-21T02:21:35Z
-pages: 1436
+updated: 2026-10-21T04:17:17Z
+pages: 1437
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-20] WIKI_SYNTHESIZE pages_scanned=517 synthesis_created=2 candidates_skipped=3
-- [2026-10-21] QUERY query=本地使用gpakosz/.tmux配置tmux,想了解如何安装第三方插件? result_pages=4 mode=normal ...
 - [2026-10-21] INGEST source=repo:rickstaa/tmux-notify pages_created=2 pages_updated=2 ...
+- [2026-10-21] QUERY query=tmux-notify插件的热键与gpakosz/.tmux冲突,如何修改? result_pages=4 mode=normal ...
+- [2026-10-21] INGEST_URL source=https://software-dc.com/blog/4-claude-code-tmux-how-i-got-n... pages_created=1 pages_updated=5 ...
 
 ## Active Threads
 
@@ -22,10 +22,11 @@ generated_by: obsidian-wiki memory hot
 - **t7** 验证 treehouse return 对 dirty 工作树的行为:在 slot 里做未提交修改后执行 return,观察是拒绝、警告还是静默 reset。拒绝/警告 → 合成页应改写为「契约未覆盖已有实现」;静默... — synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default.md (touched 2026-10-20)
 - **t8** 验证 FIVR offset 稳定性悬崖的真实位置:同一颗 CPU 上 offset 从 0 扫到 -150mV(步进 5mV),记录 WHEA 事件并做 idle/wake 循环,看悬崖是落在 0.7-0.9V 预测... — synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting.md (touched 2026-10-20)
 - **t9** skills/tmux-gpakos-config.md 第 6 节自相矛盾:第 135 行示例写了 set -g @plugin 'tmux-plugins/tpm',第 140 行警告说不要写(主 conf 已自带... — skills/tmux-gpakos-config.md (touched 2026-10-21)
+- **t10** 实测 tmux-notify 的假阴性/假阳性:(1) starship 或 oh-my-zsh 的 pane 里跑 sleep 300 后按 prefix + m,看 5 分钟后是否通知(自定义提示符 → 应不通知)... — concepts/appearance-based-process-completion-detection.md (touched 2026-10-21)
 
 ## Key Takeaways
 
-tmux 不知道进程何时结束,只能从渲染文本反推 —— tmux-notify 用「末两行是否匹配 shell 提示符后缀」实现,零插桩换来的自由度的代价是一整套可预期的假阳性/假阴性。它与确定性记忆是同一主张的正反面:同一工具里 PID 文件让「是否在监控」显式化,「是否完成」仍靠推断。
+进程完成通知存在两条路线,且分工明确:宿主工具自带生命周期事件时(Claude Code 的 Stop / PermissionRequest)订阅事件严格更优 —— 无误报、无轮询延迟;外观式轮询(tmux-notify)是不可插桩场景的降级方案,不是首选。事件驱动路线的关键细节是 hook 输出必须显式 > /dev/tty,且 tmux 需 bell-action any 才转发后台 pane。
 
 ## Flagged Contradictions
 

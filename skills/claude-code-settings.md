@@ -203,6 +203,7 @@ export CLAUDE_CODE_DISABLE_AUTOUPDATE=1
 详见 [[concepts/mcp-server-protocol-quirks]]。
 
 ## 相关页面
+- [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g|Claude Code × tmux 通知 — hook + bell 转发]] — 事件驱动的替代路线(仅限有 hook 的工具);`settings.json` 的 hooks 块写法
 
 - [[skills/claude-code-token-optimization]] — Token 优化策略
 - [[skills/tmux]] — 终端复用，配合 Claude Code 使用
