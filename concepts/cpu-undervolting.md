@@ -96,6 +96,7 @@ AMD 不开放同一套 MSR。降压走：
 - [[research-throttlestop-alienware-thermals]]
 
 ## Related
+- [[synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting|CPU 降压的物理模型 × FIVR Offset 的实际语义]] — synthesis(offset 收益在高频、风险在低频;AMD 走曲线下移而 Intel 走标量减法,mV Boost 是 Intel 方案的必要第二级旋钮)
 
 - [[entities/kevin-glynn|Kevin Glynn (UncleWebb)]] — shares #fivr/#intel/#throttlestop (entities)
 - [[references/ultrabookreview-throttlestop-guide-2026|ThrottleStop Guide (UltrabookReview, 2026)]] — shares #intel/#throttlestop (references)

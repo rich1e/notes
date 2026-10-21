@@ -97,6 +97,7 @@ iOS UIKit 的 `NSTextAttachment` **没有** `imageBounds(for: ContentModeType: c
 - commit `2843f9c fix(editor): 用 textContainer 可用宽度算 attachment，避免图片撑爆`
 
 ## Related
+- [[synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework|图文混排尺寸协商链 × SwiftUI 布局系统]] — synthesis(本页是该链的一环;五页同源于「TextKit 只会撑大不会裁剪」)
 
 - [[synthesis/Research: SwiftUI 图文混排]] — synthesis
 - [[projects/dayfold/skills/uitextview-intrinsic-width-overflow]] — 同一根因的「下游尺寸汇报」修复

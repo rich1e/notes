@@ -158,6 +158,7 @@ bash ~/.tmux/plugins/tpm/bin/install_plugins
 | `tmux-plugins/tmux-yank` | 系统剪贴板集成 |
 | `tmux-plugins/tmux-pain-control` | 窗格操作快捷键增强 |
 | `seebi/tmux-colors-solarized` | Solarized 配色 |
+| [[entities/tmux-notify\|rickstaa/tmux-notify]] | 进程结束通知(轮询 pane 尾行匹配提示符后缀;OS / Telegram / Pushover / 自定义命令) |
 
 ## 状态栏配置示例
 

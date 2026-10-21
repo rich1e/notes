@@ -124,3 +124,8 @@ relationships:
 - **任何 "N 个并发任务共用一份依赖但互不串扰" 的场景**。
 
 详见 [[concepts/ai-agent-sandbox]] 与 [[concepts/agent-operating-system]]。
+
+
+## Related
+
+- [[synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default|worktree 池模式 × 破坏性操作的默认安全设计]] — synthesis(池有两个破坏性操作,契约只覆盖了 destroy/prune;缺口落在用户最不知道自己在删什么的 return 上)

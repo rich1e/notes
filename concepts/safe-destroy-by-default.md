@@ -130,6 +130,7 @@ relationships:
 ```
 
 ## 相关
+- [[synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default|worktree 池模式 × 破坏性操作的默认安全设计]] — synthesis(护栏按「意图可见度」分配,恰好漏掉了心智模型与破坏性不一致的 return)
 
 - [[entities/treehouse]]
 - 池机制:[[concepts/git-worktree-pool-pattern]]

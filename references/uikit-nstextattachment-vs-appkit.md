@@ -84,6 +84,7 @@ Apple 文档推荐用 `NSTextAttachmentLayout` 协议族做自定义 attachment 
 - 在 AppKit 项目中 override `imageBounds(for: ContentModeType: containerSize: imageSize:)` → 编译通过且运行时按容器尺寸渲染
 
 ## Related
+- [[synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework|图文混排尺寸协商链 × SwiftUI 布局系统]] — synthesis(本页是该链的一环;五页同源于「TextKit 只会撑大不会裁剪」)
 
 - [[synthesis/Research: SwiftUI 图文混排]] — synthesis
 - [[projects/dayfold/skills/nstextattachment-bounds-overflow]] — 同 session 触发的 bounds 计算修复

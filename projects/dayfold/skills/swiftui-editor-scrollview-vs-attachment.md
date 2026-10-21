@@ -111,6 +111,7 @@ ScrollView {
 - commit `1f07c0e fix(editor): 移除图后外层滚动，整段不再被推出屏幕顶部`
 
 ## Related
+- [[synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework|图文混排尺寸协商链 × SwiftUI 布局系统]] — synthesis(本页是该链的一环;五页同源于「TextKit 只会撑大不会裁剪」)
 
 - [[synthesis/Research: SwiftUI 图文混排]] — synthesis
 - [[projects/dayfold/skills/auto-expanding-texteditor-scroll]] — 整体复合滚动架构与阶段 H 演进

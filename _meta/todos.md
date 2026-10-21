@@ -1,0 +1,28 @@
+---
+title: Todo Index
+category: _meta
+tags: [meta/todos]
+sources: [conversation]
+created: 2026-10-21
+updated: 2026-10-21
+generated_by: obsidian-wiki memory todo
+---
+
+# Todo Index
+
+*Open threads carried between sessions. Written by `obsidian-wiki memory todo`;
+safe to edit by hand — the table round-trips. An open item untouched for
+30 days is reported stale rather than silently kept alive.*
+
+| ID | Status | Thread | Origin | Created | Touched |
+|---|---|---|---|---|---|
+| t5 | open | Agent Teams 的缺失 session 层是否在路线图内?若 /resume 永不恢复 teammates,跨会话边界的 team 工作流必须外部维护状态,对 AOS 文件层构成额外负担(来自 synthesis/concepts-claude-code-three-modes × entities-claude-code-agent-teams-feature) | synthesis/concepts-claude-code-three-modes × entities-claude-code-agent-teams-feature.md | 2026-10-20 | 2026-10-20 |
+| t6 | open | 验证 dayfold 尺寸链是否可泛化:用不含 NSTextAttachment / UITextView 的普通 UILabel,文本含超宽不可断词,观察是裁剪还是撑大父视图。若撑大则「只会增长不会裁剪」为 UIKit 通用行为,否则该叙事应收窄为 attachment + line-fragment 专属(来自 synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework) | synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework.md | 2026-10-20 | 2026-10-20 |
+| t7 | open | 验证 treehouse return 对 dirty 工作树的行为:在 slot 里做未提交修改后执行 return,观察是拒绝、警告还是静默 reset。拒绝/警告 → 合成页应改写为「契约未覆盖已有实现」;静默 reset → 真实数据丢失路径(来自 synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default) | synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default.md | 2026-10-20 | 2026-10-20 |
+| t8 | open | 验证 FIVR offset 稳定性悬崖的真实位置:同一颗 CPU 上 offset 从 0 扫到 -150mV(步进 5mV),记录 WHEA 事件并做 idle/wake 循环,看悬崖是落在 0.7-0.9V 预测带还是跟着 VID/load-line 走(来自 synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting) | synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting.md | 2026-10-20 | 2026-10-20 |
+| t9 | open | skills/tmux-gpakos-config.md 第 6 节自相矛盾:第 135 行示例写了 set -g @plugin 'tmux-plugins/tpm',第 140 行警告说不要写(主 conf 已自带)。照抄示例会重复声明 tpm。待修:删掉示例里的 tpm 行,只留 sensible + resurrect | skills/tmux-gpakos-config.md | 2026-10-21 | 2026-10-21 |
+| t10 | open | 实测 tmux-notify 的假阴性/假阳性:(1) starship 或 oh-my-zsh 的 pane 里跑 sleep 300 后按 prefix + m,看 5 分钟后是否通知(自定义提示符 → 应不通知);(2) 跑 while true; do echo 'price: $100'; sleep 2; done,看是否立刻误报(输出以 $ 结尾 → 应误报)(来自 concepts/appearance-based-process-completion-detection) | concepts/appearance-based-process-completion-detection.md | 2026-10-21 | 2026-10-21 |
+| t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
+| t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
+| t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
+| t4 | done | dayfold 图文混排编辑器 5 页集群(2026-09-03 ingest 完成):uitextview-intrinsic-width-overflow + nstextattachment-bounds-overflow + swiftui-editor-scrollview-vs-attachment + auto-expanding-texteditor-scroll + references/uikit-nstextattachment-vs-appkit,5 页 cross-link 全部到位。下一步候选 wiki-synthesize:与 concepts/swiftui-framework 或 references/ios-design-patterns 跨域合成,或与 concepts/textkit-layout 做 TextKit 内核深度链接 | hot.md 2026-09-03 ingest | 2026-10-20 | 2026-10-20 |

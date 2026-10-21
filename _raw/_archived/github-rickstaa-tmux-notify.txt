@@ -1,0 +1,948 @@
+---
+title: "tmux-notify GitHub 技术文档"
+category: references
+tags: [github, tmux-notify]
+sources: ["https://github.com/rickstaa/tmux-notify"]
+created: 2026-10-21T02:10:19Z
+updated: 2026-10-21T02:10:19Z
+summary: "GitHub 仓库 rickstaa/tmux-notify 的代码结构、README 和文档摘要,由 gitingest 抓取"
+github_repo: "rickstaa/tmux-notify"
+github_branch: "main"
+---
+
+# tmux-notify
+
+> 通过 gitingest 于 2026-10-21 抓取自 https://github.com/rickstaa/tmux-notify
+
+Directory structure:
+└── rickstaa-tmux-notify/
+    ├── README.md
+    ├── CHANGELOG.md
+    ├── CONTRIBUTING.md
+    ├── LICENSE
+    ├── release-please-config.json
+    ├── tnotify.tmux
+    ├── version.txt
+    ├── .release-please-manifest.json
+    ├── examples/
+    │   ├── README.md
+    │   └── docker/
+    │       ├── README.md
+    │       ├── docker-compose.yml
+    │       ├── docker_test.bash
+    │       └── Dockerfile
+    ├── scripts/
+    │   ├── cancel.sh
+    │   ├── helpers.sh
+    │   ├── notify.sh
+    │   └── variables.sh
+    └── .github/
+        ├── FUNDING.yml
+        ├── ISSUE_TEMPLATE/
+        │   ├── bug_report.yml
+        │   ├── config.yml
+        │   └── feature_request.yml
+        └── workflows/
+            └── release.yml
+
+================================================
+FILE: README.md
+================================================
+# tmux-notify <!-- omit in toc -->
+
+[![Maintained](https://img.shields.io/badge/Maintained%3F-yes-green)](https://github.com/rickstaa/tmux-notify/pulse)
+[![Contributions](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Tmux version](https://img.shields.io/badge/tmux-%3D%3E1.9-blue)](https://github.com/tmux/tmux/wiki)
+
+<a href="https://github.com/rickstaa/tmux-notify"><img src="resources/tmux-notify-logo.svg" alt="tmux notify logo" width="567" height="135"/></a>
+
+Tmux plugin to notify you when processes are finished.
+
+> \[!NOTE]\
+> Notifications are sent via [libnotify](https://gitlab.gnome.org/GNOME/libnotify), and visual bells are raised in the Tmux window. Visual bells can be mapped (in the terminal level) to the X11 urgency bit and handled by your window manager.
+
+## Table of Contents <!-- omit in toc -->
+
+*   [Use cases](#use-cases)
+*   [Pre-requisites](#pre-requisites)
+*   [Install](#install)
+*   [Usage](#usage)
+*   [Configuration](#configuration)
+    *   [Enable verbose notification](#enable-verbose-notification)
+    *   [Change monitor update period](#change-monitor-update-period)
+    *   [Add additional shell suffixes](#add-additional-shell-suffixes)
+    *   [Enable telegram channel notifications](#enable-telegram-channel-notifications)
+    *   [Enable Pushover notifications](#enable-pushover-notifications)
+    *   [Execute custom notification commands](#execute-custom-notification-commands)
+*   [How does it work](#how-does-it-work)
+*   [Other use cases](#other-use-cases)
+    *   [Use inside a docker container](#use-inside-a-docker-container)
+*   [Contributing](#contributing)
+*   [References](#references)
+
+## Use cases
+
+*   When you have already started a process in a pane and wish to be notified (i.e. you can't use a manual trigger).
+*   Working in different containers (Docker) -> can't choose the shell -> and can't use a shell-level feature.
+*   Working over ssh, but your Tmux is on the client side.
+
+## Pre-requisites
+
+*   Bash
+*   Tmux
+*   `notify-send` or `osascript`.
+*   **Optional**: `wget` (for telegram notifications).
+
+> \[!NOTE]\
+> Works on Linux and macOS (note: only actively tested on Linux).
+
+## Install
+
+Using [Tmux Plugin Manager](https://github.com/tmux-plugins/tpm), add:
+
+    set -g @plugin 'rickstaa/tmux-notify'
+
+to your `.tmux.conf`.
+
+Use `prefix + I` to install.
+
+## Usage
+
+*   `prefix + m`: Start monitoring a pane and notify when it finishes.
+
+*   `prefix + alt + m`: Start monitoring a pane, return it in focus and notify when it finishes.
+
+*   `prefix + M`: Cancel monitoring of a pane.
+
+> \[!IMPORTANT]\
+> There is a known issue with alt-based Tmux shortcuts on osx. If you encounter problems, please check [this post](https://superuser.com/questions/649960/option-key-does-not-work-as-meta-in-tmux) for a workaround.
+
+## Configuration
+
+### Enable verbose notification
+
+The default notification text is `Tmux pane task completed!`. This tool also contains a verbose output option which gives more information about the pane, window, and session the task has completed.
+
+> To enable this, put `set -g @tnotify-verbose 'on'` in the `.tmux.conf` config file.
+
+#### Change the verbose notification message
+
+To change the verbose notification text, put `set -g @tnotify-verbose-msg 'put your notification text here'` in the `.tmux.conf` config file. You can use all the Tmux variables in your notification text. Some useful Tmux aliases are:
+
+*   `#D`: Pane id
+*   `#P`: Pane index
+*   `#T`: Pane title
+*   `#S`: Session name
+*   `#I`: Window index
+*   `#W`: Window name
+
+For the complete list of aliases and variables, you are referred to the `FORMATS` section of the [tmux manual](http://man7.org/linux/man-pages/man1/tmux.1.html). You can also add a notification title using `set -g @tnotify-verbose-title`. Doing so will move the verbose notification text into the notification body.
+
+### Change monitor update period
+
+By default, the monitor sleep period is set to 10 seconds. This means that tmux-notify checks the pane activity every 10 seconds.
+
+> Put `set -g @tnotify-sleep-duration 'desired duration'` in the `.tmux.conf` file to change this duration.
+
+> \[!WARNING]\
+> Remember that there is a trade-off between notification speed (short sleep duration) and the amount of memory this tool needs.
+
+### Add additional shell suffixes
+
+The Tmux notify script uses your shell prompt suffix to check whether a command has finished. By default, it looks for the `$`, `#` and `%` suffixes.
+
+> Put `set -g @tnotify-prompt-suffixes 'put your comma-separated bash suffix list here'` in the `.tmux.conf` file to add additional suffixes.
+
+> \[!NOTE]\
+> Feel free to open [a pull](https://github.com/rickstaa/tmux-notify/pulls) request or [issue](https://github.com/rickstaa/tmux-notify/issues) if you think your shell prompt suffix should be included by default.
+
+### Enable telegram channel notifications
+
+> \[!WARNING]\
+> This feature requires [wget](https://www.gnu.org/software/wget/) to be installed on your system.
+
+By default, the tool only sends operating system notifications. It can, however, also send a message to a user-specified telegram channel.
+
+> Put `set -g @tnotify-telegram-bot-id 'your telegram bot id'` and `set -g @tnotify-telegram-channel-id 'your channel id'` in the `.tmux.conf` config file to enable this.
+
+After enabling this option, the following key bindings are available:
+
+*   `prefix + ctrl + m`: Start monitoring pane and notify in bash and telegram when it finishes.
+
+*   `prefix + ctrl + alt + m`: Start monitoring a pane, return it in focus and notify in bash and telegram when it finishes.
+
+Additionally, you can use the `set -g @tnotify-telegram-all 'on'` option to send all notifications to telegram.
+
+> \[!NOTE]\
+> You can get your telegram bot id by creating a bot using [BotFather](https://core.telegram.org/bots#6-botfather) and your channel id by sending your channel invite link to the `@username_to_id_bot` bot.
+
+### Enable Pushover notifications
+
+> \[!WARNING]\
+> This feature requires [curl](https://curl.se/) to be installed on your system.
+
+By default, the tool only sends operating system notifications. It can, however, also send a message to a user-specified pusher user or group.
+
+> Put `set -g @tnotify-pushover-token 'your pushover application token'` and `set -g @tnotify-pushover-user 'your pushover user or group identifier'` in the `.tmux.conf` config file to enable this.
+
+> You may optionally put `set -g @tnotify-pushover-title 'The title of the message'` to override the default title
+
+> \[!NOTE]\
+> You can create a free pushover account at [pushover.net](https://pushover.net/).
+
+### Execute custom notification commands
+
+You can execute a custom command after a process has finished by putting `set -g @tnotify-custom-cmd 'your custom command here'` in the `.tmux.conf` file. The custom command is executed in the pane where the process has finished. If you want to execute multiple commands, you can also put them in a bash script and execute this script (i.e. `set -g @tnotify-custom-cmd 'bash /path/to/script.sh'`).
+
+> \[!WARNING]\
+> The custom command is executed using the `eval` command, so [be careful with what you put in here](https://stackoverflow.com/a/17529221/8135687).
+
+> \[!NOTE]\
+> Please consider contributing to [this repository](https://github.com/rickstaa/tmux-notify) if your custom command is useful for others.
+
+## How does it work
+
+A naive approach. Checks if pane content ends with the bash prompt suffixes mentioned above every 10 seconds.
+
+## Other use cases
+
+### Use inside a docker container
+
+Because tmux-notify uses [libnotify](https://gitlab.gnome.org/GNOME/libnotify) to send notifications, it needs access to the host's D-Bus socket. An excellent guide on how to do this can be found [here](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host#dbus-user-session-daemon). You can also check out the [examples/docker](examples/docker/README.md) folder for an example.
+
+## Contributing
+
+Feel free to open an issue if you have ideas on how to make this GitHub action better or if you want to report a bug! All contributions are welcome :rocket:. Please consult the [contribution guidelines](CONTRIBUTING.md) for more information.
+
+## References
+
+*   The initial version of this tool was developed by [@ChanderG](https://github.com/ChanderG).
+*   Icon created with svg made by [@chanut](https://www.flaticon.com/authors/chanut) from [www.flaticon.com](https://www.flaticon.com/authors/chanut)
+
+
+
+================================================
+FILE: CHANGELOG.md
+================================================
+# Changelog
+
+## [1.6.0](https://github.com/rickstaa/tmux-notify/compare/v1.5.1...v1.6.0) (2025-01-26)
+
+
+### Features
+
+* add the ability to send notification through Pushover ([#57](https://github.com/rickstaa/tmux-notify/issues/57)) ([8698223](https://github.com/rickstaa/tmux-notify/commit/86982232675550416e3986516014b3f150abfc1d))
+
+## [1.5.1](https://github.com/rickstaa/tmux-notify/compare/v1.5.0...v1.5.1) (2023-10-15)
+
+
+### Bug Fixes
+
+* trigger Bell in the Monitored Window ([#53](https://github.com/rickstaa/tmux-notify/issues/53)) ([11dea05](https://github.com/rickstaa/tmux-notify/commit/11dea05288c517f5d9982e3880c7db9cda8c2b45))
+
+## [1.5.0](https://github.com/rickstaa/tmux-notify/compare/v1.4.2...v1.5.0) (2023-08-15)
+
+
+### Features
+
+* optional notification title ([#41](https://github.com/rickstaa/tmux-notify/issues/41)) ([5cbb408](https://github.com/rickstaa/tmux-notify/commit/5cbb4081ed4d4230af3111c0d9d4fb9e66bd803d))
+
+
+
+================================================
+FILE: CONTRIBUTING.md
+================================================
+# Contributing to tmux-notify
+
+We love your input! 🚀 We want to make contributing to this project as easy and transparent as possible, whether it's:
+
+-   [Reporting a bug](https://github.com/rickstaa/tmux-notify/issues/new?assignees=&labels=&projects=&template=bug_report.md&title=).
+-   [Discussing the current state of the code](https://github.com/rickstaa/tmux-notify/discussions).
+-   [Submitting a fix](https://github.com/rickstaa/tmux-notify/compare).
+-   [Proposing new features](https://github.com/rickstaa/tmux-notify/issues/new?assignees=&labels=&projects=&template=feature_request.md&title=).
+-   Becoming a maintainer.
+
+## We Develop with Github
+
+We use github to host code, track issues and feature requests, and accept pull requests.
+
+## We Use [Github Flow](https://guides.github.com/introduction/flow/index.html), So All Code Changes Happen Through Pull Requests
+
+Pull requests are the best way to propose changes to the codebase (we use [Github Flow](https://docs.github.com/en/get-started/quickstart/github-flow)). We actively welcome your pull requests:
+
+1. Fork the repo and create your branch from `main`.
+2. Add tests if you've added code that should be tested.
+3. If you've changed APIs, update the documentation.
+4. Ensure the test suite passes.
+5. Make sure your code lints.
+6. Issue that pull request!
+
+## Any contributions you make will be under the MIT Software License
+
+In short, when you submit code changes, your submissions are understood to be under the same [MIT License](http://choosealicense.com/licenses/mit/) that covers the project. Feel free to contact the maintainers if that's a concern.
+
+## Report bugs using Github's [issues](https://github.com/rickstaa/tmux-notify/issues)
+
+We use GitHub issues to track public bugs. Report a bug by [opening a new issue](https://github.com/rickstaa/tmux-notify/issues/new/choose); it's that easy!
+
+## Write bug reports with detail, background, and sample code
+
+[This is an example](http://stackoverflow.com/q/12488905/180626) of a bug report, and I think it's a good model. Here's [another example from Craig Hockenberry](http://www.openradar.me/11905408), an app developer greatly respected in the community.
+
+**Great Bug Reports** tend to have:
+
+-   A quick summary and/or background.
+-   Steps to reproduce:
+    -   Be specific!
+    -   Give sample code if you can. [This stackoverflow question](http://stackoverflow.com/q/12488905/180626) includes sample code that _anyone_ with a base R setup can run to reproduce what I was seeing.
+-   What you expected would happen.
+-   What actually happens.
+-   Notes (possibly including why you think this might be happening, or stuff you tried that didn't work).
+
+People _love_ thorough bug reports. I'm not even kidding.
+
+## Use a Consistent Coding Style
+
+We use [shfmt](https://github.com/mvdan/sh#shfmt) to format our shell scripts. The easiest way to use [shfmt](https://github.com/mvdan/sh#shfmt) is through the [bash-beautify](https://marketplace.visualstudio.com/items?itemName=shakram02.bash-beautify) or [shell-format](https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format) VS Code extensions.
+
+## License
+
+By contributing, you agree that your contributions will be licensed under its MIT License.
+
+## References
+
+This document was adapted from the open-source contribution guidelines for [Facebook's Draft](https://github.com/facebook/draft-js/blob/a9316a723f9e918afde44dea68b5f9f39b7d9b00/CONTRIBUTING.md).
+
+
+
+================================================
+FILE: LICENSE
+================================================
+MIT License
+
+Copyright (c) 2014 Chander G
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+================================================
+FILE: release-please-config.json
+================================================
+{
+  "packages": {
+    ".": {
+      "changelog-path": "CHANGELOG.md",
+      "release-type": "simple",
+      "bump-minor-pre-major": false,
+      "bump-patch-for-minor-pre-major": false,
+      "draft": false,
+      "prerelease": false
+    }
+  },
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json"
+}
+
+
+
+================================================
+FILE: tnotify.tmux
+================================================
+#!/usr/bin/env bash
+
+# Get current directory
+CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Set PID_DIR
+if [[ -z $XDG_CACHE_HOME ]]; then
+  export PID_DIR=~/.tmux/notify
+else
+  export PID_DIR="$XDG_CACHE_HOME/tmux/tmux-notify"
+fi
+
+# Initialize variables
+source "$CURRENT_DIR/scripts/helpers.sh"
+source "$CURRENT_DIR/scripts/variables.sh"
+
+# prepare pid file directory
+if [[ ! -d $PID_DIR ]]; then
+  mkdir -p "$PID_DIR"
+fi
+
+# Bind plugin keys
+tmux unbind-key m
+tmux unbind-key M
+tmux unbind-key M-m
+tmux unbind-key C-m
+tmux unbind-key C-M-m
+
+tmux bind-key m run-shell -b "$CURRENT_DIR/scripts/notify.sh"
+tmux bind-key M run-shell -b "$CURRENT_DIR/scripts/cancel.sh"
+tmux bind-key M-m run-shell -b "$CURRENT_DIR/scripts/notify.sh true"
+tmux bind-key C-m run-shell -b "$CURRENT_DIR/scripts/notify.sh false true"
+tmux bind-key C-M-m run-shell -b "$CURRENT_DIR/scripts/notify.sh true true"
+
+
+
+================================================
+FILE: version.txt
+================================================
+1.6.0
+
+
+
+================================================
+FILE: .release-please-manifest.json
+================================================
+{
+  ".": "1.6.0"
+}
+
+
+
+================================================
+FILE: examples/README.md
+================================================
+# Examples
+
+This folder contains several examples on how to use tmux-notify in different scenarios:
+
+- ``docker``: A simple example on how to make tmux-notify work inside a docker container.
+
+
+
+================================================
+FILE: examples/docker/README.md
+================================================
+# Docker example
+
+This example shows how to make tmux-notify work inside a docker container. You can test it out by executing the following inside your terminal:
+
+```bash
+bash docker_test.sh
+```
+
+This command will open a Tmux session inside a docker container, and if you have installed [tmp](https://github.com/tmux-plugins/tpm) and [tmux-notify](https://github.com/rickstaa/tmux-notify), on your host machine you should be able to use [tmux-notify](https://github.com/rickstaa/tmux-notify) as usual. For more information on how this works, see [this guide](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host#dbus-user-session-daemon).
+
+
+
+================================================
+FILE: examples/docker/docker-compose.yml
+================================================
+version: "3"
+services:
+  app:
+    image: tmux-notify-test:latest
+    build: .
+    environment:
+      - DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus # Replace with your user id.
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - /run/user/1000/bus:/run/user/1000/bus # Replace with your user id.
+      - /etc/group:/etc/group:ro
+      - /etc/passwd:/etc/passwd:ro
+      - $HOME/.tmux:$HOME/.tmux # Your tmux folder.
+      - $HOME/.tmux.conf:$HOME/.tmux.conf # Your tmux config.
+      - $HOME/.tmux.conf.local:$HOME/.tmux.conf.local # Your tmux local config.
+    user: 1000:1000 # Replace with your user / group id.
+
+
+
+================================================
+FILE: examples/docker/docker_test.bash
+================================================
+# Command line example with all parameters needed to run tmux-notify inside a docker container.
+docker build -t tmux-notify-docker-test:latest .
+docker run -e DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus \
+-v /run/user/1000/bus:/run/user/1000/bus \
+-v /etc/group:/etc/group:ro \
+-v /etc/passwd:/etc/passwd:ro \
+-v $HOME/.tmux:$HOME/.tmux \
+-v $HOME/.tmux.conf:$HOME/.tmux.conf \
+-v $HOME/.tmux.conf.local:$HOME/.tmux.conf.local \
+--security-opt apparmor=unconfined \
+-u $(id -u):$(id -g) \
+-it tmux-notify-docker-test:latest tmux
+
+
+
+================================================
+FILE: examples/docker/Dockerfile
+================================================
+# A small Dockerfile to build a container in which tmux-notify can be tested.
+FROM ubuntu:latest
+
+# Install required packages.
+RUN apt-get update
+RUN apt-get upgrade -y
+RUN apt-get install -y \
+    libnotify-bin \
+    dbus \
+    tmux \
+    git
+
+
+
+================================================
+FILE: scripts/cancel.sh
+================================================
+#!/usr/bin/env bash
+## -- Cancel monitoring script
+# Used to cancel the current  pane monitor job
+
+# Get current directory
+CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Source helpers and variables
+source "${CURRENT_DIR}/helpers.sh"
+source "${CURRENT_DIR}/variables.sh"
+
+# Cancel pane monitoring if active
+if [[ -f "$PID_FILE_PATH" ]]; then
+  # Retrieve monitor process PID
+  PID=$(cat "$PID_FILE_PATH")
+  
+  # Kill process and remove pid file
+  kill "$PID"
+  rm "${PID_DIR}/${PANE_ID}.pid"
+  
+  # Display success message
+  tmux display-message "Pane monitoring canceled..."
+else
+  tmux display-message "Pane not monitored..."
+  exit 0
+fi
+
+
+
+================================================
+FILE: scripts/helpers.sh
+================================================
+#!/usr/bin/env bash
+## -- Helper functions
+# Additional functions that are used in the main scripts.
+
+# Get tmux option
+# Usage: get_tmux_option <option> <default_value>
+get_tmux_option() {
+  local option="$1"
+  local default_value="$2"
+  local option_value=$(tmux show-option -gqv "$option")
+  if [ -z "$option_value" ]; then
+    echo "$default_value"
+  else
+    echo "$option_value"
+  fi
+}
+
+# Set tmux option
+# Usage: set_tmux_option <option> <value>
+set_tmux_option() {
+  local option="$1"
+  local value="$2"
+  tmux set-option -gq "$option" "$value"
+}
+
+# Escape globbing charaters
+# Usage: escape_glob_chars <string>
+escape_glob_chars() {
+  echo "$1" | sed 's/[.[\*^$()+?{|]/\\&/g'
+}
+
+# Check if verbose option is enabled
+verbose_enabled() {
+  local verbose_value="$(get_tmux_option "$verbose_option" "$verbose_default")"
+  [ "$verbose_value" == "on" ]
+}
+
+# Check if the telegram alert all option is enabled
+telegram_all_enabled() {
+  local alert_all="$(get_tmux_option "$tmux_notify_telegram_all" "$tmux_notify_telegram_all_default")"
+  [ "$alert_all" == "on" ]
+}
+
+# Check if telegram bot id and chat id are set
+telegram_available() {
+  local telegram_id="$(get_tmux_option "$tmux_notify_telegram_bot_id" "$tmux_notify_telegram_bot_id_default")"
+  local telegram_chat_id="$(get_tmux_option "$tmux_notify_telegram_channel_id" "$tmux_notify_telegram_channel_id_default")"
+  [ -n "$telegram_id" ] && [ -n "$telegram_chat_id" ]
+}
+
+# Check if pushover token and pushover user are set
+pushover_available() {
+  local pushover_token="$(get_tmux_option "$tmux_notify_pushover_token" "$tmux_notify_pushover_token_default")"
+  local pushover_user="$(get_tmux_option "$tmux_notify_pushover_user" "$tmux_notify_pushover_user_default")"
+  [ -n "$pushover_token" ] && [ -n "$pushover_user" ]
+}
+
+# Send telegram message
+# Usage: send_telegram_message <bot_id> <chat_id> <message>
+send_telegram_message() {
+  wget --spider "https://api.telegram.org/bot$1/sendMessage?chat_id=$2&text=${3// /%20}" &> /dev/null
+}
+
+# Send a message over https://pushover.net/
+# Usage: send_pushover_message <token> <user_id> <title> <message>
+# token is the application token on pushover.net
+# user_id is the user or group id of whom will receive the notification
+# the title of the message: https://pushover.net/api#registration
+# message is the message sent
+send_pushover_message() {
+  curl -X POST --location "https://api.pushover.net/1/messages.json" \
+    -H "Content-Type: application/json" \
+    -d "{
+            \"token\": \"$1\",
+            \"user\": \"$2\",
+            \"message\": \"$4\",
+            \"title\": \"$3\"
+        }" &> /dev/null
+}
+
+# Send notification
+# Usage: notify <message> <title> <send_telegram>
+notify() {
+  # Switch notification method based on OS
+  if [[ "$OSTYPE" =~ ^darwin ]]; then # If macOS
+    if [ -n "$2" ]; then
+      osascript -e 'display notification "'"$1"'" with title "'"$2"'"'
+    else
+      osascript -e 'display notification "'"$1"'" with title "tmux-notify"'
+    fi
+  else
+    # notify-send does not always work due to changing dbus params
+    # see https://superuser.com/questions/1118878/using-notify-send-in-a-tmux-session-shows-error-no-notification#1118896
+    if [ -n "$2" ]; then
+      notify-send "$2" "$1"
+    else
+      notify-send "$1"
+    fi
+  fi
+  
+  # Send telegram message if telegram variables are set, and telegram alert all is
+  # enabled or if the $3 argument is set to true
+  if telegram_available && (telegram_all_enabled || [ "$3" == "true" ]); then
+    telegram_bot_id="$(get_tmux_option "$tmux_notify_telegram_bot_id" "$tmux_notify_telegram_bot_id_default")"
+    telegram_chat_id="$(get_tmux_option "$tmux_notify_telegram_channel_id" "$tmux_notify_telegram_channel_id_default")"
+    send_telegram_message $telegram_bot_id $telegram_chat_id "$1"
+  fi
+
+  if pushover_available; then
+    local pushover_token="$(get_tmux_option "$tmux_notify_pushover_token" "$tmux_notify_pushover_token_default")"
+    local pushover_user="$(get_tmux_option "$tmux_notify_pushover_user" "$tmux_notify_pushover_user_default")"
+    local pushover_title="$(get_tmux_option "$tmux_notify_pushover_title" "$tmux_notify_pushover_title_default")"
+    send_pushover_message "$pushover_token" "$pushover_user" "$pushover_title" "$1"
+  fi
+  
+  # trigger visual bell
+  # your terminal emulator can be setup to set URGENT bit on visual bell
+  # for eg, Xresources -> URxvt.urgentOnBell: true
+  tmux split-window -t "\$$SESSION_ID":@"$WINDOW_ID" "echo -e \"\a\" && exit"
+}
+
+
+
+================================================
+FILE: scripts/notify.sh
+================================================
+#!/usr/bin/env bash
+# Usage: notify <refocus> <telegram>
+## -- Start monitoring script
+
+# Get current directory
+CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Source helpers and variables
+source "${CURRENT_DIR}/helpers.sh"
+source "${CURRENT_DIR}/variables.sh"
+
+## Functions
+
+# Handle cancelation of monitor job
+on_cancel()
+{
+  # Wait a bit for all pane monitors to complete
+  sleep "$monitor_sleep_duration_value"
+  
+  # Preform cleanup operation is monitoring was canceled
+  if [[ -f "$PID_FILE_PATH" ]]; then
+    kill "$PID"
+    rm "${PID_DIR}/${PANE_ID}.pid"
+  fi
+  exit 0
+}
+trap 'on_cancel' TERM
+
+## Main script
+
+# Monitor pane if it is not already monitored
+if [[ ! -f "$PID_FILE_PATH" ]]; then  # If pane not yet monitored
+  # job started - create pid-file
+  echo "$$" > "$PID_FILE_PATH"
+  
+  # Display tnotify start messsage
+  tmux display-message "Monitoring pane..."
+  
+  # Construct tnotify finish message
+  if verbose_enabled; then  # If @tnotify-verbose is enabled
+    verbose_msg_value="$(get_tmux_option "$verbose_msg_option" "$verbose_msg_default")"
+    complete_message=$(tmux display-message -p "$verbose_msg_value")
+    verbose_msg_title="$(get_tmux_option "$verbose_title_option" "$verbose_title_default")"
+    complete_title=$(tmux display-message -p "$verbose_msg_title")
+  else  # If @tnotify-verbose is disabled
+    complete_message="Tmux pane task completed!"
+  fi
+  
+  # Create bash suffix list
+  # NOTE: Looks complicated but uses shell parameter expansion
+  # see https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Shell-Parameter-Expansion
+  prompt_suffixes="$(get_tmux_option "$prompt_suffixes" "$prompt_suffixes_default")"
+  prompt_suffixes=${prompt_suffixes// /} # Remove whitespace
+  prompt_suffixes=${prompt_suffixes//,/|} # Replace comma with or operator
+  prompt_suffixes=$(escape_glob_chars "$prompt_suffixes")
+  prompt_suffixes="\(${prompt_suffixes}\)$"
+  
+  # Check process status every 10 seconds to see if has is finished
+  while true; do
+    # capture pane output
+    output=$(tmux capture-pane -pt %"$PANE_ID")
+    
+    # run tests to determine if work is done
+    # if so, break and notify
+    if echo "$output" | tail -n2 | grep -e $prompt_suffixes &> /dev/null; then
+      # tmux display-message "$@"
+      if [[ "$1" == "true" ]]; then
+        tmux switch -t \$"$SESSION_ID"
+        tmux select-window -t @"$WINDOW_ID"
+        tmux select-pane -t %"$PANE_ID"
+      fi
+      notify "$complete_message" "$complete_title" $2
+      break
+    fi
+    
+    # Sleep for a given time
+    monitor_sleep_duration_value=$(get_tmux_option "$monitor_sleep_duration" "$monitor_sleep_duration_default")
+    sleep "$monitor_sleep_duration_value"
+  done
+  
+  # job done - remove pid file
+  if [[ -f "$PID_FILE_PATH" ]]; then
+    rm "$PID_FILE_PATH"
+  fi
+  
+  # Execute custom command if specified by user
+  custom_command="$(get_tmux_option "$custom_notify_command" "$custom_notify_command_default")"
+  if [[ -n "$custom_command" ]]; then
+    eval "${custom_command}"
+  fi
+  
+  exit 0
+else  # If pane is already being monitored
+  
+  # Display pane already monitored message
+  tmux display-message "Pane already monitored..."
+  exit 0
+fi
+
+
+
+================================================
+FILE: scripts/variables.sh
+================================================
+#!/usr/bin/env bash
+## -- Add tmux plugin variables
+
+## Main variables
+if [[ -z $XDG_CACHE_HOME ]]; then
+  export PID_DIR=~/.tmux/notify
+else
+  export PID_DIR="$XDG_CACHE_HOME/tmux/tmux-notify"
+fi
+
+# Get ID's
+export SESSION_ID=$(tmux display-message -p '#{session_id}'  | tr -d $)
+export WINDOW_ID=$(tmux display-message -p '#{window_id}' | tr -d @)
+export PANE_ID=$(tmux display-message -p '#{pane_id}' | tr -d %)
+export PID_FILE_PATH="${PID_DIR}/${PANE_ID}.pid"
+
+## Tnotify tmux options
+export prompt_suffixes="@tnotify-prompt-suffixes"
+export prompt_suffixes_default="$,#,%"
+export custom_notify_command="@tnotify-custom-cmd"
+export custom_notify_command_default="bash ~/Desktop/test.bash"
+
+# Notification verbosity settings
+export verbose_option="@tnotify-verbose"
+export verbose_default="off"
+export verbose_msg_option="@tnotify-verbose-msg"
+export verbose_msg_default="(#S, #I:#P) Tmux pane task completed!"
+export verbose_title_option="@tnotify-verbose-title"
+export verbose_title_default=""
+
+# Monitor checker interval
+export monitor_sleep_duration="@tnotify-sleep-duration"
+export monitor_sleep_duration_default=10
+
+# Telegram notification settings
+export tmux_notify_telegram_bot_id="@tnotify-telegram-bot-id"
+export tmux_notify_telegram_channel_id="@tnotify-telegram-channel-id"
+export tmux_notify_telegram_all="@tnotify-telegram-all"
+export tmux_notify_telegram_bot_id_default=""
+export tmux_notify_telegram_channel_id_default=""
+export tmux_notify_telegram_all_default="off"
+
+# Pushover notification settings
+export tmux_notify_pushover_token="@tnotify-pushover-token"
+export tmux_notify_pushover_user="@tnotify-pushover-user"
+export tmux_notify_pushover_title="@tnotify-pushover-title"
+export tmux_notify_pushover_token_default=""
+export tmux_notify_pushover_user_default=""
+export tmux_notify_pushover_title_default="Tmux Notify"
+
+
+
+================================================
+FILE: .github/FUNDING.yml
+================================================
+# These are supported funding model platforms
+
+github: [rickstaa]
+
+
+
+================================================
+FILE: .github/ISSUE_TEMPLATE/bug_report.yml
+================================================
+name: Bug report
+description: Create a report to help us improve.
+labels:
+  - "bug"
+body:
+  - type: textarea
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: "How do you trigger this bug? Please walk us through it step by step."
+      value: |
+        1. Go to '...'
+        2. Click on '....'
+        3. Scroll down to '....'
+        4. See error
+  - type: textarea
+    attributes:
+      label: Expected behaviour
+      description:
+        A clear and concise description of what you expected to happen.
+  - type: textarea
+    attributes:
+      label: Screenshots / Live demo link
+      description: If applicable, add screenshots to help explain your problem.
+      placeholder: Paste the github-readme-stats link as markdown image
+  - type: textarea
+    id: system
+    attributes:
+      label: System information
+      description: "Please complete the following information."
+      value: |
+        - OS: [e.g. Windows, Mac, Linux, iOS, android]
+        - Browser [e.g. chrome, safari, brave, firefox]
+        - Version [e.g. 22]
+  - type: textarea
+    attributes:
+      label: Additional context
+      description: Add any other context about the problem here.
+
+
+
+================================================
+FILE: .github/ISSUE_TEMPLATE/config.yml
+================================================
+blank_issues_enabled: true
+contact_links:
+  - name: Question
+    url: https://github.com/rickstaa/tmux-notify/discussions
+    about: Please ask and answer questions here.
+
+
+
+================================================
+FILE: .github/ISSUE_TEMPLATE/feature_request.yml
+================================================
+name: Feature request
+description: Suggest an idea for this project.
+labels:
+  - "enhancement"
+body:
+  - type: textarea
+    attributes:
+      label: Is your feature request related to a problem? Please describe.
+      description:
+        A clear and concise description of what the problem is. Ex. I'm always
+        frustrated when [...]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Describe the solution you'd like
+      description: A clear and concise description of what you want to happen.
+  - type: textarea
+    attributes:
+      label: Describe alternatives you've considered
+      description:
+        A clear and concise description of any alternative solutions or features
+        you've considered.
+  - type: textarea
+    attributes:
+      label: Additional context
+      description:
+        Add any other context or screenshots about the feature request here.
+
+
+
+================================================
+FILE: .github/workflows/release.yml
+================================================
+# Github action that uses the 'release-please' tool to update the version, changelog
+# and create new releases.
+name: Tmux-notify release
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: google-github-actions/release-please-action@v3
+        with:
+          token: ${{ secrets.PLEASE_RELEASE_PAT }}
+          command: manifest
+
+

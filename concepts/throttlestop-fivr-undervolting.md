@@ -101,6 +101,7 @@ AWCC 的 **TCC Offset**（0-15）：
 - [[research-throttlestop-alienware-thermals]]
 
 ## Related
+- [[synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting|CPU 降压的物理模型 × FIVR Offset 的实际语义]] — synthesis(「安全 −100 mV 模板」本质是用频率形状的补偿曲线修补一个频率无关的标量)
 - [[references/dell-kb-alienware-high-cpu-temp]]
 
 - [[references/ultrabookreview-throttlestop-guide-2026|ThrottleStop Guide (UltrabookReview, 2026)]] — shares #intel/#throttlestop/#undervolt (references)

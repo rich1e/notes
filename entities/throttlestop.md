@@ -144,6 +144,7 @@ provenance:
 - [[research-throttlestop-alienware-thermals]]
 
 ## Related
+- [[synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting|CPU 降压的物理模型 × FIVR Offset 的实际语义]] — synthesis(offset 与 mV Boost 是一个方案的两半,不可拆开使用)
 - [[concepts/throttlestop-fivr-undervolting]]
 - [[concepts/throttlestop-options]]
 - [[synthesis/research-throttlestop-alienware-thermals]]

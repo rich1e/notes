@@ -121,3 +121,18 @@ cp .tmux/.tmux.conf.local ~/.tmux.conf.local
 - 仓库:[github.com/gpakosz/.tmux](https://github.com/gpakosz/.tmux)
 - 自述:[README.md](https://github.com/gpakosz/.tmux/blob/master/README.md)
 - 配套 vim 配置:[github.com/gpakosz/.vim](https://github.com/gpakosz/.vim.git)
+
+## 在这套配置里加第三方插件
+
+插件声明**必须写进 `~/.tmux.conf.local`**,不能改主 conf —— 见 [[concepts/tmux-local-override-pattern]] 的 `.local` 覆写层设计。
+
+```sh
+# ~/.tmux.conf.local
+set -g @plugin 'rickstaa/tmux-notify'
+```
+
+然后 `prefix + I` 安装、`prefix + r` 热重载配置。
+
+⚠️ **不要**声明 `tmux-plugins/tpm` 本身,也不要写 `run '~/.tmux/plugins/tpm/tpm'` —— 主 conf 已自带这两块。详见 [[skills/tmux-gpakos-config]] 第 6 节。
+
+已收录可用插件:[[entities/tmux-notify]](`prefix + m` 监控 pane,完成时通知;加载时会 `unbind-key` 覆盖同键的已有绑定)

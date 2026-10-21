@@ -80,6 +80,7 @@ final class EditorTextView: UITextView {
 - 已确认不引入第三方富文本库：`swift-markdown-ui` / `MarkdownView` 仅只读渲染；`RichTextKit` 底层同为 NSTextAttachment 且有 Backspace 删图已知 bug、作者考虑停止维护。
 
 ## Related
+- [[synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework|图文混排尺寸协商链 × SwiftUI 布局系统]] — synthesis(本页是该链的一环;五页同源于「TextKit 只会撑大不会裁剪」)
 
 - [[synthesis/Research: SwiftUI 图文混排]] — synthesis
 - [[projects/dayfold/skills/auto-expanding-texteditor-scroll]] — 本页所修正的复合滚动架构（阶段 H 后 `imageFlow` 与 ScrollViewReader 均已移除）

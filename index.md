@@ -1,5 +1,6 @@
 ---
 title: Wiki Index
+generated_by: obsidian-wiki memory index
 ---
 
 # Wiki Index
@@ -7,542 +8,1476 @@ title: Wiki Index
 *This index is automatically maintained. Last **updated**: 2026-09-04T00:00:00Z*
 
 ## Concepts
-- [[concepts/persistent-copy-on-write-markup-tree]] — Apple 不可变 + CoW + visitor 模式,SwiftSyntax/swift-markdown 设计哲学
 
-- [[concepts/swiftui-rich-text-rendering-comparison]] — SwiftUI 富文本方案对比矩阵:TextEditor / AttributedString / MarkdownUI / Down / UIKit bridged
-
-- [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] — 编辑器下方工具栏跟随键盘上移的正确做法：把工具栏放进 ScrollView 的 safeAreaInset(edge: .bottom);ZStack 浮层 + padding(keyboardHeight) 只能平移工具栏,不会让 ScrollView 内容收缩,会产生"工具栏漂浮在中间 + 内容覆盖"
-- [[concepts/swiftui-safeareabar-vs-safeareainset-pattern]] — iOS 26 .safeAreaBar(edge: .bottom) modifier，专门用于「容器内不滚动 + 底部固定栏 + 键盘跟随」场景；与既有 safeAreaInset（ScrollView 滚动容器）互补
-- [[concepts/swiftui-animatablemodifier-pattern]] — ViewModifier,Animatable 协议抽象：modifier 内部状态可被 SwiftUI 动画管线插值，是 toolbar 弹跳/进度/路径动画基石
-- [[concepts/swiftui-toolbaritem-placement-semantic-vs-positional]] — Apple ToolbarItemPlacement 双层体系：semantic 9 个（让系统决定位置）+ positional 9 个（显式指定位置）
-
-- [[concepts/cordis-plugin-framework]] — Cordis 三件套：Service / Typed Events (waterfall+serial+registry-subject) / Reversible Effects (dispose on plugin unload)
-- [[concepts/capability-seam]] — dsh 的 capability 设计模式：Service Definition + Service Provider + Consumer 三件套；一换 provider = 整个产品栈跟着换
-- [[concepts/agent-scope-hierarchy]] — Cordis scope 模型：global vs scoped 两层扁平 + scope key + agent.ctx + scoped dispatch + shadowing + setup window + lineage (作为数据不作为结构)
-- [[concepts/turn-step-flow]] — dsh agent loop 抽象：turn (drain admitted input) + step (1 模型请求 + N 工具) + round；waterfall/serial/registry-subject 三种事件语义
-- [[concepts/durable-session-log]] — append-only SessionEvent 序列作为 model history source of truth；invariant「Model-visible ⟺ logged」；fork/resume/transcript/telemetry 全部派生
-- [[concepts/ralph-loop]] — fresh-agent workflow 朝向 immutable objective；child 收不到 prior conversation seed；跨 round 靠 workspace + bounded handoff
-- [[concepts/linux-server-hardening-checklist]] — 7 层加固栈：threat modeling → SSH → 基础 → 网络防火墙 → 审计 → 内核 sysctl → 日志告警
-- [[concepts/fail2ban-vs-crowdsec]] — 应用层 IDS 选型对比：成熟度 / 学习曲线 / 社区共享 / 跨机同步 / 容器友好
-- [[concepts/intrusion-detection-stack]] — Linux IDS 工具全景：Network 层 (PSAD/Fail2Ban/CrowdSec) + Host 层 (AIDE/ClamAV/rkhunter/Lynis/OSSEC) + Log 层 (logwatch/ss)
-- [[concepts/zsh-shell-config-patterns]] — zsh 个人 dotfile 实战优化模式：HOMEBREW_PREFIX 缓存 / setopt 兼容性 / chezmoi 密钥集成 / alias vs 函数优先级 / fzf preview 公共变量 / inshellisense wrapper 末尾规则
-- [[concepts/inshellisense-reload-compat]] — inshellisense reload 需 ISTERM 守卫：源 init.zsh 是 shell wrapper 模式（source → 启动 is daemon → exit），再 source 会因 ISTERM=1 跳过但状态错乱；reload 普通 zsh 配置没事，改 inshellisense 自身配置需 exit+重进
-- [[concepts/unrendered-chezmoi-template-env-leak]] — chezmoi dotfile 用 `{{ keyring ... }}` 模板注入密钥到 env 时，若未被 `chezmoi apply` 渲染，字面模板字符串会成为"密钥"被下游读到：渲染态 × env 注入耦合 + 三层防御
-- [[concepts/quantum-computing-foundations]] — 量子计算基础概念：qubit/叠加/纠缠/量子门；满足 [[synthesis/Science for AI × AI for Science]] 等 4 处 wikilink
-- [[concepts/extensibility]] — 软件扩展性模式：plugin registry / hook / capability seam / 零注册中心 require.resolveWeak；满足 3 处 wikilink
-- [[concepts/japanese-retro-gaming]] — 日本复古游戏生态：Famicom/SFC/PC Engine 本土化 + 区域锁 + 烧录卡生态
-- [[concepts/agentic-design]] — open-codesign v0.2.0 Agentic Design 抽象：workspace-backed sessions + permissioned tool use (8 工具) + DESIGN.md shared memory,3 大支柱
-- [[concepts/jsonl-session-tree]] — pi-coding-agent 的 append-only JSONL 树形事件流：header + 8 entry 类型 + 7 AgentMessage 子类型 + compaction firstKeptEntryId 边界
-- [[concepts/skill-progressive-disclosure]] — 技能不烤进 system prompt,按需通过 skill(name) 工具加载完整 body;1536 字符 description 上限是产品设计
-- [[concepts/design-md-shared-memory]] — DESIGN.md 文件作为 agent shared memory：品牌 token + 设计系统决策,可读可改可 git 版本化
-- [[concepts/bmad-delivery-loop]] — BMad 4 阶段交付闭环：Clarify → Plan → Build → Learn，大小工作共享同一闭环仅深度不同
-- [[concepts/omo-ultrawork-mode]] — omo Ultrawork 模式：单 keyword 触发全 agent，Sisyphus 接管不停直到完成审计说 done
-- [[concepts/omo-discipline-agents]] — omo Discipline Agents：Sisyphus 协调 5 specialists（Hephaestus/Oracle/Librarian/Explore/Prometheus）
-- [[concepts/omo-agent-category-routing]] — omo 4 category 路由：visual-engineering / deep / quick / ultrabrain 自动选模型
-- [[concepts/omo-hashline-edits]] — omo Hash-Anchored Edit Tool：LINE#ID 内容哈希防 stale-line error（Grok Fast 1: 6.7% → 68.3%）
-- [[concepts/omo-team-mode]] — omo Team Mode v4.0：lead + 8 members + tmux 可视化 + 12 team_* 工具
-- [[concepts/omo-skill-embedded-mcps]] — omo Skill-Embedded MCPs：skill 自带 MCP，spinning up on-demand，context 不被吃
-- [[concepts/omo-intent-gate]] — omo IntentGate：行动前分析真实用户意图，Light Edition 仅识别 ultrawork/ulw 关键词
-- [[concepts/omo-editions-ultimate-vs-light]] — omo 两个 Edition：Ultimate（OpenCode 11 agents / 54 hooks）+ Light（Codex CLI 8 组件）
-- [[concepts/bmad-named-agent-architecture]] — BMad 三腿凳：Skill（能力）/ Named Agent（persona 连续性）/ Customization（个性化），抽掉任一腿体验崩
-- [[concepts/bmad-party-mode-modes]] — BMad Party Mode 4 种运行模式：session / auto / subagent / agent-team，区别在"谁在思考"
-- [[concepts/bmad-build-workflow]] — BMad `bmad-build` canonical 实施工作流：先压缩 intent → 路由最小安全路径 → 跑更久少监督 → 在正确层诊断失败
-- [[concepts/bmad-advanced-elicitation]] — BMad 高级 Elicitation：用命名推理方法（Pre-mortem / 第一性原理 / 红蓝对抗 / 苏格拉底式）对 LLM 输出做结构化二次审视
-- [[concepts/bmad-preventing-agent-conflicts]] — BMad 用 architecture documentation + ADR 防止多 agent 同时实施系统时的冲突技术决策
-- [[concepts/bmad-clarify-analyze-plan]] — BMad Analysis 阶段 4 种 artifact：brainstorming / research / product brief / PRFAQ 的差异与何时用哪个
-- [[concepts/serverless-image-hosting]] — 无服务器图床范式：边缘 serverless 函数 + 外包对象存储（R2/S3/Telegram）+ KV/D1 元数据，成本趋零、免运维、可移植
-- [[concepts/telegram-as-blob-storage]] — 把 Telegram 当免费对象存储：上传即发消息、读取即 getFile，受 20MB/速率/政策限制的「脆弱白嫖」范式
-- [[concepts/tmux-config-importance-override]] — `#!important` 后缀标记让 perl sed 阶段保留用户原文 bind/set，绕过主 conf 后写覆盖
-- [[concepts/tmux-installer-safety-pattern]] — install.sh 的 5 道安全闸：拒绝 root、bash 必填、tmux 必装、PERMISSIVE+DRY_RUN、anti-piping TTY 复核
-- [[concepts/tmux-key-notation-btab]] — `B<Tab>` = `<prefix> Tab`、`B<C-c>` = `<prefix> C-c`：`B` 是 prefix 占位符
-- [[concepts/obsidian-wiki-vault-structure]] — obsidian-wiki 框架规定的目录布局：9 类目（concepts/entities/skills/references/synthesis/journal/projects/misc/sources）+ 4 系统文件（index.md/log.md/hot.md/.manifest.json）+ _meta/_insights/_raw 等内部目录
-- [[concepts/multi-vault-routing]] — 多 vault 切换机制：symlink + config.<name> + /wiki-switch（持久默认）vs @name（单次路由）的双轨路由
-- [[concepts/wiki-framework-self-reference]] — Ingest 框架本源仓库（Ar9av/obsidian-wiki）时的特殊拓扑：vault 已在用此框架，直接 distill 等于重复入库，只保留 3 页索引
-- [[concepts/tmux-pane-maximize-stateful]] — `<prefix> +` 比 `resize-pane -Z` 强：maximize 到专用 window 后仍可 split，跨 window 保留状态
-- [[concepts/tmux-pane-layout-rearrangement]] — tmux 三层 pane 重排模型：swap（同 window）/ join（跨 window）/ break（独立），含 marked pane 机制和编号 vs ID 区别
-- [[concepts/claude-code-three-modes]] — Claude Code 三种工作模式：Default（单会话）/ Subagents（主+短命子）/ Agent Teams（多独立长会话），核心差异是会话数而非能力
-- [[concepts/claude-code-agent-teams]] — Agent Teams 工程机制：team leader 委派 + agent 上下文隔离 + race-condition 任务锁 + 按 agent 模型分级调度 + shared memory MD
-- [[concepts/agent-team-display-modes]] — Agent Team 显示模式 5 选：in-process / split-panes / auto / tmux / iterm2
-- [[concepts/agent-team-race-condition-task-claim]] — Agent Team 任务认领的 File Lock 机制：防多 teammate 抢同一任务的 race condition
-- [[concepts/agent-team-mailbox-protocol]] — Agent Team Mailbox 协议：每个 agent 一个 JSON inbox 文件，逐条校验 + 错误条目自动丢弃
-- [[concepts/agent-team-cost-overhead]] — Agent Team 的 Token 成本权衡：随 teammate 数线性扩展，官方推荐 3-5 teammates
-- [[concepts/tmux-pane-split-for-agents]] — Claude Code Agent Teams 场景下 tmux split-pane 配置：每个 agent 一个独立 pane + settings.json 全局 tmux.splitPanes + 强制启动顺序 tmux→claude
-- [[concepts/nlm-artifact-id-required-for-download]] — gemini-notebook-mcp `download_artifact` 必须显式传 `artifact_id`，否则可能静默取回旧产物
-- [[concepts/nlm-studio-create-source-scoping]] — `studio_create` 的 `source_ids`（硬边界）vs `custom_prompt`（软引导）语义，及 CLI `--focus` 与 MCP `custom_prompt` 命名差异
-- [[concepts/tmux-prefix-double-binding]] — `C-b`（默认）+ `C-a`（GNU Screen 兼容）双 prefix 共存，`send-prefix -2` 转发
-- [[concepts/tmux-local-override-pattern]] — 主 conf 不可改、`.local` 走 `tmux_conf_*` 变量覆写、`#!important` 解决冲突
-- [[concepts/ptp-ieee1588]] — IEEE 1588 精确时间协议，四时间戳法实现纳秒级分布式时钟同步
-- [[concepts/ptp-bmca]] — BMCA 最佳主时钟选举算法，基于 clockClass/Accuracy/priority 分布式选举
-- [[concepts/ptp-clock-types]] — PTP 四种时钟角色：GM 提供时间源，BC 转发，TC 补偿驻留延迟，OC 终端
-- [[concepts/ptp-delay-measurement]] — E2E 与 P2P 四时间戳延迟测量机制
-- [[concepts/ptp-tlv-extension]] — PTP TLV 插件系统，支撑 IEEE 1588-2019 向后兼容扩展
-- [[concepts/ptp-message-types]] — PTP 10 种报文：事件报文（需硬件时间戳）和通用报文
-- [[concepts/ptp-port-state-machine]] — PTP 端口 9 种状态，由 BMCA 结果和链路事件驱动转换
-- [[concepts/llm-speculative-decoding]] — 推测解码加速 LLM 推理：草稿模型 + 并行验证，DSpark 半自回归架构
-- [[concepts/prompt-caching]] — LLM 提示缓存机制，KV 缓存复用原理
-- [[concepts/javascript-event-loop]] — JavaScript 事件循环：调用栈、微任务、宏任务
-- [[concepts/browser-process-model]] — Chrome 多进程架构，Renderer 进程与线程模型
-- [[concepts/frontend-storage-cache]] — Cookie / LocalStorage / HTTP 缓存全览
-- [[concepts/mobile-timer-accuracy]] — 移动端定时器精度问题与解决方案
-- [[concepts/swift-fundamentals]] — Swift 5.9 类型系统、集合、闭包、可选值、协议导向编程
-- [[concepts/swiftui-framework]] — SwiftUI 声明式 UI、View 协议、状态管理（@State/@Binding/@ObservedObject）
-- [[concepts/arc-memory-management]] — ARC 自动引用计数、强/弱/无主引用、循环引用解决方案
-- [[concepts/swift-concurrency]] — async/await、Task/TaskGroup、Actor 数据隔离、MainActor
-- [[concepts/ios-app-architecture]] — iOS 架构模式对比：MVC/MVVM/VIPER/Redux 及常见反模式
-- [[concepts/zustand-core-architecture]] — Zustand createStore 约 30 行核心：闭包 + Set`<Listener>` + 浅合并，StoreApi 接口设计
-- [[concepts/zustand-middleware-system]] — Zustand 中间件系统：StoreMutators 类型扩展、persist/devtools/immer/redux/subscribeWithSelector
-- [[concepts/zustand-react-integration]] — Zustand React 层：useSyncExternalStore + 选择器 + useShallow 浅比较防多余重渲染
-- [[concepts/macos-window-switcher]] — macOS 窗口切换器：替代 Cmd+Tab 的 app→window 粒度扩展，含 Space 过滤/标签下钻/快速动作
-- [[concepts/mcp-server-protocol-quirks]] — `claude mcp add` 默认项目级，`$HOME` 不被特殊处理，`--global` 才能真正全局（与 git config 一致）；`-s user` 与 `--global` 同义
-- [[concepts/design-system-as-ai-context]] — DESIGN.md 把设计系统升级为 AI 硬约束输入，避免 agent 在 padding/spacing 等设计决策上反复耗 token
-- [[concepts/ai-tool-specialization]] — AI 工具栈专业化分工：让每个 agent 守一段（视觉/逻辑/数据），通过 MCP 协议级协作而非造 mega-agent
-- [[concepts/design-md-format-spec]] — DESIGN.md 文件 schema：YAML tokens + 8 必备 prose 章节（awesome-design-md 扩展到 11 节）
-- [[concepts/design-md-token-interpolation]] — `{path.to.token}` 引用机制：让组件保持"换主题 = 改一处"，借鉴 DTCG 2025.10
-- [[concepts/design-md-anti-patterns]] — Do's and Don'ts 章节约束 "AI taste"（默认漂向 gradient/glow/emoji 的均值审美）
-- [[concepts/asciidoc-markup]] — AsciiDoc 标记语言：表格/脚注/交叉引用/属性/条件内容内置，docs-as-code 友好
-- [[concepts/animation-easing-functions]] — 缓动函数：Penner 缓动 + Apple 参数化运动学 + 卷积滤波 + PD/PID 反馈控制四条路线
-- [[concepts/programming-pattern-categories]] — 编程模式五大分类（数据结构/并发/系统/内存/行为），按运行时职责切分，与 GoF 互补
-- [[concepts/fabric-patterns]] — Fabric Patterns：290+ 可复用 AI Prompt 单元，覆盖分析/提取/创作/安全等场景
-- [[concepts/mixture-of-experts]] — MoE 混合专家架构：稀疏激活降低每 token 算力，内存与算力的核心权衡
-- [[concepts/kimi-delta-attention]] — Kimi Delta Attention：Moonshot 提出的长上下文 KV 缓存优化，100 万 token 下最高 6.3× 加速
-- [[concepts/dotfile-manager]] — Dotfile 管理工具五大流派（裸 git/Stow/chezmoi/Nix/云同步）的设计空间与权衡
-- [[concepts/shell-alias-taxonomy]] — Shell 别名分类体系：48 类 1250+ 别名的工程级组织方法
-- [[concepts/chezmoi-three-state-model]] — chezmoi 三态模型：源态/目标态/实际态，`apply` 是协调三个状态的过程
-- [[concepts/chezmoi-attribute-prefixes]] — chezmoi 17 个属性前缀（dot_/private_/encrypted_/modify_ 等），命名即元数据
-- [[concepts/chezmoi-templating]] — chezmoi 模板系统：Go text/template + sprig 扩展，按机器差异化
-- [[concepts/chezmoi-workflow]] — chezmoi 四动词工作流（add/edit/diff/apply）+ update/init + czpush/czpull/czapply 三段式别名
-- [[concepts/fourier-series]] — 傅里叶分析：单位圆 + Euler 公式串联复正弦、本轮链与傅里叶级数展开
-- [[concepts/llm-training-pipeline]] — 现代 LLM 训练三阶段：预训练 → SFT → RLHF/RLVR（Karpathy 2025 教科书类比）
-- [[concepts/llm-learning-path]] — LLM 学习双轨（Engineer vs Scientist）+ 四阶段路径 + 时间预算
-- [[concepts/rag-vs-finetuning]] — Prompt / RAG / Fine-tuning 决策矩阵：知识 vs 行为的关键区分
-- [[concepts/test-time-compute]] — 2025 范式转向：推理时扩展 + RLVR（DeepSeek-R1 / OpenAI o1）
-- [[concepts/mechanistic-interpretability]] — 逆向工程神经网络内部电路：SAE、induction heads、circuit discovery
-- [[concepts/claude-mem-memory-architecture]] — claude-mem 记忆三段：hook 捕获 → haiku 压成 observation 存 SQLite+Chroma → 第二次会话起 SessionStart 注入
-- [[concepts/claude-code-hooks-lifecycle]] — Claude Code 6 个生命周期 hook（Setup/SessionStart/UserPromptSubmit/PostToolUse/PreToolUse/Stop），claude-mem 的挂载点
-- [[concepts/weak-rng-key-generation]] — 弱随机数私钥生成漏洞：私钥安全取决于随机源的熵而非算法强度，MT19937（2^32 种子空间）可暴力枚举
-- [[concepts/workflow-automation-platform]] — 工作流自动化平台：节点+连线+DAG 低代码抽象，Zapier/Make/n8n 三主流对比
-- [[concepts/fair-code-license]] — 受限源码可用许可：可自托管可改可商用，但禁同质竞品；代表 n8n 的 Sustainable Use License
-- [[concepts/ai-agent-node-pattern]] — AI Agent 节点模式：把 LLM/工具/记忆/RAG/MCP 作为可视化一等节点
-- [[concepts/agent-operating-system]] — AOS：多会话连续 AI 工作流的五层 memory 框架（Handoff/Auto/claude-mem/ADR/KB）+ compact checkpoint 模板 + 事件驱动更新
-- [[concepts/transformer-architecture]] — Transformer：自注意力(Q/K/V+多头+位置编码)驱动的序列建模骨架，当代 LLM 统一底座
-- [[concepts/scaling-laws]] — Scaling laws：损失随参数/数据/算力呈幂律下降，Chinchilla 指出参数与数据应等比放大
-- [[concepts/instruction-tuning]] — 指令微调：预训练后用「指令-回答」SFT，把续写模型改造成听懂指令的助手
-- [[concepts/ai-agent]] — AI Agent：以 LLM 为大脑、感知-规划-行动闭环、工具调用+记忆的自主系统
-- [[concepts/git-worktree-pool-pattern]] — git worktree 池化复用：detached HEAD 隔离 + acquire/use/return 状态机，保留依赖/构建缓存供下一 agent 立即使用
-- [[concepts/worktree-durable-lease]] — Worktree durable lease：进程无关的持久租约（128-bit LeaseID + LeaseHolder + LeasedAt），`--if-lease-id` ABA 防护条件 return
-- [[concepts/atomic-state-recovery]] — 状态文件原子写（temp+fsync+rename）与 corrupt 自愈：解析失败时扫描池目录重建条目，全部默认 leased 等用户显式确认
-- [[concepts/safe-destroy-by-default]] — 破坏性 CLI 默认安全设计：dry-run by default + 风险类别独立 opt-in（--include-unlanded/-in-use/-leased），拒绝 blanket --force
-- [[concepts/ai-agent-sandbox]] — AI 编码 agent 的工作树隔离：多 agent 并行写同一仓库所需的 acquire/lease/cache/safe-delete 五件套
-- [[concepts/static-analysis-knowledge-graph]] — 用图算法(import/call/types/tests/IaC/spec)替代 embedding 做代码检索与定位，确定性 + 可重放 + 可追 Evidence
-- [[concepts/deterministic-agent-memory]] — 确定性 agent 记忆：同问题同答案、stale 显式标注、引用可点回源码、与概率型 claude-mem 互补
-- [[concepts/emotion-wave-visualization]] — Emotion Wave 可视化范式:Emoji 节点 + Energy Y 轴 + 平滑曲线连接每日情绪,GitHub Contribution Graph 的情绪化变体
-
-- [[concepts/twelve-emotion-energy-valence-grid]] — 12 情绪映射到 Energy(唤醒度)× Valence(正负性)二维坐标系的语义骨架,支撑 Emotion Wave 与 Emotion Map
-- [[concepts/no-llm-hot-path]] — Hot path 不放 LLM：确定性算法跑 hot,LLM 只在 generate/verify/consolidate 等 cold path opt-in
-- [[concepts/commit-gate-guardrails]] — Commit gate guardrails:drift(代码改了 spec 没改)+ decisions(决策未经人审)+ check_architecture(编辑时 layer 校验)三类独立 opt-in
-- [[concepts/cdp-cookie-extraction]] — CDP cookie extraction:Chrome DevTools Protocol 驱 managed browser,harvest cookies/CSRF/session from logged-in session(无 OAuth 时的唯一可靠路径)
-- [[concepts/multi-profile-google-auth]] — N 个 Google 账号并发:N 隔离 Chromium profile + N 独立 auth.json + 单 default 指针(MCP 服务只能用一个,切换需 reload)
-- [[concepts/mcp-multi-tool-installer]] — `nlm setup add <client>` 模式:一条命令配置 7+ AI 工具的 MCP server,免手编 7 种 JSON 配置
-- [[concepts/auth-status-semantics]] — 5-state auth 健康词典:configured/not_configured/stale/unverified/error,关键在区分"凭据坏"与"监测查不到",防 AI agent 误循环让用户重登
-- [[concepts/rpc-drift-hot-patch]] — undocumented API RPC ID 漂移存活:typed RPCDriftError + `--debug` 暴露新 ID + `NOTEBOOKLM_RPC_OVERRIDES` env var 无需发版热修
-- [[concepts/dstwo-contact-fix]] — DSTWO 接触不良 4 路径修复:清洁卡槽 → microSD 楔片 → PCB 抬升 → 卡槽更换,侵入度递进 + host vs cart 诊断分叉
-- [[concepts/mame-rom-to-neods-conversion]] — NeoDS 把 MAME 街机 ROM 转 .neo 单文件:BIOS 嵌入机制（每个 .neo 自带）、uni-bios 菜单键位 remap（A+B+X vs 桌面 MAME 的 A+B+C）、目录陷阱(仅扫 microSD 根)、MAME ROM 命名漂移 → 第三方 NeoDS Names Compatibility List 是 2016 年后唯一可靠参考 + Fork 链(0.2.0 主线 → 0.21.b 社区现行版)
-- [[concepts/dstwo-plugin-system]] — DSTWO 烧录卡 plugin 协议:3 个同名文件 (16bit BMP 40x42 + INI + .nds/.plg) 放 microSD /_dstwoplug/ 目录,BMP 16bit 约束来自 DS 硬件 GBA slot 渲染管线,3 种故障模式 (No INI / NOT 16bit / No BMP) 全部由文件名一致性导致
-- [[concepts/rsync]] — Linux 增量文件同步 CLI：本地/远程同步、镜像同步、增量备份；核心机制是 size+mtime 增量判定、-a 归档模式、--link-dest 硬链接增量备份
-- [[concepts/cpu-undervolting]] — CPU 降压原理 P=C×V²×f：Intel FIVR Offset / AMD Curve Optimizer 双路径；12 代 K/KF 部分被 Intel 收回，HX 需 BIOS 解锁
-- [[concepts/throttlestop-fivr-undervolting]] — ThrottleStop 通过 MSR 0x150 写 FIVR 电压轨的详细路径；mV Boost @ 800 mV 避免 idle 饿死
-- [[concepts/alienware-bios-undervolt-unlock]] — Alienware HX 平台 BIOS UnderVolt Protection setup var 解锁流程（Smokeless_UMAF / 1.13.0+ 走 grubx64）
-- [[concepts/throttlestop-options]] — ThrottleStop 主窗口 FIVR / TPL / Speed Shift / BD PROCHOT 等按钮速查
-- [[concepts/database-as-platform]] — "数据库即平台"设计哲学：优先用 SQLite/PostgreSQL 替代专用系统，覆盖 11+ 种使用场景，降低基础设施复杂度（进程内极简端 vs 多用户网络端）
-- [[concepts/postgres-extensions-ecosystem]] — PostgreSQL 扩展生态全景：pgvector（向量）/ pgai（AI）/ TimescaleDB（时序）/ Apache AGE+openCypher（图）/ LTREE（树）/ ParadeDB（全文检索增强）
-- [[concepts/sqlite-as-file-format]] — SQLite 作为通用文件格式：≤100KB blob 比文件系统快 35%，原子多文件更新，省 20% 空间，「数据库即 fopen()」设计目标
+- [[concepts/twelve-emotion-energy-valence-grid]] — 把 12 种日常情绪映射到 Energy(唤醒度)× Valence(正负性)二维坐标系的语义模型,Energy 0-100 表征强度、Valence -100~+100 表征好坏,用作 Emotion Wave 与 Emotion Map 的语义骨架。 ( #emotion #energy #valence #dimensional-model #concept)
+- [[concepts/agent-operating-system]] — AOS 是支持多会话连续 AI 工作流的 agent 架构框架：五层 memory 分工(Handoff / Auto / claude-mem / ADR / Knowledge Base)+ compact checkpoint 模板 + 事件驱动更新策略。 ( #ai-agents #arc #handoff #compact #chinese-ai)
+- [[concepts/agent-scope-hierarchy]] — Cordis agent scope 模型：scope = 单 agent 注册的 per-agent 注册单位（global vs scoped 两层，扁平）；scope key = opaque 标识（habit：live agent 自己）；agent.ctx = scope-scoped 上下文；scoped dispatch 按 scope carrier 过滤；shadowing 解决同名注册；setup window 是创建期 slot。 ( #cordis #agent-scope #scope-key #shadowing #scoped-dispatch #concept)
+- [[concepts/agent-team-mailbox-protocol]] — Claude Code Agent Teams 的 teammate 间消息系统：每个 agent 一个 JSON inbox 文件，路径 ~/.claude/teams/{team-name}/inboxes/{agent-name}.json，逐条校验 + 错误条目自动丢弃。 ( #claude-code #ai-agents #ipc #json #mailbox #concept)
+- [[concepts/agent-team-race-condition-task-claim]] — Claude Code Agent Teams 的 task claim 用文件系统锁（file locking）防止多个 teammate 同时认领同一任务的 race condition；这是 vault deterministic-agent-memory 哲学的『动态调度』延伸。 ( #claude-code #ai-agents #concurrency #file-locking #concept)
+- [[concepts/agent-team-display-modes]] — Claude Code Agent Teams 的 teammateMode 五种值：in-process / split-panes / auto / tmux / iterm2。CLI flag --teammate-mode 单次设置，与 settings.json 等效。 ( #claude-code #ai-agents #tmux #iterm2 #ux #concept)
+- [[concepts/agent-team-cost-overhead]] — Claude Code Agent Teams token cost 随 teammate 数线性扩展（每个 teammate 独立 context window）；官方推荐 3-5 teammates + 5-6 tasks per teammate；与 subagent 的 summarized-back 模型对比。 ( #claude-code #ai-agents #cost #token-optimization #concept)
+- [[concepts/agentic-design]] — v0.2.0 Agentic Design 把 open-codesign 从一次性生成器转向 workspace-backed 设计 agent:每个 design 拥有真实 workspace + JSONL 历史 + permissioned tool use + DESIGN.md shared memory + 8 专用工具。核心抽象:设计工作是有状态的、可恢复的 agent 任务而非无状态请求-响应。 ( #open-codesign #agentic-design #agent-loop #workspace #permissioned-tools #concept)
+- [[concepts/ai-agent]] — AI Agent 是以 LLM 为大脑、通过感知-规划-行动循环自主完成目标的系统,核心是工具调用 + 记忆 + 多步推理,把「会聊天」升级为「会办事」。 ( #llm #ai-agents #concept)
+- [[concepts/ai-agent-node-pattern]] — 把 LLM 调用 + 工具调用 + 记忆 + RAG 检索 + 多 agent 编排作为工作流一等公民节点的模式。n8n 2.0 原生 multi-agent + MCP client/server 是该模式主流实现。 ( #ai-agents #chinese-ai #langchain #mcp #n8n #automation)
+- [[concepts/ai-cli-hard-limits]] — AI provider 的 CLI 工具几乎都有\"文档未写\"的硬限制（提示词字符上限、flag 取值规则、HTTP code 200 包错）。典型案例：mmx image generate 的 1500 字符上限 + --yes 需传值；共通教训是用 stderr/log 而非 HTTP code 判定成功。 ( #ai-cli #prompt-engineering #mmx-cli #api-limits #hidden-flags)
+- [[concepts/ai-tool-specialization]] — 让每个 AI 工具承担自己擅长的窄任务（Stitch = 视觉、Claude Code = 逻辑），通过 MCP 做协议级协作，而不是堆砌一个全能的 mega-agent。这是从旧模式（描述→生成→修）转向新模式（拆任务→专业化→组合）的关键。 ( #ai-coding #ai-agents #mcp #concept #chinese-ai)
+- [[concepts/ai-research-direction-yao-qizhi]] — 姚期智 2026 WAIC 演讲核心论点：AI 受图灵机/物理定律边界约束（停机问题、密码学、量子密钥分发），但「Science for AI」（量子 + 数学 + 物理赋能 AI）将开启「量子 AI」新范式，与「AI for Science」并列成为下一个 5-10 年的两条主轴。 ( #ai-research #quantum-ai #science-for-ai #ai-for-science #llm-boundary #concept)
+- [[concepts/ai-agent-sandbox]] — 为同时运行的多个 AI 编码 agent 各自分配一个隔离、可重用、可清理的 git worktree:detached HEAD 避免分支冲突,池复用保留依赖/构建缓存,durable lease 支持无人值守 long-running agent。 ( #ai-agents #sandbox #isolation #worktree #treehouse #parallel-agents)
+- [[concepts/alienware-bios-undervolt-unlock]] — Dell 在 Alienware H/HX 平台默认把 UnderVolt Protection（setup 变量）锁住，使 ThrottleStop 看到 "Locked"。通过 Smokeless UMAF U 盘刷写可在 1.12.1 BIOS 显示该选项；1.13.0+ 选项消失，需 grubx64 改 setup var。 ( #alienware #bios #undervolt-protection #smokeless-umaf #m16-r1 #13代hx)
+- [[concepts/arc-memory-management]] — Swift ARC（自动引用计数）工作原理、强/弱/无主引用解决循环引用、内存冲突检测（独占访问规则）。 ( #swift #memory #ios)
+- [[concepts/asciidoc-markup]] — 比 Markdown 更结构化的文本标记语言，= 标题层级、表/脚注/交叉引用开箱即用、include 拆分、属性 + 条件内容支持多版本输出；适合大型技术文档与 docs-as-code。 ( #documentation #markdown)
+- [[concepts/auth-status-semantics]] — 一套 5 状态认证健康词汇表(configured / not_configured / stale / unverified / error),区分"凭证坏了"与"监控本身无法判断",避免给用户误报重新认证提示。 ( #authentication #health-checks #mcp #pattern)
+- [[concepts/bmad-build-workflow]] — BMad `bmad-build` 是 canonical 实施工作流：先压缩 intent → 路由到最小安全路径 → 让模型跑更久更少监督 → 在正确层诊断失败 → 只在需要时拉人回来。 ( #bmad-method #build #workflow #concept)
+- [[concepts/bmad-clarify-analyze-plan]] — BMad Analysis 阶段：从模糊想法到 Foundation。brainstorming / research / product brief / PRFAQ 4 种 artifact 的差异与何时用哪个。 ( #bmad-method #analysis #brainstorming #concept)
+- [[concepts/bmad-party-mode-modes]] — BMad Party Mode 4 种运行模式：session（单模型内联）/ auto（按需 spawn）/ subagent（每 round spawn）/ agent-team（持久 team）。区别在『谁在思考』——独立模型 vs 同一模型。 ( #bmad-method #multi-agent #mode #concept)
+- [[concepts/bmad-named-agent-architecture]] — BMad 命名 agent 模型由三个原语组成：Skill（能力）/ Named Agent（persona 连续性）/ Customization（个性化）。抽掉任一条腿体验就崩。 ( #bmad-method #design-patterns #persona #concept)
+- [[concepts/bmad-delivery-loop]] — BMad Method 的核心交付闭环：从模糊想法到能运行的软件分 4 阶段（Clarify 澄清 → Plan 计划 → Build 构建 → Learn 学习）。大小工作共享同一闭环，仅深度不同。 ( #bmad-method #workflow #agile #concept)
+- [[concepts/bmad-preventing-agent-conflicts]] — BMad 用 architecture documentation 防止多 agent 同时实施一个系统时做冲突技术决策：ADR 显式记录每个决策 / FR-NFR 映射 / 标准与约定。 ( #bmad-method #design-patterns #multi-agent #adr #concept)
+- [[concepts/bmad-advanced-elicitation]] — BMad 高级 Elicitation 让 LLM 用命名推理方法（Pre-mortem / 第一性原理 / 红蓝对抗 / 苏格拉底式质疑等）对自己的输出做结构化二次审视。比『try again』更系统。 ( #bmad-method #reasoning #elicitation #concept)
+- [[concepts/capability-seam]] — Capability Seam 设计模式：每个可替换 capability 必备 Service Definition（抽象类 + ctx.<key>）+ Service Provider（实现）+ Consumer（注入方，通常是 model-facing tool）。一换 provider = 整个产品栈跟着换（Bash + PTY + LSP 一起走）。 ( #cordis #capability-seam #service-definition #provider #consumer #concept)
+- [[concepts/cdp-cookie-extraction]] — 当某个服务没有 OAuth 时,通过 Chrome DevTools Protocol 驱动一个受管理的浏览器,从已登录的会话中获取 cookie/CSRF/session。 ( #cdp #authentication #mcp #google #browser-automation)
+- [[concepts/chezmoi-attribute-prefixes]] — chezmoi 把 dot_/private_/executable_/encrypted_/modify_ 等 17 个属性嵌入文件名。命名即元数据，源码可读、可审计。 ( #chezmoi #dotfiles #naming #concept)
+- [[concepts/chezmoi-templating]] — chezmoi 用 Go text/template + sprig 模板做差异化。.tmpl 后缀触发；变量来自内置/数据文件/config；可调用密码管理器与脚本。 ( #chezmoi #templates #go-template #sprig #concept)
+- [[concepts/chezmoi-three-state-model]] — chezmoi 三态模型：源态（声明）在源目录，目标态（期望）经模板渲染，实际态（现状）在 home。`apply` 把目标态同步到实际态。 ( #chezmoi #dotfiles #state-model #concept)
+- [[concepts/chezmoi-workflow]] — chezmoi 工作流围绕 add/edit/diff/apply 四个动词；跨机同步可用 update，亦可用 czpush/czpull/czapply 三段式别名明确推送、拉取与部署边界。apply 是唯一渲染桥梁 —— 漏跑会让模板字符串原样进入 env，详见 [[concepts/unrendered-chezmoi-template-env-leak]]。 ( #chezmoi #dotfiles #automation #concept)
+- [[concepts/claude-code-agent-teams]] — Claude Code Agent Teams（Opus 4.6 / Claude Code v2.1.178+ 引入）的工程机制：team lead 委派、teammate 独立 context、File lock 防 race、Mailbox JSON 通信、5 显示模式、9 已知限制、按 agent 模型分级调度。 ( #claude-code #ai-agents #opus-4 #multi-agent #concept)
+- [[concepts/claude-code-three-modes]] — Claude Code 三种工作模式：Default（单会话系统管理员）、Subagents（主会话+短命子任务，token 节流）、Agent Teams（多独立 Claude Code session + lead 委派 + Mailbox IPC + 9 已知限制）。核心差异是会话数 + 通信能力。 ( #claude-code #ai-agents #concept)
+- [[concepts/claude-code-hooks-lifecycle]] — claude-mem 靠 Claude Code 的 hook 系统运转：Setup 校验版本、SessionStart 注入记忆、 UserPromptSubmit 初始化、PostToolUse 捕获、PreToolUse(Read) 补上下文、Stop 总结。 ( #claude-code #memory #concept)
+- [[concepts/claude-mem-memory-architecture]] — claude-mem 把跨会话记忆拆成三段：hook 捕获工具调用 → 便宜模型压成 observation 存 SQLite+Chroma → 第二次会话起 SessionStart 自动注入相关记忆。3 层检索省 10× token。 ( #memory #claude-code #mcp #concept)
+- [[concepts/commit-gate-guardrails]] — 在 commit 前用确定性工具拦住"不该过的提交":drift hook(代码改了 spec 没改)+ decision gate(决策未经人审)+ 架构不变量 guardrail(新 import 违反 layer 规则),失败显式可追。 ( #ci-cd #ai-agents #commit-gate #safety #drift-detection #openlore)
+- [[concepts/cordis-plugin-framework]] — Cordis 插件框架的三件套：Service（ctx.<key> 共享服务）/ Typed Events（waterfall/serial/registry-subject 三种）/ Reversible Effects（注册时 dispose）。dsh 完全基于此实现「everything is a plugin」，agent loop 本身也是 plugin。 ( #cordis #plugin-framework #typescript #capability-seam #registry #lifecycle #concept)
+- [[concepts/cpu-undervolting]] — 通过降低 CPU 工作电压（Vcore）在保持频率的同时降低功耗与发热。原理 P=C×V²×f。Intel CPU 通过 FIVR/Offset Voltage 实现，AMD 通过 PBO Curve Optimizer。 ( #undervolting #fivr #msr #intel #throttlestop #降压 #散热)
+- [[concepts/darwin-ratchet-mechanism]] — Darwin-skill 的棘轮机制:只保留改进版本,自动回滚退步;HL-4 触顶信号(连续 2 轮 Δ<2)作为见好就收的自动 break 条件,防止为凑分增冗余。 ( #darwin-skill #ratchet #optimization #hill-climbing #dim5 #handoff-decision)
+- [[concepts/design-md-shared-memory]] — DESIGN.md 是 open-codesign 的 shared memory 文件:不是"模型记忆里的 prompt",而是真实可读可改可版本化的 markdown 文件,内含品牌 token + 设计系统决策 + 组件模式。模型每次生成前读它,提取 token 作为 prompt 一部分。 ( #design-md #shared-memory #design-tokens #agent-context #versioning #concept)
+- [[concepts/design-md-anti-patterns]] — DESIGN.md 第 8 必备章节 'Do's and Don'ts' 是约束 agent 行为的关键段：明示允许与禁止的设计决策，避免 AI 生成的 UI 漂向通用 gradient/glow/emoji 默认审美（俗称 'AI taste'）。 ( #ux #ai-coding #ai-taste #anti-pattern #concept)
+- [[concepts/design-md-format-spec]] — DESIGN.md 是 Google Labs 提出的设计系统格式:YAML frontmatter 承载机器可读 token(colors/typography/spacing/components),Markdown body 按 8 个必备章节承载人类可读 rationale;awesome-design-md 扩展到 11 章节。 ( #ux #design-tokens #ai-coding #format-spec #concept)
+- [[concepts/design-md-token-interpolation]] — DESIGN.md 组件定义用 {path.to.token} 形式引用前文 token（如 {colors.primary}、{typography.body-md}），AI agent 读取时实时刻画。该语法借鉴 Design Tokens Community Group 2025.10 规范。 ( #design-tokens #design-md #dtcg-spec #ai-coding #concept)
+- [[concepts/dotfile-manager]] — Dotfile 管理工具的设计空间：从裸 git/symlink 到声明式状态机的演进，分类与取舍。 ( #dotfiles #chezmoi #stow #yadm #concept)
+- [[concepts/dstwo-plugin-system]] — SuperCard DSTWO 烧录卡的 plugin 启动协议：3 个同名文件 (16bit BMP 40x42 + INI + .nds/.plg) 放 microSD /_dstwoplug/ 目录，由 DSTWO 菜单扫描显示。完整故障模式分类与文件名一致性约束。 ( #retro-gaming #nds #flashcard #launcher-protocol)
+- [[concepts/dstwo-contact-fix]] — DSTWO / 增强型 NDS 烧录卡在 DS Lite 上接触不良的递进式诊断与 4 路径修复：清洁卡槽 → microSD 楔片 → PCB 抬升 → 卡槽更换 ( #retro-gaming #nds #handheld #hardware-repair)
+- [[concepts/durable-session-log]] — dsh 的 durable session log：append-only 的 SessionEvent 序列，是 model history 的 source of truth（不是 message buffer）。fork / resume / transcript / telemetry 全部从 log 派生。invariant：「Model-visible ⟺ logged」— 任何到模型的内容必须能从 log 重建。 ( #session-log #session-event #durability #model-history #event-sourcing #concept)
+- [[concepts/emotion-wave-visualization]] — Emotion Wave 是把每日情绪记录转成一条平滑波形曲线的可视化范式:Emoji 节点 + Energy Y 轴 + Catmull-Rom 平滑曲线 + 节点可点开详情,GitHub Contribution Graph 的情绪化变体但有独立产品识别度。 ( #emotion-wave #visualization #mood-tracking #timeline-chart #concept)
+- [[concepts/fabric-patterns]] — Fabric Patterns 是结构化、可复用的 AI Prompt 单元，用 Markdown 编写，组织在独立目录中，覆盖 290+ 真实任务场景。 ( #prompt-engineering #ai-tools #chinese-ai #open-source)
+- [[concepts/fail2ban-vs-crowdsec]] — Fail2Ban vs CrowdSec 选型对比：成熟度（20+ vs 5+ 年）、学习曲线、社区共享 IP 黑名单、跨机器同步、容器友好度、资源占用。结论：传统 / 极简 → Fail2Ban；现代 / 多机 / 容器 → CrowdSec。 ( #fail2ban #crowdsec #ids #security #comparison #concept)
+- [[concepts/fair-code-license]] — 介于「完全开源」与「完全专有」之间的「源码可见 + 受限商用」许可，代表：n8n 的 Sustainable Use License。可自托管、可改、不可转售同类竞品。 ( #licensing #open-source #fair-code #sustainable-use #n8n)
+- [[concepts/nlm-artifact-id-required-for-download]] — download_artifact 省略 artifact_id 时不保证下载"最新"产物，会静默取到旧的同类型 artifact， 导致 v2 下载内容与 v1 完全一致（byte-identical）。 ( #notebooklm #mcp #gemini-notebook-mcp #bug #concept)
+- [[concepts/git-worktree-pool-pattern]] — 把 git worktree 池化为可重用资源:acquire 拿到一个已就绪的、保留依赖/缓存、互相不冲突的工作树,用完 return,reset 到 default branch HEAD 供下次 acquire。 ( #git #worktree #ai-agents #pool-manager #treehouse)
+- [[concepts/no-llm-hot-path]] — 把昂贵 / 非确定性 / 依赖网络的 LLM 调用挪出 hot path(每次 agent 都跑):确定性算法跑 hot,LLM 只在生成 / 验证 / 整合等冷路径 opt-in 介入。 ( #ai-architecture #ai-agents #hot-path #determinism #openlore #safety)
+- [[concepts/inshellisense-reload-compat]] — inshellisense 是 shell wrapper 模式（source → 启动 is daemon → exit），reload 需 ISTERM 守卫避免破坏 daemon 状态 ( #topic/zsh #topic/inshellisense #topic/shell-wrapper)
+- [[concepts/ios-app-architecture]] — iOS 主流架构模式对比：MVC（UIKit 默认）、MVVM（SwiftUI 推荐）、VIPER（大型项目）、Redux/MVI（单向数据流）及反模式速查。 ( #ios #swiftui #app-architecture #state-management)
+- [[concepts/javascript-event-loop]] — JavaScript 单线程执行模型与事件循环机制：调用栈、任务队列、微任务与宏任务的执行顺序；附 Win32 消息循环历史背景与 Java 定时器对比。 ( #javascript #browser)
+- [[concepts/jsonl-session-tree]] — pi-coding-agent session 是 JSONL 树:第一行 header(type/version/id/timestamp/cwd/parentSession),后续行是 entries 带 id/parentId 形成树。entry 类型 8 种 + AgentMessage union 7 种。compaction entry 用 firstKeptEntryId 标记 token 边界。open-codesign / dsh / CoDesign 都用此模式或其变体。 ( #jsonl #session #tree-structure #pi-coding-agent #compaction #append-only #concept)
+- [[concepts/kimi-delta-attention]] — Moonshot AI 在 Kimi K3 中提出的 Attention 变体，针对长上下文推理时 KV 缓存内存爆炸问题，声称在 100 万 token 上下文下解码速度提升最高 6.3×。 ( #chinese-ai #attention-mechanism #long-context)
+- [[concepts/intrusion-detection-stack]] — Linux 入侵检测工具全景：网络层（PSAD/Fail2Ban/CrowdSec）+ 主机层（AIDE/ClamAV/rkhunter/chrootkit/Lynis/OSSEC）+ 日志层（logwatch/ss）。每层定位、覆盖范围、选型。 ( #ids #security #linux #audit #stack #concept)
+- [[concepts/linux-server-hardening-checklist]] — 从 imthenachoman/How-To-Secure-A-Linux-Server 蒸馏的 Linux server 加固全栈清单：威胁建模 → SSH → 基础（sudo/su/sandbox/自动更新）→ 网络（防火墙/入侵检测）→ 审计（完整性/rootkit/反病毒）→ 内核（sysctl）→ 日志/告警。 ( #linux #security #hardening #checklist #concept)
+- [[concepts/llm-learning-path]] — 学习 LLM 不是单一直线，而是「工程师 vs 研究员」双轨 + 四阶段（基础/应用/原理/系统）；常见反模式是只学调用不学原理、或反过来。 ( #chinese-ai #education #career)
+- [[concepts/llm-training-pipeline]] — 现代 LLM 训练分三阶段：预训练（读课本）→ 监督微调 SFT（看例题）→ 强化学习 RLHF/RLVR（做练习）。这是 2025 年所有主流 LLM 的标准流程。 ( #chinese-ai #training #alignment)
+- [[concepts/llm-speculative-decoding]] — 推测解码通过轻量级草稿模型生成候选 token、目标模型并行验证来加速 LLM 推理，核心权衡在于草稿质量与验证成本。 ( #chinese-ai #performance #workflow)
+- [[concepts/macos-window-switcher]] — 替代 macOS 内置 Cmd+Tab 的应用/窗口/标签切换工具，核心价值是把"app 粒度"扩展为"window 粒度"，并加入标签下钻、Space 过滤、快速动作等增强。 ( #macos #tools #productivity)
+- [[concepts/mame-rom-to-neods-conversion]] — NeoDS 模拟器把 MAME 街机 ROM 集转换为 NDS 可读的 .neo 单文件格式：原理、BIOS 嵌入机制（每个 .neo 自带 BIOS）、uni-bios 菜单键位 remap（A+B+X vs 桌面 MAME 的 A+B+C）、命名兼容性陷阱与部署目录结构 + Fork 链(0.2.0 主线 → 0.21.b 社区现行版) + DSTWO 烧录卡用户走 plugin 协议的旁路 ( #retro-gaming #nds #rom-conversion)
+- [[concepts/mcp-multi-tool-installer]] — 通过每个工具一条 CLI 命令,把 MCP server 配置分发到 7 个以上的 AI 工具,而不必让用户手动编辑 7 个不同路径下的 JSON 配置文件。 ( #mcp #cli #dx #pattern)
+- [[concepts/mcp-server-protocol-quirks]] — claude mcp add 默认是项目级，写入 projects.<path>.mcpServers；只有 --global 才落顶层 mcpServers。$HOME 目录不会被特殊处理，规则与 git config 一致。 ( #mcp #claude-code #concept)
+- [[concepts/mechanistic-interpretability]] — 机制可解释性是逆向工程神经网络内部"电路"的研究方向。核心工具：SAE（稀疏自编码器找单义特征）、path patching（因果定位电路）、induction heads（ICL 核心组件）。 ( #chinese-ai #interpretability #research)
+- [[concepts/mixture-of-experts]] — LLM 架构模式：将参数划分为多个专家模块，每次推理只激活少数专家，以极低的每 token 算力代价实现超大模型规模。 ( #chinese-ai #model-architecture #deep-learning)
+- [[concepts/multi-profile-google-auth]] — 为每个 Google 账号分配独立的 Chromium profile 目录和独立的 auth.json,再用一个单独的"当前默认"指针,从而并发驱动 N 个 Google 账号。 ( #authentication #google #profiles #mcp)
+- [[concepts/obsidian-wiki-vault-structure]] — obsidian-wiki vault 框架规定的目录结构:9 类目(concepts/entities/skills/references/synthesis/journal/projects/misc/sources) + 4 系统文件(index.md / log.md / hot.md / .manifest.json) + 3 内部目录(_meta/ / _insights.md / _raw/) + 2 可选目录(_staging/ / _readouts/),每个 wiki 页都有 title/category/tags/sources/created/updated 必备 frontmatter。 ( #obsidian-wiki #vault-structure #schema #file-organization)
+- [[concepts/omo-agent-category-routing]] — omo 根据工作类型自动选模型的路由机制：visual-engineering / deep / quick / ultrabrain 四 category，避免每次手动指定模型。 ( #omo #model-routing #multi-model #ai-tool-specialization #concept)
+- [[concepts/omo-discipline-agents]] — omo 的 5 专家 agent 架构：Sisyphus 作为 orchestrator 协调 Hephaestus（深度执行）/ Oracle / Librarian / Explore / Prometheus，按职能而非 persona 划分。 ( #omo #agent-orchestration #parallel #concept)
+- [[concepts/omo-editions-ultimate-vs-light]] — omo 两个发行版对比：Ultimate（OpenCode harness，11 agents / 54 hooks / 5 MCP，全功能）vs Light（Codex CLI，8 组件，轻量便携），相同 SUL-1.0 许可。 ( #omo #editions #opencode #codex-cli #concept)
+- [[concepts/omo-hashline-edits]] — omo Hash-Anchored Edit Tool：用 LINE#ID（行号+内容哈希）替代纯行号定位，防止 agent 在多步编辑后因行偏移产生 stale-line error（Grok Fast 1: 6.7% → 68.3%）。 ( #omo #edit-tool #hashline #harness-problem #concept)
+- [[concepts/omo-intent-gate]] — omo IntentGate：行动前分析用户真实意图而非字面解读，Ultimate 有完整 IntentGate，Light Edition 仅识别 ultrawork/ulw 关键词触发全 agent 模式。 ( #omo #intent #routing #concept)
+- [[concepts/omo-skill-embedded-mcps]] — omo 的 MCP context 优化策略：MCP servers 随 skill 按需 spin up 而非常驻主 context，避免 tools/schemas 占满 context window，任务结束自动 spin down。 ( #omo #mcp #skill #token-optimization #concept)
+- [[concepts/omo-team-mode]] — omo Team Mode v4.0：lead agent + 最多 8 members + tmux 可视化，11 字段严格 resource cap（max_parallel_members=4 / max_wall_clock_minutes=120 等），比 Claude Code Agent Teams 更严格。 ( #omo #team-mode #claude-code-agent-teams #tmux #concept)
+- [[concepts/omo-ultrawork-mode]] — omo Ultrawork 模式：输入单词 ultrawork（或 ulw）触发全 agent 流水线，Sisyphus 接管持续推进直到审计确认 done，用户无需了解底层细节。 ( #omo #keyword #ultrawork #workflow #concept)
+- [[concepts/persistent-copy-on-write-markup-tree]] — Apple swift-markdown 的核心数据结构模式:不可变 + persistent(copy-on-write value type)markup tree,只 copy 子结构中被修改的分支。Protocol-Oriented 表达节点类型约束,Visitor pattern 替代 tree walking。 ( #data-structure #value-type #persistent #copy-on-write #swift #markdown #ast #design-pattern)
+- [[concepts/postgres-extensions-ecosystem]] — PostgreSQL 核心扩展生态总览：pgvector（向量检索）、pgai（AI 集成）、TimescaleDB（时序）、Apache AGE（图数据库/openCypher）、LTREE（层次树）、pg_search/ParadeDB（全文检索增强）——将 PostgreSQL 从 RDBMS 扩展为多模型数据平台。 ( #postgresql #extensions #database #ecosystem)
+- [[concepts/skill-progressive-disclosure]] — progressive skill disclosure 模式:skill 文件(YAML frontmatter + markdown body,1536 字符描述上限)不烤进系统 prompt,agent 通过 skill(name) 工具按需加载到 context。节省 token + 用户可扩展 + 可版本管理。 ( #skills #progressive-disclosure #prompt-engineering #token-economy #concept)
+- [[concepts/ptp-bmca]] — BMCA 是 PTP 的分布式主时钟选举算法，通过比较 clockClass/Accuracy/priority 决定谁当 Grandmaster ( #ptp #ieee-1588 #distributed-systems #algorithm)
+- [[concepts/ptp-tlv-extension]] — PTP 的 TLV（Type-Length-Value）插件系统，在不修改基础报文格式的情况下扩展协议功能 ( #ptp #ieee-1588 #protocol-design #extensibility)
+- [[concepts/ptp-delay-measurement]] — PTP 用四个时间戳消除单程网络延迟：E2E 测量端到端路径，P2P 逐链路测量并由透明时钟补偿 ( #ptp #ieee-1588 #algorithm #network-protocol)
+- [[concepts/ptp-message-types]] — PTP 定义 10 种报文，分事件报文（需硬件时间戳）和通用报文，共同完成时间同步、延迟测量和网络管理 ( #ptp #ieee-1588 #network-protocol #message-format)
+- [[concepts/ptp-clock-types]] — PTP 网络中四种时钟角色：Grandmaster 提供时间源，BC 转发，TC 补偿驻留延迟，OC 是终端 ( #ptp #ieee-1588 #network-protocol)
+- [[concepts/ptp-port-state-machine]] — PTP 端口有 9 种状态，由 BMCA 结果和链路事件驱动转换，决定端口的主/从/被动/禁用角色 ( #ptp #ieee-1588 #state-management #protocol-design)
+- [[concepts/ptp-ieee1588]] — IEEE 1588 精确时间协议，通过四时间戳测量网络延迟，实现纳秒级分布式时钟同步 ( #ptp #ieee-1588 #network-protocol #time-sync)
+- [[concepts/rag-vs-finetuning]] — 改造 LLM 的三种主流方式：prompt engineering（最便宜）、RAG（注入新知识）、fine-tuning（改风格/技能）；2025 共识是"先用 prompt，不行加 RAG，再不行才 fine-tune"。 ( #chinese-ai #engineering #rag)
+- [[concepts/ralph-loop]] — dsh 的 Ralph loop 抽象：一个 fresh-agent workflow run 朝向 immutable objective 推进；不是 same-session goal、不是 agent-loop mode、不是 scheduler、不是通用 workflow 脚本。核心：每个 round = 新建 child session，child 收不到父 / prior-child conversation seed，跨 round 状态靠 shared workspace + bounded Ralph handoff 传递。 ( #ralph-loop #fresh-agent #workflow #immutable-objective #handoff #concept)
+- [[concepts/rpc-drift-hot-patch]] — 当供应商在不通知的情况下轮换内部 RPC 方法 ID 时,应该大声检测出这种漂移、允许通过环境变量热修复新 ID,并在被限流时自动重试——而不必强行发一个新版本。 ( #api-stability #undocumented-apis #resilience #mcp)
+- [[concepts/rsync]] — Linux 增量文件同步 CLI：本地/远程同步、镜像同步、增量备份；核心机制是 size+mtime 增量判定、-a 归档模式、--link-dest 硬链接增量备份。 ( #rsync #linux #file-sync #backup #cli)
+- [[concepts/scaling-laws]] — Scaling laws 揭示模型损失随参数量、数据量、算力呈幂律下降；Chinchilla 进一步指出给定算力下参数与数据应等比放大,指导 LLM 训练资源分配。 ( #llm #deep-learning #concept)
+- [[concepts/shell-alias-taxonomy]] — Shell 别名的系统化分类方法，以 sebastienrousseau/dotfiles 的 48 类 1250+ 别名为案例，展示工程级别名体系设计。 ( #cli #dotfiles #zsh #tools)
+- [[concepts/sqlite-as-file-format]] — SQLite 不仅是数据库，更是比原始文件系统更好的通用文件格式：≤100KB blob 读写比文件系统快 35%，原子多文件更新，无崩溃时部分写，单文件备份，「数据库即 fopen()」。 ( #persistence #database #file-format #design-patterns)
+- [[concepts/nlm-studio-create-source-scoping]] — source_ids 是硬性内容边界（决定读哪些来源），custom_prompt 是软性内容引导（决定怎么解读）； 两者必须搭配用才能精确控制 slide_deck 内容；nlm CLI 里 custom_prompt 对应的是 --focus，且可能比 MCP 的 custom_prompt 更弱。 ( #notebooklm #mcp #gemini-notebook-mcp #prompt-engineering #concept)
+- [[concepts/swift-concurrency]] — Swift 5.5+ 结构化并发：async/await、Task/TaskGroup、Actor 数据隔离、MainActor UI 更新、与 GCD 的对比。 ( #ios #swift #concurrency)
+- [[concepts/swift-fundamentals]] — Swift 5.9 核心特性：类型系统、变量声明、集合类型、控制流、闭包、可选值与协议导向编程（函数式语言，非 OOP）。 ( #swift #ios #programming #type-system #concurrency)
+- [[concepts/swiftui-animatablemodifier-pattern]] — AnimatableModifier 协议让自定义 ViewModifier 的内部状态可被 SwiftUI 动画管线插值，是 toolbar 工具类弹跳/进度/路径动画的基石；与 Kavsoft ExpandableGlassMenu / DaniilL12321 ScaleModifier 同架构。 ( #swiftui #animation #animatable #animatablemodifier #viewmodifier #ios-26)
+- [[concepts/swiftui-safeareabar-vs-safeareainset-pattern]] — iOS 26 新增 .safeAreaBar(edge: .bottom) modifier，专门用于「容器内不滚动 + 需要底部固定栏 + 键盘跟随」场景；与既有 safeAreaInset 互补但语义更清晰。 ( #swiftui #layout #safeareabar #safeareainset #ios-26 #ux #ios)
+- [[concepts/swiftui-toolbaritem-placement-semantic-vs-positional]] — Apple ToolbarItemPlacement 枚举的语义 vs 位置双层体系：semantic（让系统决定位置）与 positional（明确指定位置），iOS 26 语义 placement 由系统结合平台约定动态决定。 ( #swiftui #toolbar #placement #ios-26 #ux #toolbarcontentbuilder)
+- [[concepts/swiftui-rich-text-rendering-comparison]] — read-only 与 editable 富文本方案分两套栈:SwiftUI native (MarkdownUI / AttributedString) vs UIKit (UITextView + Down / MarkdownUI)。SwiftUI native 适合 read-only 显示,UIKit 适合编辑 + attachment。 ( #swiftui #markdown #nstextattachment #rich-text #cross-platform)
+- [[concepts/swiftui-framework]] — SwiftUI 声明式 UI 框架核心：View 协议、ViewBuilder tuple 组合、`some View` 不透明类型、布局容器、状态管理、修饰符链式调用。 ( #swiftui #ios #design-system #swift #app-architecture)
+- [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] — 编辑器下方工具栏跟随键盘上移的正确做法是把工具栏放进 ScrollView/容器的 safeAreaInset(edge: .bottom)；ZStack 浮层 + padding(.bottom, keyboardHeight) 只能平移工具栏，不能同步让 ScrollView 内容收缩，会出现『工具栏漂浮在中间 + 内容覆盖』。 ( #swiftui #layout #keyboard #safeareainset #ux #ios)
+- [[concepts/test-time-compute]] — 2024 末–2025 关键转向：让模型在推理时"多想一会"（CoT 展开、verifier 引导搜索）而非一次吐完；用可验证奖励（RLVR）训练，无须人类反馈。代表：DeepSeek-R1、OpenAI o1/o3。 ( #chinese-ai #reasoning #alignment)
+- [[concepts/throttlestop-fivr-undervolting]] — ThrottleStop 通过 MSR 0x150 写入负向 Offset Voltage 到 Intel FIVR 的 CPU Core/Cache 通道，从而实现 CPU 降压。配合 Speed Shift EPP、BD PROCHOT 等开关控制 throttling 行为。 ( #throttlestop #fivr #msr-0x150 #undervolt #intel #降压)
+- [[concepts/throttlestop-options]] — ThrottleStop 主窗口按按钮划分的功能速查：FIVR（电压） / TPL（功率上限） / Speed Shift（响应曲线） / BD PROCHOT（双向热信号） / C States（休眠）/ Benchmark（压力测试）。每个按钮具体影响与建议配置。 ( #throttlestop #fivr #tpl #speed-shift #bd-prochot #undervolt)
+- [[concepts/tmux-config-importance-override]] — gpakosz 设计:`.local` 里写 `bind c new-window -c '#{pane_current_path}' #!important`,主 conf 用 perl sed 在 `bind`/`set` 行尾追加 `#!important` 后,会在 source 阶段被改写成"提前插入"到主 conf 之前,达到用户绑定"赢"的目的。 ( #tmux #configuration #override #gpakosz)
+- [[concepts/tmux-local-override-pattern]] — gpakosz 设计:`.tmux.conf`(主)不可改,`.tmux.conf.local` 是用户唯一编辑入口;主 conf 通过 source + 探测变量存在性(`_is_disabled`/`_is_true`)合并用户偏好。`#!important` 解决冲突。模式:上游可升级 + 用户可定制 + 单向注入。 ( #tmux #configuration #upgrade-safety #gpakosz #design-pattern)
+- [[concepts/tmux-installer-safety-pattern]] — install.sh 通过 5 道闸保证用户资产安全:`EUID == 0` 直接退出、`$BASH_VERSION` 必须非空、`PERMISSIVE=1` 允许在 tmux 内运行、`DRY_RUN=1` 演练、`is_true()` 三态语义,以及发现 stdin 被 pipe 时主动请用户在 TTY 下复核脚本 —— 对抗 curl|bash 钓鱼。 ( #tmux #installer #safety #dry-run #backup #gpakosz #design-pattern)
+- [[concepts/tmux-pane-maximize-stateful]] — gpakosz `<prefix> +` 比内置 `resize-pane -Z` 强:把 pane 升格到新 window 仍可继续 split;跨 window 切换后,被 maximize 的 pane 在新 window 里仍处 maximized 状态 —— 用 `maximized` window 名字 + `remain-on-exit` + `swap-pane` 还原实现。 ( #tmux #pane #window-management #state #gpakosz)
+- [[concepts/tmux-pane-layout-rearrangement]] — tmux 中 pane 的三类重排操作：交换位置（swap-pane）、跨 window 移动（join-pane）、拆分独立（break-pane），以及 marked pane 机制如何统一这三者的工作流。 ( #tmux #pane-management #cli)
+- [[concepts/tmux-pane-split-for-agents]] — 在 Claude Code Agent Teams 场景下用 tmux split-pane：每个 teammate 一个独立 pane + teammateMode=tmux 配置 + 启动顺序强制 + 与 gpakosz .local 覆写模式兼容。 ( #tmux #claude-code #ai-agents #workflow)
+- [[concepts/tmux-prefix-double-binding]] — tmux 允许 `prefix` 与 `prefix2` 两个前缀键共存 —— gpakosz 配置把 `C-b`(默认)与 `C-a`(GNU Screen 兼容)同时启用,降低老用户迁移成本,文档统一用 `<prefix>` 而非具体按键描述。 ( #tmux #keybinding #ergonomics #gpakosz)
+- [[concepts/tmux-key-notation-btab]] — gpakosz README 用 `B<Tab>`、`B<C-c>`、`B<C-f>` 等记号代替 `<prefix> Tab` / `<prefix> C-c` / `<prefix> C-f` —— `B` 是 prefix 占位符(Bind/Button),配合双 prefix 设计,文档层抽象掉 `C-b` vs `C-a` 的差异。 ( #tmux #keybinding #documentation #gpakosz)
+- [[concepts/transformer-architecture]] — Transformer 用自注意力替代循环/卷积做序列建模，靠 Q/K/V 注意力 + 多头 + 位置编码 + 残差前馈堆叠，是当代 LLM（GPT/BERT 等）的统一骨架。 ( #llm #deep-learning #concept)
+- [[concepts/turn-step-flow]] — dsh agent loop 的 turn/step 模型：turn = drain admitted input（一次 drain）；step = 一次模型请求 + 它引发的工具调用；turn 包含 0+ steps。turn 内的事件流：turn/start → agent/pre-step → step/start → agent/request → llm/stream → assistant/chunk* → tool/call* → tools/* → step/end → turn/end。 ( #agent-loop #turn #step #waterfall #session-event #concept)
+- [[concepts/wiki-framework-self-reference]] — Ingest 框架本源仓库(Ar9av/obsidian-wiki)时的特殊拓扑:框架是 vault 的运行时,vault 的内容已通过 39 个 symlink + CLI 包 + 多 agent bootstrap 间接"持有"框架;直接 distill 等于把已有内容重复入库,正确做法只保留框架本体 / owner / 结构 3 页作为索引,框架细节指向已存在的 CLAUDE.md/hot.md/_meta/taxonomy 等页。 ( #obsidian-wiki #meta #topology #self-reference)
+- [[concepts/worktree-durable-lease]] — 把 worktree 占用与"进程是否在里头运行"解耦的持久租约:LeaseID(128-bit 随机)、LeaseHolder(标签)、LeasedAt 时间戳三件套,持锁原子写;带 ABA 防护的 conditional return(--if-lease-id)。 ( #worktree #lease #concurrency #ai-agents #treehouse)
+- [[concepts/zsh-shell-config-patterns]] — Zsh 个人 dotfile 配置的实战优化模式：HOMEBREW_PREFIX 缓存、setopt 兼容性、chezmoi 密钥集成、inshellisense wrapper 末尾规则 ( #topic/zsh #topic/shell-config #topic/macos #topic/homebrew)
+- [[concepts/zustand-react-integration]] — Zustand React 层基于 React.useSyncExternalStore 实现，通过选择器订阅细粒度状态切片；useShallow 用稳定引用防止对象/数组选择器触发多余重渲染。 ( #react #state-management #f2e)
+- [[concepts/zustand-middleware-system]] — Zustand 中间件通过高阶函数包装 StateCreator，用 StoreMutators 接口在类型层面注册变换，支持任意链式组合，内置 persist/devtools/immer/redux 等。 ( #state-management #middleware #react #f2e)
+- [[concepts/zustand-core-architecture]] — Zustand 的 vanilla 核心是约 30 行代码：一个闭包持有 state + listeners Set，setState 做浅合并并通知订阅者，StoreApi 是唯一的公共接口。 ( #state-management #react #f2e)
+- [[concepts/three-segment-fallback-table]] — 「触发条件 / 一线修复 / 仍失败兜底」三段式 fallback 表的设计模式——比两列式「症状/解法」多一层决策路径,符合 SkillLens meta-skill failure-mechanism encoding 维度。 ( #fallback-design #error-recovery #darwin-skill #dim3 #skill-pattern #failure-mode-encoding)
+- [[concepts/fourier-series]] — 傅里叶分析：从单位圆与正弦/余弦出发，由 Euler 公式 $e^{ix}=\cos x+i\sin x$ 串联"复数正弦""本轮链"与傅里叶级数。任意周期函数都可用一组旋转圆链机械图像（半径=振幅、转速=角频率、初角=相位）合成。 ( #mathematics #signal-processing)
+- [[concepts/frontend-storage-cache]] — 浏览器端存储机制全览：Cookie、LocalStorage、SessionStorage 对比，HTTP 强缓存与协商缓存原理及最佳实践，含 Service Worker 缓存策略。 ( #browser #performance #f2e)
+- [[concepts/atomic-state-recovery]] — 用 temp + fsync + rename 三段式保证状态文件 crash-safe;解析失败时不硬错,而是扫描池目录里仍在的 worktree 重建条目,全部默认 leased,等用户显式确认,绝不冒险"释放未知的占用"。 ( #file-io #durability #crash-recovery #treehouse #state-management)
+- [[concepts/appearance-based-process-completion-detection]] — tmux 不知道 pane 里进程何时结束,只能从可观测的渲染文本反推。tmux-notify 用「末两行是否匹配 shell 提示符后缀」实现,零插桩但纯启发式 —— 这个权衡有一整套可预期的失败模式。 ( #tmux #shell #automation)
+- [[concepts/multi-vault-routing]] — obsidian-wiki 框架用 symlink + 全局 config 目录管理多个 vault profile,/wiki-switch 改持久默认、@name 单次路由、Config Resolution Protocol 是查找入口。理解这两套机制才能在多 vault 工作流里不踩坑。 ( #obsidian-wiki #framework #configuration #vault #routing)
+- [[concepts/workflow-automation-platform]] — 用可视化拖拽 + 预制集成节点把跨应用任务流编排为 DAG 的低代码平台，主流代表：Zapier（云 SaaS 老大）、Make（视觉最强）、n8n（开源+自托管+代码注入）。 ( #workflow-automation #workflow #n8n #zapier #make)
+- [[concepts/weak-rng-key-generation]] — 私钥安全不取决于密码算法强度，而取决于生成私钥所用随机源的熵；用 MT19937 等弱 PRNG（仅 2^32 种子空间）生成的密钥可被暴力枚举。 ( #cryptography #security #prng #key-generation #bitcoin)
+- [[concepts/extensibility]] — 软件系统通过扩展点（plugin / hook / capability seam / 模块加载器）允许第三方扩展而无需修改核心代码。常见模式：插件注册表（registry）、依赖反转（DI 容器）、事件总线、零注册中心 require.resolveWeak。 ( #extensibility #plugin #hook #capability-seam #design-patterns)
+- [[concepts/telegram-as-blob-storage]] — 用 Telegram/Discord Bot API 把即时通讯平台当免费无限对象存储的模式：上传即发消息、读取即 getFile。 零成本但受制于速率、单文件大小与平台政策，是「白嫖」范式的典型。 ( #telegram #image-hosting #storage)
+- [[concepts/instruction-tuning]] — 指令微调(instruction tuning)在预训练后用「指令-回答」数据集有监督微调,使模型从「续写」转向「按指令办事」,是 InstructGPT/ChatGPT 对齐流程的关键一步。 ( #llm #deep-learning #concept)
+- [[concepts/prompt-caching]] — LLM 提示缓存机制：将已计算的 KV 缓存存储复用，读取成本约为重新计算的 1/10，需要前缀完全匹配才能命中。 ( #llm #prompt-caching #token-optimization #claude-code)
+- [[concepts/database-as-platform]] — "数据库即平台"是一种基础设施设计哲学：优先用单一数据库（SQLite 或 PostgreSQL）替代专用系统（Elasticsearch/Redis/Kafka/Neo4j），以降低运维复杂度为首要目标。核心原则：先用数据库，遇到真实瓶颈才引入专用工具。SQLite 是进程内极简端，PostgreSQL 是功能丰富多用户端，按需升级。 ( #database #design-patterns #postgresql #infrastructure-simplification)
+- [[concepts/serverless-image-hosting]] — 无服务器图床范式：用边缘函数（Cloudflare Pages Functions/Workers）做上传/读取路由， 存储外包给对象存储或第三方（R2/S3/Telegram），无需常驻服务器，靠免费/低价 tier 运行。 ( #serverless #image-hosting #cloudflare)
+- [[concepts/japanese-retro-gaming]] — 日本复古游戏生态：Famicom / Super Famicom / PC Engine 等主机的本土化差异（卡带形状、颜色、audio 编码）、区域锁机制、烧录卡生态（DSTWO / iQue）的地域特殊性。 ( #japan #retro-gaming #console #famicom #super-famicom #sfc #region-lock)
+- [[concepts/unrendered-chezmoi-template-env-leak]] — chezmoi dotfile 用 `{{ keyring ... }}` 模板注入密钥到 env 时,若 dotfile 未被 `chezmoi apply` 渲染,字面模板字符串会作为"密钥"被下游消费者读到,导致 API 1004 login fail 或其它凭据相关错误。核心抽象:chezmoi 的 source-of-truth 渲染态 与 runtime env 是两层。 ( #chezmoi #dotfiles #secrets #env-injection #gotcha #concept)
+- [[concepts/browser-process-model]] — Chrome 多进程架构分析：Browser 进程、Renderer 进程、Plugin 进程的职责分工及隔离优势，浏览器组件构成。 ( #browser #performance)
+- [[concepts/safe-destroy-by-default]] — 破坏性 CLI 默认 dry-run + 风险类别独立 opt-in;拒绝 blanket --force、跨池 wildcard、global delete-everything;treehouse v2.0.0 移除 --force 是教科书式安全 API 演进。 ( #cli-design #safety #destructive-ops #treehouse #api-design)
+- [[concepts/deterministic-agent-memory]] — 用确定性算法(图分析 / BM25 / grep / git diff / 签名比对)而非 embedding 检索,给 agent 提供"事实层"记忆:同问题同答案、stale 显式标注、引用可点回源码。 ( #ai-agents #memory #deterministic #ai-safety #openlore #claude-mem)
+- [[concepts/mobile-timer-accuracy]] — 移动端 setInterval/setTimeout 因锁屏、APP 后台、页面卡顿导致计时不准的根因与解决方案（visibilitychange + Web Worker）。 ( #ios #javascript #browser #debugging)
+- [[concepts/animation-easing-functions]] — 把线性进度 (0→1) 映射为非线性运动曲线的函数族。传统 Robert Penner 缓动（easeIn/easeOut/easeInOut/elastic/back）来自 2001；Apple 提出参数化运动学函数，学术上有卷积滤波与 PD/PID 反馈控制两条替代路线，各有取舍。 ( #animation #javascript)
+- [[concepts/programming-pattern-categories]] — battle-tested-patterns 提出的"代码级"模式分类法：数据结构/并发/系统/内存/行为，按运行时职责切分，与 GoF 设计模式互补而非替代。 ( #design-patterns #programming-patterns #taxonomy #concepts)
+- [[concepts/design-system-as-ai-context]] — 把设计系统（颜色 token、字号、布局规则）编码为 agent 可读的 DESIGN.md，作为 AI 编码 agent 的硬约束输入，避免 agent 在设计决策上反复猜测耗 token。 ( #ux #ai-context #design-tokens #concept #chinese-ai)
+- [[concepts/quantum-computing-foundations]] — 量子计算的基础概念：qubit（叠加态）、entanglement（纠缠）、量子门（gate）、量子线路模型与经典图灵机的本质差异。基础背景信息。 ( #quantum-computing #qubit #superposition #entanglement #foundation)
+- [[concepts/static-analysis-knowledge-graph]] — 用 import/导出 + 函数签名 + 控制流 + IaC 声明构建仓库级知识图谱(call graph / types / tests / decisions / specs),不依赖 LLM,确定性可重放,可 query 也可 evaluate。 ( #static-analysis #knowledge-graph #code-archaeology #ai-agents #openlore #rag)
 
 ## Entities
-- [[entities/markdownview]] — LiYanan 的 SwiftUI markdown 渲染(被 X/Grok + Hugging Face Chat 采用),CommonMark + SVG + LaTeX + streaming
-- [[entities/textual]] — gonzalezreal MarkdownUI 继任者:SwiftUI text rendering engine,iOS 18+ / macOS 15+,基于 Foundation AttributedString + SwiftUI.Text pipeline
 
-- [[entities/markdownui]] — gonzalezreal MarkdownUI SwiftUI native Markdown 渲染,基于 cmark-gfm,已宣布 maintenance mode,继任 Textual
-
-- [[entities/swift-markdown]] — Apple 官方 Swift Markdown 解析库(基于 cmark-gfm),持久化 CoW markup tree,被 MarkdownView/RichText/DocC 采用
-
-- [[entities/herdr]] — AI Agent 感知终端工作区管理器，鼠标优先，后台服务器持有进程，专为 Claude/Codex 设计；`brew install herdr`；含 Claude Code Skill 安装方式
-- [[entities/open-codesign]] — OpenCoworkAI/open-codesign, MIT 开源设计 agent 桌面应用 (Electron + React 19 + BYOK),基于 pi-coding-agent 的 workspace-backed agent loop
-- [[entities/opencoworkai]] — OpenCoworkAI 组织：发布 open-codesign 的 MIT 团队，Claude Design / v0 / Lovable 的开源替代，BYOK + 本地优先
-- [[entities/pi-coding-agent]] — Mario Zechner 的 agent loop 框架,open-codesign v0.2.0 直接以此为 AI 运行时
-- [[entities/mariozechner]] — pi-coding-agent / pi-mono 的作者
-- [[entities/deepseek-harness]] — DeepSeek-AI 开源 agent harness (dsh), MIT, vendored Cordis, TS+pnpm monorepo, 24 个 package group
-- [[entities/cordis]] — Core Dispatch System plugin framework，dsh vendored 基座
-- [[entities/imthenachoman-how-to-secure-a-linux-server]] — GitHub 仓库：CC-BY-SA 4.0 Linux server 加固指南（imthenachoman）+ sysctl 子模块 + nginx 子模块 + 配套 moltenbit Ansible playbooks
-- [[entities/throttlestop]] — ThrottleStop 工具，v9.7（2024-12-28），1.71 MB portable freeware，unclewebb 个人维护 16 年（含 CVE-2025-7771 / WinRing0 AV 误报历史）
-- [[entities/kevin-glynn]] — ThrottleStop 作者 UncleWebb，TechPowerUp 2010 注册，跨 6 代到 14 代 Intel 电压行为第一手资料源
-- [[entities/smokeless-umaf]] — UEFI 下运行的 BIOS setup var 编辑器，用于解锁 OEM 隐藏选项（如 Alienware HX 的 UnderVolt Protection）
-- [[entities/cloudflare-imgbed]] — 开源自托管图床（MarSeventh，MIT）：Serverless+Docker 双部署、六大存储后端、Vue 3 前端，脱胎自 Telegraph-Image
-- [[entities/sanyue-imghub]] — CloudFlare ImgBed 的前端仓库（Vue 3 + Element Plus），前后端分离可独立换皮
-- [[entities/feather-ios-sideload]] — iOS 付费开发者签名工具 Feather
-- [[entities/nds-flashcard]] — NDS 烧录卡（R4 / DSTWO）使用指南；含 R4iSDHC 完整 FAQ、4 卡版本对比（r4hk/dsone/r4com/r4cn）、DSTWO 卡扣/接触问题的 4 路径修复反链 + DSTWO 3 文件 plugin 协议 (应用市场式 launcher)
-- [[entities/neogeo-mame]] — NEOGEO / MAME 模拟器配置；含 BIOS/uni-bios 菜单键/地区模式/配置层级 + NDS 端 NeoDS homebrew fork 链(0.2.0→0.2.1.b) + 键位 remap (A+B+X) + 桌面 MAME 6 维差异对照
-- [[entities/ique-dsi]] — 神游 DSi（iQue DSi）主机，型号 TWL-001(CHN)，双摄/Wi-Fi/内置软件
-- [[entities/nintendo-wansui]] — iQue DSi 内置任天狗狗虚拟宠物游戏
-- [[entities/ios17-app-development-book]] — iOS 17 App Development for Beginners（书籍），Arpit Kulsreshtha 著，Swift 5.9/SwiftUI/Xcode 15
-- [[entities/zustand]] — Zustand：pmndrs 出品的轻量 React 状态管理库，无 Provider，Hook 驱动，~1KB
-- [[entities/linuxptp]] — Linux 平台工业级 PTP 实现，包含 ptp4l/phc2sys/pmc 工具
-- [[entities/white-rabbit]] — CERN 开发的亚纳秒级时间同步协议，PTP 扩展 + DMTD 相位测量
-- [[entities/alttab]] — AltTab：lwouis 出品的开源 macOS 窗口切换器，悬停顶层预览 + 21 语言
-- [[entities/bettercmdtab]] — BetterCmdTab：rokartur 出品的永久免费开源 Cmd+Tab 替代，macOS 13+
-- [[entities/contexts]] — Contexts：边栏式 macOS 窗口切换器，触控板边缘下滑手势 + 多显示器独立边栏
-- [[entities/witch]] — Witch：Many Tricks 出品的付费窗口切换器，多粒度切换器并存
-- [[entities/battle-tested-patterns]] — Totoro-jam 出品的开源 46 模式目录项目（React/Linux/Go/PostgreSQL 等代码级编程模式，行号精确引用）
-- [[entities/fabric-ai]] — Fabric：danielmiessler 出品的开源 AI 增强框架，290+ Patterns，20+ AI 提供商，Go 编写
-- [[entities/kimi-k3]] — Kimi K3：全球首个 3T 级开权重 LLM（2.8T 参数，MoE），代码评测第一，2026-07-27 发布
-- [[entities/moonshot-ai]] — Moonshot AI（月之暗面）：Kimi 品牌开发商，K 系列超大规模模型，架构创新应对算力限制
-- [[entities/chezmoi]] — chezmoi：twpayne 维护的跨平台 dotfile 管理工具，单 Go 二进制，三态模型 + 模板 + 加密
-- [[entities/sebastienrousseau-dotfiles]] — Trusted Shell Platform：chezmoi + dot CLI(53条) + 1250+ 别名的完整 shell 分发版
-- [[entities/google-stitch]] — Google Labs AI 设计工具（Gemini 2.5 Pro 驱动），输出 DESIGN.md 设计系统 + 结构化 HTML/CSS，可通过 MCP 与 Claude Code 协作
-- [[entities/obsidian-wiki-framework]] — GitHub 仓库 Ar9av/obsidian-wiki — 本 vault 使用的 SKILL-based Obsidian 知识库框架，39 个 markdown skill + Python CLI + Chrome 捕获扩展，源自 Karpathy LLM Wiki gist
-- [[entities/Ar9av]] — obsidian-wiki 框架作者（GitHub @Ar9av / X @_ar9av），MIT 协议，PyPI 包名 `obsidian-wiki`
-- [[entities/gpakosz-tmux]] — gpakosz 自 2012 年维护的 tmux 配置（Oh my tmux!）：Powerline 主题、双 prefix、`<prefix> +` 跨 window maximize、`.local` 覆写层、WTFPLv2+MIT 双协议
-- [[entities/claude-code]] — Anthropic 终端式 AI 编码 agent，承担逻辑与组件架构，通过 MCP 接外部服务、通过提示缓存控制 token
-- [[entities/claude-code-agent-teams-feature]] — Claude Code Agent Teams 多 agent 协作功能（v2.1.178+，实验性）
-- [[entities/bmad-method]] — BMad Method 框架（BMad Code, LLC, MIT）：AI 驱动敏捷交付 + Clarify→Plan→Build→Learn 闭环 + 5 命名 agent + 4 层 customization
-- [[entities/bmad-named-agent]] — BMad 5 命名 agent（Mary BA / John PM / Sally UX / Winston Architect / Amelia Dev）：硬编码身份 + 可定制层平衡
-- [[entities/bmad-party-mode]] — BMad Party Mode：把命名 agent 召进同一对话房间开会，4 种模式 + 自建 cast + 持久化自定义 party
-- [[entities/oh-my-openagent]] — omo（code-yeongyu, SUL-1.0）：OpenCode 多模型 agent 编排框架；Ultimate + Light 两版
-- [[entities/sisyphus-agent]] — omo 主 orchestrator agent：claude-opus-5 / kimi-k3 / glm-5 驱动，"推石上山"不停直到完成
-- [[entities/hephaestus-agent]] — omo autonomous deep worker：gpt-5.6-sol 多 provider（OpenAI/Copilot/Vercel/OpenCode），medium effort
-- [[entities/google-labs-code-design]] — Google Labs 官方 DESIGN.md 规范仓库 + @google/design.md CLI（26.5K stars、Apache-2.0）
-- [[entities/awesome-design-md]] — VoltAgent 团队维护的 74 个真实站点 DESIGN.md 精选集（105K stars）
-- [[entities/voltagent]] — awesome-design-md 仓库与 getdesign.md 目录服务的运营组织
-- [[entities/trusted-shell-platform]] — Trusted Shell Platform 平台理念：幂等、声明式、跨平台 shell 环境分发
-- [[entities/gnu-stow]] — GNU Stow：symlink 农场式 dotfile 管理器，最简镜像流派代表
-- [[entities/andrej-karpathy]] — Andrej Karpathy：Zero to Hero / nanoGPT / nanochat 作者，LLM 教育事实标准制定者
-- [[entities/sebastian-raschka]] — Sebastian Raschka：《Build a Large Language Model (From Scratch)》作者，工程化 PyTorch 路线
-- [[entities/li-hongyi]] — 李宏毅：台大教授，中文 ML/GenAI 课程主讲，2025《生成式AI导论》
-- [[entities/claude-mem]] — claude-mem：thedotmack 出品的 Claude Code 长期记忆插件（Apache-2.0），hook 驱动，本地 SQLite+Chroma
-- [[entities/n8n]] — n8n-io/n8n：fair-code 工作流自动化平台，TypeScript，2.0 起原生 multi-agent + MCP + Data Tables
-- [[entities/czlonkowski-n8n-mcp]] — czlonkowski/n8n-mcp：把 n8n API 暴露为 MCP server，让 Claude/Windsurf/Cursor 用自然语言搭 workflow
-- [[entities/zapier]] — Zapier：纯云无代码工作流自动化 SaaS，集成数量业界最多，n8n/Make 竞品
-- [[entities/make]] — Make（原 Integromat）：纯云工作流自动化 SaaS，可视化 scenario 画布最强
-- [[entities/treehouse]] — treehouse：kunchenguid 出品的 AI agent 并行 worktree 池 CLI（Go v2.1.1），无守护进程，durable lease + 原子 state 自愈 + safe-by-default destroy
-- [[entities/openlore]] — OpenLore：clay-good 出品的 AI agent 静态分析记忆层（TypeScript v2.1.x），hot path 0 LLM，MCP 73 tools / 6 capability family，substrate 默认 13 tools，commit gate + 架构不变量 guardrail
-- [[entities/gemini-notebook-mcp-cli]] — gemini-notebook-mcp-cli(jacob-bd,MIT v0.9.7):统一 CLI + 43-tool MCP server,取代旧 notebooklm-mcp-server,CDP 浏览器自动登录 + 多 profile + `nlm setup add` 多工具安装
-- [[entities/jacob-bd]] — Jacob Ben-David:gemini-notebook-mcp-cli 维护者,自陈"非开发者用 AI 编码助手"并欢迎有经验 Python 开发者贡献重构
-- [[entities/notebooklm]] — Google NotebookLM / Gemini Notebook 产品本体;Google 正在 rebranding 重定向部分账户到 notebook.google.com,v0.9.3+ 客户端 per-profile 自动检测主机
-- [[entities/ruanyifeng-blog]] — 中文技术博客(ruanyifeng.com),产出多篇高质量 CLI/概念教程(rsync、SSH、cron 等);风格是参考性速查,带中文示例
-- [[entities/figwright]] — 双向 Figma MCP server(awdr74100, MIT):provider-first codegen + 本地 WebSocket 中继 + 112 tool + 免 Dev Mode 付费座位
-- [[entities/awdr74100-roya]] — Figwright 作者(GitHub @awdr74100),MIT 协议 figwright-mcp 主程
-- [[entities/postgresql]] — PostgreSQL：1996 年起发展的开源 RDBMS 首选默认项，扩展生态（pgvector/TimescaleDB/AGE/LTREE）使其可替代 11 种专用系统
-- [[entities/sqlite]] — 全球部署量最大的嵌入式数据库，进程内函数调用，公有领域，支持承诺至 2050 年，内置 FTS5/JSON/递归 CTE，sqlite-vec 向量扩展 (tier: core, bc 0.85)
-
-- [[entities/minimax]] — MiniMax：2022 年初成立的全球 AI foundation model 公司，MiniMax-M3 / Hailuo-2.3 / speech-2.8-hd / image-01 多模态模型矩阵，CLI 入口 `mmx-cli`
+- [[entities/alttab]] — 开源 macOS 窗口切换器（lwouis 出品），免费版已覆盖核心需求，Pro 解锁多组快捷键与高级功能；兼容 macOS 10.13+，支持 21 种语言。 ( #macos #tools #productivity)
+- [[entities/andrej-karpathy]] — Andrej Karpathy：前 Tesla AI 总监、OpenAI 创始成员，现独立教育者。以「Neural Networks: Zero to Hero」视频系列、nanoGPT、nanochat 著称——LLM 教育的事实标准制定者。 ( #chinese-ai #education #research)
+- [[entities/Ar9av]] — GitHub 用户 Ar9av(X: @_ar9av),obsidian-wiki SKILL-based 知识库框架的作者,基于 Karpathy 的 LLM Wiki gist 演化而来,MIT 协议,PyPI 包名 `obsidian-wiki`。 ( #person #open-source #ai-tools #obsidian-wiki)
+- [[entities/battle-tested-patterns]] — Totoro-jam 出品的开源文档项目，从 React/Linux/Go/Redis/PostgreSQL 等生产代码库提炼 46 个代码级编程模式，每个模式附精确到行号的源码引用与多语言实现。 ( #design-patterns #reference #open-source #github)
+- [[entities/bettercmdtab]] — rokartur 出品的免费开源 Cmd+Tab 替代品，永久免费、零遥测；三种布局（列表/网格/缩略图）+ 模糊搜索 + 标签下钻 + Space 过滤，macOS 13+。 ( #macos #tools #productivity)
+- [[entities/bmad-method]] — BMad Method（BMad Code, LLC 出品，MIT）是 AI 驱动敏捷交付框架：Clarify→Plan→Build→Learn 闭环 + 5 个命名 agent + 命名技能 + 4 层 customization。适用于新项目 + 既有 codebase。 ( #bmad-method #ai-agents #agile #framework #entity)
+- [[entities/bmad-party-mode]] — BMad Party Mode 把 5 个命名 agent 召进同一对话房间对话，4 种运行模式（session/auto/subagent/agent-team），可自建 cast + 持久化自定义 party。 ( #bmad-method #ai-agents #multi-agent #workflow #entity)
+- [[entities/bmad-named-agent]] — BMad Method 5 个命名 agent（Mary BA / John PM / Sally UX / Winston Architect / Amelia Dev），各守 BMad 流程一个阶段；以 emoji + 名字 + 阶段稳定身份 + 可定制层（role/principles/style/icon/menu）平衡。 ( #bmad-method #ai-agents #persona #entity)
+- [[entities/chezmoi]] — chezmoi：twpayne 维护的跨平台 dotfile 管理工具，单 Go 二进制分发，三态模型 + 模板 + 加密 + 脚本。 ( #chezmoi #dotfiles #tools #entity)
+- [[entities/claude-code]] — Anthropic 出品的终端式 AI 编码 agent。承担项目中逻辑、组件架构、代码生成的职责；通过 MCP 接外部服务（设计工具、文档、CI 等），通过提示缓存与上下文管理控制 token。Opus 4.6+ 引入 Agent Teams 多会话团队模式。 ( #anthropic #ai-coding-agent #mcp #claude-code #entity)
+- [[entities/claude-code-agent-teams-feature]] — Claude Code Agent Teams 是 Anthropic 的实验性多 agent 协作功能（v2.1.178+），需 env var CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 启用，4 组件架构 + 5 显示模式 + 9 已知限制。 ( #claude-code #ai-agents #anthropic #experimental #entity)
+- [[entities/claude-mem]] — Alex Newman (thedotmack) 出品的 Claude Code 记忆插件，Apache-2.0。用生命周期 hook 把每次 Read/Edit/Bash 压成 observation 存入本地 SQLite+Chroma，下次会话自动注入相关上下文。 ( #claude-code #mcp #memory #open-source)
+- [[entities/cloudflare-imgbed]] — MarSeventh 开发的开源自托管文件/图床：Cloudflare Serverless + Docker 双部署，多存储后端 （Telegram/R2/S3/Discord/HuggingFace/WebDAV），Vue 3 前端，MIT 许可，脱胎自 Telegraph-Image。 ( #cloudflare #image-hosting #serverless #open-source)
+- [[entities/contexts]] — 边栏式 macOS 窗口切换器，自动隐藏边栏按 Space 分组列窗口；触控板边缘滑动 + 多显示器独立边栏；付费，免费试用；macOS Ventura+。 ( #macos #tools #productivity)
+- [[entities/cordis]] — Cordis 框架：基于「Core Dispatch System」的服务 / 事件 / 可逆 effects 三件套；论文 _A Programming Paradigm for Spatiotemporal Composability_。被 DeepSeek Harness (dsh) vendored 作为插件基座。 ( #cordis #plugin-framework #typescript #agent-framework #entity)
+- [[entities/czlonkowski-n8n-mcp]] — czlonkowski 出品的 n8n-mcp：把 n8n API 暴露为 MCP server，让 Claude Desktop / Claude Code / Windsurf / Cursor 用自然语言构建/查询/修改 n8n workflow。 ( #mcp #n8n #ai-agents #claude-code #dev-tools)
+- [[entities/deepseek-harness]] — DeepSeek-AI 开源 agent harness（命令行工具 dsh），MIT 许可，基于 vendored Cordis 框架的「everything is a plugin」架构，TypeScript + pnpm monorepo，24 个 package group + CLI / Web / JSON-RPC / ACP 入口，仍在 developer preview 阶段。 ( #deepseek #agent-harness #typescript #cordis #monorepo #entity)
+- [[entities/fabric-ai]] — danielmiessler 出品的开源 AI 增强框架，通过可复用的 Prompt 模块（Patterns）解决 AI 集成难题，Go 编写，支持 20+ AI 提供商。 ( #ai-tools #prompt-engineering #chinese-ai #cli-tools #open-source)
+- [[entities/feather-ios-sideload]] — 专为付费 Apple 开发者设计的 iOS 机上签名工具，支持 AltSource 软件源、dylib 插件注入、随机包名（PPQ 保护）和本地回环安装。 ( #ios #sideload #tools)
+- [[entities/figwright]] — 双向 Figma MCP server(awdr74100, MIT, Node+TypeScript+Vue 3 pnpm monorepo):provider-first codegen + 本地 WebSocket 中继 + 112 tool,免 Dev Mode 付费座位 ( #figma #mcp #codegen #design-tools #figwright #typescript)
+- [[entities/gemini-notebook-mcp-cli]] — 由 Jacob Ben-David 开发的统一 `nlm` CLI + 43 工具 MCP server,面向 Google NotebookLM,MIT 许可。取代了旧版的 `notebooklm-mcp-server`。 ( #mcp #claude-code #notebooklm #google #ai-coding #python)
+- [[entities/gnu-stow]] — GNU Stow：symlink 农场式 dotfile 管理器。把镜像目录结构用符号链接投到 home。简单、可审计，无模板与加密。 ( #stow #dotfiles #tools #entity)
+- [[entities/google-stitch]] — Google Labs 出品的 AI 设计工具，基于 Gemini 2.5 Pro，用自然语言生成 UI 屏幕、组件和 DESIGN.md 设计系统，并通过 MCP 与 Claude Code 等 agent 对接。 ( #stitch #ai-design #gemini #design-tool #entity)
+- [[entities/google-labs-code-design]] — Google Labs 出品的 DESIGN.md 官方规范仓库与 npm CLI（@google/design.md, v0.4.0）。Apache-2.0 许可、26.5K stars，权威定义文件 schema 与 token 语法。 ( #github-repo #stitch #ux #open-spec #ai-coding #entity)
+- [[entities/gpakosz-tmux]] — gpakosz 自 2012 年维护的"自洽、美观、多用"tmux 配置:Powerline 视觉主题、双 prefix (`C-b`/`C-a`)、`<prefix> +` 跨 window 保留状态的 pane maximize、可热重载的 `.tmux.conf.local` 覆写层、WTFPLv2 + MIT 双协议。 ( #tmux #dotfiles #cli #multiplexer #configuration #gpakosz)
+- [[entities/hephaestus-agent]] — omo 自主 deep worker agent：gpt-5.6-sol（OpenAI / GitHub Copilot / Vercel / OpenCode，medium effort）。给目标不给 recipe，自主探索 + 端到端执行。The Legitimate Craftsman。 ( #omo #agent-orchestration #gpt-5.6-sol #openai #entity)
+- [[entities/herdr]] — 鼠标优先、Agent 状态感知的终端复用器，后台服务器持有所有进程，专为 Claude/Codex 等编码 Agent 设计。 ( #tools #cli #ai-agents #tmux)
+- [[entities/homebrew-weekly-blog-skill]] — brew-weekly-blog 是位于 /Users/rich1e/.claude/skills/brew-weekly-blog 的 skill,生成随笔风格 Homebrew 周报中文博客,涵盖新增 formulae/casks、重大更新、值得关注的变化。2026-08-31 经 darwin-skill 评估从 78.0 优化到 86.5。 ( #brew-weekly-blog #homebrew #skill #agent-tooling #content-generation)
+- [[entities/imthenachoman-how-to-secure-a-linux-server]] — GitHub 仓库 imthenachoman/How-To-Secure-A-Linux-Server：CC-BY-SA 4.0 的 Linux server hardening 实用指南，覆盖 SSH/防火墙/审计/入侵检测/sysctl 内核加固全栈 + 自带 nginx 子模块。 ( #linux #security #hardening #github-repo #reference-guide #entity)
+- [[entities/ios17-app-development-book]] — Arpit Kulsreshtha 著，Packt 出版，覆盖 Swift 5.9、SwiftUI、Xcode 15 的 iOS 17 入门开发书，共19章。 ( #ios #swift #swiftui #book #programming)
+- [[entities/ique-dsi]] — 神游科技（iQue）发行的中国版 Nintendo DSi，型号 TWL-001(CHN)，双摄像头、触摸屏、Wi-Fi、内置软件齐全。 ( #nintendo #handheld #game #ique)
+- [[entities/jacob-bd]] — gemini-notebook-mcp-cli 的维护者,MIT 许可,公开表示该项目是 AI 辅助完成的,并欢迎经验丰富的 Python 开发者提交重构 PR。 ( #people #python #mcp #notebooklm)
+- [[entities/kevin-glynn]] — ThrottleStop 作者 Kevin "UncleWebb" Glynn，活跃于 TechPowerUp 与 NotebookReview 论坛，独立维护 Windows 笔记本 Intel CPU 调参工具 16+ 年（自 2009 起）。是 FIVR / TPL / Speed Shift 调参生态最关键的第一手资料源。 ( #people #throttlestop #unclewebb #kevin-glynn #intel #fivr)
+- [[entities/kimi-k3]] — Moonshot AI 发布的全球首个 3T 级开权重 LLM（2.8T 参数，MoE 896 专家）。专为 Agent 编程与知识工作设计，代码评测领先，整体能力接近 Fable 5 但略弱。 ( #chinese-ai #open-source #large-scale-model)
+- [[entities/linuxptp]] — Linux 平台的工业级 PTP 实现，包含 ptp4l（协议）、phc2sys（时钟同步）和 pmc（管理）工具 ( #ptp #linux #open-source #tool)
+- [[entities/make]] — Make(原 Integromat):纯云工作流自动化 SaaS,以可视化画布(scenario)最强著称,支持复杂分支/迭代/聚合;比 Zapier 更灵活但仍不可自托管。n8n 竞品。 ( #workflow-automation #saas #workflow)
+- [[entities/mariozechner]] — Mario Zechner 是 pi-coding-agent / pi-ai / pi-mono 的作者,该框架是 open-codesign 的 AI 运行时。Minimalist 设计哲学影响 open-codesign 的 agent loop 设计。 ( #mariozechner #pi-coding-agent #pi-mono #author #open-source)
+- [[entities/markdownui]] — gonzalezreal (Guille Gonzalez)开源 SwiftUI native Markdown 渲染库,基于 cmark-gfm,支持 GFM spec、Theme 系统、ImageProvider 扩展。iOS 15+ / macOS 12+。**已宣布 maintenance mode,新开发转向 Textual**。 ( #swiftui #markdown #rendering #theme #gonzalezreal #maintenance-mode #iOS-15 #library #entity)
+- [[entities/markdownview]] — LiYanan 的 SwiftUI markdown 渲染库(2022-07 起),基于 Apple swift-markdown + CommonMark 完整支持,内置 SVG / LaTeX / streaming / 文本选择。被 X/Grok + Hugging Face Chat 采用。iOS 16+ / macOS 13+ / visionOS 1+。 ( #swiftui #markdown #rendering #commonmark #liyanan #streaming #latex #svg #iOS-16 #library #entity)
+- [[entities/minimax]] — 全球 AI foundation model 公司，2022 年初成立，提供 MiniMax-M3 / MiniMax-Hailuo-2.3 / speech-2.8-hd / image-01 多模态模型，CLI 入口为 `mmx-cli`。 ( #minimax #ai-platform #mmx-cli #image-generation #llm)
+- [[entities/moonshot-ai]] — 中国 AI 研究公司，以 Kimi 品牌发布大语言模型，K 系列以超大规模开权重模型见长，2026 年推出全球首个 3T 级开权重模型 Kimi K3。 ( #chinese-ai #research-lab)
+- [[entities/n8n]] — n8n-io/n8n：开源工作流自动化平台，TypeScript/Node.js，fair-code 许可（[[concepts/fair-code-license]]），1500+ 集成，2.0 起原生 multi-agent + MCP + Data Tables。 ( #workflow-automation #open-source #ai-agents #mcp #langchain)
+- [[entities/nds-flashcard]] — Nintendo DS/NDSL 烧录卡使用指南：R4iSDHC 内核下载、TF 卡格式化、ROM 管理及多媒体功能。 ( #game #retro-gaming #nds #handheld)
+- [[entities/neogeo-mame]] — MAME 模拟器中运行 NEOGEO 街机及 AES 家用机游戏的配置要点，包括 BIOS、ROM 管理、uni-bios 菜单按键组合、地区与模式选择以及配置文件层级；附 NDS 端 NeoDS homebrew 模拟器差异。 ( #game #retro-gaming)
+- [[entities/notebooklm]] — Google NotebookLM was rebranded to "Gemini Notebook" in 2025; the v0.9.3+ client auto-detects which host your account lands on and routes requests there per-profile. ( #google #notebooklm #ai-product #rebranded)
+- [[entities/obsidian-wiki-framework]] — GitHub 仓库 Ar9av/obsidian-wiki — 本 vault 使用的 SKILL-based Obsidian 知识库框架,39 个 markdown skill + Python CLI 包 + Chrome capture 扩展,源自 Andrej Karpathy 的 LLM Wiki gist,支持多 agent(Claude Code / Codex / Cursor / Windsurf / Gemini / Hermes / OpenClaw / Pi / Copilot / Kiro)。 ( #obsidian-wiki #framework #tool #skill-based #ai-agents)
+- [[entities/oh-my-openagent]] — oh-my-openagent（code-yeongyu, SUL-1.0）是 OpenCode 的多模型 agent 编排框架：11 个 discipline agents + 54+ 生命周期 hooks + 5 内置 MCP + Team Mode + ultrawork 单 keyword。Ultimate Edition 完整 + Light Edition (Codex CLI) 轻量。 ( #omo #agent-orchestration #multi-model #opencode #entity)
+- [[entities/open-codesign]] — OpenCoworkAI/open-codesign 是 MIT 开源桌面应用,作为 Claude Design / v0 / Lovable / Bolt.new 的替代品。Electron + React 19 + Vite 6 + Tailwind v4 monorepo(pnpm workspace),BYOK 多模型(Claude/GPT/Gemini/Kimi/GLM/Ollama),基于 pi-coding-agent 的 workspace-backed agent loop。 ( #open-codesign #opencoworkai #electron #design-agent #byok #mit-license)
+- [[entities/opencoworkai]] — OpenCoworkAI 是发布 Open CoDesign(本机 figma 项目实际依赖的上游)的 MIT 团队,旗下产品定位是 Claude Design / v0 / Lovable / Bolt.new 的开源替代,BYOK + 本地优先。 ( #organization #opencoworkai #open-source #mit #ai-coding #entity)
+- [[entities/openlore]] — TypeScript 编写的本地优先 agent 记忆与治理工具:静态分析生成代码知识图谱(call graph / types / tests / decisions / IaC),通过 MCP 暴露 73 个工具,hot path 无 LLM,确定性输出,可做 commit gate。 ( #cli #ai-agents #static-analysis #knowledge-graph #rag #openlore #mcp)
+- [[entities/pi-coding-agent]] — pi-coding-agent(@mariozechner/pi-ai 同作者)是极简主义 coding agent 框架,提供 session JSONL tree + tool harness + JSON stream mode events。open-codesign v0.2.0 直接以此为基础搭建设计领域 agent。 ( #pi-coding-agent #mariozechner #pi-ai #agent-loop #jsonl #session-format)
+- [[entities/postgresql]] — PostgreSQL 是业界最稳定、功能最丰富的开源 RDBMS，自 1996 年起发展，凭借扩展生态（pgvector/TimescaleDB/Apache AGE）可替代 Elasticsearch/MongoDB/Kafka/Redis/Neo4j 等专用系统，是现代基础设施的首选默认数据库。 ( #postgresql #database #infrastructure)
+- [[entities/awdr74100-roya]] — Figwright 作者(GitHub @awdr74100,邮箱 a78945612385238@gmail.com),MIT 协议 figwright-mcp server 主程 ( #author #github #figwright #mcp #figma)
+- [[entities/rzcolorfulswift]] — rztime 的 iOS NSAttributedString 富文本工具库:链式 API + markdown→HTML + HTML↔NSAttributedString + UILabel/UITextView/UIButton 富文本。Swift 版本(iOS 11+) + 配套 ObjC RZColorful + RZRichTextView 富文本编辑器。 ( #swift #ios #attributed-string #rich-text #markdown #html #rztime #iOS-11 #library #entity)
+- [[entities/sanyue-imghub]] — MarSeventh/Sanyue-ImgHub：CloudFlare ImgBed 的前端仓库，Vue.js（Vue 3 + Element Plus）构建， 可独立定制后 build 出 dist 塞回主项目。MIT 许可。 ( #cloudflare #image-hosting #vue #f2e)
+- [[entities/sebastian-raschka]] — Sebastian Raschka：LLM 教育者与作者，著有《Build a Large Language Model (From Scratch)》（Manning 2024）和同名 GitHub 仓库；前 stanford-cs336 客座讲师。风格：工程化 PyTorch 实现，普通笔记本可跑。 ( #chinese-ai #education #book)
+- [[entities/sebastienrousseau-dotfiles]] — Sebastien Rousseau 的跨平台 shell 分发版，基于 chezmoi 管理，集成 Zsh/Neovim/tmux，提供 53 条 dot CLI 命令和 1250+ 别名。 ( #dotfiles #cli #chezmoi #zsh #tools)
+- [[entities/sisyphus-agent]] — omo 主 orchestrator agent：claude-opus-5 / kimi-k3 / glm-5 任选驱动。规划、委派 specialists、激进并行执行、不中途停止。Opus 5 + Kimi K3 推荐默认。 ( #omo #agent-orchestration #opus-5 #kimi-k3 #glm-5 #entity)
+- [[entities/smokeless-umaf]] — UEFI 模式下运行的 BIOS setup var 编辑器，常用于解锁 OEM 隐藏选项（如 Alienware HX 的 UnderVolt Protection）。基于 AMD 平台 Project UMAF 框架，Intel 平台通过临时镜像形式可用。 ( #smokeless-umaf #bios #uefi #tool #alienware #undervolt-protection)
+- [[entities/sqlite]] — 全球部署量最大的数据库引擎，公有领域，嵌入式，进程内函数调用而非网络 daemon。2000 年首发，支持承诺至 2050 年，内置 FTS5 全文检索、JSON、递归 CTE，可通过扩展支持向量检索。 ( #persistence #database #embedded-database #open-source)
+- [[entities/swift-markdown]] — Apple/Swift.org 官方开源 Markdown 解析库:Swift package,基于 GitHub cmark-gfm,提供不可变/persistent copy-on-write markup tree + visitor pattern。被 MarkdownView / RichText / DocC 等项目采用。 ( #apple #swift #markdown #parser #library #cmark #entity)
+- [[entities/textual]] — gonzalezreal MarkdownUI 继任者:SwiftUI text rendering engine 而非纯 Markdown lib。基于 SwiftUI Text 原生 pipeline + Foundation AttributedString parser,**iOS 18+ / macOS 15+**,平台门槛高于 MarkdownUI。两个新 View:InlineText(行内) + StructuredText(块)。 ( #swiftui #text-rendering #markdown #gonzalezreal #swiftui-text #rendering-engine #iOS-18 #library #entity)
+- [[entities/throttlestop]] — Kevin "UncleWebb" Glynn 开发的 Windows 笔记本 CPU 调参工具（2009 起 / 当前 v9.7 / freeware）。通过 MSR 0x150 写 FIVR Offset Voltage 实现降压，配套 FIVR / TPL / Speed Shift / BD PROCHOT 等开关控制 thermal throttling。是 Intel XTU 受限情况下的事实标准替代品。 ( #throttlestop #tool #undervolt #intel #unclewebb #techpowerup #fivr #windows #freeware)
+- [[entities/tmux-notify]] — rickstaa/tmux-notify —— TPM 可装的 tmux 插件,poll pane 渲染内容尾部是否匹配 shell 提示符后缀来判断进程结束,并经 OS / Telegram / Pushover / 自定义命令四种渠道通知。 ( #tmux #cli #shell #automation)
+- [[entities/treehouse]] — Go 编写的 git worktree 池管理 CLI,为并行 AI 编码 agent 提供可重用、预热的隔离工作树,无守护进程,支持 durable lease、原子 state 自愈、safe-by-default destroy。 ( #cli #git #worktree #ai-agents #pool-manager #treehouse)
+- [[entities/trusted-shell-platform]] — sebastienrousseau/dotfiles 项目的品牌名称，一个声明式、幂等的跨平台 shell 环境分发版，以 chezmoi 为核心。 ( #dotfiles #cli #tools #zsh)
+- [[entities/voltagent]] — VoltAgent 是维护 awesome-design-md 仓库与 getdesign.md 目录服务的开源组织；也出品同名 AI agent 框架（voltagent）。 ( #open-source-org #ai-agents #ai-coding #ux #entity)
+- [[entities/awesome-design-md]] — VoltAgent 团队的 awesome-design-md 仓库，74 个真实站点 DESIGN.md 精选集（Claude / Vercel / Notion / Stripe / Linear 等），是 Stitch DESIGN.md 规范的最大下游样本集。 ( #github-repo #ux #voltagent #ai-coding #entity)
+- [[entities/white-rabbit]] — CERN 开发的 White Rabbit 协议，在 PTP 基础上增加 DMTD 相位测量和 L1_SYNC TLV，实现亚纳秒级同步 ( #ptp #time-sync #handheld #physics #cern)
+- [[entities/witch]] — Many Tricks 出品的付费窗口切换器，可同时存在多个切换器（app/window/tab 三种粒度独立）；支持横向/纵向/菜单栏三种布局与搜索式切换；适合 Windows 转 Mac 用户。 ( #macos #tools #productivity)
+- [[entities/zapier]] — Zapier：纯云的无代码工作流自动化 SaaS,集成数量业界最多(数千应用),主打易用、非技术用户友好,但不可自托管、无数据主权。n8n/Make 的主要竞品。 ( #workflow-automation #saas #workflow)
+- [[entities/zustand]] — Zustand 是 pmndrs 出品的小型 React 状态管理库，基于简化 Flux 原则，无需 Provider，以 Hook 为核心 API，支持 Vanilla/React 双模式。 ( #state-management #react #f2e #zustand)
+- [[entities/nintendo-wansui]] — iQue DSi 内置任天狗狗虚拟宠物游戏，最多养5只小狗，用手写笔和麦克风互动训练。 ( #nintendo #ique #game #handheld #nds)
+- [[entities/yao-qizhi]] — Andrew Yao（姚期智），2000 年图灵奖得主（因伪随机数生成与通信复杂度）、清华大学交叉信息研究院院长，2026 年 WAIC 演讲《AI 的第一性原理》提出「AI 边界 + 量子 AI」双论。 ( #person #computer-science #quantum-computing #ai-research #academic)
+- [[entities/li-hongyi]] — 李宏毅：台湾大学电机系教授，机器学习与生成式 AI 中文教育第一人。其 ML 课与 2025《生成式AI导论》是中文母语零基础入门的事实标准资源。 ( #chinese-ai #education #course)
+- [[entities/ruanyifeng-blog]] — 阮一峰运营的中文技术博客,产出多篇高质量 CLI/概念教程(rsync、SSH、cron、weekly 等);风格是参考性速查,带中文示例。 ( #ruanyifeng #blog #chinese #cli-tutorial)
 
 ## Skills
-- [[skills/uiviewrepresentable-uitextview-rich-text]] — UIViewRepresentable 包装 UITextView 富文本编辑器:SwiftUI 编辑 + inline attachment 唯一方案
 
-- [[skills/deepseek-harness-dev-loop]] — dsh 开发 loop：CI gates (test:coverage 是 100% per-file gate) + pre-push 检查匹配 evidence 到 surface + host sandbox narrowest escalation
-- [[skills/ssh-server-hardening]] — SSH 服务端硬化：sshd_config 关键指令 + Diffie-Hellman 弱密钥剔除 + Google Authenticator PAM 2FA
-- [[skills/fail2ban-setup]] — Fail2Ban / CrowdSec 设置：jail.local + 邮件告警 + recidive + UFW 联动 + CrowdSec hub scenarios
-- [[skills/sysctl-kernel-hardening]] — Linux sysctl 内核加固：网络栈 / ASLR / BPF / ptrace / 文件系统保护 5 大域
-- [[skills/stitch-upload-design-md]] — Stitch DESIGN.md 上传操作技巧（含 Auto Mode 凭证检测问题解法）
-- [[skills/bmad-install-and-setup]] — BMad Method 安装：`npx bmad-method install`；前置 Node.js 20.12+ / Python 3.10+ / uv；v7 起 uv 必用
-- [[skills/throttlestop-alienware-thermals]] — Alienware 笔记本 ThrottleStop 降压降温完整操作流程（BIOS 解锁 + FIVR 配置 + 稳定性验证 + 工具协同）
-- [[skills/omo-install-and-setup]] — omo 安装：让 LLM agent 帮你装（Ultimate 涉及 11 agent 模型选择 + per-provider 鉴权）；推荐 $49/月订阅 vs Claude Code $200
-- [[skills/bmad-customize-skill]] — BMad TOML 覆盖系统：`/bmad-customize <skill>` + 两层 override（团队 committed + 个人 gitignored）+ 4 层 TOML 解析器
-- [[skills/claude-code-token-optimization]] — Claude Code Token 优化策略（提示缓存 + 会话管理）
-- [[skills/wiki-token-threshold-mechanics]] — wiki-status token 阈值机制:全量指标是"永不发生的最坏情况",真实 query 只 ~18K,超阈值多为假警报,根治靠调阈值而非降 tier
-- [[skills/obsidian-wiki-daily-cron-macos]] — 用 launchd 装 obsidian-wiki 每日维护定时任务:改 LaunchAgents 副本而非 repo 模板、RunAtLoad 补跑语义、bootstrap 取代废弃 load、改时间需 bootout+bootstrap 重载、幂等 zshrc 提醒
-- [[skills/claude-code-settings]] — Claude Code 四级配置作用域与权限系统
-- [[skills/ios-sideloading-fundamentals]] — iOS 证书类型、JIT 原理、SideStore/LiveContainer 机制完整解析
-- [[skills/gemini-notebook-mcp-cli-setup]] — gemini-notebook-mcp-cli 安装 + `nlm setup add` 多工具配置 + `nlm login` CDP 自动登录 + named profile;取代旧的 notebooklm-mcp-setup 4 步手编法
-- [[skills/ios-emulator-setup]] — iOS 上的 3DS（ManicEMU）与 Switch（MeloNX）模拟器安装与 JIT 配置
-- [[skills/hackintosh-mini-build]] — 5000 元黑苹果小机箱（对标 Mac Studio），程序员装机指南
-- [[skills/tmux]] — Tmux 快捷键速查、推荐配置、关闭会话的 4 种替代方式（kill-server / kill-session -a / :kill-session / exit 级联）
-- [[skills/tmux-gpakos-config]] — gpakosz/.tmux 实战：安装（自动/手动/XDG）、热重载、`.local` 定制、Powerline 字体、TMUX_CONF_LOCAL env、卸载
-- [[skills/tmux-join-pane-swap-pane]] — join-pane 跨窗口移动 pane + swap-pane 交换 pane 位置：完整选项、marked pane 工作流、break-pane 反转模式、典型场景
-- [[skills/terminal-music]] — macOS 终端本地音乐播放（afplay + shell 函数）
-- [[skills/ique-dsi-camera]] — iQue DSi趣照 11种趣味相机、相册、幻灯片、照片管理完整操作
-- [[skills/ique-dsi-sound]] — iQue DSi趣音 麦克风录音、声音变换、SD卡 AAC 音乐播放
-- [[skills/ique-dsi-wifi-setup]] — iQue DSi Wi-Fi 四种联网方法（AOSS/搜索/USB/手动/WPS）
-- [[skills/ique-dsi-parental-control]] — iQue DSi 亲子管理设置、可限制功能、密码找回
-- [[skills/pictochat]] — PictoChat 涂鸦聊天最多16人，绘图工具与键盘操作
-- [[skills/ique-ds-download-play]] — iQue DS 下载游戏 1台对多台无线游戏广播
-- [[skills/xcode-ide-guide]] — Xcode 15 界面布局、快捷键、模拟器、Playground、Organizer、Xcode Cloud
-- [[skills/xcode-multiple-installation]] — macOS 多 Xcode 共存切换：`DEVELOPER_DIR` 环境变量 vs `sudo xcode-select` 的全局副作用与交互密码取舍
-- [[skills/ios-data-persistence]] — UserDefaults/Plist/SQLite/Core Data/SwiftData CRUD 完整指南
-- [[skills/ios-networking]] — URLSession/Alamofire REST 请求、JSON 解码、连接可达性检测
-- [[skills/ios-multithreading]] — GCD 三种队列、QoS 优先级、DispatchGroup、NSOperation
-- [[skills/ios-app-store-publishing]] — 证书/Identifier/Profile 创建、Archive 打包、App Store Connect 配置、TestFlight
-- [[skills/zustand-patterns]] — Zustand 最佳实践：Slices、Flux 模式、外部 actions、重置状态、Map/Set、URL 同步
-- [[skills/zustand-ssr-nextjs]] — Zustand Next.js SSR：per-request store 工厂函数 + Context Provider 模式
-- [[skills/zustand-typescript]] — Zustand TypeScript：双括号语法原因、Slices 类型、中间件组合类型
-- [[skills/ptp-implementation]] — ptp-lite 约 1000 行 C 实现：报文编解码、主时钟发布、从时钟偏移计算
-- [[skills/ptp-troubleshooting]] — PTP 故障排查：pmc 诊断工具、日志解读、常见问题处理
-- [[skills/pattern-study-method]] — 用 battle-tested-patterns 系统学习 46 模式：4 阶段路径 + 配套练习 + AI 编程助手技能（adopt-pattern/audit-pattern）
-- [[skills/fabric-usage-patterns]] — Fabric CLI 高频用法：YouTube 分析、Shell 别名、REST API、Obsidian 集成
-- [[skills/gitingest-token-error]] — gitingest 即便拿到合法 40 字 PAT 仍报 Invalid format，回退路径是 unset + 走公开仓库 git clone，根因未确认
-- [[skills/chezmoi-bitwarden-secrets]] — chezmoi Bitwarden 密钥注入 + 跨平台 Keychain/DPAPI 自动解锁 + git-filter-repo 历史清理
-- [[skills/vitepress-multilingual-docs]] — VitePress 22 语言文档站：SEO/PWA/无障碍/多语言同步策略
-- [[skills/chezmoi-vscode-integration]] — chezmoi edit/diff 配 VSCode（`code --wait` + `--diff`），dotfile 体验接近 IDE
-- [[skills/neods-bios-menu-access]] — NeoDS v0.2.0 上 uni-bios 通用 BIOS 菜单（ROM 加载瞬间 A+B+X）与内置 cheat 菜单（游戏中 R+Start）的键位组合，与桌面 MAME/NeoGeo 实体的 A+B+C 不同
-- [[skills/zellij-terminal-multiplexer]] — Rust 终端复用器，状态栏 + 提示键开箱即用，YAML 布局 + WebAssembly 插件
-- [[skills/notebooklm-mcp-setup]] — NotebookLM MCP 完整安装：uv + cookbook auth + `claude mcp add --global`，23 个笔记本手工验证可读
-- [[skills/claude-code-mcp-auth-patterns]] — Claude Code MCP 两种鉴权范式：API key 头（轻量 5 分钟）vs OAuth Proxy（重度自动 refresh），含 `.env` 干扰 OAuth 的故障清单
-
-- [[skills/mmx-cli-image-generation]] — `mmx image generate` CLI 实战：3:4→1200×1600 + `--prompt-optimizer` 提升稳定性；**3 个 SKILL.md 未写硬限制**（1500 字符提示词上限 / `--yes` 需传值 / `--width --height` 必须同设）
-
-- [[concepts/ai-cli-hard-limits]] — AI provider CLI 几乎都有"文档未写"的硬限制：提示词字符上限、flag 取值不规整、HTTP 200 包错；通用教训是 pipe JSON + 解析 error.message
-- [[skills/claude-mem-memory-usage]] — 在 Claude 中用 claude-mem 管长期记忆：插件市场装（别用 npm -g）→ 自动注入 → search/timeline/get_observations 3 层查历史 → /knowledge-agent 知识大脑 → settings 调优
-- [[skills/treehouse-cli]] — treehouse CLI 日常用法：install/get/enter/return/prune/destroy 速查，ABA-safe 条件 return，损坏 state 恢复流程
-- [[skills/openlore-cli]] — OpenLore CLI 日常用法：install/orient/review/prove/enforce/mcp/drift,6 capability family,substrate preset 默认,commit gate 三件套
-- [[skills/safe-rm-wrapper-design]] — rm 包装为 trash 后脚本临时文件清理会污染 ~/.Trash：约定用 command rm 显式绕过 wrapper + 危险参数拦截 + trash-cli 选项速查
-- [[skills/statusline-template-injection-defense]] — statusline env-first + keychain-fallback 读密钥时，env 含未渲染 chezmoi `{{ keyring ... }}` 模板会让 Bearer token 失败（API 1004）：`grep -q "{{"` 启发式守卫 + keychain 回退接管
-- [[skills/claude-code-statusline]] — Claude Code statusline 配置基础：stdin JSON / stdout 单行 / env-first + keychain-fallback 模式 / 易感未渲染模板注入
-- [[skills/wiki-lint]] — wiki-lint 技能概览：orphan/broken-link/frontmatter/stale/fragmented-cluster/visibility/provenance 多维审计 + --consolidate 自动修复（dry-run + git snapshot）
-- [[skills/wiki-ingest]] — wiki-ingest 技能概览：append/full/raw 三模式 + Content Trust Boundary + Source Inheritance 规则
-- [[skills/chezmoi-keyring-template]] — chezmoi `{{ keyring "service" "account" }}` 模板用法，从 OS keychain 读密钥替换 dotfile 模板；坑：未渲染时模板字符串进 env
-- [[skills/macos-keychain-getBase64Key]] — macOS `security find-generic-password -w` + `go-keyring-base64:` 前缀 + base64 解码的完整读取 pattern
-- [[skills/postgres-queue-pattern]] — PostgreSQL SKIP LOCKED 消息队列模式：无需 Kafka/RabbitMQ，支持多消费者、至少一次投递、指数退避重试
-- [[skills/sqlite-queue-pattern]] — SQLite BEGIN IMMEDIATE 写锁队列模式，无 broker 进程内消息队列，含完整 SQL 实现 + WAL 配置 + 心跳清理，适合数千 msg/s 量级
-
-## Synthesis
-- [[synthesis/Research: SwiftUI 图文混排]] — 3-round research:编辑器必用 UIViewRepresentable + UITextView;iOS 15+ bounds 行为变更;NSTextAttachment 4032×3024 PNG = 48MB 内存陷阱
-
-- [[synthesis/Research: chezmoi]] — chezmoi 3 轮研究综合：三态模型 + 17 前缀 + Go 模板 + age/GPG + 四动词工作流
-- [[synthesis/Research: Claude Code Agent Teams]] — Claude Code Agent Teams 3 轮调研综合：Opus 4.6 引入、4 组件架构、5 显示模式、9 已知限制、linear scaling token 成本
-- [[synthesis/concepts-fourier-series × concepts-animation-easing-functions]] — 频域合成(傅里叶/本轮链)与时域参数化(缓动函数)的正交关系,两条路线控制维度不同
-- [[synthesis/references-mechanical-watch-mechanics × concepts-animation-easing-functions]] — 摆轮+擒纵是 PD 反馈控制器的物理实现,游丝=K_p,阻尼=K_d,与 spring 动画同源
-- [[synthesis/research-throttlestop-alienware-thermals]] — Alienware 笔记本 ThrottleStop 降压降温 3 轮研究综合：FIVR/MSR 0x150 原理、BIOS 解锁路径、mV Boost 技巧、8-15°C 降幅预期
-- [[synthesis/skills-hackintosh-mini-build × concepts-macos-window-switcher]] — 两个 macOS 用户的"模块化替代默认"范式,软件/硬件两侧的同构工匠精神
-- [[synthesis/concepts-atomic-state-recovery × projects-figma-skills-codesign-session-jsonl-recovery]] — Session JSONL 作为 second source 的工程共识:CoDesign/Claude Code Agent Teams/treehouse/dsh 4 个项目独立收敛到 append-only 日志回放模式
-- [[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager]] — Dotfile 管理工具三层谱系:基础(手动+git)/中级(Stow symlink farm)/高级(chezmoi 三态+模板+加密),决策树按密钥/跨机/跨 OS 维度选型
-- [[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense]] — chezmoi `{{ keyring ... }}` 模板注入密钥到 dotfile + statusline env-first + keychain-fallback 的耦合陷阱:未渲染时字面模板字符串当 Bearer token,修复必须在消费者侧(`grep -q "{{"` 启发式守卫)
-- [[synthesis/Research: open-codesign]] — OpenCoworkAI/open-codesign 3 轮研究综合：v0.2.0 Agentic Design(workspace-backed sessions + 8 工具 + DESIGN.md shared memory)+ pi-coding-agent JSONL session tree + progressive skill disclosure
-- [[synthesis/concepts-deterministic-agent-memory × entities-openlore]] — 确定性 agent 记忆(哲学)与 OpenLore(参考实现)的成熟路径：四阶段(概念→实现→skill→综合);同一哲学既能答"代码事实可重现"也能答"任务认领不可冲突"
-- [[synthesis/concepts-agent-team-display-modes × entities-claude-code-agent-teams-feature]] — 5 个 teammateMode 实际是 _隔离域_ 选择而非平行 UI 选项;推荐 tmux 是因为同时满足可观测性 + 可介入性
-- [[synthesis/concepts-agent-team-cost-overhead × entities-claude-code-agent-teams-feature]] — 线性扩展成本 × 实验特性门控 = 同一约束方程两侧;3-5 teammates 推荐数字背后是特性能力与经济曲线的拐点
-- [[synthesis/concepts-agent-team-race-condition-task-claim × concepts-deterministic-agent-memory]] — 文件锁作为 task claim 防 race 是确定性哲学在 _动态调度_ 上的延伸;OpenLore(读时确定性)与 Agent Teams(写时确定性)共享文件系统作为协调总线
-- [[synthesis/concepts-design-md-format-spec × entities-awesome-design-md]] — 规范(8 章节)vs 最大下游样本集(74 站点扩展到 11 章节)的 _校准回路_;awesome 列表是规范的校准数据源,而非单纯参考集合
-
-- [[synthesis/concepts-ai-tool-specialization × entities-bmad-method]] — AI 工具专业化分工 × BMad 方法论 — 协议层范式 × 上层产品化包装:同一个问题('多 agent 协作')从两个方向回答
-- [[synthesis/concepts-cordis-plugin-framework × entities-deepseek-harness]] — Cordis 插件架构 × DeepSeek Harness — 抽象三件套(Service/Event/Effect)与 dsh 的'every is a plugin'具体实现
-- [[synthesis/concepts-ai-tool-specialization × entities-oh-my-openagent]] — AI 工具专业化分工 × Oh-My-OpenAgent — 范式哲学与产品 SKU 化的关系
-- [[synthesis/concepts-auth-status-semantics × entities-gemini-notebook-mcp-cli]] — Auth-Status 语义 × Gemini Notebook MCP CLI — 5 状态认证健康词汇表的来源与价值
-- [[synthesis/concepts-linux-server-hardening-checklist × entities-imthenachoman-how-to-secure-a-linux-server]] — Linux Server Hardening 全栈指南 × 检查清单抽象 — 全栈指南 vs 可执行清单的耦合分工
-- [[synthesis/ptp-ieee1588 × linuxptp]] — PTP 协议理论 × LinuxPTP 工业实现：协议 vs 实现的工程空白（PI 伺服、PHC 桥接、硬件时间戳三级精度）
-- [[synthesis/trek-auth-system × trek-mcp-server]] — Trek 认证 × MCP 服务器：AI 客户端的认证特化（受众绑定、scope 切分、级联吊销、插件边界）
-- [[synthesis/zustand-core-architecture × zustand]] — Zustand 内部架构 × 库品牌：30 行不是省略，是有意暴露（vanilla 闭包 vs React 包装）
-- [[synthesis/arc-memory-management × swift-concurrency]] — ARC × Swift Concurrency：同一引用类型的两种正交安全机制（生命周期 vs 访问安全）
-- [[synthesis/macos-window-switcher × macos-window-switchers]] — macOS 窗口切换器 概念 × 对比：4 款独立工具为何解决同一问题（结构性局限）
-- [[synthesis/consolidation-2026-07-07]] — 2026-07-07 自动合并报告（wiki-lint --consolidate）：PTP 反斜杠修复、chapter1 孤儿拯救
-- [[synthesis/Research: Fabric AI Framework]] — Fabric AI 框架研究综合：Patterns 设计哲学、290+ Pattern 分类、多提供商架构、REST API
-- [[synthesis/consolidation-2026-07-23]] — 2026-07-23 自动合并报告（wiki-lint --consolidate）：21 个破损链接修复、6 个孤儿救援、4 个 Fabric lifecycle 修复、8 个 tag 规范化
-- [[synthesis/consolidation-2026-08-12]] — 2026-08-12 自动合并报告（wiki-lint --consolidate）：12 处破损链接修复、1 orphan rescue、11 页 lifecycle draft→reviewed、4 tag alias 规范化、2 relationship 类型修复
-- [[synthesis/consolidation-2026-08-04]] — 2026-08-04 自动合并报告（wiki-lint --consolidate）：13 处 xk-ai-talk-desk-ui wikilink 双前缀断链修复、4 个孤儿救援、6 处 bad_type 关系（example_of/documented_by → related_to）
-- [[synthesis/consolidation-2026-07-26]] — 2026-07-26 自动合并报告（wiki-lint --consolidate）：3 真破损修复 + 10 孤儿救援
-- [[synthesis/consolidation-2026-07-30]] — 2026-07-30 自动合并报告（wiki-lint --consolidate）：孤儿救援与断链修复
-- [[synthesis/consolidation-2026-07-31]] — 2026-07-31 自动合并报告（wiki-lint --consolidate）：8 处真实断链修复（补建 transformer/scaling-laws/instruction-tuning/ai-agent + zapier/make 实体页）
-- [[synthesis/consolidation-2026-08-03]] — 2026-08-03 自动合并报告（wiki-lint --consolidate）：1 孤儿救援 + 71 lifecycle draft→reviewed
-- [[synthesis/swift-fundamentals × swiftui-framework]] — Swift 类型系统是 SwiftUI 的运行时：函数式/POP 范式如何构成 SwiftUI DSL 的基础
-- [[synthesis/programming-pattern-categories × ios-app-architecture]] — 代码级五分类 × iOS 架构模式：横切面 vs 纵切面，三层模式语言覆盖不同粒度
-- [[synthesis/battle-tested-patterns × ios-design-patterns]] — GoF 对象模式 × battle-tested 代码模式：两套语言的坐标轴，组合使用才能覆盖两个维度
-- [[synthesis/ios17-app-development-book × cs193p-spring-2025]] — 书（地图）× 课（罗盘）：两条 iOS/SwiftUI 学习路径的互补结构
-- [[synthesis/fabric-patterns × claude-code-settings]] — Fabric Patterns × Claude Code 配置：AI Unix 管道哲学在 Prompt 层与工具层的平行实践
-- [[synthesis/Research: Kimi K3]] — Kimi K3 研究综合：3T 级 MoE、Delta Attention、代码第一、整体接近 Fable 5，2026-07-27 权重发布
-- [[synthesis/concepts-mixture-of-experts × entities-kimi-k3]] — MoE 通用架构 × K3 首个 3T 实证：K3 用 Quantile Balancing/Per-Head Muon/SiTU/Gated MLA 重塑路由器与激活控制
-- [[synthesis/concepts-kimi-delta-attention × entities-kimi-k3]] — KDA × K3：单点注意力创新嵌入全栈后变成「长程 Agent」系统基础
-- [[synthesis/concepts-dotfile-manager × entities-chezmoi]] — dotfile 五大流派 × chezmoi：中段定位的具体含义（比 Stow 复杂、比 Nix 简单、专注跨机器差异化）
-- [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — chezmoi 两条核心机制：模板（runtime 内容差异化）vs 命名前缀（文件系统语义元数据）
-- [[synthesis/concepts-ptp-clock-types × entities-white-rabbit]] — PTP 四种时钟角色 × White Rabbit 工业实现：sub-ns 精度 + SyncE + 大量 TLV 扩展
-- [[synthesis/Research: 学习AI大模型]] — LLM 学习系统化路径 3 轮研究综合：双轨 + 四阶段 + 三大资源坐标系 + 2025 Test-Time Compute 转向
-- [[synthesis/Research: claude-mem 长期记忆]] — claude-mem 研究综合：hook 驱动 capture→compress→inject 流水线，本地 SQLite+Chroma，第二次会话起注入，3 层检索省 10× token，本地免费/上云付费
-- [[synthesis/Research: n8n]] — n8n 三轮调研综合：fair-code 开源工作流自动化平台，2.0 升 multi-agent + MCP + Data Tables，Queue Mode 成熟生产方案
-- [[synthesis/Research: CloudFlare ImgBed]] — CloudFlare ImgBed 三轮调研综合：MIT 开源自托管图床，Serverless+Docker 双部署，六存储后端，脱胎自 Telegraph-Image 并补足其单后端/配额局限
-- [[synthesis/Research: treehouse]] — treehouse 研究综合：把 git worktree 池化成 AI agent runtime 的 5 条独立但勾连的设计线（池化、dead agent 终止、lease、safe-destroy、crash-safe + 自愈）与 3 条可复用原则
-- [[synthesis/Research: OpenLore]] — OpenLore 研究综合:静态分析驱动的代码知识图谱 + 确定性 fact layer + hot path 0 LLM + 编辑时架构 guardrail + commit gate,4 条设计线 + 4 条可复用原则,与 claude-mem/treehouse 形成 agent 本地基础设施三件套
-- [[synthesis/concepts-agent-operating-system × concepts-ai-agent]] — AOS 五层 memory 框架 × agent 通用:框架对 agent 是约束还是赋能,五层中谁是 agent 自驱谁是框架强加
-- [[synthesis/entities-markdownview × entities-textual]] — gonzalezreal 同一作者两代 SwiftUI markdown 渲染引擎：MarkdownView (2022/iOS 16+/生产验证) vs Textual (2025/iOS 18+/系统 AttributedString)
-- [[synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26]] — 3 轮研究综合：AnimatableModifier 协议 / ToolbarItemPlacement 双层 / matchedTransitionSource zoom / Liquid Glass 动画 / 120Hz ProMotion 性能
-- [[synthesis/concepts-mcp-server-protocol-quirks × entities-google-stitch]] — MCP 鉴权三层 + Stitch 实战:协议层故意简洁,鉴权复杂度甩给上层应用,OAuth proxy 对 .env 敏感
-- [[synthesis/concepts-agent-operating-system × concepts-ai-agent-sandbox]] — AOS 必须把 sandbox 当作隐式第六层:compact checkpoint 应包含 sandbox state(worktree path / HEAD / lease / dirty),否则 session resume 会撕裂
-- [[synthesis/concepts-agent-operating-system × concepts-worktree-durable-lease]] — Durable lease 让 AOS Handoff 有了"原子承诺"语义:--if-lease-id 把"我是上次那个人"写成状态文件 CAS,防止多人续写 Handoff 时撕裂
-- [[synthesis/concepts-agent-operating-system × entities-claude-code]] — AOS 五层记忆 × 宿主原生能力:Claude Code 只原生兜底 KB(CLAUDE.md)+ Working Memory(Auto Memory)两层,Handoff/Semantic/ADR 三层靠工具补齐,是"框架该补什么"的覆盖矩阵
-- [[synthesis/concepts-llm-training-pipeline × concepts-transformer-architecture]] — 架构 × 训练两条正交轴:架构(静态)给容量、训练(动态)给能力,能力涌现只在训练轴上;架构近年趋稳,前沿主战场移到训练
-- [[synthesis/concepts-claude-mem-memory-architecture × skills-claude-code-settings]] — 可扩展性两支柱:claude-mem 用 hook 扩展"记什么"、settings 用作用域控制"在哪生效",共享同一"装错 scope 静默失效"陷阱家族(npm -g / MCP --global / CLAUDE.md 覆盖)
-- [[synthesis/concepts-bmad-named-agent-architecture × concepts-omo-discipline-agents]] — BMad persona 三腿凳（Skill/Named Agent/Customization）vs omo 5 专家分工（Sisyphus+4 disciplines）：同一 agent persona 问题的两种截然不同的设计哲学
-- [[synthesis/concepts-bmad-delivery-loop × concepts-agent-operating-system]] — BMad 4 阶段交付闭环（Clarify→Plan→Build→Learn）vs AOS 5 层跨会话 memory：前者管工作流节奏，后者管状态持久化，合体才能让 AI agent 跨越单次会话
-- [[synthesis/concepts-dstwo-plugin-system × concepts-mame-rom-to-neods-conversion]] — 在 DS 上玩 NeoGeo 的两条路径：通用 .neo 单文件路径 vs DSTWO 专属 plugin 部署，目标相同但部署架构完全不同
-- [[synthesis/concepts-agent-team-cost-overhead × entities-oh-my-openagent]] — Agent Teams 线性 token 成本 × omo 产品化(4-category 路由 + 模型分级 + Team Mode 11 字段硬 cap):omo 用结构吸收线性成本的不可控性,但并未消除它
-- [[synthesis/concepts-mcp-server-protocol-quirks × entities-gemini-notebook-mcp-cli]] — MCP 协议"故意简洁"(鉴权甩上层) vs gemini-notebook-mcp-cli 实战鉴权复杂度全在 client 侧(CDP/多 profile/5-state 词典/RPC 漂移热修)
-- [[synthesis/concepts-agent-team-mailbox-protocol × entities-bmad-named-agent]] — Mailbox 协议(JSON inbox + 逐条校验 + 自愈)是 Agent Teams 工程级 IPC;BMad 命名 Agent 是产品化 IPC(角色契约)。两者用截然不同的抽象层解决"多 agent 同时改同一文件"
-- [[synthesis/concepts-design-system-as-ai-context × entities-claude-code]] — DESIGN.md 编译视觉决策为 LLM 可读 schema,Claude Code 是最大消费方(通过 Stitch MCP/Figwright MCP 等 7+ 集成)
-- [[synthesis/concepts-deterministic-agent-memory × entities-bmad-method]] — 确定性 agent 记忆哲学(hot path 0 LLM)在工程层落地;BMad 方法论(4 阶段交付闭环)在产品层落地。两者都用结构对抗 LLM 自由度,战场不同
-- [[synthesis/concepts-database-as-platform × concepts-no-llm-hot-path]] — 两种「以简驭复」原则的同构性：用数据库替代专用系统，用确定性算法替代 LLM——都是把不必要的复杂度推出热路径
-- [[synthesis/concepts-agentic-design × concepts-design-md-shared-memory]] — DESIGN.md 是 agentic design 的「已编译状态」——把设计决策从人脑转移到文件，使 agent 能在不重复问设计问题的情况下持续工作
-- [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]] — 同一队列模式在两种规模下的落地：SQLite BEGIN IMMEDIATE（进程内，<5K msg/s）vs PostgreSQL SKIP LOCKED（多消费者网络）
-- [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]] — SQLite 的「更好的 fopen()」哲学与 durable session log 的「model-visible ⟺ logged」invariant 指向同一个设计选择：零基础设施、可重建的持久化
-- [[synthesis/entities-sqlite × entities-postgresql]] — 同一「数据库替代专用系统」哲学的两个端点：SQLite（进程内，零基础设施）与 PostgreSQL（多用户网络，全功能生态）
-
-## Projects
-- [[projects/dayfold/dayfold]] — 暖色风格 iOS 日记 App（SwiftUI + Core Data/CloudKit + MapKit + WeatherKit）+ Stitch 设计系统（暖灰深夜阅读室风格）+ Emotion Wave 情绪可视化（Spec 已就位）
-- [[projects/dayfold/concepts/architecture-overview]] — 抽屉式根容器 + MVVM + 共享 CoreDataStack 单例
-- [[projects/dayfold/concepts/core-data-cloudkit-fallback]] — CloudKit 134400 降级本地存储实现
-- [[projects/dayfold/concepts/swiftui-context-propagation]] — sheet/cover 必须显式注入 managedObjectContext
-- [[projects/dayfold/concepts/fetchrequest-vs-observedobject]] — 列表增删 vs 行内属性刷新的两套机制
-- [[projects/dayfold/concepts/drawer-architecture]] — 85% 屏宽抽屉 + 0.38/0.82 弹簧贯穿全 App
-- [[projects/dayfold/concepts/emotion-wave-data-model]] — MoodEntry + Emotion Swift 数据模型,Energy/Valence 二维坐标,默认与实际值分离
-- [[projects/dayfold/skills/entry-editor-image-dirty-tracking]] — imagesChanged 脏标记避免 MediaAsset 误删
-- [[projects/dayfold/skills/soft-delete-with-trash]] — deletedAt 时间戳 + FetchRequest predicate 隔离
-- [[projects/dayfold/skills/warm-theme-tokens]] — Color.warmPaper / Font.warmHeadline / .warmCard() 视觉 token
-- [[projects/dayfold/skills/emotion-wave-component-design]] — EmotionWave SwiftUI 组件完整 spec:5 段式组件树 + Catmull-Rom 平滑曲线 + 12 emoji 节点 + dayfold 暖色协调
-- [[projects/dayfold/skills/swipe-to-delete-row]] — 自定义左滑删除 + 速度阈值 + 圆角并入
-- [[projects/dayfold/skills/dayone-photo-library-picker]] — Photos 自研深色多选：组级预热 + opportunistic 缩略图 + ≤2048px 回传 + 附件时间位置采纳
-- [[projects/dayfold/skills/auto-expanding-texteditor-scroll]] — UITextView 关内滚撑高 + 外层 ScrollView（阶段 H 后 imageFlow 与 ScrollViewReader 已移除）
-- [[projects/dayfold/skills/uitextview-intrinsic-width-overflow]] — 非滚动 UITextView 的 intrinsic 宽度反向撑宽整个 SwiftUI 层级
-- [[projects/dayfold/skills/nstextattachment-bounds-overflow]] — NSTextAttachment 在 UITextView 中被纵向拉伸：bounds.width 超过 textContainer.lineFragmentWidth 触发回行放大，须以 textContainer.size.width 算 attachment
-- [[projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment]] — 图文混排下 ScrollViewReader.scrollTo(anchor: .bottom) 把标题/历史图/历史文本推出屏幕顶部的反行为
-- [[projects/dayfold/skills/simulator-runtime-log-capture]] — simctl --console-pty 抓 NSLog；strings 查不到 Swift 字面量不代表代码未执行
-- [[projects/dayfold/skills/ios26-xcode26-required]] — iOS 26 真机调试要求 Xcode 26.x：Xcode 16.x 缺 DDI，`devicectl` 报 `kAMDMobileImageMounterPersonalizedBundleMissingVariantError`
-- [[projects/dayfold/skills/ios-bundle-id-case-sensitivity]] — Bundle ID 大小写与 Profile 不匹配：自动签名回退到 wildcard profile，报"不支持某 capability"误导性错误
-- [[projects/dayfold/references/source-tree]] — 源码目录布局与各模块职责
-- [[projects/dayfold/references/stitch-design-system]] — Stitch 设计系统资产索引（Project ID、Asset ID、已生成屏幕、本地文件布局）
-- [[projects/dayfold/references/app-icon-resources-layout]] — Dayfold 5 个图标（1 主 + 4 alternate）的三处资源分布：.appiconset + *Preview.imageset + Info.plist CFBundleAlternateIcons；UIImage(named:) 加载 + setAlternateIconName 切换机制
-- [[projects/figma/figma]] — Photo Album Mobile UI 八屏 React artifact,CoDesign 自包含 JSX 在 iPhone 14/15 Pro/Max 三机型框中预览
-- [[projects/figma/concepts/screen-08-photo-wall]] — 三段分区(07/06/05)+ PaperClip/ThumbPin/Polaroid/WashiTape 四原语,纯内联 SVG
-- [[projects/figma/skills/codesign-session-jsonl-recovery]] — CoDesign session JSONL 作为源码 second source,按 create+str_replace+insert 回放完整重建
-- [[projects/figma/skills/codesign-artifact-vite-scaffold]] — CoDesign artifact.jsx 在 Vite 上加载的两处必改 + 最小脚手架
-- [[projects/xk-ai-talk-desk-ui/xk-ai-talk-desk-ui]] — AI 外呼热转坐席前端（React 19 + JsSIP + 信科 CC SDK）
-- [[projects/xk-ai-talk-desk-ui/concepts/call-center-sdk-integration]] — CC SDK 集成：useSoftbar Hook 封装 LaihuAPI
-- [[projects/xk-ai-talk-desk-ui/concepts/agent-state-machine]] — 坐席状态机（agentState + callState 双层设计）
-- [[projects/xk-ai-talk-desk-ui/skills/phonebar-call-flow]] — PhoneBar 热转/外呼完整通话流程
-- [[projects/jrfed-zaxd-mediation-tool/jrfed-zaxd-mediation-tool]] — 金融客服协谈助手 Chrome 扩展（MV3 + React + Zustand + Antd）
-- [[projects/jrfed-zaxd-mediation-tool/concepts/permission-system]] — 菜单/按钮/浮窗三级权限管控，usePermission Hook
-- [[projects/jrfed-zaxd-mediation-tool/concepts/chrome-extension-architecture]] — MV3 三层架构与 Content Script 双世界注入策略
-- [[projects/jrfed-zaxd-mediation-tool/skills/zustand-chrome-storage]] — Zustand persist + chromeStorage 适配器（禁止 localStorage）
-- [[projects/jrfed-zaxd-mediation-tool/skills/sensorsdata-dual-world]] — 神策 SDK world:MAIN 注入方案
-- [[projects/jrfed-zaxd-mediation-tool/references/source-tree]] — 源码目录布局
-- [[projects/trek/trek]] — Trek 自托管实时协同旅行计划器（NestJS + React + SQLite + MCP）
-- [[projects/trek/concepts/architecture-overview]] — Monorepo 架构，NestJS 模块化后端 + React SPA + 单容器部署
-- [[projects/trek/concepts/addon-system]] — 管理员可切换的插件系统（Lists/Costs/Collab/Atlas/Journey/MCP 等）
-- [[projects/trek/concepts/mcp-server]] — 内置 MCP 服务器，OAuth 2.1，150+ 工具，27 个 scope
-- [[projects/trek/concepts/realtime-sync]] — WebSocket Room 模型广播 + MutationQueue 离线同步
-- [[projects/trek/concepts/auth-system]] — JWT + OIDC + WebAuthn Passkeys + TOTP MFA + OAuth 2.1
-- [[projects/trek/references/database-schema]] — SQLite 表结构（users/trips/days/places/addons 等）
-- [[projects/trek/references/environment-variables]] — 全量环境变量配置参考
-- [[projects/flow-design-system/flow-design-system]] — 商品中心模板组件系统：3 仓协作（核心运行时 + 设计器 + AI 组件库 BFF），新增一个 display 业务组件需在 3 仓分别注册
-- [[projects/flow-design-system/concepts/triple-repo-component-contract]] — 9 步 SOP 详解
-- [[projects/flow-design-system/concepts/designable-iframe-component-bridge]] — iframe postMessage 桥的细节
-- [[projects/flow-design-system/concepts/ai-component-library-runtime]] — AI 组件库 controller 结构
-- [[projects/flow-design-system/concepts/ai-vs-core-component-source-routing]] — CORE/AI 双源判定
-- [[projects/flow-design-system/concepts/dynamic-require-resolveweak-loading]] — 运行时按目录名动态加载
-- [[projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop]] — 9 步实操清单
-- [[projects/figwright/figwright]] — 双向 Figma MCP server 项目:3 packages (mcp/plugin/shared) + 2 skills (codegen/build);provider-first codegen 哲学 + 本地 loopback 中继 + 112 tool 三分类
-- [[projects/figwright/concepts/provider-first-codegen]] — 探测+复用哲学:analyze_project 探测栈,component_map/token_map/icon_map 三层基础,reuse>verify>rebuild
-- [[projects/figwright/concepts/mcp-local-relay-architecture]] — stdio + WebSocket + leader/follower 选举 + 心跳+幂等;多 MCP client 共享一个 plugin 连接
-- [[projects/figwright/concepts/loopback-security-host-origin-headers]] — 本地 MCP 三层防御:Host 头(防 DNS rebinding)+ Origin 头(CORS)+ CORS preflight-only 媒体类型
-- [[projects/figwright/concepts/design-context-grounding]] — get_design_context 抽象:节点+token 名+globalVars+componentProperties;trust over image
-- [[projects/figwright/skills/figma-codegen-workflow]] — 5 步工作流:get_design_context → component_map → token_map → assets → emit code
-- [[projects/figwright/skills/figma-build-workflow]] — 反向工作流:code/spec → Figma canvas(对称推断 SKILL.md 未完整抓取)
-- [[projects/figwright/references/figwright-tool-taxonomy]] — 112 tool 三分类(Read/Write/Grounding)索引
-- [[projects/figwright/references/figwright-shared-protocol]] — shared package 7+ 文件职责速查(codec/envelope/heartbeat/rpc/protocol/serialized-node/queries)
+- [[skills/wiki-ingest]] — wiki-ingest 把外部源（PDF / URL / markdown / 聊天记录 / GitHub repo）蒸馏成 vault 内部 wiki 页。支持 append / full / raw 三种模式，遵循 Source Inheritance 与 Content Trust Boundary 原则。 ( #wiki-ingest #ingest #source-distillation #vault-update #batch-plan)
+- [[skills/wiki-lint]] — wiki-lint 技能读取 vault 结构与 frontmatter 完整性，产出健康审计报告。--consolidate 模式在 dry-run 确认后自动修复 frontmatter 闭合、枚举值、生命周期提升、可见性标签等问题。 ( #wiki-lint #maintenance #health-check #consolidation #vault-audit)
+- [[skills/bmad-customize-skill]] — BMad 定制系统：`/bmad-customize <skill-name>` 重写 shipped 行为；两层 override：`_bmad/custom/*.toml` 团队 committed + `.user.toml` 个人 gitignored。4 层 TOML 解析器（stdlib `tomllib`）。 ( #bmad-method #customize #toml #override #skill)
+- [[skills/bmad-install-and-setup]] — BMad Method 安装流程：`npx bmad-method install`；前置 Node.js 20.12+ / Python 3.10+ / uv；安装器检查 uv 并指向设置；既有 codebase 走 `bmad-document-project` 建 verified context。 ( #bmad-method #install #setup #skill)
+- [[skills/chezmoi-vscode-integration]] — 在 ~/.config/chezmoi/chezmoi.toml 中配 [edit] 和 [diff] section 用 code --wait 调用 VSCode，让 dotfile 配置体验接近 IDE 工作流。 ( #chezmoi #dotfiles #vscode #tools)
+- [[skills/chezmoi-bitwarden-secrets]] — 使用 chezmoi 模板从 Bitwarden 等密码管理器运行时注入 secret，并用 macOS Keychain 或 Windows DPAPI 自动解锁 Bitwarden CLI；同时说明首次 bootstrap、历史泄露清理与多机安全边界。 ( #chezmoi #security #cli #workflow)
+- [[skills/chezmoi-keyring-template]] — chezmoi `{{ keyring "service" "account" }}` 模板在渲染时从 OS keychain(macOS Security / Linux secret-service / Windows Credential Manager)读取密码替换进文件。用于把密钥/Token 注入 dotfile 而不入 git。坑:dotfile 未 `chezmoi apply` 时,字面模板字符串会进入 env —— 见 [[concepts/unrendered-chezmoi-template-env-leak]]。 ( #chezmoi #keyring #template #macos-keychain #secret-management)
+- [[skills/claude-code-mcp-auth-patterns]] — 两种把外部 MCP server 接进 Claude Code 的鉴权范式：(1) HTTP API key 作为 header 直接传，适合轻量服务；(2) Google Cloud OAuth + community proxy，适合长期重度使用。用 Stitch MCP 作为示例，分别给出命令、陷阱和故障清单。 ( #mcp #claude-code #oauth #api-key #stitch #skill)
+- [[skills/claude-code-statusline]] — Claude Code statusline 是 shell 脚本(默认 ~/.claude/statusline.sh),每次 turn 结束时 Claude Code 把 JSON 通过 stdin 喂给脚本,stdout 第一行作为 status bar 显示。常见模式:读 env 密钥(env-first),空了读 macOS keychain(keychain-fallback),把模型剩余额度/仓库分支/时间等渲染成单行。 ( #claude-code #statusline #cli #configuration)
+- [[skills/claude-code-token-optimization]] — 理解 Claude Code 提示缓存机制，通过合理管理会话生命周期和上下文质量来降低 token 消耗。 ( #claude-code #token-optimization #prompt-caching #llm)
+- [[skills/claude-code-settings]] — Claude Code 四级配置作用域体系、settings.json 格式、权限系统及企业 MDM 托管部署方案。 ( #claude-code #settings #security)
+- [[skills/darwin-skill-evaluation-rubric]] — darwin-skill 的 9 维评分框架速查 — 6 个结构维度 + 1 个实测维度 + 1 个反例维度 + 1 个 meta 维度,权重总和 100,实测维度(dim8)权重最大(23)。 ( #darwin-skill #evaluation #rubric #skill-optimization #dim8 #score-system)
+- [[skills/deepseek-harness-dev-loop]] — dsh 开发 loop skill：从 pnpm install 到 pre-push 检查的全流程。CI coverage gate 是 test:coverage（per-file 100%）而非 test。Host sandbox 失败先用 narrowest escalation 试一次。匹配证据到 surface：focused tests / snapshots / doc-sync / build-hygiene / real-API e2e。 ( #deepseek-harness #ci-gates #pre-push #pnpm #skills)
+- [[skills/fabric-usage-patterns]] — Fabric CLI 的实际使用技巧：YouTube 分析、内容提炼、Obsidian 集成、REST API 服务模式、Shell 别名配置。 ( #ai-tools #prompt-engineering #cli-tools #productivity)
+- [[skills/fail2ban-setup]] — Fail2Ban 与 CrowdSec 设置 skill：日志正则匹配 + iptables ban（Fail2Ban 范式），或社区共享 IP 黑名单（CrowdSec 现代替代）。包含 jail 模板 / email 告警 / 持久化 ban。 ( #fail2ban #crowdsec #ssh-hardening #ids #skills)
+- [[skills/gitingest-token-error]] — gitingest(通过 pipx 安装的本地 CLI)即便拿到合法的 40 字符 GitHub PAT(经典 ghp_xxx 长度)仍报 "Invalid GitHub token format",但同一个 GITHUB_TOKEN 用 git clone 公开仓库完全 OK。回退路径:unset GITHUB_TOKEN 让 gitingest 走 git clone 公开路径即可。根因猜测:版本/正则严格度问题,待后续实验确认。 ( #gitingest #github #token #tooling #workaround #obsidian-wiki)
+- [[skills/ios-sideloading-fundamentals]] — iOS 侧载完整机制：调试/发布证书区别、Entitlements 权限体系、描述文件有效期、SideStore 与 LiveContainer 的原理与适用场景、JIT 开启条件。 ( #ios #sideload #security)
+- [[skills/ios-multithreading]] — GCD（Grand Central Dispatch）三种队列类型（主/全局/自定义）、QoS 优先级、DispatchGroup 等待多任务、NSOperation/BlockOperation 高级控制。 ( #ios #concurrency #swift)
+- [[skills/ios-data-persistence]] — iOS 五大持久化方案：UserDefaults（偏好设置）、Property List、SQLite（轻量关系型）、Core Data（ORM）、SwiftData（Swift 原生 ORM）及 CRUD 模式。 ( #ios #core-data #swiftdata #persistence)
+- [[skills/ios-emulator-setup]] — iOS 平台 3DS 模拟器（ManicEMU/Azahar 核心）和 Switch 模拟器（MeloNX/MeloVertex）的安装、JIT 配置与常见问题。 ( #ios #retro-gaming #sideload)
+- [[skills/ios-networking]] — iOS REST API 调用：URLSession（原生）与 Alamofire（第三方库）的 GET/POST 请求、JSON 解码、连接可达性检测（SCNetworkReachability）、App Transport Security 配置。 ( #ios #networking #swift)
+- [[skills/ique-ds-download-play]] — 使用1张 DS 软件与多台 iQue DSi 主机无线对战或接收游戏体验版的 iQue DS 下载游戏操作步骤。 ( #nintendo #ique #nds #networking)
+- [[skills/ique-dsi-wifi-setup]] — iQue DSi 四种 Wi-Fi 设置方法（AOSS/搜索接入点/USB Connector/手动）及高级 WPS 设置的完整步骤。 ( #nintendo #ique #networking #nds)
+- [[skills/ique-dsi-parental-control]] — iQue DSi 亲子管理的设置步骤、可限制功能、密码找回方法，适合家长为孩子设置使用权限。 ( #nintendo #ique #security #nds)
+- [[skills/ique-dsi-camera]] — iQue DSi 趣照的11种趣味相机、相册管理、幻灯片、照片复制/交换/删除的完整操作指南。 ( #nintendo #ique #media #nds)
+- [[skills/ique-dsi-sound]] — iQue DSi 趣音的麦克风录音、声音变换效果、SD 卡 AAC 音乐播放、声音叠加等完整操作指南。 ( #nintendo #ique #media #nds)
+- [[skills/macos-keychain-getBase64Key]] — macOS `security find-generic-password -s SERVICE -w` 返回密码值,但部分 go-keyring / chezmoi 工具链写入时用 `go-keyring-base64:` 前缀 + base64 编码;读取需先 strip 前缀再 `base64 -d` 解码。完整 pattern:`security find-generic-password -s SVC -w | sed 's|^go-keyring-base64:||' | base64 -d`。 ( #macos #keychain #security-command #base64 #secret-management)
+- [[skills/xcode-multiple-installation]] — macOS 并存多个 Xcode 版本时,临时切换工具链首选 `DEVELOPER_DIR` 环境变量而非 `sudo xcode-select -s`,避免交互密码与全局副作用。 ( #xcode #macos #toolchain #environment #devicectl)
+- [[skills/mmx-cli-image-generation]] — 用 `mmx image generate` 生成图像的 CLI 流程：模型 `image-01`、3:4→1200×1600、`--prompt-optimizer` 提升稳定性，以及官方未文档化的 1500 字符提示词硬限制与 `--yes` 参数陷阱。 ( #mmx-cli #image-generation #minimax #cli #prompt-engineering #skill)
+- [[skills/neods-bios-menu-access]] — NeoDS v0.2.0 上进入 uni-bios 通用 BIOS 菜单（切地区/模式）与内置 cheat 菜单的键位组合：ROM 加载瞬间 A+B+X 触发 BIOS，游戏中 R+Start 触发 cheat，与桌面 MAME/NeoGeo 实体的 A+B+C 不同。 ( #retro-gaming #nds #handheld #keybinding)
+- [[skills/notebooklm-mcp-setup]] — ⚠ DEPRECATED — superseded by [[entities/gemini-notebook-mcp-cli]] (unified CLI + 43-tool MCP). Use [[skills/gemini-notebook-mcp-cli-setup]] instead. This page kept only for users still on the legacy `notebooklm-mcp-server`. ( #mcp #claude-code #notebooklm #llm #deprecated)
+- [[skills/obsidian-wiki-daily-cron-macos]] — 用 launchd 给 obsidian-wiki 装每日维护定时任务的完整流程与关键机制：改 LaunchAgents 副本而非 repo 模板、RunAtLoad 补跑语义、bootstrap 取代废弃的 load、幂等 zshrc 提醒、改时间需 bootout+bootstrap 重载。 ( #obsidian-wiki #launchd #workflow #claude-code)
+- [[skills/obsidian-wiki-memory-surface-gotchas]] — doctor 报的 index drift 对嵌套页是永不收敛的误报(比的是链接文本而非规范路径,判据应看 changed);memory sync 会清空迁移前 hot.md 的手写 Active Threads 且不承接进 todos.md。 ( #vault-health #cli #debugging #tools)
+- [[skills/omo-install-and-setup]] — omo 安装指南：强烈推荐让 LLM agent 代为安装（避免人工配置 11 agent 订阅/模型/鉴权出错），推荐 $49/月（ChatGPT+Kimi+GLM）vs Claude Code $200 的订阅组合。 ( #omo #install #setup #llm-agent #skill)
+- [[skills/openlore-cli]] — OpenLore 命令速查:install/orient/review/prove/enforce/mcp/drift,核心 MCP 工具族(navigate/change/remember/verify/coordinate/federate),6 capability family,substrate preset 默认。 ( #cli #openlore #ai-agents #static-analysis #mcp #commit-gate)
+- [[skills/pictochat]] — PictoChat 涂鸦聊天的启动、绘图工具操作、键盘输入模式及主机按键速查。 ( #nintendo #ique #nds #networking #dsi)
+- [[skills/postgres-queue-pattern]] — 用 PostgreSQL 的 SKIP LOCKED / FOR UPDATE 实现轻量级消息队列，无需 Kafka/RabbitMQ/SQS，支持持久化、多消费者、至少一次投递语义，适合中低吞吐量任务队列场景。 ( #postgresql #queue #patterns #database)
+- [[skills/ptp-troubleshooting]] — PTP 故障排查流程：从 pmc 诊断工具、日志分析到常见问题（offset 抖动、主时钟切换、非对称链路）的系统化处理 ( #ptp #debugging #linuxptp #operations)
+- [[skills/ptp-implementation]] — 约 1000 行 C 实现的 ptp-lite，涵盖 PTP 报文编解码、主时钟发布和从时钟偏移计算的核心流程 ( #ptp #c-language #implementation #networking)
+- [[skills/r4isdhc-user-experience]] — R4iSDHC 内核 UX 教训：菜单只扫一层目录、4 槽 RTS 仅 2 槽可用（SAVE C/D 灰禁），通过 HxD 把 SD:/R4iMenu/R4i.sav 中 `23 23` 附近的 `23` 改成 `AB` 可强制开启 4 槽。以及「为什么还是 DSTwo 香」结论。 ( #nds #flashcard #retro-gaming #user-experience #skills)
+- [[skills/skill-runtime-neutrality-grep]] — Darwin-skill 的 Runtime 适配性审查是 P0 gate 项,用固定 grep 模式扫描 SKILL.md/README.md 找"在 Claude Code 里"等会让其他 runtime 拒装的措辞,修复模板是改写为"兼容任何支持 Agent Skills 标准的 runtime"。 ( #runtime-neutrality #gate-item #grep #darwin-skill #multi-runtime)
+- [[skills/sqlite-queue-pattern]] — 用 SQLite 的 BEGIN IMMEDIATE 锁 + RETURNING 子句实现单机消息队列，无 broker，无网络跳转，消息永不离开进程，适合中低吞吐量任务队列（通常够用到数千 msg/s）。 ( #persistence #queue #patterns #database)
+- [[skills/ssh-server-hardening]] — SSH 服务端硬化操作 skill：`/etc/ssh/sshd_config` 关键指令（PermitRootLogin/PasswordAuthentication/AllowGroups/MaxAuthTries）+ Diffie-Hellman 弱密钥剔除 + Google Authenticator PAM 2FA + ssh-keysign 失能。Pre-flight 警告：改 SSH 配置前必须留 console fallback 物理访问。 ( #ssh #security #hardening #sshd #2fa #skills)
+- [[skills/statusline-template-injection-defense]] — statusline 用 env-first + keychain-fallback 读密钥时,若 ~/.zsh-extend.sh 通过 chezmoi `{{ keyring ... }}` 模板注入密钥但未被 `chezmoi apply` 渲染,字面模板字符串会成为 Bearer token;修复靠 env 启发式 (`grep -q "{{"`) 重置并让 keychain 回退接管。 ( #claude-code #statusline #chezmoi #macos-keychain #gotcha #defense-in-depth)
+- [[skills/stitch-upload-design-md]] — 通过 Claude Code 把 DESIGN.md 上传到 Google Stitch 项目的完整操作流程，含 Auto Mode 凭证检测问题的解法。 ( #stitch #ux #claude-code #mcp #api-key)
+- [[skills/sysctl-kernel-hardening]] — Linux sysctl 内核加固操作 skill：网络栈（IPv4/IPv6 forwarding / ICMP redirect / source route）+ ASLR / 内核指针隐藏 / BPF / ptrace / 文件系统保护。完整表格见 [[references/sysctl-hardening-table]]。 ( #sysctl #kernel #hardening #linux #network #skills)
+- [[skills/tmux-join-pane-swap-pane]] — tmux join-pane（跨窗口移动 pane）与 swap-pane（交换 pane 位置）的完整用法，含 move-pane、break-pane 配合模式、marked pane 技巧，以及典型工作流场景。 ( #tmux #cli #tools #pane-management)
+- [[skills/tmux-agent-teams-pane-workflow]] — Claude Code Agent Teams 选 tmux 模式后的 pane 工作流：3 个 pane 操作技巧（zoom / detach / scroll）、CLAUDE.md 共享上下文协议、Delegate 模式防抢活、5 大常见故障排查（teammateMode 未生效、终端太小、prefix 冲突、剪贴板不通、session 残留）。 ( #tmux #claude-code #agent-teams #workflow #skills)
+- [[skills/tmux]] — Tmux 终端复用器快捷键速查、配置要点及插件管理，适用于 Tmux 2.3+。 ( #tmux #cli #tools)
+- [[skills/safe-rm-wrapper-design]] — rm 包装为 trash 后，脚本临时文件删除会污染 ~/.Trash；需用 command rm 显式绕过 wrapper ( #topic/zsh #topic/trash-cli #topic/cli-safety #topic/soft-delete)
+- [[skills/treehouse-cli]] — treehouse 命令速查:install / get / enter / status / return / prune / destroy 的常见用法、关键 flag、ABA-safe 条件 return、与 GitHub Actions release 渠道。 ( #cli #worktree #treehouse #ai-agents #parallel-workflow)
+- [[skills/uiviewrepresentable-uitextview-rich-text]] — 2024-2026 仍是 SwiftUI 富文本(尤其 attachment)唯一可行方案:UIViewRepresentable 包装 UITextView,Coordinator 处理 delegate。Apple TextEditor 至今不支持 attachment。 ( #swiftui #uikit #uiviewrepresentable #uitextview #rich-text #coordinator)
+- [[skills/vitepress-multilingual-docs]] — 使用 VitePress 构建支持 22 种语言的技术文档站，含 SEO、PWA、无障碍、多语言同步策略和质量套件配置。 ( #vitepress #docs #tools #f2e)
+- [[skills/wiki-token-threshold-mechanics]] — wiki-status 报的 token footprint 是"全量入 context"的最坏情况(全 vault 字节÷4),但没有任何常规操作会全量加载;真实单次 query 因分层检索(index+top3+跳 peripheral)只 ~18K。超阈值多为假警报,根治靠调 WIKI_TOKEN_WARN_THRESHOLD 而非降 tier(降 tier 不删字节)。阈值应≈最坏单次加载量,与 vault 全量规模弱相关。 ( #obsidian-wiki #token-optimization #wiki-status #vault-maintenance #operations)
+- [[skills/xcode-ide-guide]] — Xcode 15 核心功能：界面导航区/编辑区/调试区、Preview Canvas 实时预览（比模拟器更高效）、项目配置、Swift Playground、Organizer、Xcode Cloud CI/CD。 ( #xcode #ios #xcode-cloud)
+- [[skills/zellij-terminal-multiplexer]] — Rust 写的现代化终端复用器，状态栏+提示键开箱即用，YAML 布局 + WebAssembly 插件系统，默认键反直觉但比 tmux 友好。 ( #zellij #tmux #cli #tools)
+- [[skills/zustand-ssr-nextjs]] — Next.js 中 Zustand store 是模块级全局变量，必须按请求创建（per-request store）并通过 Context 传递，以避免跨请求状态污染和水化不匹配。 ( #nextjs #ssr #react #state-management)
+- [[skills/zustand-typescript]] — Zustand TypeScript 的核心是 create<T>()(...)（双括号） 而非 create<T>(...)，因为 State 泛型是不变的（invariant），无法从初始值自动推断。 ( #typescript #state-management #react #f2e)
+- [[skills/zustand-patterns]] — Zustand 推荐的模式：Slices 拆分大型 store、Flux 风格 colocate actions、外部 actions 模式、状态重置、Map/Set 使用、URL hash 同步等。 ( #state-management #react #patterns #f2e)
+- [[skills/tmux-gpakos-config]] — gpakosz/.tmux 实战用法:三步安装(自动/手动/manual)、改 `.tmux.conf.local` 走 `tmux_conf_*` 变量、`<prefix> r` 热重载、按 Powerline 字形换主题色、TMUX_CONF_LOCAL env 标记 active session、卸载只需 `rm` symlink + 备份。 ( #tmux #gpakosz #dotfiles #cli #how-to)
+- [[skills/ios-app-store-publishing]] — iOS App 发布完整流程：Apple Developer 证书/Identifier/Profile 创建、Xcode Archive 打包、App Store Connect 配置、TestFlight 内测、版本更新与审核拒绝处理。 ( #ios #app-store #xcode #security)
+- [[skills/claude-mem-memory-usage]] — claude-mem 实操手册：插件市场装（别用 npm -g）→ 第二次会话起自动注入记忆 → 用 search/timeline/ get_observations 3 层查历史 → /knowledge-agent 建知识大脑 → settings.json 调优。 ( #claude-code #memory #mcp #skill)
+- [[skills/throttlestop-alienware-thermals]] — 通过 ThrottleStop 的 FIVR 负压（offset voltage）对 Dell Alienware 笔记本进行 CPU 降压，以降低温度、缓解 thermal throttling 并延长续航。涵盖 BIOS 解锁、配置流程、稳定性验证、风险。 ( #throttlestop #undervolt #alienware #laptop #intel #散热 #降压)
+- [[skills/gemini-notebook-mcp-cli-setup]] — 安装 gemini-notebook-mcp-cli,通过 `nlm setup add` 为任意 AI 工具配置 MCP,再通过 CDP 驱动的浏览器登录完成认证。 ( #mcp #claude-code #notebooklm #install #google)
+- [[skills/pattern-study-method]] — 如何把 Totoro-jam/battle-tested-patterns 当系统学习材料：分阶段路径、配套练习、给 AI 编程助手装 adopt-pattern/audit-pattern 技能。 ( #learning-method #design-patterns #interview-prep #study-plan)
+- [[skills/terminal-music]] — 用 macOS 内置的 afplay + shell 函数实现终端随机播放本地音乐，支持关键字检索、切歌、暂停、自动续播。 ( #macos #cli #tools)
+- [[skills/hackintosh-mini-build]] — 面向程序员的小尺寸高性能黑苹果方案（约 5000 元），对标 M1 Mac Studio 多核性能，支持 macOS/Windows/Linux 三系统。 ( #macos #tools #programming)
 
 ## References
-- [[references/markdownview-package]] — LiYanan2004/MarkdownView 仓库参考:S- [[synthesis/ptp-ieee1588 × linuxptp]] — PTP 协议理论 × LinuxPTP 工业实现：协议 vs 实现的工程空白（PI 伺服、PHC 桥接、硬件时间戳三级精度）
-- [[synthesis/trek-auth-system × trek-mcp-server]] — Trek 认证 × MCP 服务器：AI 客户端的认证特化（受众绑定、scope 切分、级联吊销、插件边界）
-- [[synthesis/zustand-core-architecture × zustand]] — Zustand 内部架构 × 库品牌：30 行不是省略，是有意暴露（vanilla 闭包 vs React 包装）
-- [[synthesis/arc-memory-management × swift-concurrency]] — ARC × Swift Concurrency：同一引用类型的两种正交安全机制（生命周期 vs 访问安全）
-- [[synthesis/macos-window-switcher × macos-window-switchers]] — macOS 窗口切换器 概念 × 对比：4 款独立工具为何解决同一问题（结构性局限）
-- [[synthesis/consolidation-2026-07-07]] — 2026-07-07 自动合并报告（wiki-lint --consolidate）：PTP 反斜杠修复、chapter1 孤儿拯救
-- [[synthesis/Research: Fabric AI Framework]] — Fabric AI 框架研究综合：Patterns 设计哲学、290+ Pattern 分类、多提供商架构、REST API
-- [[synthesis/consolidation-2026-07-23]] — 2026-07-23 自动合并报告（wiki-lint --consolidate）：21 个破损链接修复、6 个孤儿救援、4 个 Fabric lifecycle 修复、8 个 tag 规范化
-- [[synthesis/consolidation-2026-08-12]] — 2026-08-12 自动合并报告（wiki-lint --consolidate）：12 处破损链接修复、1 orphan rescue、11 页 lifecycle draft→reviewed、4 tag alias 规范化、2 relationship 类型修复
-- [[synthesis/consolidation-2026-08-04]] — 2026-08-04 自动合并报告（wiki-lint --consolidate）：13 处 xk-ai-talk-desk-ui wikilink 双前缀断链修复、4 个孤儿救援、6 处 bad_type 关系（example_of/documented_by → related_to）
-- [[synthesis/consolidation-2026-07-26]] — 2026-07-26 自动合并报告（wiki-lint --consolidate）：3 真破损修复 + 10 孤儿救援
-- [[synthesis/consolidation-2026-07-30]] — 2026-07-30 自动合并报告（wiki-lint --consolidate）：孤儿救援与断链修复
-- [[synthesis/consolidation-2026-07-31]] — 2026-07-31 自动合并报告（wiki-lint --consolidate）：8 处真实断链修复（补建 transformer/scaling-laws/instruction-tuning/ai-agent + zapier/make 实体页）
-- [[synthesis/consolidation-2026-08-03]] — 2026-08-03 自动合并报告（wiki-lint --consolidate）：1 孤儿救援 + 71 lifecycle draft→reviewed
-- [[synthesis/swift-fundamentals × swiftui-framework]] — Swift 类型系统是 SwiftUI 的运行时：函数式/POP 范式如何构成 SwiftUI DSL 的基础
-- [[synthesis/programming-pattern-categories × ios-app-architecture]] — 代码级五分类 × iOS 架构模式：横切面 vs 纵切面，三层模式语言覆盖不同粒度
-- [[synthesis/battle-tested-patterns × ios-design-patterns]] — GoF 对象模式 × battle-tested 代码模式：两套语言的坐标轴，组合使用才能覆盖两个维度
-- [[synthesis/ios17-app-development-book × cs193p-spring-2025]] — 书（地图）× 课（罗盘）：两条 iOS/SwiftUI 学习路径的互补结构
-- [[synthesis/fabric-patterns × claude-code-settings]] — Fabric Patterns × Claude Code 配置：AI Unix 管道哲学在 Prompt 层与工具层的平行实践
-- [[synthesis/Research: Kimi K3]] — Kimi K3 研究综合：3T 级 MoE、Delta Attention、代码第一、整体接近 Fable 5，2026-07-27 权重发布
-- [[synthesis/concepts-mixture-of-experts × entities-kimi-k3]] — MoE 通用架构 × K3 首个 3T 实证：K3 用 Quantile Balancing/Per-Head Muon/SiTU/Gated MLA 重塑路由器与激活控制
-- [[synthesis/concepts-kimi-delta-attention × entities-kimi-k3]] — KDA × K3：单点注意力创新嵌入全栈后变成「长程 Agent」系统基础
-- [[synthesis/concepts-dotfile-manager × entities-chezmoi]] — dotfile 五大流派 × chezmoi：中段定位的具体含义（比 Stow 复杂、比 Nix 简单、专注跨机器差异化）
-- [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — chezmoi 两条核心机制：模板（runtime 内容差异化）vs 命名前缀（文件系统语义元数据）
-- [[synthesis/concepts-ptp-clock-types × entities-white-rabbit]] — PTP 四种时钟角色 × White Rabbit 工业实现：sub-ns 精度 + SyncE + 大量 TLV 扩展
-- [[synthesis/Research: 学习AI大模型]] — LLM 学习系统化路径 3 轮研究综合：双轨 + 四阶段 + 三大资源坐标系 + 2025 Test-Time Compute 转向
-- [[synthesis/Research: claude-mem 长期记忆]] — claude-mem 研究综合：hook 驱动 capture→compress→inject 流水线，本地 SQLite+Chroma，第二次会话起注入，3 层检索省 10× token，本地免费/上云付费
-- [[synthesis/Research: n8n]] — n8n 三轮调研综合：fair-code 开源工作流自动化平台，2.0 升 multi-agent + MCP + Data Tables，Queue Mode 成熟生产方案
-- [[synthesis/Research: CloudFlare ImgBed]] — CloudFlare ImgBed 三轮调研综合：MIT 开源自托管图床，Serverless+Docker 双部署，六存储后端，脱胎自 Telegraph-Image 并补足其单后端/配额局限
-- [[synthesis/Research: treehouse]] — treehouse 研究综合：把 git worktree 池化成 AI agent runtime 的 5 条独立但勾连的设计线（池化、dead agent 终止、lease、safe-destroy、crash-safe + 自愈）与 3 条可复用原则
-- [[synthesis/Research: OpenLore]] — OpenLore 研究综合:静态分析驱动的代码知识图谱 + 确定性 fact layer + hot path 0 LLM + 编辑时架构 guardrail + commit gate,4 条设计线 + 4 条可复用原则,与 claude-mem/treehouse 形成 agent 本地基础设施三件套
-- [[synthesis/concepts-agent-operating-system × concepts-ai-agent]] — AOS 五层 memory 框架 × agent 通用:框架对 agent 是约束还是赋能,五层中谁是 agent 自驱谁是框架强加
-- [[synthesis/entities-markdownview × entities-textual]] — gonzalezreal 同一作者两代 SwiftUI markdown 渲染引擎：MarkdownView (2022/iOS 16+/生产验证) vs Textual (2025/iOS 18+/系统 AttributedString)
-- [[synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26]] — 3 轮研究综合：AnimatableModifier 协议 / ToolbarItemPlacement 双层 / matchedTransitionSource zoom / Liquid Glass 动画 / 120Hz ProMotion 性能
-- [[synthesis/concepts-mcp-server-protocol-quirks × entities-google-stitch]] — MCP 鉴权三层 + Stitch 实战:协议层故意简洁,鉴权复杂度甩给上层应用,OAuth proxy 对 .env 敏感
-- [[synthesis/concepts-agent-operating-system × concepts-ai-agent-sandbox]] — AOS 必须把 sandbox 当作隐式第六层:compact checkpoint 应包含 sandbox state(worktree path / HEAD / lease / dirty),否则 session resume 会撕裂
-- [[synthesis/concepts-agent-operating-system × concepts-worktree-durable-lease]] — Durable lease 让 AOS Handoff 有了"原子承诺"语义:--if-lease-id 把"我是上次那个人"写成状态文件 CAS,防止多人续写 Handoff 时撕裂
-- [[synthesis/concepts-agent-operating-system × entities-claude-code]] — AOS 五层记忆 × 宿主原生能力:Claude Code 只原生兜底 KB(CLAUDE.md)+ Working Memory(Auto Memory)两层,Handoff/Semantic/ADR 三层靠工具补齐,是"框架该补什么"的覆盖矩阵
-- [[synthesis/concepts-llm-training-pipeline × concepts-transformer-architecture]] — 架构 × 训练两条正交轴:架构(静态)给容量、训练(动态)给能力,能力涌现只在训练轴上;架构近年趋稳,前沿主战场移到训练
-- [[synthesis/concepts-claude-mem-memory-architecture × skills-claude-code-settings]] — 可扩展性两支柱:claude-mem 用 hook 扩展"记什么"、settings 用作用域控制"在哪生效",共享同一"装错 scope 静默失效"陷阱家族(npm -g / MCP --global / CLAUDE.md 覆盖)
-- [[synthesis/concepts-bmad-named-agent-architecture × concepts-omo-discipline-agents]] — BMad persona 三腿凳（Skill/Named Agent/Customization）vs omo 5 专家分工（Sisyphus+4 disciplines）：同一 agent persona 问题的两种截然不同的设计哲学
-- [[synthesis/concepts-bmad-delivery-loop × concepts-agent-operating-system]] — BMad 4 阶段交付闭环（Clarify→Plan→Build→Learn）vs AOS 5 层跨会话 memory：前者管工作流节奏，后者管状态持久化，合体才能让 AI agent 跨越单次会话
-- [[synthesis/concepts-dstwo-plugin-system × concepts-mame-rom-to-neods-conversion]] — 在 DS 上玩 NeoGeo 的两条路径：通用 .neo 单文件路径 vs DSTWO 专属 plugin 部署，目标相同但部署架构完全不同
-- [[synthesis/concepts-agent-team-cost-overhead × entities-oh-my-openagent]] — Agent Teams 线性 token 成本 × omo 产品化(4-category 路由 + 模型分级 + Team Mode 11 字段硬 cap):omo 用结构吸收线性成本的不可控性,但并未消除它
-- [[synthesis/concepts-mcp-server-protocol-quirks × entities-gemini-notebook-mcp-cli]] — MCP 协议"故意简洁"(鉴权甩上层) vs gemini-notebook-mcp-cli 实战鉴权复杂度全在 client 侧(CDP/多 profile/5-state 词典/RPC 漂移热修)
-- [[synthesis/concepts-agent-team-mailbox-protocol × entities-bmad-named-agent]] — Mailbox 协议(JSON inbox + 逐条校验 + 自愈)是 Agent Teams 工程级 IPC;BMad 命名 Agent 是产品化 IPC(角色契约)。两者用截然不同的抽象层解决"多 agent 同时改同一文件"
-- [[synthesis/concepts-design-system-as-ai-context × entities-claude-code]] — DESIGN.md 编译视觉决策为 LLM 可读 schema,Claude Code 是最大消费方(通过 Stitch MCP/Figwright MCP 等 7+ 集成)
-- [[synthesis/concepts-deterministic-agent-memory × entities-bmad-method]] — 确定性 agent 记忆哲学(hot path 0 LLM)在工程层落地;BMad 方法论(4 阶段交付闭环)在产品层落地。两者都用结构对抗 LLM 自由度,战场不同
-- [[synthesis/concepts-database-as-platform × concepts-no-llm-hot-path]] — 两种「以简驭复」原则的同构性：用数据库替代专用系统，用确定性算法替代 LLM——都是把不必要的复杂度推出热路径
-- [[synthesis/concepts-agentic-design × concepts-design-md-shared-memory]] — DESIGN.md 是 agentic design 的「已编译状态」——把设计决策从人脑转移到文件，使 agent 能在不重复问设计问题的情况下持续工作
-- [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]] — 同一队列模式在两种规模下的落地：SQLite BEGIN IMMEDIATE（进程内，<5K msg/s）vs PostgreSQL SKIP LOCKED（多消费者网络）
-- [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]] — SQLite 的「更好的 fopen()」哲学与 durable session log 的「model-visible ⟺ logged」invariant 指向同一个设计选择：零基础设施、可重建的持久化
-- [[synthesis/entities-sqlite × entities-postgresql]] — 同一「数据库替代专用系统」哲学的两个端点：SQLite（进程内，零基础设施）与 PostgreSQL（多用户网络，全功能生态）
-- [[references/kavsoft-swiftui-custom-keyboard-toolbar]] — Kavsoft 教程：iOS 26 自定义键盘工具栏，safeAreaInset + 自建 ExpandableGlassMenu 通用组件，与 Apple Notes 编辑器底部栏同风格
-- [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]] — 火山引擎教程（架构老林）：ZStack + offset 键盘跟随工具栏；与 [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] 直接冲突的反模式对照
-- [[references/swiftui-ios26-toolbar-transitions-morphing]] — iOS 26 SwiftUI Native Toolbar Transitions：DefaultToolbarItem + ToolbarSpacer + toolbar(id:) + view-attached toolbar，模仿 Apple Mail/Safari 工具栏随导航变形
-- [[references/daniill12321-customtoolbar-ios26-package]] — DaniilL12321 GitHub 仓库参考：189 LOC ContentView.swift 集中演示 5 个 iOS 26 API（safeAreaBar / glassEffect / AnyLayout / Animatable modifier / symbolEffect），MIT 协议
-- [[references/apple-developer-animatablmodifier-docs]] — Apple AnimatableModifier 官方文档蒸馏 + 与 Kavsoft/DaniilL12321 实战对照 + 3 个文档盲区标注
-- [[references/swiftui-toolbar-zoom-transition-serialcoder]] — matchedTransitionSource + navigationTransition(.zoom) toolbar 按钮 → sheet 放大过渡（iOS 18+，iOS 26 强化），SerialCoder.dev 教程蒸馏
 
-## Misc
-- [[misc/web-fatbobman-com-mixing-text-and-graphics-with-text-in-swiftui]] — SwiftUI Text 图文混排 4 种方案(预制图缩放 / overlay 占位 / ImageRenderer / TextRenderer)
+- [[references/apple-developer-nstextattachment-docs]] — Apple 官方文档:NSTextAttachment 类 + iOS 15+ NSTextAttachmentLayout 协议 + view provider 容器。bounds/attachmentBounds/image 三件套。 ( #apple #swift #ios #uikit #nstextattachment #textkit)
+- [[references/apple-developer-animatablmodifier-docs]] — Apple 官方 AnimatableModifier 协议文档：定义、adoption path、animatableData 要求、与 Animatable 区别。 ( #swiftui #animation #animatable #animatablemodifier #apple-developer #documentation)
+- [[references/pattern-catalog-battle-tested-patterns]] — 46 个代码级编程模式按"数据结构 / 并发 / 系统 / 内存 / 行为"五类整理，每条带一句话定位 + 2 个生产级源码出处（行号精确）。 ( #design-patterns #reference #catalog #data-structures #concurrency)
+- [[references/bmad-method-github-readme]] — BMad Method 仓库 README + 完整文件树（407 文件 / 481.6k tokens）：MIT 许可的 AI 驱动敏捷交付框架。包含中/法/英/越南多语言文档 + 6 个生态仓库 + 详细 ecosystem 表。 ( #bmad-method #github #readme #reference)
+- [[references/chezmoi-nix-darwin-integration]] — chezmoi 管用户级配置（点文件、模板、加密），nix-darwin 管系统级（包、macOS defaults、Homebrew、Dock/Finder），通过 run_* 钩子钩成单条命令；.chezmoidata.yaml shared/work/private profile 区分机器差异，Justfile 收敛日常维护。 ( #chezmoi #nix-darwin #dotfiles #macos #reference)
+- [[references/chezmoi-source-state-attributes]] — chezmoi 参考手册——源态属性。完整列出 dot_/private_/executable_/encrypted_ 等 17 个前缀及 2 个后缀。 ( #chezmoi #dotfiles #reference)
+- [[references/chezmoi-templating-guide]] — chezmoi 用户指南——模板系统。基于 Go text/template + sprig 扩展，介绍变量来源、语法、可复用模板。 ( #chezmoi #templates #dotfiles #go-template)
+- [[references/chezmoi-workflow-discussion]] — chezmoi v3 方向讨论 + 一周上手工作流 + 7 类已知坑（路径长度/外部父目录/ignore 反义/模板失败无回退等）。 ( #chezmoi #dotfiles #automation #community)
+- [[references/chezmoi-bitwarden-keychain]] — 把 Bitwarden 作为模板函数注入密钥，macOS 用 Keychain、Windows 用 DPAPI 加密文件免去每次手输主密码；git-filter-repo 重写历史清除已泄露密钥。多主机同步时 Windows Store Python 幽灵、`stat` 方言、Bitwarden 本地缓存等坑位的修复方案。 ( #chezmoi #secrets #bitwarden #dotfiles #reference)
+- [[references/chezmoi-official-site]] — chezmoi.io 官网首页。覆盖核心理念、单命令引导、五大特性（模板/密码管理器/导入归档/加密/脚本）。 ( #chezmoi #dotfiles #tools)
+- [[references/chezmoi-encryption-backends]] — chezmoi 通过 `chezmoi secret` 抽象包装多种加密后端。GPG（非对称/对称）、gnome-keyring（Linux 原生 + macOS Keychain）、KeePassXC（数据库化）。模板函数形式消费。 ( #chezmoi #encryption #gpg #dotfiles #security)
+- [[references/chezmoi-patterns-recipes]] — 社区积累的 chezmoi 实用模式:安装速查、文件名前缀解码、跨平台模板变量、age/gpg/git-crypt/SOPS 加密矩阵、run_once_/run_onchange_ 脚本钩子时序、.chezmoiroot 与 .chezmoiignore 协作、外部文件下载与维护命令。 ( #chezmoi #dotfiles #templates #cross-platform #reference)
+- [[references/cve-2023-39910]] — Libbitcoin Explorer（bx）3.x 的 seed 命令用 MT19937（32 位种子，2^32 熵）生成钱包种子，导致私钥可被暴力枚举。 ( #cve #bitcoin #security #prng #libbitcoin)
+- [[references/daniill12321-customtoolbar-ios26-package]] — Daniil Lobanov 的 iOS 26 自定义动画底部栏 demo 仓库；189 LOC ContentView.swift 演示 5 个 iOS 26 新 API（safeAreaBar / glassEffect / AnyLayout / Animatable modifier / symbolEffect）。 ( #swiftui #ios-26 #github #repository #safeareabar #glass-effect #tutorial)
+- [[references/dsh-package-hierarchy]] — DeepSeek Harness (`dsh`) 的 24 个 package group 全景索引：按 AGENTS.md 的分类，标注每个 group 的角色（core / api / llm / fs / 等）和它在 capability seam 中的位置。 ( #deepseek-harness #monorepo #package-hierarchy #capability-seam #reference-table)
+- [[references/dell-kb-alienware-high-cpu-temp]] — Dell 官方支持文档：外星人笔记本（13 R3/15 R3-R7/17 R4-R5/m15/m15 R2-R3 等）CPU 100°C 是正常 TCC 工作机制；提供 AWCC 散热模式建议、BIOS/驱动更新、SupportAssist 压力测试步骤。不直接讲 ThrottleStop。 ( #dell #alienware #support #thermal #tcc #kb)
+- [[references/dot-cli-commands]] — sebastienrousseau Trusted Shell Platform 的 dot CLI 工具，53 条命令覆盖核心管理、诊断、安全、AI 集成等 8 个类别。 ( #dotfiles #cli #tools)
+- [[references/gemini-notebook-mcp-cli-tools]] — Complete inventory of the 43 tools exposed by gemini-notebook-mcp-cli v0.9.x, grouped by domain, with their CLI command equivalents. ( #mcp #notebooklm #reference #cli)
+- [[references/gemini-notebook-mcp-cli-known-issues]] — gemini-notebook-mcp-cli 的脆弱点汇总：未文档化的 `bl` build label、cookie 轮换、~50/天免费额度限流、内部 API 漂移、Chrome 136+ 锁定策略、Claude Desktop profile 的怪异行为。 ( #mcp #notebooklm #troubleshooting #google)
+- [[references/techpowerup-m16-r1-undervolt-thread]] — TechPowerUp forum 帖子专门讨论如何在 Alienware m16 R1 (13 代 HX) 上解锁 BIOS UnderVolt Protection 并应用 ThrottleStop 降压。核心贡献：Alienware_Melting 的 "mV Boost @ 800 = +100 mV" 模板。 ( #alienware #m16-r1 #throttlestop #undervolt #techpowerup #alienware-melting)
+- [[references/swiftui-ios26-toolbar-transitions-morphing]] — iOS 26 SwiftUI 引入 4 个 native Toolbar APIs 实现屏幕间工具栏变形（DefaultToolbarItem / ToolbarSpacer / toolbar(id:) / view-attached .toolbar）；模仿 Apple Mail / Notes / Safari 的工具栏随导航变形效果。 ( #swiftui #ios-26 #xcode #toolbar #navigation #liquid-glass #wwdc-2025)
+- [[references/ios-design-patterns]] — iOS/Swift 设计模式速查：创建型（5种）、结构型（7种）、行为型（11种）GoF 23种模式 + iOS 常见反模式清单。 ( #ios #app-architecture #swift)
+- [[references/ique-dsi-system-settings]] — iQue DSi 主机设置四页全部选项的快速参考，含软件管理、亮度、用户信息、闹钟、亲子管理、触摸屏校准、键盘操作等。 ( #nintendo #ique #settings #nds)
+- [[references/ique-dsi-menu-software]] — iQue DSi 菜单中内置软件、卡式软件图标及软件位置移动方法的参考。 ( #nintendo #ique #programming #nds)
+- [[references/ique-dsi-shop]] — iQue DSi 商店的使用条件、iQue 点数购买与充值方法及点卡使用限制。 ( #nintendo #ique #fintech #nds)
+- [[references/ique-dsi-wifi-glossary]] — iQue DSi 互联网连接相关的网络术语（SSID/WEP/WPA/WPS/AOSS等）的中文解释。 ( #nintendo #ique #networking #glossary)
+- [[references/kimi-k3-official-blog]] — Kimi K3 官方发布博客全文：2.8T 参数 MoE 架构详情、代码/知识工作/视频编辑能力演示、完整基准表、API 定价和可用性说明。 ( #chinese-ai #open-source #large-scale-model)
+- [[references/kimi-k3-geopolitical-context]] — Kimi K3 发布的地缘政治与市场背景：Anthropic Fable-5 禁令、美国出口管制、中国 HBM 产能、算力限制下的架构绕过策略、国产芯片全球化路径。 ( #chinese-ai #geopolitics #semiconductor)
+- [[references/kimi-k3-technical-overview]] — AI News 对 Kimi K3 的技术深度分析，涵盖 2.8T MoE 架构、Delta Attention、QAT、基准结果、定价和地缘政治影响。 ( #chinese-ai #open-source)
+- [[references/kimi-k3-video-review-lingdu]] — 零度解说对 Kimi K3 的中文实测视频（2026-07-20，11.5 万播放）。涵盖基准对比、Agent 虚拟机能力、3D 生成演示、越狱情况和 API 成本对比。 ( #chinese-ai #video-review)
+- [[references/macos-window-switchers]] — 主流 macOS 窗口切换器横向对比：AltTab / BetterCmdTab / Contexts / Witch 在许可证、macOS 兼容、布局、触发方式与独家特性上的差异。 ( #macos #tools #productivity)
+- [[references/markdownview-package]] — LiYanan2004/MarkdownView 仓库参考:11124 Swift LOC,Swift 6.2 tools,基于 Apple swift-markdown,集成 Highlightr + SwiftMath + RichText 4 个依赖。iOS 16+ / macOS 13+ / visionOS 1+。 ( #swiftui #markdown #rendering #liyanan #swift-markdown #rich-text #swift-package #iOS-16)
+- [[references/swiftui-toolbar-zoom-transition-serialcoder]] — SerialCoder.dev 教程：用 matchedTransitionSource + navigationTransition(.zoom) 实现 toolbar 按钮 → sheet 的放大过渡动画（iOS 18+，iOS 26 改进）。 ( #swiftui #navigation #sheet #matchedTransitionSource #zoom-transition #serialcoder #tutorial)
+- [[references/nstextattachment-tap-detection]] — **⚠️ 内容来源声明**:原计划 source (Stack Overflow Q&A 48498366) 不可达(defuddle 403 + WebFetch blocked),本页内容是 vault 已有知识 + Apple 官方 UITextViewDelegate API 的综合,不是 SO 原文。3 个层级方案:Delegate 拦截 / NSLinkAttributeName + URL scheme / UITapGestureRecognizer + 字符索引反查。 ( #swift #ios #uitextview #nstextattachment #uitextviewdelegate #tap-detection #rich-text #hyperlink #attachment #reference)
+- [[references/omo-github-readme]] — omo 仓库 README + highlights 完整表（20 项特性 × 2 版本对比）+ 5 discipline agents 详情 + Team Mode v4.0 + 4 category model routing + SUL-1.0 许可证。 ( #omo #github #readme #reference)
+- [[references/omo-team-mode-config-schema]] — omo Team Mode `team_mode` 配置 11 字段详细：enabled / tmux_visualization / max_parallel_members / max_members / max_messages_per_run / max_wall_clock_minutes / max_member_turns / base_dir / message_payload_max_bytes / recipient_unread_max_bytes / mailbox_poll_interval_ms。 ( #omo #team-mode #config-schema #jsonc #reference)
+- [[references/open-codesign-changelog]] — v0.2.0 (2026-05-09) Agentic Design:workspace-backed sessions + permissioned agent loop + JSONL 历史 + DESIGN.md shared memory + 8 工具(ask/scaffold/skill/preview/gen_image/tweaks/todos/done)。 ( #open-codesign #changelog #agentic-design #release-notes)
+- [[references/open-codesign-prompt-system-deepwiki]] — DeepWiki 4.2 章:markdown skills 在 packages/core/src/skills/(YAML frontmatter + body,schemaVersion 1,1536 字符描述上限),JSX design skills 在 userData/templates/design-skills/;progressive disclosure — 技能不烤进系统提示,agent 通过 skill(name) 工具按需加载。 ( #open-codesign #skills #prompt-system #deepwiki #progressive-disclosure)
+- [[references/open-codesign-readme]] — open-codesign README:Electron+React 19+Vite 6+Tailwind v4 monorepo(pnpm workspace),AI 基于 @mariozechner/pi-ai + pi-coding-agent,BYOK 多模型(Claude/GPT/Gemini/Kimi/GLM/Ollama)。 ( #open-codesign #electron #react #vite #tailwind #byok #monorepo)
+- [[references/pi-coding-agent-session-format]] — pi-coding-agent session 是 JSONL tree(v3 header + entries with id/parentId);entry 类型 8 种(message/compaction/branch_summary/custom/custom_message/label/session_info/thinking_level_change/model_change);compaction 用 firstKeptEntryId 标记边界。open-codesign v0.2.0 直接复用此格式存 design session。 ( #pi-coding-agent #jsonl #session-format #tree-structure #compaction)
+- [[references/postgresql-for-everything]] — Raphael Bauer 的文章，论证 PostgreSQL 凭借稳定性、易安装性和生态扩展，可替代 Elasticsearch/MongoDB/Kafka/Redis/Neo4j 等 11 种专用系统，是基础设施简化的默认选择。 ( #postgresql #database #reference)
+- [[references/ptp-book-overview]] — Lularible 的开源 PTP 技术书，41节从时间本质到 LinuxPTP 源码再到手写 ptp-lite 实现 ( #ptp #ieee-1588 #network-protocol #time-sync #automotive)
+- [[references/rzcolorfulswift-package]] — rztime/RZColorfulSwift 仓库参考:MIT,iOS 11+,Swift 6.0 tools,19 Swift files / 2723 LOC,3 模块(属性核心 / 核心 View / HTML 互转),含 markdown→NSAttributedString + 链式 API。 ( #swift #ios #attributed-string #rich-text #rztime #swift-package #iOS-11)
+- [[references/sqlite-for-everything]] — JoeCode 对 Raphael Bauer「PostgreSQL for Everything」的 SQLite 版回应，论证 SQLite 凭借零安装、进程内函数调用、单文件特性，可在更多场景替代 Solr/MongoDB/Kafka/Redis/ClickHouse/Neo4j 和微服务。 ( #persistence #database #reference #infrastructure-simplification)
+- [[references/cs193p-spring-2025]] — Stanford CS193P Spring 2025 课程参考：Paul Hegarty 主讲，6周叙事式 App 开发 + 5次作业 + 3周自选项目，SwiftUI 协议导向编程核心课程。 ( #ios #swift #swiftui #education #stanford)
+- [[references/swift-markdown-package]] — Apple/Swift.org swift-markdown 仓库的参考:Apache 2.0 license, Swift 6.2 tools,基于 cmark-gfm,70 Swift 文件,9004 LOC,持久化 CoW markup tree。 ( #apple #swift #markdown #package #cmark-gfm #source-repo)
+- [[references/kavsoft-swiftui-custom-keyboard-toolbar]] — Kavsoft 教程：iOS 26 自定义可展开键盘工具栏（仿 Apple Notes 风格），核心是 safeAreaInset 与键盘同步、可复用的 ExpandableGlassMenu<Content, Label>: View, Animatable 组件。 ( #swiftui #ios-26 #xcode #kavsoft #ui #animation #tutorial)
+- [[references/swift-markdown-ui-package]] — gonzalezreal/swift-markdown-ui 仓库参考:MIT license,Swift 5.6 tools,7669 Swift LOC,基于 swift-cmark + NetworkImage + snapshot-testing。iOS 15+ / macOS 12+。maintenance mode 公告(讨论 #437)。 ( #swiftui #markdown #rendering #gonzalezreal #markdownui #textual #maintenance-mode #swift-package)
+- [[references/fatbobman-swiftui-rich-text-layout]] — LiYanan (X/Grok + Hugging Face Chat 的 MarkdownView / RichText 作者) 撰文:SwiftUI 富文本混排 3 代方案演进史 — Layout 协议 + FlowLayout → MarkdownText 失败(TextRenderer vs textSelection 互斥) → 最终用 NSTextView + View overlay + Mirror View.id 状态保留。 ( #swiftui #text-rendering #layout-protocol #text-selection #inline-attachment #richtext #markdownview #fatbobman #liyanan #iOS-26)
+- [[references/sysctl-hardening-table]] — Linux kernel sysctl 安全加固参数索引表：122 个 key=value 配对，按域分组（fs/kernel/net.core/net.ipv4/net.ipv6/net.* 杂项）。源文件 imthenachoman/How-To-Secure-A-Linux-Server/linux-kernel-sysctl-hardening.md。 ( #sysctl #kernel #hardening #linux #reference-table)
+- [[references/textual-package]] — gonzalezreal/textual 仓库参考:MIT 风格 license,Swift 6.0 tools,13188 Swift LOC,基于 Foundation AttributedString parser + SwiftUI.Text 渲染 pipeline。iOS 18+ / macOS 15+ / visionOS 2+。MarkdownUI 继任者。 ( #swiftui #text-rendering #gonzalezreal #markdownui #textual #swift-package #iOS-18)
+- [[references/ultrabookreview-throttlestop-guide-2026]] — UltrabookReview 2026 的 ThrottleStop 长篇指南，由 David Lee（Unwinder）维护，承接 2017 Notebookcheck 原始版。覆盖 9.7 + 9.7.3 beta、FIVR、Speed Shift、BD PROCHOT 等全部选项，并按 Dell/Surface 列出 OEM 特有注意事项。 ( #throttlestop #undervolt #intel #reference #ultrabookreview)
+- [[references/uikit-nstextattachment-vs-appkit]] — AppKit 的 NSTextAttachment 提供参数化 override imageBounds(for: ContentModeType: containerSize: imageSize:)，可在 attachment 渲染时根据 container 尺寸重算 image 绘制框；iOS UIKit 的 NSTextAttachment 没有该入口， 渲染走 imageForBounds:textContainer:characterIndex:，imageBounds 默认 = attachmentBounds。iOS 15+ 提供 NSTextAttachmentLayout 协议族作为现代替代。 ( #uikit #appkit #nstextattachment #ios #macos)
+- [[references/kimi-k3-video-analysis-reportify]] — 哈佛老徐对 Kimi K3 的深度分析（12分钟，2026-07-20）。涵盖官方技术原文、Artificial Analysis 综合排名、Anthropic Fable-5 禁令背景、国产芯片路径图、K3 的四大全球影响。 ( #chinese-ai #geopolitics #semiconductor)
+- [[references/mechanical-watch-mechanics]] — 机械表七大核心部件：主发条→发条盒→轮系→擒纵机构→摆轮→拨针轮→表盘，能量流动路径与各部件作用。 ( #personal #book)
+- [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]] — 火山引擎架构老林 SwiftUI 教程：用 ZStack + offset(y: -keyboardFrame.height) 实现键盘跟随工具栏的完整代码；vault 既有概念 [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] 已识别为反模式，本页保留以做对照。 ( #swiftui #ios #keyboard #safeareainset #volcengine #tutorial)
 
-- [[misc/claude-code-agent-teams-ppt-content]] — Claude Code Agent Teams 完整指南（PPT 综合）：架构四柱（独立 context / Mailbox IPC / 文件锁 / Lead 调度）、5 种显示模式、对抗式调试杀手场景、9 项限制、与 omo / BMad 三方案横向对比及决策树
-- [[misc/web-kashw1n-com-blog-nodejs-2025]] — 2025 现代 Node.js 范式综述：ESM/node: 前缀、内置 fetch/test runner、Streams + Web Streams 互转、Worker Threads 真并行、--watch/--env-file 取代 nodemon/dotenv、permission model、SEA、diagnostics_channel
-- [[misc/web-xda-developers-com-the-last-generation-of-fully-upgradeable-pcs]] — XDA 2026 评论：soldered RAM + LPDDR 扩散到桌面是 AI 工作负载驱动，可升级 DIY PC 可能正成为最后一代；Framework Desktop 标志性妥协 + Intel Lunar Lake/Apple M-series/Snapdragon X 全面板载
-- [[misc/web-adamchanadam-github-io-agent-handoff-kit]] — Adam Chan 的 npm 工具 Agent Handoff Kit(v0.3.56):一句 init 铺好交接文件 + 分任务工作规则包,让本地 AI agent(Claude Code/Codex/Gemini CLI 等)跨会话「开工/收工」接力,高风险操作强制预演+确认;是 [[concepts/agent-operating-system]] Handoff 层的工具化落地
-- [[misc/web-zhuanlan-zhihu-com-p-2013213227740325799]] — 知乎「技术极简主义」文章：Claude Code 两层项目记忆机制,CLAUDE.md（开发者手写规则,四级作用域）+ MEMORY.md/Auto Memory（Claude 自维护,200 行限制、按需加载主题文件）,含 @ 导入、.claude/rules/ 模块化、子智能体记忆
-- [[misc/web-github-com-livecontainer-issues-1456]] — SideStore 内置 Refresh All 触发 Unable to manage profiles on the device（LiveContainer 3.7.14 Nightly + iPadOS 26.3）；维护者结论：iOS 26+ 必须用 RPPairing 替代旧 Lockdown 配对文件
-- [[misc/web-medium-com-devsecops-ai-how-google-stitch-claude-codes-mcp-integration]] — Google Stitch + Claude Code MCP 协作实操：两种鉴权路径（API key header vs OAuth proxy），`-s user` 等价 `--global`，`.env` 文件干扰 OAuth 的故障清单
-- [[misc/web-brainz-fun-bitcoin-seizure]] — brain-zhang 博文：美国政府大额比特币没收案不是攻破密码算法，而是利用弱私钥生成漏洞（MT19937/CVE-2023-39910），以 2025 DOJ 没收陈志/太子集团 12.7 万 BTC 为中心案例
-- [[misc/web-github-com-gsdios-sdautolayout]] — gsdios/SDAutoLayout:UIKit 一行代码链式 AutoLayout DSL(v2.1.3,2015-2018),view.sd_layout.leftSpaceToView().topSpaceToView().heightIs() 一行搞定;含 UITableView cell 高度自动缓存 + Flow 网格布局
-- [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] — YouTube 教程：Claude Code Opus 4.6 引入 Agent Teams，与 Default/Subagents 形成三模式分工；含 tmux split-pane、race-condition 任务锁、按 agent 模型分级调度、shared memory MD 跨会话桥
-- [[misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036]] — GBAtemp 论坛：DSTWO supercard 在 DS Lite 上接触不良的诊断 + 4 种 fix 路径（清洁卡槽 / microSD 楔片 / PCB 抬升 / 卡槽更换），Cloudflare challenge 拦截下用本地 Clipper 副本蒸馏
-- [[misc/web-gbatemp-net-threads-neods-a-guide-to-using-one-of-the-greatest-ds-emulators-291225]] — GBAtemp NeoDS v0.2.0 完整教程(Nathan Drake 2011):NDS 跑 NeoGeo 街机的 4 阶段流程(下载→MAME ROM 转 .neo→microSD 部署→运行),含 2016 年起的兼容性过时警告 + 第三方 NeoDS Names 映射表
-- [[misc/web-gbatemp-net-threads-help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds-612585]] — GBAtemp NeoDS BIOS 菜单求助帖(Nikokaro 2022):ROM 加载瞬间 A+B+X 触发 uni-bios + 游戏中 R+Start 触发 cheat,Cloudflare 拦截用 Wayback 2025-05-21 镜像 fallback
-- [[misc/web-wiki-gbatemp-net-wiki-dstwo-plugin]] — GBAtemp WikiTemp DSTwo Plugin 索引页(2025-03-20 快照):SuperCard DSTWO 3 文件 plugin 协议 + 100+ 插件清单 (Emulators/Utilities/Multimedia/Games),Cloudflare 拦截用 Wayback fallback
-- [[misc/web-gamebrew-org-wiki-neods]] — GameBrew NeoDS 主页(2024-12-26 快照 oldid=186632):作者链 Ben Ingram → j03lpr86/nitendo/indy13 + 当前版本 0.2.1.b (2020-08-26) + 4 个 fork + 完整 changelog + GitHub Yardape8000/NeoDS + DLDI patch 步骤
-- [[misc/web-www-ruanyifeng-com-blog-2020-rsync]] — 阮一峰 2020 rsync 中文教程:八章铺开(简介/安装/基本用法/排除/远程/增量备份/配置项);核心是 -a 归档、--delete 镜像、--link-dest 硬链接增量备份、增量备份脚本范式
-- [[sources/awesome-design-md-repo]] — VoltAgent/awesome-design-md：74 个真实站点 DESIGN.md（Claude / Vercel / Notion / Stripe 等）的 inspired interpretation
-- [[sources/google-design-md-spec]] — google-labs-code/design.md：DESIGN.md 官方格式规范 + `@google/design.md` CLI（lint / diff）
-- [[sources/stitch-design-md-docs]] — Stitch 官方 DESIGN.md 文档（JS-rendered SPA，机器读不到正文）
-- [[sources/getdesign-md-marketplace]] — getdesign.md：VoltAgent 运营的 DESIGN.md 目录与私人订制服务
-- [[synthesis/Research: DESIGN.md 工作流]] — DESIGN.md 三轮研究综合：Google Labs 规范 + VoltAgent 74 个真实样本 + Stitch 自动产出 + Claude Code MCP 集成
+## Synthesis
+
+- [[synthesis/concepts-agent-team-cost-overhead × entities-oh-my-openagent]] — 把"agent team token 成本随 teammate 数线性扩展"这个抽象成本约束,对照 omo 把成本转译为路由(4 category)+ 模型分级 + Team Mode cap 的产品化实战。结论是 omo 用结构吸收了纯线性成本的不可控性,但并未消除它。 ( #ai-agents #agent-teams #cost #omo #synthesis)
+- [[synthesis/concepts-agent-team-mailbox-protocol × entities-bmad-named-agent]] — 邮箱协议(JSON inbox + 逐条校验 + error 自愈)是 Agent Teams 工程级 IPC;BMad 命名 Agent(Mary BA/John PM 等)是产品化 IPC(每 agent 一份"任务契约")。两者都解决"多 agent 同时改同一文件"但用截然不同的抽象层。 ( #ai-agents #agent-teams #mailbox #bmad #named-agent #synthesis)
+- [[synthesis/concepts-agent-team-race-condition-task-claim × concepts-deterministic-agent-memory]] — 文件锁作为 task claim 防 race 的机制,是确定性 agent 记忆哲学在 _动态调度_ 子系统上的具体落地——同一哲学既能回答"代码事实可重现"也能回答"任务认领不可冲突"。 ( #claude-code #agent-teams #race-condition #file-locking #deterministic #memory #scheduling #openlore)
+- [[synthesis/concepts-agent-team-cost-overhead × entities-claude-code-agent-teams-feature]] — Agent Teams 启用 env var + 4 组件架构 = 功能上限;每个 teammate 独立 context window + 线性 token 增长 = 经济上限。两个上限相互独立又相互制约,推荐 3-5 teammates 不是"软建议"而是 _硬约束_:再少浪费特性,再多破产成本。 ( #claude-code #agent-teams #token-cost #feature-flag #experimental #linear-scaling #subagent)
+- [[synthesis/concepts-agent-team-display-modes × entities-claude-code-agent-teams-feature]] — 显示模式抽象(in-process / split-panes / auto / tmux / iterm2)的五个值不是平行选项——它们和特性门控 env var、token 成本、tmux 实战 skill 形成一张耦合约束网。理解了耦合就理解了为什么官方推荐 tmux/auto 而非 in-process。 ( #claude-code #agent-teams #tmux #iterm2 #pane-management #feature-flag #experimental)
+- [[synthesis/concepts-agent-operating-system × concepts-ai-agent]] — AOS 五层 memory 框架是为 ai-agent 长期工作流设计的——framework 与被作用对象的关系:谁能成为"用户"、memory 谁来读、五层哪些是 agent 自驱哪些是框架强加。 ( #synthesis #ai-agents #agent-os #memory-architecture)
+- [[synthesis/concepts-agent-operating-system × concepts-ai-agent-sandbox]] — AOS 框架的"工作树运行时"层 = ai-agent-sandbox —— sandbox 不是 AOS 五层之一,但实际承担"agent 在哪里写"的物理位置,AOS 必须把它当作隐式第六层来设计。 ( #synthesis #agent-os #ai-agents #worktree #isolation)
+- [[synthesis/concepts-agent-operating-system × entities-claude-code]] — AOS 五层记忆是'宿主之上的框架层';Claude Code 原生只提供其中两层(KB=手写 CLAUDE.md、Working Memory=Auto Memory),其余三层(Handoff/Semantic/ADR)需靠工具或约定补齐——这划出了'框架该补什么'的精确边界。 ( #ai-agents #agent-memory #claude-code #mcp #synthesis)
+- [[synthesis/concepts-agent-operating-system × concepts-worktree-durable-lease]] — treehouse 的 durable lease 是 AOS "Handoff (Task Memory)"层的具体运行时实现 —— 128-bit LeaseID + ABA 防护条件 return + 进程无关持久预留,把"agent 持有 worktree"从 subshell 模式推到长期无人值守。 ( #synthesis #agent-os #worktree #lease #concurrency)
+- [[synthesis/concepts-agentic-design × concepts-design-md-shared-memory]] — DESIGN.md 是 agentic design 的「已编译状态」——把设计决策从人脑转移到文件，使 agent 能在不重复问设计问题的情况下持续工作。 ( #ai-agents #design-system #agentic-design #shared-memory #open-codesign)
+- [[synthesis/concepts-ai-tool-specialization × entities-bmad-named-agent]] — AI 工具专业化分工(范式)+ BMad 命名 Agent(人格化载体) — 范式说'分工',实体把分工变成可被直呼其名、可被持续对话的稳定身份,这是把工程哲学转化为可消费的人机交互的关键一步。 ( #ai-coding #ai-agents #persona #bmad-method #synthesis)
+- [[synthesis/concepts-ai-tool-specialization × entities-bmad-method]] — AI 工具专业化(底层范式)与 BMad 方法论(上层包装)在 vault 7 个 BMad 簇页中同时出现 — 它们从两个方向回答"如何让 AI agent 高效协作"这个问题。 ( #ai-coding #ai-agents #specialization #framework #synthesis)
+- [[synthesis/concepts-ai-tool-specialization × entities-oh-my-openagent]] — AI 工具专业化分工的范式 + omo 把多 agent 协作打包成产品(SKU)— 一个是哲学,另一个是变现。 ( #ai-coding #ai-agents #productization #synthesis)
+- [[synthesis/arc-memory-management × swift-concurrency]] — ARC 解决引用类型的生命周期问题（堆上何时释放），Actor 解决引用类型的并发访问问题（多线程何时安全读写）——两套机制作用在同一类型上但维度正交。 ( #swift #ios #memory #concurrency #type-system)
+- [[synthesis/concepts-auth-status-semantics × entities-gemini-notebook-mcp-cli]] — 5 状态认证健康词汇表是 gemini-notebook-mcp-cli 在 6 个月实战中沉淀的语义层 — 抽象与实现互锁。 ( #authentication #mcp #health-check #cli #semantics #synthesis)
+- [[synthesis/battle-tested-patterns × ios-design-patterns]] — GoF 23 种对象级设计模式 vs battle-tested-patterns 46 种代码级编程模式：两套语言的坐标轴不同，组合使用才能覆盖'对象如何协作'和'数据如何存活'两个维度。 ( #design-patterns #ios #swift #programming #reference)
+- [[synthesis/concepts-bmad-delivery-loop × entities-bmad-party-mode]] — BMad 交付闭环(4 阶段时序)vs Party Mode(多 agent 同房间并发)— 一个管'何时做什么',另一个管'一次几个声音'。两者在 BMad 框架里互补:loop 是主轴,party 是横切工具,可在 loop 任一阶段插入。 ( #bmad-method #workflow #multi-agent #orchestration #synthesis)
+- [[synthesis/concepts-bmad-delivery-loop × concepts-agent-operating-system]] — BMad 4 阶段交付闭环（Clarify→Plan→Build→Learn）vs AOS 5 层持续 memory 框架：前者管工作流节奏，后者管状态跨会话持久化——两者互补而非竞争，合体才能让 AI agent 交付跨越单次会话。 ( #bmad-method #agent-orchestration #workflow #memory #design-patterns)
+- [[synthesis/concepts-bmad-named-agent-architecture × concepts-omo-discipline-agents]] — BMad 命名 agent 三腿凳（Skill/Persona/Customization）vs omo 5 专家分工（Sisyphus+4 disciplines）：同一 agent 框架目标下两种截然不同的「agent persona」设计哲学对比。 ( #bmad-method #omo #agent-orchestration #persona #design-patterns)
+- [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — chezmoi 的两条核心扩展机制对比：模板（按机器/环境差异化内容）vs 命名属性前缀（把元数据编进文件名）。前者是 runtime 渲染，后者是文件系统语义 — 两者互补但不重叠。 ( #chezmoi #dotfiles #templating)
+- [[synthesis/concepts-claude-code-three-modes × entities-claude-code-agent-teams-feature]] — 三模式对比把模式选择画成一棵决策树(单一复杂度轴),但 Agent Teams 内部又用 teammateMode 重开通信轴 —— 实际是 2 轴 15 种配置;且其 9 项限制几乎都是「没有自己的 session 层」的直接后果。 ( #claude-code #ai-agents #anthropic)
+- [[synthesis/concepts-claude-mem-memory-architecture × skills-claude-code-settings]] — claude-mem 用 hook 生命周期扩展'记什么',settings 用四级作用域控制'在哪生效';二者共享同一个'装错 scope 就静默失效'的陷阱结构——npm -g 只装 SDK 不注册 hook,与 MCP --global 作用域坑同构。 ( #claude-code #agent-memory #mcp #ai-agents #synthesis)
+- [[synthesis/consolidation-2026-07-07]] — Auto-generated consolidation report from wiki-lint --consolidate run on 2026-07-07. Fixed 2 backslash artifacts in PTP page and added 1 cross-reference to rescue orphan chapter1 page. ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-07-23]] — Auto-generated consolidation report from wiki-lint --consolidate run on 2026-07-23. ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-07-26]] — Auto-generated consolidation report from wiki-lint --consolidate run on 2026-07-26. ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-07-30]] — Auto-generated consolidation report from wiki-lint --consolidate run on 2026-07-30. ( #maintenance #consolidation #lint)
+- [[synthesis/consolidation-2026-07-31]] — wiki-lint 全量修复报告(2026-07-31):补建 4 个缺失核心概念页 + 2 个竞品实体页消除 8 处断链,裁剪 2 处超长 summary,断链归零。 ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-08-03]] — Auto-generated consolidation report from wiki-lint --consolidate run on 2026-08-03: 1 orphan rescue + 71 lifecycle promote + 0 tag alias (false positive)。 ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-08-12]] — wiki-lint --consolidate 自动维护报告：12 处破损链接修复，1 处 orphan rescue，11 页 lifecycle 晋升，4 处 tag alias 规范化，2 处 relationship 类型修复。 ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-08-23]] — wiki-lint --consolidate 修复 3 处缺失 base_confidence(figwright + 2 consolidation 报告),无断链/孤儿/lifecycle 改动 ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-08-24]] — wiki-lint --consolidate 2026-08-24 自动维护记录：22 个 frontmatter 未闭合修复 + 2 enum 修正 + 8 draft→reviewed 提升 + 1 visibility 标签。 ( #maintenance #consolidation)
+- [[synthesis/consolidation-2026-09-03]] — Auto-generated consolidation report from wiki-lint --consolidate run on 2026-09-03 — broken-link fixes, tag normalization, lifecycle auto-promote. ( #maintenance #consolidation)
+- [[synthesis/concepts-cordis-plugin-framework × entities-deepseek-harness]] — Cordis 提供的 Service/Event/Effect 三件套 vs dsh 实际实现的"everything is a plugin"架构 — synthesis 页面对比抽象框架与具体实现的契约。 ( #cordis #plugin-framework #typescript #agent-harness #design-patterns #synthesis)
+- [[synthesis/concepts-cpu-undervolting × concepts-throttlestop-fivr-undervolting]] — offset 的收益在高频(turbo)实现,风险却在低频(800MHz-2GHz)暴露 —— 一个频率无关的标量参数耦合了两件发生在不同频率的事。mV Boost 的存在本身就是「Intel offset 频率无关」这一设计事实的直接推论。 ( #hardware)
+- [[synthesis/cross-link-2026-08-23]] — cross-linker 在 #throttlestop 簇跑通,12 页间补全 25 处缺失链接(11 页被改),全部用 Related 段 + relationships frontmatter 双轨写入 ( #maintenance #cross-link)
+- [[synthesis/darwin-skill-brew-weekly-blog-optimization]] — 用 darwin-skill 评估并优化 brew-weekly-blog 的完整实战记录:基线 78.0 → 86.5 (+8.5),两轮 keep 0 回滚,三段式 fallback 表+发布前 CHECKPOINT 是主要杠杆,Runtime 红线修复是隐性 gate 项。 ( #darwin-skill #skill-optimization #homebrew #brew-weekly-blog #evaluation-rubric #runtime-neutrality)
+- [[synthesis/concepts-database-as-platform × concepts-no-llm-hot-path]] — 两种「以简驭复」设计原则的同构性：用数据库替代专用系统，用确定性算法替代 LLM——都是把不必要的复杂度推出热路径。 ( #database #ai-architecture #determinism #infrastructure-simplification #design-patterns)
+- [[synthesis/concepts-design-md-format-spec × entities-awesome-design-md]] — DESIGN.md 格式规范是 _what should be_;awesome-design-md 是 _what actually is_——74 个真实站点的精选集反向校准规范:从 8 个必备章节到 11 章节扩展、token 命名冲突、生产站点从不遵循的妥协清单。规范 ↔ 样本集是 DESIGN.md 生态的标准互校准机制。 ( #design-md #stitch #voltagent #awesome-list #design-system #ai-context)
+- [[synthesis/concepts-dotfile-manager × entities-chezmoi]] — chezmoi 在 dotfile 管理五大流派中的定位：比 Stow 复杂、比 Nix home-manager 简单，提供三态模型 + 命名元数据 + 模板差异化，是「跨机器开发者配置」的最优解。 ( #dotfiles #tooling #chezmoi)
+- [[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager]] — dotfile 管理工具的三层谱系：基础（手动 cp/symlink + git）→ 中级（GNU Stow 用 symlink farm）→ 高级（chezmoi 三态模型 + 模板 + 加密 + 多 OS）。工具选择的核心权衡是「配置复杂度 × 跨机/跨 OS 需求 × 密钥管理需求」。 ( #chezmoi #stow #dotbot #dotfile-manager #cross-platform #automation #synthesis)
+- [[synthesis/concepts-dstwo-plugin-system × concepts-mame-rom-to-neods-conversion]] — 在 DS 上玩 NeoGeo 有两条路径：通用路径（.neo 单文件 → microSD 根）和 DSTWO 专属路径（NeoDS.nds 做 plugin → /_dstwoplug/ 协议）—— 目标相同，部署架构完全不同。 ( #retro-gaming #nds #flashcard #launcher-protocol)
+- [[synthesis/fabric-patterns × claude-code-settings]] — Fabric 把 AI 能力标准化为可分享的 Pattern 单元，Claude Code 把 AI 会话行为标准化为可版本控制的配置——两者都在解决'AI 集成的一致性'问题，但一个从 Prompt 侧，一个从工具侧。 ( #ai-tools #prompt-engineering #claude-code #chinese-ai #productivity)
+- [[synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default]] — 池模式有 return 和 destroy/prune 两个破坏性操作,但安全契约只覆盖了后者 —— return 会无条件 reset 回 default branch HEAD,却没有任何 opt-in 护栏。缺口恰好落在用户最不知道自己在删什么的那个命令上。 ( #git #cli #ai-agents)
+- [[synthesis/ios17-app-development-book × cs193p-spring-2025]] — Packt 书 vs Stanford 课程——两条 iOS/SwiftUI 学习路径的互补结构：书给系统覆盖，课给思维模型，选哪条路取决于你缺的是知识还是直觉。 ( #ios #swift #swiftui #education #book)
+- [[synthesis/concepts-kimi-delta-attention × entities-kimi-k3]] — KDA 是 K3 唯一的注意力创新，但 K3 的工程意义远超一个注意力变体 — KDA + AttnRes + Stable LatentMoE 构成一个「长程 Agent」系统的整体优化方案。 ( #chinese-ai #attention #optimization)
+- [[synthesis/concepts-linux-server-hardening-checklist × entities-imthenachoman-how-to-secure-a-linux-server]] — GitHub 仓库 imthenachoman/How-To-Secure-A-Linux-Server(实体,源)与 vault 提炼的 checklist(概念)— 全栈指南与可执行清单的耦合关系。 ( #linux #security #hardening #checklist #github-repo #synthesis)
+- [[synthesis/concepts-llm-training-pipeline × concepts-transformer-architecture]] — 架构(Transformer)与训练(三阶段 pipeline)是 LLM 学习的两条正交轴:架构是静态的'模型长什么样'、给容量;训练是动态的'模型怎么变成现在这样'、给能力。能力涌现只发生在训练轴上,这决定了'先学哪条轴'的路径。 ( #chinese-ai #deep-learning #ai-coding #synthesis)
+- [[synthesis/macos-window-switcher × macos-window-switchers]] — 概念页和参考表都存在，但真正的综合洞见是：4 个独立开发者在同一时间段、用不同设计取舍解决同一问题——这暗示 macOS 内置 Cmd+Tab 的局限是**结构性的**而非偶然的。 ( #macos #tools #productivity #comparison #design-system)
+- [[synthesis/entities-markdownview × entities-textual]] — MarkdownView（iOS 16+，生产验证：X/Grok + Hugging Face Chat）与 Textual（iOS 18+，同作者精神继任）的代际对比；2024-2025 同一作者的 SwiftUI markdown 渲染范式迁移。 ( #swiftui #markdown #markdownview #textual #gonzalezreal #rendering-engine)
+- [[synthesis/concepts-mcp-server-protocol-quirks × entities-gemini-notebook-mcp-cli]] — MCP 协议层"故意简洁"(鉴权甩给上层) vs gemini-notebook-mcp-cli 实战"鉴权复杂度全在 client 侧":CDP 浏览器、5-state auth 健康词典、RPC 漂移热修。结论是协议简洁性是设计选择,代价是每个上层 client 必须重发明轮子。 ( #mcp #protocol #implementation #notebooklm #synthesis)
+- [[synthesis/concepts-mcp-server-protocol-quirks × entities-google-stitch]] — Stitch 是 MCP 协议的"复杂鉴权用户"——同时跑 API key header + OAuth proxy + auto refresh,把 MCP 的鉴权 layer 从"git config 类比"推到"OAuth 2.0 + proxy 链"实战级。 ( #synthesis #mcp #stitch #claude-code #auth-pattern)
+- [[synthesis/concepts-mixture-of-experts × entities-kimi-k3]] — MoE 通用架构理论与 Kimi K3 首个 3T 级开权重 MoE 实证的交叉：K3 不是简单放大 MoE，而是用 Quantile Balancing/Per-Head Muon/SiTU/Gated MLA 等精细组件重塑路由器与激活控制。 ( #chinese-ai #model-architecture #open-source)
+- [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]] — 同一个队列模式在两种规模下的落地：SQLite BEGIN IMMEDIATE（进程内，<5K msg/s）vs PostgreSQL SKIP LOCKED（多消费者网络，~10K msg/s）。部署规模而非功能差异决定选型。 ( #postgresql #persistence #queue #patterns #database)
+- [[synthesis/concepts-ptp-clock-types × entities-white-rabbit]] — PTP 标准定义的四种时钟角色（GM/BC/TC/OC）在 White Rabbit 项目里全部落地为可部署硬件。White Rabbit 是 PTP 的工业级极端实现 — sub-ns 精度 + 多 TLV 扩展 + 跨域同步。 ( #ptp #ieee-1588 #network-protocol #time-sync)
+- [[synthesis/ptp-ieee1588 × linuxptp]] — PTP 协议文本规定的是协议行为的最少集合，LinuxPTP 揭示了协议必须解决的工程空白：PI 伺服、PHC 桥接、硬件时间戳三级精度分层。 ( #ptp #ieee-1588 #network-protocol #time-sync #linux)
+- [[synthesis/research-throttlestop-alienware-thermals]] — 对 Dell Alienware 笔记本 Intel H/HX 平台利用 ThrottleStop 降压降温的 3 轮研究综合。覆盖原理（FIVR / MSR 0x150 / P=C×V²×f）、Alienware BIOS 解锁路径（Smokeless UMAF / UnderVolt Protection）、mV Boost 关键技巧、安全边界、温度降幅预期（8-15°C @ 全核负载）。 ( #research #throttlestop #alienware #undervolt #fivr #散热 #降压)
+- [[synthesis/Research: chezmoi]] — chezmoi 3 轮研究综合：源态/目标态/实际态三态模型 + 17 个属性前缀 + Go 模板差异化 + age/GPG 加密 + run_* 脚本 + 单命令跨机同步。 ( #chezmoi #dotfiles #tools #research #synthesis)
+- [[synthesis/Research: Claude Code Agent Teams]] — Claude Code Agent Teams 三轮调研综合：Opus 4.6 引入的多 agent 实验功能，与 subagent 的核心差异是对等通信 + 独立 context window；9 项官方限制 + 5 显示模式 + 3 hooks 事件 + linear scaling token 成本。 ( #claude-code #ai-agents #anthropic #opus-4 #multi-agent #research)
+- [[synthesis/Research: CloudFlare ImgBed]] — CloudFlare ImgBed 三轮调研综合：MIT 开源自托管图床，Serverless+Docker 双部署，六大存储后端， Vue 3 前端 + Pages/Workers/Hono 后端，脱胎自 Telegraph-Image 并补足其单后端/配额局限。 ( #cloudflare #image-hosting #serverless #telegram #research)
+- [[synthesis/Research: DESIGN.md 工作流]] — DESIGN.md 三轮研究综合：Google Labs 规范 + VoltAgent 74 个真实样本 + Stitch 自动产出 + Claude Code MCP 集成。提炼出 'YAML tokens + Markdown prose' 二层结构、8 必备章节、{path.to.token} 引用、Do's and Don'ts 反模式机制。 ( #ux #ai-coding #stitch #mcp #research)
+- [[synthesis/Research: Fabric AI Framework]] — Fabric 框架研究综合：AI 集成问题的解法、Patterns 设计哲学、290+ Pattern 分类、多提供商架构、REST API 服务模式。 ( #ai-tools #prompt-engineering #chinese-ai #open-source #research)
+- [[synthesis/Research: Kimi K3]] — Kimi K3 三轮研究综合：全球首个 3T 级开权重 LLM，2.8T 参数 MoE 架构，Delta Attention 推理优化，代码评测领先，整体接近 Fable 5。 ( #chinese-ai #open-source #large-scale-model #research)
+- [[synthesis/Research: n8n]] — n8n 三轮调研综合：开源 + AI 优先的工作流自动化平台，2.0 升 multi-agent + MCP + Data Tables，自托管有 Queue Mode 成熟方案；fair-code 许可限制商用转售。 ( #workflow-automation #n8n #ai-agents #mcp #langchain #research)
+- [[synthesis/Research: open-codesign]] — open-codesign v0.2.0 (Agentic Design) 是 workspace-backed 设计 agent:基于 pi-coding-agent JSONL tree + 8 领域工具(ask/scaffold/skill/preview/gen_image/tweaks/todos/done) + progressive skill disclosure + DESIGN.md shared memory。核心哲学:设计工作是有状态的、可恢复的 agent 任务,而非无状态请求-响应。 ( #open-codesign #agentic-design #skill-system #jsonl-session #design-md #research)
+- [[synthesis/Research: OpenLore]] — OpenLore 把"代码考古学"做到极致:静态分析驱动的知识图谱 + 确定性 fact layer + hot path 0 LLM + 编辑时架构 guardrail + commit gate。3 条独立但勾连的设计线 + 4 条可复用原则,与 vault 已有 agent-os / claude-mem / treehouse 形成连贯基础设施图。 ( #synthesis #openlore #ai-agents #static-analysis #mcp #commit-gate #ai-safety)
+- [[synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26]] — 3 轮研究综合：iOS 26 SwiftUI 自定义动画工具栏，5 个核心子主题（AnimatableModifier / ToolbarItemPlacement / matchedTransitionSource / Liquid Glass 动画 / 性能 Profile）。 ( #swiftui #ios-26 #toolbar #animation #animatable #research)
+- [[synthesis/Research: SwiftUI 图文混排]] — 3-round research on SwiftUI inline image+text rendering:唯一可编辑方案是 UIViewRepresentable + UITextView,iOS 15+ bounds 行为变更,NSTextAttachment 内存陷阱(4032×3024 PNG = 48MB),read-only 与 editable 的鸿沟。 ( #swiftui #uikit #nstextattachment #uitextview #rich-text #research)
+- [[synthesis/Research: treehouse]] — 从 treehouse 的 12 个版本迭代看到一条清晰的演化主线:让 git worktree 池化 + 长期 lease + safe destroy + crash-safe state,每条线都先有"被现实撞出来的痛"再演进。可复用到任何"小型本地 runtime 状态"的工程上。 ( #synthesis #treehouse #ai-agents #worktree #cli-design #durable-state)
+- [[synthesis/Research: claude-mem 长期记忆]] — claude-mem 研究综合：hook 驱动的 capture→compress→inject 记忆流水线，本地 SQLite+Chroma， 第二次会话起自动注入，3 层检索省 10× token，本地免费/上云付费。 ( #memory #claude-code #mcp #research)
+- [[synthesis/Research: 学习AI大模型]] — 3 轮研究综合：LLM 学习不是单一直线而是「工程师 vs 研究员」双轨 + 四阶段路径；三套顶级资源（Karpathy 视频 / Raschka 书 / CS336 课程）形成完整坐标系；2025 关键转向是 Test-Time Compute 与 RLVR。 ( #chinese-ai #education #research #career)
+- [[synthesis/concepts-atomic-state-recovery × projects-figma-skills-codesign-session-jsonl-recovery]] — 多源项目（CoDesign、Claude Code Agent Teams、treehouse、deepseek-harness）都将 session JSONL 作为状态的二次证据路径：主工作流（设计 / 工具 / agent）有完整快照失败风险时，JSONL append-only 日志是按时间窗回放重建的可靠来源。核心抽象：原子性破坏 ≠ 数据丢失。 ( #atomic-state-recovery #session-log #jsonl #codesign #claude-code #treehouse #synthesis)
+- [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]] — SQLite 的「更好的 fopen()」哲学与 durable session log 的「model-visible ⟺ logged」invariant 指向同一个设计选择：让持久化对 agent 完全透明、零基础设施、可直接读取。 ( #persistence #session-log #durability #event-sourcing #append-only)
+- [[synthesis/entities-sqlite × entities-postgresql]] — SQLite（进程内，零基础设施）与 PostgreSQL（多用户网络，全功能）不是竞争者——它们是同一「数据库替代专用系统」哲学的两个端点，覆盖从嵌入式单文件到多机网络服务的全部场景。 ( #persistence #postgresql #database-as-platform #design-patterns #infrastructure)
+- [[synthesis/swift-fundamentals × swiftui-framework]] — Swift 的函数式/协议导向范式与 SwiftUI 的声明式 UI 不是偶然搭配——两者共享同一套抽象工具，理解这个连接才能读懂 SwiftUI 代码的深层结构。 ( #swift #swiftui #ios #programming #app-architecture)
+- [[synthesis/Science for AI × AI for Science]] — 姚期智 2026 WAIC 演讲的核心二分法：AI for Science（AI 助力科学）已发生，Science for AI（科学反哺 AI）= 量子 + 数学 + 物理赋能 AI，是未来 5-10 年的下一台阶。两条主轴并行而非互斥。 ( #ai-research #quantum-ai #cross-cutting #synthesis)
+- [[synthesis/trek-auth-system × trek-mcp-server]] — Trek 的 OAuth 2.1 不是 auth-system 的子集——它是针对 AI 客户端的认证特化：受众绑定到 /mcp、scope 切分到 27 项、刷新 token 重放级联吊销、插件切换使会话失效。 ( #auth #oauth #mcp #api-design #security)
+- [[synthesis/consolidation-2026-08-04]] — 2026-08-04 wiki-lint --consolidate 自愈:修复 13 处 xk-ai-talk-desk-ui 项目页 wikilink 双前缀断链、6 处 bad_type 关系(example_of/documented_by → related_to)、救援 4 个孤儿页(3 个项目页随断链修复复挂 + entities/chezmoi 补 chezmoi-patterns-recipes)。剩余 8 个孤儿均为终端节点(consolidation/Research 报告 + 新 capture 页),按设计保留。 ( #wiki-lint #consolidation #maintenance #self-healing)
+- [[synthesis/zustand-core-architecture × zustand]] — Zustand 的 createStore 约 30 行不是'省略'——它是品牌承诺的具体兑现：暴露一个 vanilla 闭包 + Set`<Listener>` + 浅合并，让库'极简'成为可验证的属性。 ( #state-management #react #zustand #design-patterns)
+- [[synthesis/concepts-fourier-series × concepts-animation-easing-functions]] — 频域合成(傅里叶/本轮链)与时域参数化(缓动函数)是构造复杂波形的两条正交路线,前者调"哪些频率存在",后者调"时间如何插值"——维度不同但目标同构。 ( #mathematics #signal-processing #animation #javascript #design-patterns)
+- [[synthesis/projects-dayfold-图文混排尺寸协商链 × concepts-swiftui-framework]] — dayfold 的 5 个图文混排页面不是 5 个独立 bug,而是一条尺寸协商链上的 5 个观察层:UITextView 同时向上汇报 intrinsicContentSize、向下接收 lineFragmentWidth,而 TextKit 遇溢出只会撑大容器不会裁剪。 ( #swiftui #uikit #app-architecture #debugging)
+- [[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense]] — chezmoi `{{ keyring ... }}` 模板注入密钥到 dotfile → env 是当前 macOS 上最流行的密钥管理 pattern，但与 env-first + keychain-fallback 消费者（statusline / API 客户端）的耦合产生静默注入漏洞：未渲染时字面模板字符串当 Bearer token 发出。修复必须在消费者侧（启发式守卫），不在供给侧（chezmoi apply 有用户操作滞后）。 ( #chezmoi #templating #secrets #statusline #env-injection #macos-keychain #synthesis)
+- [[synthesis/concepts-agent-operating-system × concepts-deterministic-agent-memory]] — 智能体操作系统(AOS)作为"哲学的全集框架"为确定性智能体记忆(DAM)提供运行环境 — DAM 在 vault 13 个同时提及两者的页面中,是 AOS 框架下"记忆子系统"的最具体实现(openlore / commit-gate-guardrails / no-llm-hot-path 三件套)。 ( #ai-agents #agent-operating-system #deterministic-agent-memory #philosophy #synthesis)
+- [[synthesis/references-mechanical-watch-mechanics × concepts-animation-easing-functions]] — 机械表摆轮+擒纵机构是经典 PID 反馈控制器的物理实现,与缓动函数的 PD/PID 路线同源——弹簧=K_p,阻尼=K_d,擒纵=离散输出量化,两者的工程取舍可一一对应。 ( #physics #animation #design-patterns #signal-processing #javascript)
+- [[synthesis/concepts-deterministic-agent-memory × entities-bmad-method]] — 确定性 agent 记忆哲学(hot path 0 LLM、显式失败分桶、引用可追源码)在工程层落地;BMad 方法论(4 阶段交付闭环)在产品层落地。两者都拒绝"agent 太自由绕过纪律",但选择不同的纪律落点。 ( #agent-memory #determinism #bmad #methodology #synthesis)
+- [[synthesis/concepts-deterministic-agent-memory × entities-openlore]] — 确定性 agent 记忆是 vault 的"事实层"哲学(同问同答、显式失败、引用回源码);OpenLore 是它在 2026 年的参考实现——TypeScript + MCP + 静态分析 + hot path 无 LLM。两者的耦合揭示了"哲学 → 实体"对子的成熟路径。 ( #ai-agents #memory #deterministic #openlore #static-analysis #knowledge-graph #claude-mem #commit-gate #no-llm-hot-path)
+- [[synthesis/programming-pattern-categories × ios-app-architecture]] — battle-tested-patterns 的代码级五分类与 iOS MVC/MVVM/VIPER 架构模式在不同抽象层操作——两套语言描述同一个软件的不同截面，用对工具避免混淆两层问题。 ( #design-patterns #app-architecture #ios #swift #programming)
+- [[synthesis/concepts-design-system-as-ai-context × entities-claude-code]] — 把 DESIGN.md 从"文档"升级为"AI 硬约束输入",消除 agent 在 padding/spacing 等决策上的 token 浪费;Claude Code 作为当前最大消费方,通过 Stitch MCP/Figwright MCP/Cursor 等 7+ 集成消费 DESIGN.md。 ( #ux #ai-context #claude-code #mcp #synthesis)
+- [[synthesis/concepts-design-system-as-ai-context × entities-google-stitch]] — 设计系统作为 AI 上下文(范式:把 design tokens / components 当作可机读的"代码事实")与 Google Stitch(产品:第一个大规模实现该范式的 AI 设计工具)的关系 — Stitch 是该范式从概念到生产的第一个完整链路,同时暴露范式本身的新约束(MCP 鉴权 + token 经济)。 ( #ai-coding #design-systems #ai-context #stitch #synthesis)
+- [[synthesis/skills-hackintosh-mini-build × concepts-macos-window-switcher]] — 黑苹果和窗口切换器是 macOS 用户群中两个不同的"模块化替代默认"范式——前者用非 Apple 硬件替代官方工作站,后者用第三方工具替代系统默认 Cmd+Tab。两者的哲学同构,失败模式也同构。 ( #macos #tools #handheld #design-patterns #programming)
 
 ## Journal
-- [[concepts/ai-research-direction-yao-qizhi]] — 姚期智 2026 WAIC 演讲：AI 受图灵机/物理定律边界约束，「Science for AI + 量子 AI」是未来 5-10 年新范式
-- [[entities/yao-qizhi]] — 图灵奖得主（2000），Dolev-Yao 攻击者模型 + Yao's Millionaires' Problem 奠基人，量子 AI 倡导者
-- [[synthesis/Science for AI × AI for Science]] — 姚期智两轴并立：AI for Science（已发生，AlphaFold/宇宙弦功率谱/单位距离问题）vs Science for AI（5-10 年，量子 AI + 数学 + 物理赋能 AI）
-- [[skills/tmux-agent-teams-pane-workflow]] — Claude Code Agent Teams tmux 模式实战：3 个 pane 操作（zoom/detach/scroll）+ CLAUDE.md 共享上下文协议 + Delegate 模式 + 5 大故障排查 + 远程服务器场景
-- [[skills/r4isdhc-user-experience]] — R4iSDHC 内核 UX 教训：菜单只扫一层目录 + 4 槽 RTS 仅 2 槽可用，HxD 改 R4i.sav 强制开启 4 槽的方法
-- [[journal/fire-emblem-new-mystery-prologue]] — FE 新·黑暗龙序章四部分攻略
-- [[journal/fire-emblem-mystery-chapter1]] — FE 新·黑暗龙第1章攻略：マルスの旅立ち
-- [[journal/nds-flashcard-memories]] — NDS 世代烧录卡横评回忆录
-- [[journal/2026-08-31-darwin-brew-weekly-optimization]] — brew-weekly-blog 0831 周报生成 + darwin-skill 优化 session
-- [[synthesis/darwin-skill-brew-weekly-blog-optimization]] — Darwin 9 维评估在 brew-weekly-blog 上的实战:78.0 → 86.5 (+8.5)
-- [[concepts/three-segment-fallback-table]] — 「触发条件 / 一线修复 / 仍失败兜底」三段式 fallback 表的设计模式
-- [[concepts/darwin-ratchet-mechanism]] — Darwin 棘轮机制:严格 keep / revert + HL-4 触顶信号(连续 2 轮 Δ<2 见好就收)
-- [[skills/darwin-skill-evaluation-rubric]] — Darwin 9 维评分框架速查表(dim1-9 权重 / HL 操作精髓 / 实战数据)
-- [[skills/skill-runtime-neutrality-grep]] — Runtime 适配性审查的固定 grep 模式 + 修复模板
-- [[entities/homebrew-weekly-blog-skill]] — brew-weekly-blog skill 实体(7 步工作流 + 8 条反例黑名单 + 2026-08-31 经 darwin 优化到 86.5)
+
+- [[journal/fire-emblem-mystery-chapter1]] — FE 新黑暗龙第1章攻略：胜利条件为マルス制压城门，敌军配置与推进策略。 ( #game #fire-emblem)
+- [[journal/fire-emblem-new-mystery-prologue]] — FE 新黑暗龙序章（起承转结）四部分关卡攻略，H 难度限定序章，涵盖胜利条件、敌军配置、援军、特殊装备与三向分支选择。 ( #game #fire-emblem)
+- [[journal/nds-flashcard-memories]] — 错过 NDS 世代后补票的烧录卡折腾经历：DS Two、R4 COM 卡、SuperCard Mini SD、ChisFlash 的横向对比与使用体验。 ( #game #retro-gaming #nds #personal)
+- [[journal/2026-08-31-darwin-brew-weekly-optimization]] — 一次 session 完成两件事:生成第 0831 期 Homebrew 周报(主题「客户端被各种方向重做」),并用 darwin-skill 优化 brew-weekly-blog 技能(+8.5 分,2 轮 keep 0 回滚)。 ( #darwin-skill #brew-weekly-blog #homebrew #session-summary #skill-optimization)
+
+## Projects
+
+- [[projects/flow-design-system/concepts/ai-vs-core-component-source-routing]] — 设计器侧组件面板的数据源由 `shouldUseAiComponentLibrary()` 决定：tenantFrom ∈ {tenantA, tenantB} 且 versionNum≠3 且 gcVersion≠v3 → 走 AI 后端 query-config；否则走 iframe postMessage 的 CORE 源。`engine.resource.from()` 透明消费两源。 ( #designable #protocol-design #f2e #design-system #configuration)
+- [[projects/flow-design-system/concepts/ai-component-library-runtime]] — acme-core-goods-ai（BFF）的 AI 组件库 controller 结构：`library/components/<name>/{config,schema}.ts` 双文件、汇总数组 `components/index.ts` 的 `buildComponents(isLimitUser)`、路由前缀 `/public/v1` + controller 装饰器 `@controller('/component-library')` = 完整路径 `/public/v1/component-library/{query-config,components/query-schema}`。 ( #koa #bff #api-design #system-architecture #design-system #ai-coding)
+- [[projects/xk-ai-talk-desk-ui/concepts/call-center-sdk-integration]] — useSoftbar 封装信科 LaihuAPI，通过事件驱动模式管理通话生命周期，CC 与 WebRTC 双通道签入。 ( #react #webrtc #call-center)
+- [[projects/jrfed-zaxd-mediation-tool/concepts/chrome-extension-architecture]] — MV3 三层架构：Background Service Worker + SidePanel + Content Script（注入全部 frame），划词浮窗仅顶层渲染，iframe 内通过 postMessage 上传识别结果。 ( #chrome-extension)
+- [[projects/figma/skills/codesign-artifact-vite-scaffold]] — CoDesign artifact.jsx 用全局 React/ReactDOM + 末尾自挂载,在 Vite 上需要去掉尾部 ReactDOM.createRoot + 加 export default,再用 main.jsx 包一层 createRoot ( #codesign #vite #react #scaffolding #debugging)
+- [[projects/dayfold/concepts/core-data-cloudkit-fallback]] — NSPersistentCloudKitContainer 在无 iCloud 账号时返回 134400 (CKAccountStatusNoAccount)，用 description.cloudKitContainerOptions = nil 二次加载 回退到纯本地存储。 ( #ios #core-data #cloudkit #debugging)
+- [[projects/dayfold/skills/dayone-photo-library-picker]] — 自研 Photos 框架深色多选选择器：PHCachingImageManager 组级视口预热、 .opportunistic 二次回调、≤2048px 选择器内统一降采样回传，配合照片 EXIF 时间/坐标锚点采纳与代际校验反向地理编码。 ( #ios #swiftui #photos #phasset #performance #app-architecture)
+- [[projects/dayfold/dayfold]] — 暖色风格的 iOS 个人日记 App，MVVM + SwiftUI + Core Data/CloudKit；抽屉式导航，自定义 暖色主题与多视图浏览（时间轴/相册/地图/日历/照片墙）。 ( #ios #swiftui #core-data #cloudkit #weatherkit)
+- [[projects/dayfold/references/stitch-design-system]] — Dayfold 项目的 Google Stitch 设计系统资产索引：DESIGN.md、设计系统 ID、生成屏幕记录及本地文件布局。 ( #dayfold #stitch #ux #ios #ui-design)
+- [[projects/dayfold/references/app-icon-resources-layout]] — Dayfold 5 个图标的资源分布：1 主 + 4 alternate（IconPixel / IconClassic1-3）； 每个 alternate 由 .appiconset + *Preview.imageset + Info.plist CFBundleAlternateIcons 三处共同注册， 切换通过 UIApplication.setAlternateIconName 触发。 ( #ios #swift #swiftui #app-icon)
+- [[projects/dayfold/concepts/architecture-overview]] — 抽屉式根容器 + MVVM + 共享 CoreDataStack 单例：App 注入 viewContext， View 全部通过 @Environment 取 context，ViewModel 用 @StateObject 持有并保存。 ( #ios #swiftui #core-data #app-architecture)
+- [[projects/dayfold/references/source-tree]] — dayfold/dayfold/ 下的模块划分：Models / Services / ViewModels / Views (Entry / Timeline / Map / Tags / Common) / Extensions，App 入口 dayfoldApp.swift。 ( #ios #swift #swiftui #codebase-structure)
+- [[projects/figwright/concepts/design-context-grounding]] — get_design_context 工具:把 Figma 选择转成结构化上下文树(节点+token 名+样式 dedupe+组件实例属性),让模型不靠截图猜 ( #grounding #design-context #mcp-tool #figwright #ai-agents)
+- [[projects/flow-design-system/concepts/designable-iframe-component-bridge]] — 核心仓（acme-dplatform-flow-v2-core）通过 `DESIGNABLE_INITIALIZE_MESSAGE` 把组件列表（categories/presets/components）一次性 `postMessage` 给设计器父窗，设计器 `useBroadcastEffect` 收消息 → `engine.resource.from()` → 拖拽面板可显示。CORE 源的核心机制。 ( #designable #formily #f2e #design-system #protocol-design #iframe)
+- [[projects/dayfold/skills/emotion-wave-component-design]] — EmotionWave SwiftUI 组件完整设计 spec:5 段式组件树(Header/Summary/WaveChart/EmotionLegend/DetailSheet)+ 核心 API + 三层可视化嵌套 + 12 emoji 节点规范 + 视觉风格与 dayfold 暖色系协调方案。 ( #dayfold #emotion-wave #swiftui #chart-component #skill)
+- [[projects/dayfold/concepts/emotion-wave-data-model]] — dayfold 项目的情绪记录数据模型:MoodEntry(date, emotion, energy, note, tags) + Emotion enum 提供 12 情绪默认 Energy/Valence,数据层显式区分默认与实际值。 ( #dayfold #emotion-wave #data-model #swift #swiftui)
+- [[projects/dayfold/skills/entry-editor-image-dirty-tracking]] — 用 @Published var images 的 didSet 维护 imagesChanged 布尔，保存时仅在 true 时全量重建 MediaAsset 并删旧文件；编辑但未动图片时跳过，避免破坏 loadExistingImages 的并发覆盖逻辑。 ( #ios #swiftui #core-data #media #app-architecture)
+- [[projects/dayfold/concepts/fetchrequest-vs-observedobject]] — @FetchRequest 只感知对象集合增删；同一对象上的属性/关系变化需把 NSManagedObject 声明为 @ObservedObject 才能让行 UI 重新计算。 ( #ios #swiftui #core-data #state-management)
+- [[projects/figwright/skills/figma-build-workflow]] — figma-build skill 反向工作流:code/描述 → Figma;复用文件现有组件和样式,在 Figma canvas 上构建设计 ( #figma #build #mcp #skill #figwright #ai-agents #design-tools)
+- [[projects/figwright/skills/figma-codegen-workflow]] — figma-codegen skill 的 5 步工作流:get_design_context → component_map → token_map → icon_map+assets → emit code;严格规则:复用>verify-me>重建 ( #figma #codegen #mcp #skill #figwright #ai-agents #design-tools)
+- [[projects/figwright/references/figwright-tool-taxonomy]] — Figwright 暴露 112 MCP tool,三分类(Read/Write/Grounding);本表按 README 描述 + packages/mcp/src/tools/ 文件名索引 ( #figma #mcp #tool #figwright #reference)
+- [[projects/figwright/references/figwright-shared-protocol]] — @figwright/shared package 7 个核心协议文件职责速查:codec/envelope/heartbeat/rpc/protocol/serialized-node + queries/components/styles/variables/writes/tool-budgets/version ( #figma #mcp #protocol #shared-package #figwright #msgpack #websocket)
+- [[projects/figwright/figwright]] — 双向 Figma MCP server(awdr74100, MIT, pnpm monorepo + 3 packages + 2 skills):provider-first codegen + 本地 WebSocket 中继 + 免 Dev Mode 付费座位 ( #figma #mcp #codegen #design-tools #figwright)
+- [[projects/dayfold/skills/ios26-xcode26-required]] — iOS 26 (含 26.6.x) 真机只能被 Xcode 26.x 识别与调试;Xcode 16.x 报 `kAMDMobileImageMounterPersonalizedBundleMissingVariantError`,且 App Store 不提供 Xcode 26 主程序包更新。 ( #ios #xcode #real-device #debugging #ddi #devicectl)
+- [[projects/dayfold/skills/ios-bundle-id-case-sensitivity]] — Xcode 自动签名时,项目的 `PRODUCT_BUNDLE_IDENTIFIER` 与 Apple Developer 后台 App ID 必须**完全一致(含大小写)**,否则报"profile 不支持某 capability"误导性错误,实际是匹配失败回退到 wildcard profile。 ( #ios #xcode #code-signing #provisioning-profile #bundle-id)
+- [[projects/dayfold/skills/simulator-runtime-log-capture]] — 抓 iOS 模拟器 App 的 NSLog 须用 simctl launch --console-pty；strings 查不到 Swift 字符串字面量不能证明代码未执行；构建成功不等于模拟器已装新包。 ( #ios #xcode #debugging #swift)
+- [[projects/jrfed-zaxd-mediation-tool/jrfed-zaxd-mediation-tool]] — 金融客服协谈助手：基于 Chrome Extension MV3 的侧边栏工具，为金融客服提供提前结清试算、权益计算、安抚金申请、投诉列表等一站式功能，含划词识别填充与完整权限管控。 ( #chrome-extension #react #typescript #zustand #fintech)
+- [[projects/figwright/concepts/loopback-security-host-origin-headers]] — 本地 MCP relay 的安全边界:loopback 不够,需 Host 头(防 DNS rebinding)+ Origin 头(CORS)+ CORS preflight-only 媒体类型三层组合 ( #security #dns-rebinding #cors #host-header #origin-header #mcp #figwright)
+- [[projects/figwright/concepts/mcp-local-relay-architecture]] — Figwright 的 stdio+WebSocket 中继架构:MCP client ↔ @figwright/mcp (stdio) ↔ 127.0.0.1:3055 WebSocket ↔ Figma plugin;多 client 通过 leader/follower 选举共享一个 plugin 连接 ( #mcp #websocket #figma #leader-election #figwright #relay)
+- [[projects/dayfold/skills/nstextattachment-bounds-overflow]] — UITextView 嵌入 NSTextAttachment 显示横图时被纵向拉伸：attachment.bounds.width 超过 textContainer.lineFragmentWidth 触发回行放大机制，layoutManager 用被撑大的 textContainer 重算布局，渲染尺寸随之放大。修复须以 textContainer.size.width 而非 bounds.width 算 attachment 目标尺寸。 ( #swiftui #uikit #nstextattachment #textkit #dayfold)
+- [[projects/xk-ai-talk-desk-ui/skills/phonebar-call-flow]] — 热转来电与手动外呼的完整操作路径，PhoneBar 各子组件在通话生命周期中的切换逻辑。 ( #react #call-center #webrtc #design-system)
+- [[projects/figma/figma]] — iOS 移动端相册 UI 项目,八屏 React artifact 在 CoDesign 客户端内渲染,iPhone 14/15 Pro/Max 三机型并列预览,七屏+屏8(手账 · 相册墙)已验证 ( #figma #react #codesign #mobile-ui #journal)
+- [[projects/figwright/concepts/provider-first-codegen]] — provider-first codegen 哲学:不输出固定模板,先 analyze_project 探测代码库栈+样式+组件+token+icon,再让模型生成与现有 codebase 风格一致的代码 ( #codegen #ai-agents #design-tools #mcp #figwright #provider-first)
+- [[projects/figma/concepts/screen-08-photo-wall]] — 三段日期分区(07/06/05)+ Polaroid + WashiTape + ThumbPin + PaperClip 四件套原语,纯内联 SVG 实现,所有原语可复用为屏 N 的贴照片场景基座 ( #ui #codesign #react #figma #journal #inline-svg)
+- [[projects/dayfold/concepts/swiftui-context-propagation]] — sheet / fullScreenCover 不会自动继承父视图的 managedObjectContext， 必须显式 .environment(\.managedObjectContext, context) 否则子视图写入不刷新 @FetchRequest。 ( #ios #swiftui #core-data #debugging)
+- [[projects/trek/concepts/mcp-server]] — Trek 内置 MCP 服务器，通过 OAuth 2.1 为 AI 客户端（Claude Desktop、Cursor 等）提供 150+ 工具和 30 个资源，支持完整行程自动化。 ( #mcp #ai-integration #oauth #api-design)
+- [[projects/trek/trek]] — Trek 是一个自托管、实时协同旅行计划器，支持地图、预算、行李清单、日志和 AI MCP 接口，采用 NestJS + React + SQLite 技术栈。 ( #self-hosted #travel-app #nestjs #react #pwa)
+- [[projects/trek/concepts/realtime-sync]] — Trek 通过 WebSocket 实现实时协同，采用 Room 模型（per-trip）广播变更；离线时用 MutationQueue + IndexedDB 缓存写操作，联网后自动回放。 ( #websocket #realtime #offline-first #pwa)
+- [[projects/trek/concepts/addon-system]] — Trek 的插件系统允许管理员按需启用/禁用功能模块，每个插件有独立的数据库表、API 路由和前端组件，通过 addons 表中的 enabled 标志控制。 ( #addon #extensibility #feature-flags #system-architecture)
+- [[projects/trek/references/database-schema]] — Trek 使用 SQLite（better-sqlite3），所有表在 schema.ts 中初始化，核心表包括 users/trips/days/places/day_assignments，插件表在 schema 中预创建。 ( #database #persistence #schema #reference)
+- [[projects/trek/concepts/architecture-overview]] — Trek 采用前后端分离的 monorepo 架构，NestJS 模块化后端 + React SPA 前端，通过构建脚本将 client/dist 复制到 server/public 实现单容器部署。 ( #system-architecture #nestjs #monorepo #full-stack)
+- [[projects/trek/references/environment-variables]] — Trek 通过环境变量配置，核心变量包括 ENCRYPTION_KEY、APP_URL（OIDC 必须）、SESSION_DURATION，MCP 相关变量控制速率和会话数量。 ( #configuration #docker #deployment #reference)
+- [[projects/trek/concepts/auth-system]] — Trek 支持 JWT + Cookie、OAuth 2.1、OIDC、WebAuthn Passkeys 和 TOTP MFA 五种认证机制，加密密钥与 JWT 密钥分离设计，支持独立轮转。 ( #auth #jwt #oauth #passkey #mfa #visibility/internal)
+- [[projects/xk-ai-talk-desk-ui/xk-ai-talk-desk-ui]] — AI 外呼热转坐席前端，基于 React 19 + JsSIP + 信科 CC SDK，承接 AI 智能客服转人工通话。 ( #react #typescript #webrtc #call-center #zustand)
+- [[projects/jrfed-zaxd-mediation-tool/skills/zustand-chrome-storage]] — Chrome 扩展中不能用 localStorage，通过封装 chrome.storage.local 的异步适配器接入 Zustand persist 中间件，实现跨页面状态持久化。 ( #chrome-extension #zustand #persistence #react)
+- [[projects/flow-design-system/concepts/triple-repo-component-contract]] — ACME 司 商品中心新增一个 display 业务组件的 9 步 SOP：核心仓建目录+config/schema/tsx/index/样式、设计器仓注册+索引+分类、AI 后端仓建 config/schema+汇总、最终 ts/curl 验证。三方 `name` 字段与目录名严格对齐。 ( #design-system #formily #f2e #designable #ai-coding #protocol-design)
+- [[projects/figma/skills/codesign-session-jsonl-recovery]] — CoDesign artifact.jsx 被某次 create 覆盖成占位时,可从 ~/Library/Application Support/@open-codesign/desktop/sessions/<designId>.jsonl 按顺序回放 create + str_replace + insert 完整重建上一版源码 ( #codesign #recovery #jsonl #figma #debugging)
+- [[projects/flow-design-system/concepts/dynamic-require-resolveweak-loading]] — acme-dplatform-flow-v2-core 运行时通过 `require.resolveWeak('@/modules/template/builtin-components/<name>')` 按目录名动态加载业务组件的 `index.ts`，新增组件无需改运行时入口；与 `preview/config.ts` 的 `components` 白名单（设计器可见性）配合实现「零注册中心」组件系统。 ( #react #formily #designable #f2e #protocol-design #plugin-system)
+- [[projects/flow-design-system/flow-design-system]] — ACME 司 商品中心（保单投保页/落地页）模板组件系统：3 仓协作——核心运行时（flow-v2-core）+ 设计器（flow-v2）+ AI 组件库后端（goods-ai）。新增一个 display 类业务组件需在 3 仓分别注册，组件名与 schema 三方严格对齐。 ( #design-system #f2e #react #formily #designable #umi #koa #ai-coding)
+- [[projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment]] — 图文混排下每次插入图片都触发 textHeight 增大，onChange + scrollTo("editorAnchor", anchor: .bottom) 把 ScrollView 内 VStack 的所有元素（标题 TextField、历史图片、 历史文本）一并推出屏幕顶部。改为由内层 UITextView 自管 caret 可见性即可。 ( #swiftui #textkit #nstextattachment #dayfold)
+- [[projects/xk-ai-talk-desk-ui/concepts/agent-state-machine]] — 坐席状态分两层：agentState（业务层）与 callState（通话层），分别由 SDK 事件驱动，通话结束自动回归。 ( #call-center #state-management #zustand #react)
+- [[projects/dayfold/concepts/drawer-architecture]] — MainTabView 用 ZStack + 85% 屏宽 DrawerView 替代 TabBar；内容区用 offset + spring 动画 横向滑动，整套 0.38/0.82 弹簧参数贯穿全 App。 ( #ios #swiftui #navigation #animation)
+- [[projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop]] — 在ACME 司 商品中心新增一个 display 类业务组件（如 terms-card）的 9 步可执行清单：核心仓建目录与 6 文件、注册到 preview/config.ts、tsc 校验、BFF 仓建 config+schema、注册到 components/index.ts、curl 验证 query-config、改 proxy target 联调、强制刷新验证、改回 target。 ( #design-system #f2e #designable #formily #koa #ai-coding)
+- [[projects/dayfold/skills/warm-theme-tokens]] — Color.warmPaper/Cream/Light/Brown/Accent/Gray/Dark 与 Font.warmTitle/Headline/Body/Caption/Footnote 组成项目的视觉 token 体系；.warmCard() modifier 统一卡片样式。 ( #ios #swiftui #design-system)
+- [[projects/jrfed-zaxd-mediation-tool/concepts/permission-system]] — 登录后从后端获取权限资源树，存入 Zustand Store，通过 usePermission Hook 在组件中控制菜单/按钮/浮窗的显示，无需路由守卫。 ( #chrome-extension #security #zustand #react)
+- [[projects/jrfed-zaxd-mediation-tool/references/source-tree]] — jrfed-zaxd-mediation-tool 源码目录一览：content/ 为核心业务目录，划分 views/components/stores/hooks/utils 五层，背景脚本与侧边栏独立。 ( #chrome-extension #codebase-structure #react #typescript)
+- [[projects/jrfed-zaxd-mediation-tool/skills/sensorsdata-dual-world]] — 神策 SDK 需要访问 window 对象，但 Content Script 默认运行在隔离世界。解决方案：用 world: MAIN 注入主世界脚本初始化 SDK，隔离世界通过 tracker.ts 工具函数触发上报。 ( #chrome-extension #call-center)
+- [[projects/dayfold/skills/swipe-to-delete-row]] — SwipeToDeleteRow 用 DragGesture + 速度阈值判断，半开显示固定 72pt 红色按钮， 超阈值自动触发删除并动画滑出屏外；圆角在 offset<0 时与首尾圆角并入。 ( #ios #swiftui #animation #design-system #app-architecture)
+- [[projects/dayfold/skills/auto-expanding-texteditor-scroll]] — 长文本输入 + 大图共存于同一滚动容器：UITextView 关闭自身滚动按 sizeThatFits 回报实高，外层 ScrollView 统一滚动，配合键盘自适应与 交互式收键盘。阶段 H 后图片改为内联附件，ScrollViewReader 已移除。 ( #ios #swiftui #uikit #scrollview #texteditor #app-architecture)
+- [[projects/dayfold/skills/soft-delete-with-trash]] — Entry 用 deletedAt 时间戳实现软删除，@FetchRequest 用 NSPredicate 隔离 "deletedAt == nil" 业务列表与 "deletedAt != nil" 回收箱列表；永久删除 才级联删 MediaAsset / Location 与磁盘文件。 ( #ios #swiftui #core-data #persistence #design-system)
+- [[projects/dayfold/skills/uitextview-intrinsic-width-overflow]] — isScrollEnabled=false 的 UITextView 会把被超宽 NSTextAttachment 撑大的 contentSize.width 报成 intrinsicContentSize.width，SwiftUI 父容器采纳后 整个界面横向溢出；修复须 override intrinsicContentSize 锁死横向。 ( #ios #swiftui #debugging #xcode #app-architecture)
+
+## Chronicle
+
+- [[Chronicle/2021/2021-css]] — CSS上下左右居中
+- [[Chronicle/2021/2021-ES678]] — [869- 22个ES6面试，复习干货知识点汇总](https://mp.weixin.qq.com/s/DI5a5W4ptL68NOEbY--8bQ)
+- [[Chronicle/2021/2021-javascript基础]] — [TOC]
+- [[Chronicle/2021/2021-nas]] — https://zhuanlan.zhihu.com/p/93306740
+- [[Chronicle/2021/2021-nodejs]] — https://juejin.cn/post/6930565860348461063
+- [[Chronicle/2021/2021-Promise&异步编程]] — [TOC]
+- [[Chronicle/2021/2021-react 经验总结]] — [TOC]
+- [[Chronicle/2021/2021-vite]] — [toc]
+- [[Chronicle/2021/2021-Vue&React]] — https://blog.csdn.net/qq17355709/article/details/112712786
+- [[Chronicle/2021/2021-事件循环机制]] — https://mp.weixin.qq.com/s/a6aFweCiLF0Mx03fARP8qQ
+- [[Chronicle/2021/2021-前端学习]] — 计算机基础
+- [[Chronicle/2021/2021-前端性能优化]] — https://juejin.cn/post/6844903569154375693
+- [[Chronicle/2021/2021-前端数据结构与算法]] — [TOC]
+- [[Chronicle/2021/2021-手写代码]] — [TOC]
+- [[Chronicle/2021/2021-浏览器渲染原理]] — https://blog.fundebug.com/2019/02/28/what-happens-from-url-to-webpage/
+- [[Chronicle/2021/2021-网络代理]] — https://mp.weixin.qq.com/s/cndzWoXClkSdwOtam0qUw
+- [[Chronicle/2021/2021-设计模式]] — https://juejin.cn/post/6930386249605709832
+- [[Chronicle/2021/2021dev-前端基础]] — [TOC]
+- [[Chronicle/2021/2021dev-前端容器与跨端技术]] — [TOC]
+- [[Chronicle/2021/2021dev-前端工程化]] — [TOC]
+- [[Chronicle/2021/2021dev-前端微服务]] — https://mp.weixin.qq.com/s/JGYOtGt7rA8NXJXzduemZw
+- [[Chronicle/2021/2021dev-前端框架]] — [TOC]
+- [[Chronicle/2021/2021dev-网络通信基础]] — https://www.flysnow.org/tools/table/http-request-headers/
+- [[Chronicle/2021/2021年度规划-help]] — https://developer.51cto.com/art/202004/613668.htm
+- [[Chronicle/2022/2022 learn]] — [TOC]
+- [[Chronicle/2024/2024 手机模拟器游戏火热🔥]] — Delta
+- [[Chronicle/2022/Alienware]] — [史上最好用的硬件监控软件，微星Afterburner使用教程](https://www.bilibili.com/video/BV124411L7L8?vdsource=3710ff3fa57db21b813ef420454b2e16) ( #game)
+- [[Chronicle/2023/BEM 命名规范]] — 使用 BEM 命名规范，理论上讲，每行 css/scss 代码都只有一个选择器。
+- [[Chronicle/2023/Blog]] — ad-note
+- [[Chronicle/2023/Book]] — 最近在找一些电子书，发现知乎[^1]上有个推荐文章，粗略看了下，决定试试 [Z-library](https://singlelogin.site/) 。
+- [[Chronicle/2022/Book Sync]] — [手把手教你用电脑端Calibre软件管理Calibre-web电子书库 - 极客角落 geekyes Calibre管理Calibre-web](https://www.geekyes.com/414.htm) ( #tools #book)
+- [[Chronicle/2026/brew script]] — [开源Knock Knock工具揭示OS X恶意软件 : r/apple](https://www.reddit.com/r/apple/comments/2l11li/opensourceknockknocktoolrevealsosxmalware/?tl=zh-hans)
+- [[Chronicle/2026/Chezmoi 简明教程]] — sh
+- [[Chronicle/2023/Clash]] — General（常规）：
+- [[Chronicle/2023/Electron：WebSwapCGLLayer warning]] — 最近在本地运行 Electron 项目的时候，命令运行后很长一段时间，应用窗口并没有如期打开。发现控制台输出以下信息：
+- [[Chronicle/2022/Fiddler Everywhere Crack 尝试]] — ad-note
+- [[Chronicle/2023/Homebrew]] — sh
+- [[Chronicle/2025/ideviceinstaller 调试 IOS 应用软件]] — sh
+- [[Chronicle/2024/IPATool 使用]] — sh
+- [[Chronicle/2023/Javascript 函数式编程指南]] — 《JavaScript 函数式编程》—— [[美] Michael Fogus](https://book.douban.com/search/Michael%20Fogus)
+- [[Chronicle/2023/Lodash]] — omit 函数可以删除对象中指定的元素，返回一个新的对象。它接受一个对象和一个数组作为参数，数组中的元素为要删除的对象的属性名。
+- [[Chronicle/2023/Mac & Electron 跨端开发体验]] — md
+- [[Chronicle/2023/Mac & Vim]] — md
+- [[Chronicle/2023/Mac Update]] — 基于以上原因，决定使用 OpenCore Legacy Patcher 安装最新的苹果系统（Ventura），以下内容简单记录了安装过程。
+- [[Chronicle/2026/macOS-U盘清理与Spotlight保护目录问题]] — 在执行 U盘清理和格式化操作时遇到以下错误: ( #macos #cli)
+- [[Chronicle/2024/Message Center - App]] — 使用 uniapp 框架自带 Websocket 连接后端服务，前后端如何协同开发？如何调试？
+- [[Chronicle/2024/Message Center - WEB]] — Message Center 入口 icon 消息数目与页面 title 显示的数目，之间的内在逻辑是什么？
+- [[Chronicle/2026/NeoDS-模拟器使用指南]] — NeoDS 是一款在 Nintendo DS 上运行 Neo Geo AES/MVS 游戏的模拟器，由 Ben Ingram 于 2008 年开发。 ( #retro-gaming #nds)
+- [[Chronicle/2026/Pnpm + git-worktree]] — 指定版本
+- [[Chronicle/2025/uniapp]]
+- [[Chronicle/2025/Uniapp develop]] — iOS[^1]：先安装 XCode，然后点击 settings，选择 Platforms，里面有各个版本的 Simulator。
+- [[Chronicle/2023/Vue3 组件库]] — 技术栈
+- [[Chronicle/2023/单机版启动缓慢调查]] — 无源单机版启动缓慢，以前大概3-5s启动，现在大概需要10-20s。
+- [[Chronicle/2025/如何抓取socket流量包？]] — 1. 启动Charles，进入菜单栏选择 Proxy > Proxy Settings。
+- [[Chronicle/2024/深入浅出 Greasemonkey]] — 版权 © 2005 Mark Pilgrimi
+- [[Chronicle/2024/砸壳]]
+- [[Chronicle/2023/自建 OSS]] — ad-note
+
+## Clippings
+
+- [[Clippings/Chezmoi 部署与拉取教程]] — gradle ( #clippings #chezmoi #dotfiles)
+- [[Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南]] — 這篇 Claude Code Terminal Configuration 完整指南涵蓋從終端機選擇到 shell 整合、環境變數到遠端連線的所有設定細節。不管你是用 macOS、Linux 還是 Windows，正確的 Claude Code Terminal Configuration 是讓 AI 輔助開發流程順暢運作的基礎。本文是 [Moksa Claude Code 完整教學系列](htt ( #"clippings")
+- [[Clippings/归档 用 Chezmoi 管理配置文件]] — 早前看了 Farseerfc 老师这篇译文，开始用 Stow 打理自己家目录中的配置文件，其实现非常简单直接：在一个特定的目录保留原始配置文件，并在其原本对应的位置创建软链接。 ( #clippings #chezmoi #dotfiles)
+- [[Clippings/a better Cmd+Tab window switcher for macOS]] — The Cmd+Tab macOS deserves. ( #clippings #tools #macos #BetterCmdTab)
+- [[Clippings/AltTab Pro]] — AltTab 会自动跟随 macOS 的外观设置。无论浅色还是深色，切换器始终保持原生而精致的观感。 ( #clippings #tools #macos)
+- [[Clippings/chezmoi 使用教程]] — chezmoi ：一个跨平台的 dotfiles 管理工具，帮助你在多台机器间安全地同步配置文件。 ( #clippings #chezmoi #dotfiles)
+- [[Clippings/chezmoi 配置文件管理与密钥安全实践]] — chezmoi，法语"chez moi"，意为"在我家"。这个名字取得坦荡。配置文件散落在硬盘各处，像《水经注》里那些被记录又被遗忘的支流，每一条都通往某个你曾经驻留过的环境。chezmoi 做的事情，不过是把这些散佚的篇章收拢成册，用 git 装订，用模板去抹平不同水土之间的差异。 ( #clippings #chezmoi #dotfiles)
+- [[Clippings/chezmoi：你的 dotfiles 管理神器]] — 相信很多人和我一样，在多台机器之间工作时，最头疼的事情之一就是同步各种配置文件——.bashrc 、.zshrc 、.gitconfig 、.vimrc ……每次换电脑或者重装系统，光是恢复这些配置就要折腾大半天。今天要介绍的 chezmoi ，就是来解决这个问题的。 ( #clippings #chezmoi #dotfiles)
+- [[Clippings/chezmoi：用一份 dotfiles 打通 macOS、Linux、Windows 三個作業系統]] — 我工作機是 MacBook、家裡有台 Linux 桌機、公司還丟了一台 Windows NUC 過來。三台機器的 .gitconfig 、.zshrc 、.tmux.conf 要同步，但每台 OS 的細節又不一樣——Windows 需要額外指定 sslCAInfo 指到 scoop 裝的 git 憑證路徑，macOS 要跑 Homebrew，Linux 要跑 apt。 ( #clippings #chezmoi #dotfiles)
+- [[Clippings/Claude Code 省 Token 指南：慎用 1M 上下文，不开新会话或者总是开新会话都不对]] — [See all posts](https://baoyu.io/translations) ( #clippings #claude-code)
+- [[Clippings/Claude Code 配置管理完全指南 - 作用域、权限与企业部署]] — Claude Code 拥有灵活的多层级配置系统，从个人偏好到企业安全策略都能精细控制。理解这个配置体系对于团队协作和企业部署至关重要。 ( #clippings #claude-code)
+- [[Clippings/DeepSeeK 突然发布 DSpark，让 AI 的回答不再「挤牙膏」]] — 最近忙着大规模招兵买马的 DeepSeek，也始终没有忘记开源这条主线。 ( #clippings #llm)
+- [[Clippings/Feather 签名工具]] — 发表于 2026年3月20日 ( #clippings #sideload #ios)
+- [[Clippings/From the circle to epicycles]] — This article will be part of an extensive series in which I plan to explore various aspects of [Fourier Mathematics](https://en.wikipedia.org/wiki/Fourieranalysis). I will take notes, create some visu ( #"clippings")
+- [[Clippings/iOS 证书、侧载、JIT、SideStore 和 LiveContainer 扫盲]] — 最后编辑于 2026年5月25日 ( #clippings #LiveContainer #SideStore #ios)
+- [[Clippings/ManicEMU iOS 3DS 模拟器教程]] — 最后编辑于 2026年5月19日 ( #clippings #game #ManicEMU #3DS)
+- [[Clippings/Markdown's Big Brother Say Hello to AsciiDoc]] — We’ve all been there: a single README.md file was enough in the early days of your project. But as new features and contributors rolled in, maintaining that lightweight Markdown file started feeling l ( #clippings #markdown #AsciiDoc)
+- [[Clippings/Mechanical Watch – Bartosz Ciechanowski]] — 在如今便携设备盛行的时代，人们或许很难想象，仅仅几十年前，最便捷的计时方式竟然是佩戴机械表。与石英表和智能手表不同，机械表无需电池或其他电子元件即可运行。 ( #"clippings")
+- [[Clippings/MeloNX iOS Switch 模拟器教程]] — 发表于 2026年5月2日 ( #clippings #MeloNX #Switch #game)
+- [[Clippings/nds折腾]] — 开幕雷击 ( #clippings #nds #flashcard)
+- [[Clippings/NEOGEO]] — MAME 0.260 里，这一类游戏，源代码 分类是 neogeo/neogeo.cpp，其它版本可能略有差异，你可以在游戏列表中把这一类找出来看一看。 ( #clippings #game #retro-gaming)
+- [[Clippings/NotebookLM 知识库接入 Claude：MCP 协议的握手与陷阱]] — NotebookLM 擅长消化文档做问答，Claude 擅长推理和代码，但两者之间的内容搬运一直是手动操作。MCP 协议本应是桥梁，我搭了一座，发现桥面上有几处坑。 ( #clippings #NotebookLM #claude-code #MCP)
+- [[Clippings/QSLSの站]] — chezmoi 是一个独立的静态二进制文件，无任何依赖，无需 root 权限。你可以选择以下方式之一安装： ( #clippings #chezmoi #dotfiles)
+- [[Clippings/Radically simpler & faster window switcher for Mac]] — [What’s New](https://contexts.co/whats-new/) ( #clippings #macos #tools)
+- [[Clippings/SwiftUI实现底部工具栏随键盘弹出平滑变形动画的正确方案咨询]] — 嘿，我正好研究过类似苹果Notes app的工具栏变形效果，来帮你拆解下这个问题的最优解，一步步解决你的困惑： ( #clippings #swiftui)
+- [[Clippings/Tmux 快捷键 & 速查表 & 简明教程]] — 注意：本文内容适用于 Tmux 2.3 及以上的版本，但是绝大部分的特性低版本也都适用，鼠标支持、VI 模式、插件管理在低版本可能会与本文不兼容。 ( #clippings #tmux)
+- [[Clippings/tmux完全指南：让多个Claude Code Agent同时工作的终端基础]] — 如果你已经了解了 Claude Code 的 Agent Teams 功能（多个 Claude 实例并行协作开发），那你一定会遇到一个非常实际的问题： ( #"clippings")
+- [[Clippings/Uneasy about easing functions]] — You've probably encountered easing functions before. If you're a creative coder, you've likely heard of them or used them. If you're a user, you've certainly interacted with them. They're everywhere,  ( #clippings #javascript #learn)
+- [[Clippings/Witch]] — The built-in macOS app switcher is great if all you use are one-window applications. But you probably have many windows open in many apps, possibly with many tabs, and navigating them all is a pain. E ( #clippings #macos #tools)
+- [[Clippings/Your Recursion Is Lying to You]] — [Recursion](https://developer.mozilla.org/en-US/docs/Glossary/Recursion) is one of those ideas developers learn early and trust for years. If the recursive step is simple and the base case is correct, ( #clippings #javascript)
+- [[Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具]] — 在终端环境中，终端复用器（Terminal Multiplexer）是一种不可或缺的工具。它能够将单一的终端会话分割为多个独立的工作区域，不仅实现“一心多用”，还便于会话管理，确保任务不会因误关闭终端窗口或 SSH 连接中断而丢失。这种特性对于开发者、系统管理员以及命令行爱好者来说尤为重要。 ( #clippings #Zellij #tmux)
+- [[Clippings/一条命令复刻我的 macOS 开发环境：chezmoi + nix-darwin 实战 1]] — 作为开发者，你是否经历过这些痛苦？ ( #clippings #chezmoi #dotfiles)
+- [[Clippings/使用 chezmoi & vscode, 管理你的 dotfiles]] — chezmoi 是使用 Go 编写的跨平台 dotfiles 管理工具, 使用同一的 Git 仓库进行配置同步, 可以很方便的帮助我们在多个开发环境共用一套配置, 免去一些同一工具链需要手工重新在多个机器配置的工作量. ( #clippings #chezmoi #dotfiles)
+- [[Clippings/前端常见面试-存储缓存篇]] — 前面文章专门对前端面试中css常见的考核知识点做了相关的梳理，大家需要的课自行查看上一篇文章： [前端常见面试-css篇](https://segmentfault.com/a/1190000021847687) ( #clippings #f2e #programming)
+- [[Clippings/多台机器 dotfiles 难同步？chezmoi 模板加密、一条命令还原  X-CMD 一键安装]] — 跨多个不同的机器安全地管理您的 dotfiles ( #clippings #chezmoi #dotfiles)
+- [[Clippings/如何使用 5000 块组装一台顶配 Mac Studio]] — 本文只面向程序员群体，优先保证编译性能和开发舒适度，不面向视频剪辑等创意工作者，不考虑视频剪辑性能； ( #"clippings")
+- [[Clippings/如何在终端中优雅地听歌]] — 起因就是对探索新歌失去了兴趣，并且觉得各种音乐播放软件都不怎么好用，而且懒癌发作，觉得写代码的时候想要换歌还要切换到音乐播放器再切回来实在太烦了。于是我把自己喜欢听的歌都下载下来了，放到一个文件夹里，准备用终端播放。整个过程非常简单，我所需要的只是一个想法和几行代码，迭代几次就搞定了。 ( #clippings #macos #vibe-coding)
+- [[Clippings/姚期智万字长文演讲！解析“ AI 研究的下一个层次”]] — The following article is from 商学院 Author 姚期智 ( #clippings #llm)
+- [[Clippings/序章-起承转结]] — 1. 敌军出现后，右边的门会打开，两名战士会主动攻击，其中一名士兵在进入攻击范围后会主动出击。 ( #clippings #fire-emblem)
+- [[Clippings/开源 Claude Code 自动记忆管理插件 Claude-Mem 完整上手攻略]] — 兔兔AGI 技术极简主义 2026年3月3日 11:23 ( #clippings #"#claude-mem" #memory)
+- [[Clippings/弄懂javascript的执行机制事件轮询微任务和宏任务定时器 - javascript学习重点归集 - 周陆军的个人网站]] — 浏览器线程与JavaScript异步 ( #clippings #javascript #f2e #programming)
+- [[Clippings/浅谈 R4iSDHC 用户体验]] — 首先是拆壳图： ( #clippings #flashcard #flashcard)
+- [[Clippings/浏览器层面优化前端性能(1)Chrom组件与进程线程模型分析 - webkit - 周陆军的个人网站]] — 现阶段的浏览器运行在一个单用户，多合作，多任务的操作系统中。一个糟糕的网页同样可以让一个现代的浏览器崩溃。其原因可能是一个插件出现bug,最终的结果是整个浏览器以及其他正在运行的标签被销毁。 ( #clippings #browser)
+- [[Clippings/电波的电玩记忆-NDS世代 – 电波万事屋]] — 说来遗憾，整个NDS世代对我来说是完全错过了的。那时见过的掌机只有GBA SP和PSP两种，等我知道有NDS这个存在时，3DS都已经发售一段时间了。 ( #clippings #flashcard #flashcard)
+- [[Clippings/移动端倒计时不准：手机锁屏熄屏APP后台运行屏幕卡顿 - html5 - 周陆军的个人网站]] — 根据后端返回的当前服务器时间做一个倒计时，用settimeout 替换 setInterval ，刷新页面时间 ( #clippings #debugging #programming #ios)
+- [[Clippings/第1章-マルスの旅立ち]] — 武器屋 ( #clippings #fire-emblem)
+- [[Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬]] — 因为最近拆机拆上隐了，萌生了一个特别有趣的想法，看到小黄鱼市场上有很多卖MacBook Pro各种拆机配件的，五花八门啥都有，于是我就想，那我是不是可以自己购买这些硬件，组装配置一台自己想要配置的MacBook Pro 2019呢？就像自己组装台式机一样，当然这里的内存和硬盘都是板载的，机器外壳也只能选这款机型的颜色而已，但毕竟是自己动手组装的，应该也是很有乐趣的吧。 ( #clippings #macos)
+
+## Dashboard
+
+- [[Dashboard/Auto Link Suggestions]] — 本页面自动生成具有相同标签的文档之间的链接建议。 ( #automation #links)
+- [[Dashboard/Batch Link Report]] — 执行时间：<% tp.file.creationdate("YYYY-MM-DD HH:mm:ss") %> ( #automation #report)
+- [[Dashboard/HomePage]] — [[buckets/workspce/Daily Record]]: 工作日志
+- [[Dashboard/Tag Links Generator]] — 此页面自动分析 /buckets/daily/ 目录中的标签，并为具有相同标签的文档建立双向链接。 ( #automation #linking)
+- [[Dashboard/Vault Health Check]] — 本页面自动统计和分析 Obsidian 知识库的健康状况，帮助发现需要优化的地方。 ( #maintenance #vault-health)
+
+## Buckets
+
+- [[buckets/daily/2022-10-08_Saturday]] — 公司入职 ( #daily)
+- [[buckets/daily/2022-10-09_Sunday]] — 电脑环境配置 ( #daily)
+- [[buckets/daily/2022-10-10_Monday]] — 代码追溯大会 ( #daily)
+- [[buckets/daily/2022-10-11_Tuesday]] — 整体优化方案 ( #daily)
+- [[buckets/daily/2022-10-12_Wednesday]] — 10 月工作任务： ( #daily)
+- [[buckets/daily/2022-10-13_Thursday]] — 功能流程： ( #daily)
+- [[buckets/daily/2022-10-14_Friday]] — Orca 插件化思考？ ( #daily)
+- [[buckets/daily/2022-10-17_Monday]] — [[Orca - 功能流程图和时序图]] ( #daily)
+- [[buckets/daily/2022-10-18_Tuesday]] — 接口文档不够详细：缺少业务场景和功能描述； ( #daily)
+- [[buckets/daily/2022-10-19_Wednesday]] — [[RxJS]] ( #daily)
+- [[buckets/daily/2022-10-20_Thursday]] — 创建 Vite + Vue 项目 ( #daily)
+- [[buckets/daily/2022-10-21_Friday]] — Orca 已知问题： ( #daily)
+- [[buckets/daily/2022-10-24_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2022-10-25_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2022-10-26_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2022-10-27_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2022-10-28_Friday]] — [[Attr - 动态表单优化]] ( #daily)
+- [[buckets/daily/2022-10-31_Monday]] — [[Orca - 功能流程图和时序图]] ( #daily)
+- [[buckets/daily/2022-11-01_Tuesday]] — 工作任务调整 ( #daily)
+- [[buckets/daily/2022-11-02_Wednesday]] — Attr.vue 代码分析 ( #daily)
+- [[buckets/daily/2022-11-03_Thursday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-04_Friday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-07_Monday]] — 10月考核： ( #daily)
+- [[buckets/daily/2022-11-08_Tuesday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-09_Wednesday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-10_Thursday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-11_Friday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-14_Monday]] — 居家办公 - 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-15_Tuesday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-16_Wednesday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-17_Thursday]] — md ( #daily)
+- [[buckets/daily/2022-11-18_Friday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-21_Monday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-22_Tuesday]] — 研读cachalot项目源码 ( #daily)
+- [[buckets/daily/2022-11-23_Wednesday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-24_Thursday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-25_Friday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-28_Monday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-29_Tuesday]] — 动态表单Demo ( #daily)
+- [[buckets/daily/2022-11-30_Wednesday]] — 动态表单 Demo ( #daily)
+- [[buckets/daily/2022-12-01_Thursday]] — 动态表单 Demo ( #daily)
+- [[buckets/daily/2022-12-02_Friday]] — 动态表单 Demo ( #daily)
+- [[buckets/daily/2022-12-05_Monday]] — 动态表单 Demo ( #daily)
+- [[buckets/daily/2022-12-06_Tuesday]] — npm 打包调试 ( #daily)
+- [[buckets/daily/2022-12-07_Wednesday]] — .d.ts 类型文件调试 ( #daily)
+- [[buckets/daily/2022-12-08_Thursday]] — 11月考核 ( #daily)
+- [[buckets/daily/2022-12-09_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2022-12-12_Monday]] — 单机版修改： ( #daily)
+- [[buckets/daily/2022-12-13_Tuesday]] — gitee bug 修复： ( #daily)
+- [[buckets/daily/2022-12-14_Wednesday]] — 材料表格分页，防止页面出现卡顿。 ( #daily)
+- [[buckets/daily/2022-12-15_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2022-12-16_Friday]] — addModeExpansion.vue(Attr) ( #daily)
+- [[buckets/daily/2022-12-17_Saturday]] — Structures ( #daily)
+- [[buckets/daily/2022-12-19_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2022-12-20_Tuesday]] — [使用JS方法slice()分割数组并达到打印分页效果](https://blog.csdn.net/LUxxxX/article/details/84975143) ( #daily)
+- [[buckets/daily/2022-12-21_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2022-12-26_Monday]] — [下载EasyConnect](https://mirrors.sdwu.edu.cn/easyconnect/) ( #daily)
+- [[buckets/daily/2022-12-28_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2022-12-30_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2022-12-31_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-04_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-06_Friday]] — [一文看懂递归 - 掘金](https://juejin.cn/post/6844904008595816462) ( #daily)
+- [[buckets/daily/2023-01-07_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-09_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-10_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-11_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-12_Thursday]] — sh ( #daily)
+- [[buckets/daily/2023-01-13_Friday]] — [JavaScript 正则之零宽断言详解](https://juejin.cn/post/6991423346294390792) ( #daily)
+- [[buckets/daily/2023-01-14_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-28_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-29_Sunday]] — ad-note ( #daily)
+- [[buckets/daily/2023-01-30_Monday]] — [[buckets/work-records/git-remote-host-identification-has-changed]] ( #daily)
+- [[buckets/daily/2023-01-31_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-01_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-02_Thursday]] — [mini-vue](https://github.com/cuixiaorui/mini-vue) ( #daily)
+- [[buckets/daily/2023-02-03_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-06_Monday]] — [如何 Git Clone 指定分支](https://www.freecodecamp.org/chinese/news/git-clone-branch-how-to-clone-a-specific-branch/) ( #daily)
+- [[buckets/daily/2023-02-08_Wednesday]] — [\<input\> | MDN](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/input) ( #daily)
+- [[buckets/daily/2023-02-09_Thursday]] — md ( #daily)
+- [[buckets/daily/2023-02-10_Friday]] — [2023 年了！ pnpm monorepo用起来！ - 掘金](https://juejin.cn/post/7184392660939964474) ( #daily)
+- [[buckets/daily/2023-02-13_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-14_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-15_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-16_Thursday]] — [丹顶鹤](https://dongniao.net/nd/1419/%E4%B8%B9%E9%A1%B6%E9%B9%A4/Red-crowned+Crane/Red-crowned+Crane) ( #daily)
+- [[buckets/daily/2023-02-17_Friday]] — [2023 年 8 大 Web 开发趋势预测 - 掘金](https://juejin.cn/post/7193542003408732218) ( #daily)
+- [[buckets/daily/2023-02-20_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-21_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-22_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-23_Thursday]] — [2023年你应该关注的JavaScript趋势](https://juejin.cn/post/7202914988012142629) ( #daily)
+- [[buckets/daily/2023-02-27_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-02-28_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-01_Wednesday]] — [The best Vue.js Frameworks 2023](https://madewithvuejs.com/blog/the-best-vue-js-frameworks) ( #daily)
+- [[buckets/daily/2023-03-03_Friday]] — 如果修改了 nodemodules 文件，使用 pnpm 安装的项目依赖包会被全部影响。 ( #daily)
+- [[buckets/daily/2023-03-06_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-07_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-08_Wednesday]] — [[Chronicle/2023/单机版启动缓慢调查]] ( #daily)
+- [[buckets/daily/2023-03-09_Thursday]] — com.docker.backend cannot start Exit code 101 ( #daily)
+- [[buckets/daily/2023-03-10_Friday]] — [vite使用nodeJS内置的模块 - 灯塔下的守望者 - 博客园](https://www.cnblogs.com/tangyouwei/p/vite-uses-nodejs-built-in-modules-z12udha.html) ( #daily)
+- [[buckets/daily/2023-03-13_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-14_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-16_Thursday]] — Ref ( #daily)
+- [[buckets/daily/2023-03-17_Friday]] — [vite build error: out of memory · Issue #2433 · vitejs/vite](https://github.com/vitejs/vite/issues/2433) ( #daily)
+- [[buckets/daily/2023-03-18_Saturday]] — 磁盘权限 ( #daily)
+- [[buckets/daily/2023-03-20_Monday]] — web -> dev -> localhost:8100 -> history ( #daily)
+- [[buckets/daily/2023-03-21_Tuesday]] — 获取本机ip & 公网ip & 运营商信息 & 地域信息 ( #daily)
+- [[buckets/daily/2023-03-22_Wednesday]] — open FDE Analysis ( #daily)
+- [[buckets/daily/2023-03-23_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-24_Friday]] — [Git实用技巧35招 - CherishTheYouth - 博客园](https://www.cnblogs.com/CherishTheYouth/p/CherishTheYouth20210426.html) ( #daily)
+- [[buckets/daily/2023-03-27_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-28_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-29_Wednesday]] — ChatGPT for Google ( #daily)
+- [[buckets/daily/2023-03-30_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-03-31_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-03_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-04_Tuesday]] — git ( #daily)
+- [[buckets/daily/2023-04-07_Friday]] — Electron 是一个使用 JavaScript, HTML 和 CSS 构建跨平台桌面应用的框架。当您的 Electron 应用程序出现内存问题时，您可以使用以下工具进行内存分析： ( #daily)
+- [[buckets/daily/2023-04-10_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-11_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-12_Wednesday]] — [升级macOS 13 Ventura后打开某软件显示“已损坏，无法打开”怎么解决](https://mac.macsc.com/news/979.html) ( #daily)
+- [[buckets/daily/2023-04-13_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-14_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-16_Sunday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-17_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-18_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-19_Wednesday]] — md ( #daily)
+- [[buckets/daily/2023-04-20_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-21_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-23_Sunday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-24_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-25_Tuesday]] — sh ( #daily)
+- [[buckets/daily/2023-04-26_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-27_Thursday]] — [GitHub - vyse12138/minecraft-threejs: Minecraft clone made with three.js, demo: https://mc.yulei.me](https://github.com/vyse12138/minecraft-threejs) ( #daily)
+- [[buckets/daily/2023-04-28_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-04-29_Saturday]] — [Haxmac | Cracked Mac Apps Store](https://haxmac.cc/) ( #daily)
+- [[buckets/daily/2023-05-04_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-05_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-06_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-07_Sunday]] — md ( #daily)
+- [[buckets/daily/2023-05-08_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-09_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-11_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-12_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-13_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-14_Sunday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-15_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-16_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-17_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-18_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-20_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-22_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-23_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-24_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-25_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-26_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-28_Sunday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-29_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-05-30_Tuesday]] — 构建目录未排除类型检查 ( #daily)
+- [[buckets/daily/2023-05-31_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-01_Thursday]] — Ref ( #daily)
+- [[buckets/daily/2023-06-02_Friday]] — [macos - How do I resize the iOS simulator? - Ask Different](https://apple.stackexchange.com/questions/62757/how-do-i-resize-the-ios-simulator) ( #daily)
+- [[buckets/daily/2023-06-05_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-06_Tuesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-07_Wednesday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-08_Thursday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-09_Friday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-10_Saturday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-12_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-13_Tuesday]] — [WebAssembly：开启新时代的跨平台 - 掘金](https://juejin.cn/post/7242614671001288759?utmsource=goldbrowserextension) ( #daily)
+- [[buckets/daily/2023-06-14_Wednesday]] — 发布-订阅模式虽然有很多优点，但也存在一些问题和考虑因素，包括： ( #daily)
+- [[buckets/daily/2023-06-15_Thursday]] — ^ Caret Dependencies ( #daily)
+- [[buckets/daily/2023-06-16_Friday]] — 如果您最近克隆了存储库并且尚未对其进行任何操作，我建议您重新开始。因此，删除克隆，然后为您打算克隆回购协议的目录启用区分大小写，然后重新克隆它。在克隆过程之前这样做的好处是，作为克隆过程的一部分由 git 创建的所有目录都将区分大小写，并且 git 将不再发出此警告。另外，它使您能够清理混乱。 ( #daily)
+- [[buckets/daily/2023-06-19_Monday]] — ad-note ( #daily)
+- [[buckets/daily/2023-06-20_Tuesday]] ( #daily)
+- [[buckets/daily/2023-06-25_Sunday]] — 17:05 test ( #daily)
+- [[buckets/daily/2023-06-26_Monday]] — 14:56 [JavaScript engine fundamentals: Shapes and Inline Caches · Mathias Bynens](https://mathiasbynens.be/notes/shapes-ics)<br>[JavaScript engine fundamentals: optimizing prototypes · Mathias Bynens] ( #daily)
+- [[buckets/daily/2023-06-27_Tuesday]] — 09:56 [流行代理软件Clash CSRF未授权配置重载致使RCE | 0xf4n9x's Blog](https://0xf4n9x.github.io/2022/10/20/clash-unauth-force-configs-csrf-rce/index.html)<br>[[Bug]: Remote Code Execution/远程代码执行 · Issue · Fndroid/cla ( #daily)
+- [[buckets/daily/2023-06-28_Wednesday]] — 18:06 [2023年度40个最佳JavaScript库和框架 - 闪电博](https://www.wbolt.com/40-best-javascript-libraries.html)<br>[zqjflash/js-lib: JavaScript 工具，JS 库](https://github.com/zqjflash/js-lib)<br>[推荐11个实用的JavaScript库 -  ( #daily)
+- [[buckets/daily/2023-06-29_Thursday]] — 14:28 mathjs 支持异步的方式。<br><br>Ref<br>[Import async function · Issue· josdejong/mathjs](https://github.com/josdejong/mathjs/issues/1445)<br>[Import async function · josdejong/mathjs · Discussion](https: ( #daily)
+- [[buckets/daily/2023-06-30_Friday]] — 13:38 https://github.com/liriliri/eruda 一个专为手机网页前端设计的调试面板。<br>#debugger #console #mobile ( #daily)
+- [[buckets/daily/2023-07-02_Sunday]] — 11:22 [Bartender 4: 让你的 Mac 菜单栏更整洁好看 - 哔哩哔哩](https://www.bilibili.com/read/cv11430258)<br>[Bartender 4: 让你的 Mac 菜单栏更整洁更高效搬瓦工VPS美国VPS](https://www.wervps1.com/we/16450.html)<br>[Bartender 4 自定义你的Mac菜单栏 ( #daily)
+- [[buckets/daily/2023-07-03_Monday]] — 10:20 [探索3D魔力：与Three.js共舞的五大库和工具 - 掘金](https://juejin.cn/post/7251050775857446968?utmsource=goldbrowserextension)<br>[Typescript infer 关键字，让你的类型体操更灵活 - 掘金](https://juejin.cn/post/7250658226411880507)< ( #daily)
+- [[buckets/daily/2023-07-04_Tuesday]] — 16:47 [2023，我私藏的英语学习工具 - 少数派](https://sspai.com/post/80086)<br>[搭建个人英语无压学习系统，让英语融入生活 - 少数派](https://sspai.com/post/72320)<br>#learn #english ( #daily)
+- [[buckets/daily/2023-07-05_Wednesday]] — 11:10 [(8条消息) Tile-based image processing（大图像的切块处理）tiled 图块切分Diesel8的博客-CSDN博客](https://blog.csdn.net/weixin43134018/article/details/94353261)<br>[OpenSeadragon](https://openseadragon.github.io/)<br>[ ( #daily)
+- [[buckets/daily/2023-07-06_Thursday]] — 14:54 https://juejin.cn/post/7000339697142595592 Provide/Inject + TypeScript 使用<br>#Vue #provide/inject ( #daily)
+- [[buckets/daily/2023-07-10_Monday]] — 13:08 https://www.bilibili.com/video/BV1K8411D7X2/?vdsource=3710ff3fa57db21b813ef420454b2e16 把Switch改造成PC，玩Steam大作？？？<br>#game #steam #switch ( #daily)
+- [[buckets/daily/2023-07-11_Tuesday]] — 09:54 [git配置以及替换gerrit默认commit-msg hook - 个人文章 - SegmentFault 思否](https://segmentfault.com/a/1190000042037321)<br>[Git Hooks及规范提交 | Yalhu](https://yalhu.github.io/sum/jsplus/git%20hooks%E5%8F%8A%E8%A7 ( #daily)
+- [[buckets/daily/2023-07-12_Wednesday]] — 20:57 [useFocus | VueUse](https://alfred-skyblue.gitee.io/functions/sensors/useFocus%20/)<br>[useFocus | VueUse](https://vueuse.org/core/useFocus/)<br>[VueUse中的这5个函数，也太好用了吧JavaScriptVue.js前端 - VueClub ( #daily)
+- [[buckets/daily/2023-07-13_Thursday]] — 17:00 https://github.com/microsoft/TypeScript/issues/43838#issuecomment-881535384 解决 typscript 检查错误<br>#vscode #Typescript ^606mia ( #daily)
+- [[buckets/daily/2023-07-14_Friday]] — 10:17 [.npmrc | pnpm](https://pnpm.io/zh/next/npmrc)<br>[Element Plus 组件库相关技术揭秘：8. 为什么组件库或插件需要定义 peerDependencies - 掘金](https://juejin.cn/post/7170716245762048036)<br>[PNPM 安装包时为什么会出现 missing peer xxx ( #daily)
+- [[buckets/daily/2023-07-17_Monday]] — 11:12 [Permission denied (publickey) - 简书](https://www.jianshu.com/p/14027e35b900)<br>[Permission denied (publickey)](https://gerrit-documentation.storage.googleapis.com/Documentation/2.12.3/error-per ( #daily)
+- [[buckets/daily/2023-07-18_Tuesday]] — 11:24 https://github.com/electron/electron/issues/11934 解决 THREE.WebGLRenderer: A WebGL context could not be created.<br>#electron #Threejs ( #daily)
+- [[buckets/daily/2023-07-19_Wednesday]] — 17:00 Vue子组件调用父组件的方法<br><br>1. 第一种方法是直接在子组件中通过this.$parent.event来调用父组件的方法;<br>2. 第二种方法是在子组件里用$emit向父组件触发一个事件，父组件监听这个事件就行了;<br>3. 第三种是父组件把方法传入子组件中，在子组件里直接调用这个方法;<br><br>Ref: https://aihongxin.com/9834. ( #daily)
+- [[buckets/daily/2023-07-20_Thursday]] — 11:18 vue父组件给子组件传值，子组件不更新的可能原因<br>1. 父组件数据未变化<br>2.子组件未正确声明props<br>3.子组件使用了Vue的深层次监听<br>4.子组件使用了计算属性<br>5.子组件没有正确地更新自身状态<br>Ref<br>http://www.zx519.com/article/2257.html ^if4plu ( #daily)
+- [[buckets/daily/2023-07-21_Friday]] — 09:49 [Vim中文社区：我们的愿景 - 掘金](https://juejin.cn/post/6844903586913058830)<br>[vim-jp/vital.vim: A comprehensive Vim utility functions for Vim plugins](https://github.com/vim-jp/vital.vim)<br>[Vim 中文社区的一些 ( #daily)
+- [[buckets/daily/2023-07-24_Monday]] — 09:42 [SonarQube 安装及使用 | Server 运维论坛](https://learnku.com/articles/59179)<br>[SonarQube安装使用教程（仅为自己学习过程中记录） - 简书](https://www.jianshu.com/p/5d871d738459)<br>#Sonar ( #daily)
+- [[buckets/daily/2023-07-25_Tuesday]] — 10:14 element-plus配置自定义类名 https://blog.csdn.net/qq22167557/article/details/126579287 <br>#element-plus ( #daily)
+- [[buckets/daily/2023-07-26_Wednesday]] — 09:06 重复推送<br><br>![[assets/buckets/daily/2023-07-26Wednesday/IMG-20260629163136181.png]]<br>#gerrit ( #daily)
+- [[buckets/daily/2023-07-27_Thursday]] — 09:06 javascript 代码优化<br>[25种代码坏味道总结+优化示例 | 程序师 - 程序员、编程语言、软件开发、编程技术](https://www.techug.com/post/25-kinds-of-code-bad-taste-summary-and-optimization-examples/)<br>[以卫语句取代嵌套表达式 - 不要香菜](http://121.36.1 ( #daily)
+- [[buckets/daily/2023-07-28_Friday]] — 19:25 [Issues · x-extends/vxe-table](https://github.com/x-extends/vxe-table/issues?q=sortable)<br>[vxe-table v4](https://vxetable.cn/#/table/renderer/edit)<br>[vxe-table-docs/v4/src/main.ts at main ·  ( #daily)
+- [[buckets/daily/2023-07-31_Monday]] — 10:04 # 开启corepack<br>corepack enable<br># 看下pnpm是否已经可用，如果不可用再去执行corepack prepare pnpm@latest --activate激活<br>pnpm -v<br># 更换taobao源<br>pnpm config set registry https://registry.npmmirror.com/<br><br> ( #daily)
+- [[buckets/daily/2023-08-01_Tuesday]] — 14:03 Type Vue without TypeScript<br>https://morioh.com/a/63349f40b3fd/type-vue-without-typescript<br>#Vue #Typescript ( #daily)
+- [[buckets/daily/2023-08-02_Wednesday]] — 09:01 vxe-table 事件拦截 https://github.com/x-extends/vxe-table/issues/736<br>#vxe-table ( #daily)
+- [[buckets/daily/2023-08-03_Thursday]] — 12:23 [Vue3 工具函数 shared@vue/shared前端小溪的博客-CSDN博客](https://blog.csdn.net/weixin44952258/article/details/120249828)<br>[Vue源码的工具库|shared - 掘金](https://juejin.cn/post/7002947484100067342#heading-18)<br>[ ( #daily)
+- [[buckets/daily/2023-08-04_Friday]] — 09:29 [前端笔记(6) Vue3 dialog弹窗 父子组件之间传值及方法调用瑟王的博客-CSDN博客](https://blog.csdn.net/winterking3/article/details/126157201)<br>[ElementUI Dialog 对话框,组件之间传值-腾讯云开发者社区-腾讯云](https://cloud.tencent.com/developer/a ( #daily)
+- [[buckets/daily/2023-08-05_Saturday]] — 18:55 [Issues · x-extends/vxe-table](https://github.com/x-extends/vxe-table/issues?q=%E5%85%89%E6%A0%87+)<br>[vxe-table v4](https://vxetable.cn/#/table/renderer/edit)<br>[响应式 API：核心 | Vue.js](https:// ( #daily)
+- [[buckets/daily/2023-08-06_Sunday]] — 22:11 [Vue3.0 reactive()、ref()、unref()、isref()、toRefs()、computed()dq095的博客-CSDN博客](https://blog.csdn.net/qq37968920/article/details/115544694)<br>[解读pinia源码之前必须知道的API - 掘金](https://juejin.cn/post/7124 ( #daily)
+- [[buckets/daily/2023-08-08_Tuesday]] — 13:42 [To-Do-List Calendar Links in Obsidian (Howto incl. Download)](https://generateclicks.net/to-do-list-calendar-links/)<br>#obsidian ( #daily)
+- [[buckets/daily/2023-08-09_Wednesday]] — 20:27 [再遇Vue | Hexo](https://giancarlo-ma.github.io/2022/02/05/%E5%86%8D%E9%81%87Vue/)<br>[封装vue3组件最佳实践 - 掘金](https://juejin.cn/post/7232158879429754940#heading-6)<br>[组合式 API - useRelation - 《Vant 3. ( #daily)
+- [[buckets/daily/2023-08-10_Thursday]] — 09:39 [Vue3神器，让你轻松提高开发效率的Composition API，快来体验吧！ - 掘金](https://juejin.cn/post/7265125368552603706?utmsource=goldbrowserextension)<br>[Vue3 Composition API 新特性 - 掘金](https://juejin.cn/post/7264982357660 ( #daily)
+- [[buckets/daily/2023-08-11_Friday]] — 14:07 ["Dependencies were not found" - on npm run serve · Issue · vuejs/vue-cli](https://github.com/vuejs/vue-cli/issues/4472)<br>[Allow install only devDependencies · Issue · yarnpkg/yarn --- 仅允许安装开发 ( #daily)
+- [[buckets/daily/2023-08-12_Saturday]] — 10:46 Analysis 需求：<br><br>- 弹窗没有遮罩，需要锁住其他界面，防止编辑<br>- 右侧属性使用Ribbon菜单<br>- FDE Analysis 和 Overlap Analysis 需要单独处理 遮罩层以及Ribbon菜单逻辑<br>#work ^t630tj ( #daily)
+- [[buckets/daily/2023-08-14_Monday]] — 15:17 [git-credential-manager/docs/multiple-users.md at release · git-ecosystem/git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/blob/release/docs/multiple-users.md)<br> ( #daily)
+- [[buckets/daily/2023-08-15_Tuesday]] — 14:18 pinia 使用 setup store 方式时，如何写 $reset 方法。<br>https://pinia.vuejs.org/core-concepts/state.html#Resetting-the-state<br>#pinia ( #daily)
+- [[buckets/daily/2023-08-16_Wednesday]] — 13:55 需求沟通：<br>1. FDE Analysis 打通接口，前后端沟通与衔接；<br>2. 表达式输入框交互逻辑调整；<br>开发任务：<br>1. modal Analysis 渲染强度图和界面相关细节调整<br>2. 表达式输入框逻辑整理 <br>3. 全局变量store逻辑整理<br>#work ^tm4rom ( #daily)
+- [[buckets/daily/2023-08-17_Thursday]] — 15:42 [Webstorm破解安装激活最新教程（附破解工具及激活码） - 安哥技术博客](https://chenjunan.top/detail/Detail?id=23)<br>[Webstorm 2023.1 最新破解安装教程(附激活码,亲测好用) - 犬小哈教程](https://www.quanxiaoha.com/webstorm-pojie/webstorm-pojie-2023 ( #daily)
+- [[buckets/daily/2023-08-18_Friday]] — 13:33 [leetcode实战—素数（埃拉托色尼筛选法包括证明、哈希、RSA） - 佛西先森 - 博客园](https://www.cnblogs.com/sunshuyi/p/12681161.html)<br>[客户端基本不用的算法系列：素数筛法-腾讯云开发者社区-腾讯云](https://cloud.tencent.com/developer/article/1557737?cpskey ( #daily)
+- [[buckets/daily/2023-08-19_Saturday]] — 17:43 1. 添加Mode Expansion；<br>2. dialog 弹窗功能拓展；<br>#work ^75vp2y ( #daily)
+- [[buckets/daily/2023-08-22_Tuesday]] — 15:55 官网信息<br><br>[一网通办](https://zwdt.sh.gov.cn/govPortals/index.do)<br>[上海一网通办-智能检索](https://search.sh.gov.cn/search?text=%E8%90%BD%E6%88%B7&siteId=www.shanghai.gov.cn)<br>[一网通办](https://zwdt.sh.gov. ( #daily)
+- [[buckets/daily/2023-08-23_Wednesday]] — 13:12 [前端框架Svelte放弃TS，如何使用纯JS实现类型检查？ - 掘金](https://juejin.cn/post/7254147431890108474?utmsource=goldbrowserextension)<br>[中型前端应用，就别折腾什么微前端、DDD、六边形架构了 - 掘金](https://juejin.cn/post/7266844831606734900?u ( #daily)
+- [[buckets/daily/2023-08-26_Saturday]] — 08:57 [Vue3 报错解决 Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. P[vue warn]: unhandled error during execution of as充芷珊的博客-CSDN博客](https://blog.csdn.net/czz072 ( #daily)
+- [[buckets/daily/2023-08-28_Monday]] — 10:15 [bsdiff和bspatch增量更新bsdiff bspatch波子 Pro Max.的博客-CSDN博客](https://blog.csdn.net/u013318019/article/details/125839084)<br>[dmtrKovalenko/odiff: The fastest pixel-by-pixel image visual difference to ( #daily)
+- [[buckets/daily/2023-08-29_Tuesday]] — 10:55 [JSON Crack - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AykutSarac.jsoncrack-vscode)<br>[转发：前端组件化之Monorepo方案实战 - 下一个十年 - 博客园](https://www.cnblogs.com/mate-ui ( #daily)
+- [[buckets/daily/2023-08-30_Wednesday]] — 11:04 [Angular - Building dynamic forms](https://angular.io/guide/dynamic-form)<br>[Angular - 构建动态表单](https://angular.cn/guide/dynamic-form)<br>[NG-ZORRO - Angular UI component library](https://ng.ant ( #daily)
+- [[buckets/daily/2023-08-31_Thursday]] — 19:25 [javascript - Vue3 - add event listeners like @click, @blur to elements / components dynamically - Stack Overflow](https://stackoverflow.com/questions/66844129/vue3-add-event-listeners-like-clic ( #daily)
+- [[buckets/daily/2023-09-01_Friday]] — 18:38 [ES6 Proxy 拦截方法 - 蝴蝶教程](https://www.jc2182.com/es6/es6-proxy-methods.html)<br>[3.1.2 ES6 Reflect 与 Proxy | 菜鸟教程](https://www.runoob.com/w3cnote/es6-reflect-proxy.html)<br>[探索 Reflect.apply 与 Fun ( #daily)
+- [[buckets/daily/2023-09-03_Sunday]] — 20:33 VSCode package.json warning: Problems loading reference<br><br>[VSCode package.json warning: Problems loading reference - 掘金](https://juejin.cn/post/6987571417185255432)<br>[Vscode解决Setting.json ( #daily)
+- [[buckets/daily/2023-09-04_Monday]] — 14:10 [Global SCSS Imports · Issue · vitejs/vite](https://github.com/vitejs/vite/issues/832)<br>[vue-naive-admin/build/utils.js at main · zclzone/vue-naive-admin](https://github.com/zclzone/vue-naive- ( #daily)
+- [[buckets/daily/2023-09-06_Wednesday]] — 08:45 [Hot Reload shows in terminal but do not updates browser · Issue · vitejs/vite](https://github.com/vitejs/vite/issues/7839)<br>#Vite #error ^6mn3tw ( #daily)
+- [[buckets/daily/2023-09-07_Thursday]] — 14:24 [32K star 的 Chakra UI，以及未来的展望 - 掘金](https://juejin.cn/post/7249286405024776249?utmsource=goldbrowserextension)<br>[Vue3为什么推荐使用ref而不是reactive - 掘金](https://juejin.cn/post/7270519061208154112?utms ( #daily)
+- [[buckets/daily/2023-09-08_Friday]] — 18:36 [🐻🐻🐻我只想使用will-change，又有什么错？ - 掘金](https://juejin.cn/post/7254397517968867365?utmsource=goldbrowserextension)<br>[深入理解函数式编程（上） - 美团技术团队](https://tech.meituan.com/2022/10/13/dive-into-functional-p ( #daily)
+- [[buckets/daily/2023-09-12_Tuesday]] — 20:57 [解决vue3中，watch监听数组时，新值和旧值是一样的vue3 watch 新旧值一样-CSDN博客](https://blog.csdn.net/k0933/article/details/126750349)<br>[vue中，如何解决watch的新值和旧值是一样的？ - 掘金](https://juejin.cn/post/6898347237173100558)<br>#V ( #daily)
+- [[buckets/daily/2023-09-15_Friday]] — 17:24 [国家税务总局上海市税务局](http://shanghai.chinatax.gov.cn/)<br>[办税地图](http://shanghai.chinatax.gov.cn/newxbwz/tycx/BSCSCX-init.pfv?swfjjgdm=13101150000)<br> ( #daily)
+- [[buckets/daily/2023-09-19_Tuesday]] — 09:28 [css隐藏文字的5个方法CSS前端老白](https://www.yzktw.com.cn/post/405.html)<br>[CSS clip:rect矩形剪裁功能及一些应用介绍 « 张鑫旭-鑫空间-鑫生活](https://www.zhangxinxu.com/wordpress/2011/04/css-clip-rect/)<br>[css可访问性隐藏，clip裁剪 - 简书 ( #daily)
+- [[buckets/daily/2023-09-20_Wednesday]] — 14:50 [vue 报警告：Failed to resolve component:ConsTtem IFthis is a native custom element,make sure to excludeif this is a native custom element, make sure to exclude](https://blog.csdn.net/weixin44058725 ( #daily)
+- [[buckets/daily/2023-09-21_Thursday]] — 20:38 [Node 最新 Module 导入导出规范 - 掘金](https://juejin.cn/post/6972006652631318564#heading-12)<br>[Module 的加载实现 - ECMAScript 6入门](https://es6.ruanyifeng.com/#docs/module-loader#package-json-%E7%9A%84-expor ( #daily)
+- [[buckets/daily/2023-09-22_Friday]] — 10:05 [【npm】基于vue3制作自己的npm包+ts【超详细+源码】 - 知乎](https://zhuanlan.zhihu.com/p/648970603)<br>[如何创建和发布一个 Vue 组件库 – 2023 更新](https://www.freecodecamp.org/chinese/news/how-to-create-and-publish-a-vue-componen ( #daily)
+- [[buckets/daily/2023-09-26_Tuesday]] — 09:32 [js toFixed 四舍五入问题 - 掘金](https://juejin.cn/post/7050760083239600141)<br>[Number.prototype.toFixed() - JavaScript | MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/GlobalOb ( #daily)
+- [[buckets/daily/2023-09-28_Thursday]] — 08:58 [Vue3 Props 和 Emits 的类型声明 - 知乎](https://zhuanlan.zhihu.com/p/548241641)<br>[JavaScript 终于原生支持数组分组了！ - 掘金](https://juejin.cn/post/7281889329583210511?utmsource=goldbrowserextension)<br>[Astro，一个不 ( #daily)
+- [[buckets/daily/2023-10-06_Friday]] — 12:09 [Electron+Vue3+Vite搭建一个桌面应用 - 掘金](https://juejin.cn/post/7245179553886830648?utmsource=goldbrowserextension)<br>[解锁 Vue 3 神奇技巧：让模板复用达到极致 - 掘金](https://juejin.cn/post/7250503852817547324?utmsourc ( #daily)
+- [[buckets/daily/2023-10-07_Saturday]] — 14:00 [前端实用小技巧: 自动合并的网络请求 - 掘金](https://juejin.cn/post/7259275893796388925?utmsource=goldbrowserextension)<br>[前端实用小技巧: 注册机模式 - 掘金](https://juejin.cn/post/7265517464833654836)<br>[分享下这几年我是如何运营开源项目并达到1 ( #daily)
+- [[buckets/daily/2023-10-09_Monday]] — 09:46 [万字干货！从4个方面完整解析栅格设计 - 优设网 - 学设计上优设](https://www.uisdc.com/grid-design-analysis)<br>[Grid栅格布局 - 掘金](https://juejin.cn/post/7083428699235680270?from=search-suggest)<br>[CSS Grid 网格布局教程 - 阮一峰的网络日志] ( #daily)
+- [[buckets/daily/2023-10-10_Tuesday]] — 19:09 [threejs 小游戏《迷你都市》 - 掘金](https://juejin.cn/post/7283776161527447589?utmsource=goldbrowserextension)<br>[实现deepClone的三种方式 - 掘金](https://juejin.cn/post/7205192064212992060)<br>[一篇学会：vue3、jsx的插槽 -  ( #daily)
+- [[buckets/daily/2023-10-16_Monday]] — 19:34 [Microsoft Designer - Stunning designs in a flash --- Microsoft设计师 - 瞬间的惊人设计](https://designer.microsoft.com/?utmsource=create&amp%3Butmmedium=learngrow&amp%3Butmcampaign=dalle)<br>[Microsoft ro ( #daily)
+- [[buckets/daily/2023-10-18_Wednesday]] — 14:53 [别再卷组件库了，Vue 拖拽库都断代了！ - 掘金](https://juejin.cn/post/7290169619511377976?utmsource=goldbrowserextension)<br>[「好文翻译」为什么你可以删除 90% 的 useMemo 和 useCallback ？ - 掘金](https://juejin.cn/post/7251802404877 ( #daily)
+- [[buckets/daily/2023-10-20_Friday]] — 17:30 [电脑，苹果，安卓WARP+账户如何利用脚本来获取24PB流量 - 知乎](https://zhuanlan.zhihu.com/p/641268122?utmpsn=1698269732422340608)<br>[GetSomeCats/用Cloudflare worker自建短链接服务.md at Surge · getsomecat/GetSomeCats](https://g ( #daily)
+- [[buckets/daily/2023-10-23_Monday]] — 10:55 [如何在 Windows 中查看 PowerShell 版本号 - 系统极客](https://www.sysgeek.cn/windows-powershell-version-check/)<br>[aboutPowerShellEditions - PowerShell | Microsoft Learn](https://learn.microsoft.com/zh-cn/po ( #daily)
+- [[buckets/daily/2023-10-24_Tuesday]] — 17:51 - 全局变量编辑器添加step方法；<br>- 全局变量编辑器vlaue显示问题；<br>- 表达式输入框expre判断逻辑修改；<br>- 全局变量编辑器 Move Up 和 Move Down；<br>- 全局变量编辑器拖拽逻辑优化；<br>- 全局变量编辑器公式计算逻辑优化； ( #daily)
+- [[buckets/daily/2023-10-27_Friday]] — 18:12 [JSDoc 真能取代 TypeScript？ - 掘金](https://juejin.cn/post/7292437487011856394?utmsource=goldbrowserextension)<br>[前端文艺复兴：真的需要Pinia吗？ - 掘金](https://juejin.cn/post/7291464815659106359)<br>[一次恶心的面试经历 -  ( #daily)
+- [[buckets/daily/2023-10-30_Monday]] — 13:21 [前端周报：React RSC 新范式！TS 5.2 正式发布，但 Turbo 8 和 TS 和平分手！Node 20.6 支持 .env。（2023 年第 37 - 掘金](https://juejin.cn/post/7294147620913610802?utmsource=goldbrowserextension)<br>[前端头条：TS 5.2 正式发布（汉化版）](http ( #daily)
+- [[buckets/daily/2023-11-01_Wednesday]] — 09:50 [Git-忽略规则(.gitignore配置）不生效原因和解决（转载记录） - 知乎](https://zhuanlan.zhihu.com/p/102890728)<br>[Git忽略规则(.gitignore配置）不生效原因和解决 - 星宸如愿 - 博客园](https://www.cnblogs.com/rainbowk/p/10932322.html)<br>[Git忽略提交规 ( #daily)
+- [[buckets/daily/2023-11-02_Thursday]] — 14:17 [console.log输出图片和样式文本 | 前端技术空间](https://yi-jy.com/2013/10/12/consolg-output-style/)<br>[啥玩意儿？console.log 还能加样式？？? - 掘金](https://juejin.cn/post/7100900573624401951)<br>[【JS】给console来的样式Java德育处主任I ( #daily)
+- [[buckets/daily/2023-11-06_Monday]] — 09:07 [js重写console.log函数js 重写console.log-CSDN博客](https://blog.csdn.net/qq39851888/article/details/102750660)<br>[Proxy 和 Reflect](https://zh.javascript.info/proxy#reflect)<br>[JavaScript Proxy对象js pro ( #daily)
+- [[buckets/daily/2023-11-10_Friday]] — 17:52 [JSX是Vue前端开发的未来吗？ - 掘金](https://juejin.cn/post/7264395683125510203?utmsource=goldbrowserextension)<br>[被裁员了，记录下去年刚入职一个月时在组内关于前端基建的技术分享 - 掘金](https://juejin.cn/post/7256393626682163237?utmsource= ( #daily)
+- [[buckets/daily/2023-11-13_Monday]] — 09:58 [别在让你的 await Streaking 了 - 掘金](https://juejin.cn/post/7176554352155295800?utmsource=goldbrowserextension)<br>[听别人说Vue的拖拽库都断代了，我第一个不服 - 掘金](https://juejin.cn/post/7299353745506615347?utmsource=go ( #daily)
+- [[buckets/daily/2023-11-16_Thursday]] — 10:23 [开发的时候vue文件被编译无法准确定位到文件位置 · Issue #1691 · vbenjs/vue-vben-admin](https://github.com/vbenjs/vue-vben-admin/issues/1691)<br>[修复debugger位置、断点位置与调试位置不一致，导致没法调试 by adeewu · Pull Request #2228 · vbenj ( #daily)
+- [[buckets/daily/2023-11-17_Friday]] — 18:43 [Console党福音！封装 console.log 再也不用打注释了！ - 掘金](https://juejin.cn/post/7300122001768071168?utmsource=goldbrowserextension#heading-8)<br>[Vue3之ref取render形式组件jsx元素节点 - 邪妖怪 - 博客园](https://www.cnblogs.co ( #daily)
+- [[buckets/daily/2023-11-20_Monday]] — 10:00 [Vite 5.0 正式发布 - 掘金](https://juejin.cn/post/7301910888957411367?searchId=2023112009031724589BC541B61CC3C471)<br>[桌面端效率工具 Rubick 来了🎉 - 掘金](https://juejin.cn/post/7297782151046889482?utmsource=gol ( #daily)
+- [[buckets/daily/2023-11-24_Friday]] — 18:02 [【v-on】一个元素绑定多个事件以及一个事件绑定多个函数的两种写法html 一个事件多个方法体-CSDN博客](https://blog.csdn.net/ionL/article/details/82865402)<br>[vxe-modal 用鼠标拖动改变大小的时候，zoom事件中传进来的$modal.height一直不变 · Issue #325 · x-extends/vxe ( #daily)
+- [[buckets/daily/2023-11-30_Thursday]] — 14:05 [React 期许的未来（RSC）可不能并不是国内前端想要的未来 - 掘金](https://juejin.cn/post/7291936473079480355?utmsource=goldbrowserextension)<br>[看到Svelte 5的reactivity，vue笑了 - 掘金](https://juejin.cn/post/7281083110834225215 ( #daily)
+- [[buckets/daily/2023-12-01_Friday]] — 10:13 [Awesome tRPC Collection | tRPC --- 令人敬畏的 tRPC 集合 |tRPC的](https://trpc.io/docs/community/awesome-trpc#frontend-frameworks)<br>[Recommended · tRPC Nuxt](https://trpc-nuxt.vercel.app/get-started/u ( #daily)
+- [[buckets/daily/2023-12-04_Monday]] — 14:49 [Emulating 'source' command in powershell - Stack Overflow --- 在 powershell 中模拟“source”命令 - Stack Overflow](https://stackoverflow.com/questions/18538329/emulating-source-command-in-powershell)<b ( #daily)
+- [[buckets/daily/2023-12-05_Tuesday]] — 09:49 [Unicode In JavaScript - 掘金](https://juejin.cn/post/6844904066221359111)<br>[JavaScript 有个 Unicode 天坑【翻译】 - 掘金](https://juejin.cn/post/7190053929395159077#heading-12)<br>[JavaScript中的Unicode - 晓 ( #daily)
+- [[buckets/daily/2023-12-09_Saturday]] — 14:00 [几种解决JS数字精度丢失的方法-云社区-华为云](https://bbs.huaweicloud.com/blogs/350312)<br>[JavaScript 精度问题以及JavaScript 浮点数陷阱及解决方案 - 我爱吃小丸子 - 博客园](https://www.cnblogs.com/karajanking/p/11175235.html)<br>[js运算精度丢失问题 ( #daily)
+- [[buckets/daily/2023-12-13_Wednesday]] — 13:01 [macOS 使用 QuickLook 预览高亮查看任意代码源文件 - 掘金](https://juejin.cn/post/6844904115936608270)<br>[sindresorhus/quick-look-plugins: List of useful Quick Look plugins for developers](https://github.com/sind ( #daily)
+- [[buckets/daily/2023-12-14_Thursday]] — 16:58 [Composables vs. Renderless Components in Vue 3 | by Moein Mirkiani | Medium --- Vue 3 中的可组合项与无渲染组件 |由 Moein Mirkiani |中等](https://medium.com/@moein.mirkiani/composables-vs-renderless-components ( #daily)
+- [[buckets/daily/2023-12-15_Friday]] — 20:33 [qiankun？这次我选了wujie！ - 掘金](https://juejin.cn/post/7297592806569164810?utmsource=goldbrowserextension)<br>[微前端配置及部署方案（无界） - 掘金](https://juejin.cn/post/7301260002522267659)<br>[腾讯一面：除了webContainer ( #daily)
+- [[buckets/daily/2023-12-21_Thursday]] — 18:10 [Memoization in JavaScript - 个人文章 - SegmentFault 思否](https://segmentfault.com/a/1190000019031570)<br>[缓存与记忆函数 memoize 的本质 - 掘金](https://juejin.cn/post/7205125350392496188)<br>[lodash的memoize 和 m ( #daily)
+- [[buckets/daily/2023-12-22_Friday]] — 18:08 [这个前端Api管理方案会更好？ - 掘金](https://juejin.cn/post/7290558277666930744?utmsource=goldbrowserextension)<br>[都快2022年了你连个API都写不好吗？来！这份ts+proxy的API编写风格指南你收好了 - 掘金](https://juejin.cn/post/7030714684764323 ( #daily)
+- [[buckets/daily/2023-12-26_Tuesday]] — 09:05 [深度剖析柯里化，让你的代码更灵活、更优雅！ - 掘金](https://juejin.cn/post/7315238399896125474?utmsource=goldbrowserextension)<br>[前端代码重复度检测 - 掘金](https://juejin.cn/post/7288699185981095988?utmsource=goldbrowserextens ( #daily)
+- [[buckets/daily/2023-12-27_Wednesday]] ( #daily)
+- [[buckets/daily/2023-12-28_Thursday]] — 10:44 [blog/markdown/pnpm + changesets 搭建 monorepo 架构的前端监控系统.md at main · xy-sea/blog](https://github.com/xy-sea/blog/blob/main/markdown/pnpm%20%2B%20changesets%20%E6%90%AD%E5%BB%BA%20monorepo%20%E6%9 ( #daily)
+- [[buckets/daily/2023-12-29_Friday]] — 18:22 [fabricjs-用户轨迹采集 - 掘金](https://juejin.cn/post/7316820571207417867?utmsource=goldbrowserextension)<br>[圣诞节快到了，用ThreeJS给女朋友写了一个圣诞树🎄，她很开心 - 掘金](https://juejin.cn/post/7314189771378065443?utmsource= ( #daily)
+- [[buckets/daily/2024-01-02_Tuesday]] — 17:55 [2023年Monorepo技术选型](https://secstep.com/2023-pnpm-changeset-turborepo-for-monorepos/)<br>[Changesets - 陶林](https://taoya.art/blog/169)<br>[Changesets: 流行的 monorepo 场景发包工具 - 掘金](https://juejin.cn ( #daily)
+- [[buckets/daily/2024-01-04_Thursday]] — 09:31 [React技术揭秘](https://react.iamkasong.com/#%E7%AB%A0%E8%8A%82%E5%88%97%E8%A1%A8)<br>[渲染列表 – React 中文文档](https://zh-hans.react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key)<br>[Re ( #daily)
+- [[buckets/daily/2024-01-05_Friday]] — 13:16 [项目代码行数统计 - 知乎](https://zhuanlan.zhihu.com/p/121746910)<br>[git上查看项目各成员的代码提交行数，次数统计gitlab查看提交代码行数-CSDN博客](https://blog.csdn.net/qq42301302/article/details/115489995)<br>[使用 gitstats 分析代码仓库 | 子勰的 ( #daily)
+- [[buckets/daily/2024-01-27_Saturday]] — 15:45 [再见 Xshell ！这款开源的终端工具逼格更高！ - 知乎](https://zhuanlan.zhihu.com/p/442128405)<br>[tabby/README.zh-CN.md at master · Eugeny/tabby · GitHub](https://github.com/Eugeny/tabby/blob/master/README.zh-CN.md) ( #daily)
+- [[buckets/daily/2024-02-20_Tuesday]] — 10:14 ( #daily)
+- [[buckets/daily/2024-03-04_Monday]] — 10:23 Cookies VS Sessions<br><br>Session和Cookie都是Web开发中常用的,用于跟踪用户状态的技术。它们之间存在一些关键的区别：<br><br>1. 存储位置<br><br>Cookie存储在客户端（浏览器）上，由浏览器管理。<br>Session存储在服务器端，由服务器管理。<br><br>2. 数据大小<br><br>Cookie的存储大小有限，一般为 ( #daily)
+- [[buckets/daily/2024-03-05_Tuesday]] — 08:07 [jimp-dev/jimp：An image processing library written entirely in JavaScript for Node, with zero external or native dependencies.](https://github.com/jimp-dev/jimp)<br><br>An image processing libra ( #daily)
+- [[buckets/daily/2024-03-07_Thursday]] — 16:28 [招行信用卡大家一般薅什么羊毛？ - V2EX](https://cn.v2ex.com/t/980615)<br>[现在怎么撸招行积分 - V2EX](https://www.v2ex.com/t/862042)<br> ( #daily)
+- [[buckets/daily/2024-03-31_Sunday]] ( #daily)
+- [[buckets/daily/2024-04-02_Tuesday]] — 16:17 https://archive.org/download/clashforwindowspkg<br>#clash ( #daily)
+- [[buckets/daily/2024-04-08_Monday]] — 15:24 [生成新的 SSH 密钥并将其添加到 ssh-agent - GitHub 文档](https://docs.github.com/zh/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)<br>[错误：ssh-add：非法选项-- a ( #daily)
+- [[buckets/daily/2024-04-11_Thursday]] — 15:15 [如何使用Cocos2d-x来制作一个塔防游戏](https://www.cocos.com/post/3871bd64012152bfb53fdf04b401193f)<br>[临近2022还有人选cocos2dx、cocos2d-lua、cocos2d-js吗？ - Cocos2d-x - Cocos中文社区](https://forum.cocos.org/t/topic/125 ( #daily)
+- [[buckets/daily/2024-04-17_Wednesday]] — 15:36 https://github.com/NervJS/taro-components-sample<br>https://docs.taro.zone/docs/apis/ui/interaction/showToast/<br>https://taro-ui.jd.com/#/docs/modal<br>https://mp.weixin.qq.com/wxamp/wacodepage ( #daily)
+- [[buckets/daily/2024-04-18_Thursday]] — 10:14 [110种有趣的游戏和应用 - moqiguzhu - 博客园](https://www.cnblogs.com/moqiguzhu/p/3855532.html)<br>[110 Fun Open Source Games and Apps | Datamation](https://www.datamation.com/open-source/110-fun-open-source ( #daily)
+- [[buckets/daily/2024-04-26_Friday]] — 16:29 [office 2021 Ltsc for Mac 下載、安裝及啟用 | icka's Home](https://www.icka.org/3687/office-2021-ltsc-for-mac-install-and-activation)<br>[安装程序和激活的 Microsoft Office for MacOS |Microsoft-Office-for-MacOS - ( #daily)
+- [[buckets/daily/2024-04-29_Monday]] — 10:39 [yoshisuga/MAME4iOS：适用于 iOS、iPadOS、tvOS、macOS 的多街机模拟器 （Catalyst） --- yoshisuga/MAME4iOS: Multiple Arcade Machine Emulator for iOS, iPadOS, tvOS, macOS (Catalyst)](https://github.com/yoshisuga/MA ( #daily)
+- [[buckets/daily/2024-04-30_Tuesday]] — 17:44 [IPA Library Download Games and Apps for iPhone iOS - iOSvizor](https://iosvizor.com/)<br>[Download Halo: Spartan Assault IPA v1.1.1 for iPhone/iOS](https://iosvizor.com/games/arcade/halo-sparta ( #daily)
+- [[buckets/daily/2024-05-05_Sunday]] — 19:23 [yoshisuga/MAME4iOS: Multiple Arcade Machine Emulator for iOS, iPadOS, tvOS, macOS (Catalyst)](https://github.com/yoshisuga/MAME4iOS)<br>[用 Xbox 手柄在 iPhone、iPad 上玩游戏是什么体验？](http://m.ikanchai.com ( #daily)
+- [[buckets/daily/2024-05-08_Wednesday]] — 15:58 [科技技术 篇七：OpenEmu，mac上最完整的街机和游戏机怀旧全能模拟器虚拟产品什么值得买](https://post.smzdm.com/p/aoo8lr79/)<br>[OpenEmu玩街机（Arcade）跳坑记录 - 知乎](https://zhuanlan.zhihu.com/p/81880400)<br>[MAME 0.250 ROMs (split) : Various ( #daily)
+- [[buckets/daily/2024-05-19_Sunday]] — 18:29 [iOS Delta 模拟器使用说明及游戏资源大全 - 知乎](https://zhuanlan.zhihu.com/p/693407211)<br>[Delta Sync | Delta](https://faq.deltaemulator.com/using-delta/delta-sync)<br>[【PPSSPP iOS教學】iPhone玩PSP模擬器下載到安裝設定攻略 - 瘋 ( #daily)
+- [[buckets/daily/2024-05-30_Thursday]] — 22:40 [DRmare Audio Converter 2.10.0 DRM音频清除转换应用 - 精品MAC应用分享](https://xclient.info/s/drmare-audio-converter.html#versions)<br>[M4P to MP3 Converter 2.5.0 音频文件转换工具 - 精品MAC应用分享](https://xclient.info/s/m ( #daily)
+- [[buckets/daily/2024-06-08_Saturday]] — 20:51 [路由器WPS的两种设置方式 | JellyBin's博客](https://jellybins.github.io/2015/09/12/%E8%B7%AF%E7%94%B1%E5%99%A8WPS%E7%9A%84%E4%B8%A4%E7%A7%8D%E8%AE%BE%E7%BD%AE%E6%96%B9%E5%BC%8F/)<br>[美国网件(NETGEAR) - 技术支持](ht ( #daily)
+- [[buckets/daily/2024-06-09_Sunday]] — 18:17 [网件4300设置教程(网件wndr4500设置)弱电行业网](https://www.rdhyw.com/news/show-43056.html)<br>[路由器: Netgear - WNDR4300-100NAS 登录页面 用户名 密码 | IP地址 (简体中文) 🔍](https://zh-hans.ipshu.com/router/15770#a1)<br>[NETGEAR ( #daily)
+- [[buckets/daily/2024-06-12_Wednesday]] — 20:50 [遥遥领先！不挑户型，有电就有网！这是最好的家庭网络方案：华为凌霄子母路由 Q6路由器什么值得买](https://post.smzdm.com/p/awzvx05p/)<br>[华为凌霄子母路由Q6/Q6E和传统的电力猫有什么区别？ | 华为官网](https://consumer.huawei.com/cn/support/content/zh-cn15946466/)<br>[即 ( #daily)
+- [[buckets/daily/2024-06-15_Saturday]] — 09:10 [闲鱼见一见交易流程是什么？安全吗？ 幕思城](https://www.musicheng.com/news/i708874.html)<br>[闲鱼如何使用见一见-百度经验](https://jingyan.baidu.com/article/b0b63dbfd7fb890b483070c8.html)<br>[小白都能看懂的风控体系搭建，先码后看 | 人人都是产品经理](https ( #daily)
+- [[buckets/daily/2024-06-16_Sunday]] — 15:53 [PPSSPP与Retroarch 模拟器上架苹果商店，教你如何玩转复古游戏模拟器 - YouTube](https://www.youtube.com/watch?v=pfWpSrEfdW8&abchannel=%E5%87%B8%E6%B8%B8Club)<br>[RetroArch整合全套fbn10003roms含略缩图中文列表-字母铺](https://www.zimupu.c ( #daily)
+- [[buckets/daily/2024-06-20_Thursday]] ( #daily)
+- [[buckets/daily/2024-06-21_Friday]] — 14:26 [【下载】XML Cheat Collection for MAME 0.139|【 金手指专区 | Cheat Codes 】|【 模拟器周边区 | Emulators Periphery 】 - 【 浮游城 - Castle in the Sky | 开放邀请注册，PS|SS|WII|DC下载研究中心 】 - Powered by PHPWind.net](http://bbs1. ( #daily)
+- [[buckets/daily/2024-06-24_Monday]] ( #daily)
+- [[buckets/daily/2024-06-25_Tuesday]] — 23:33 [NDS超级机器人大战L[星组汉化1.1版]|附攻略+金手指-2024.1.9更新 - 围炉Go](https://www.wlgooo.com/23300.html)<br>[SRW超级机器人大战 典藏包｜系列全平台完整收集，钢之魂的世纪大合奏 - 围炉Go](https://www.wlgooo.com/34609.html)<br>[NDS - 2187 - <机动战士高达00  ( #daily)
+- [[buckets/daily/2024-06-26_Wednesday]] ( #daily)
+- [[buckets/daily/2024-07-02_Tuesday]] — 17:44 #taro #develop #WebPack<br><br>Error: Conflicting order mini-css-extract-plugin，此警告意思为在不同的js中引用相同的css时，先后顺序不一致。可以忽略此错误。<br><br>Ref：<br><br>- [mini-css-extract-plugin warning Conflicting ordererr ( #daily)
+- [[buckets/daily/2024-07-03_Wednesday]] ( #daily)
+- [[buckets/daily/2024-07-04_Thursday]] — 19:41 ( #daily)
+- [[buckets/daily/2024-07-07_Sunday]] — 13:36 [AVIF: A New Image Format · Matthias Ott – User Experience Designer](https://matthiasott.com/notes/avif-a-new-image-format)<br>[ImageOptim — better Save for Web](https://imageoptim.com/mac)<br>[ ( #daily)
+- [[buckets/daily/2024-07-14_Sunday]] — 19:01 [bose qc25更换耳机单元bose qc25拆解-CSDN博客](https://blog.csdn.net/unclell/article/details/116565251)<br>[头梁+耳罩替换教程：博士Bose QC35 QC35ii QC25哔哩哔哩bilibili](https://www.bilibili.com/video/BV1Dy4y167Mm/?vdsou ( #daily)
+- [[buckets/daily/2024-07-17_Wednesday]] — 10:08 https://nq3bd8lvac.feishu.cn/docx/QIuydV8bDoV4qGxDLwGc98jjnQe<br>https://www.figma.com/design/gEUmtWjKI7H6WN31eCwbtm/%E4%BA%8C%E6%89%8B%E4%B9%B0%E5%8D%96?node-id=0-1&t=ohcDuXhYcL8oggmm-0<br>http ( #daily)
+- [[buckets/daily/2024-07-18_Thursday]] — 18:12 ( #daily)
+- [[buckets/daily/2024-07-21_Sunday]] — 19:38 ( #daily)
+- [[buckets/daily/2024-07-22_Monday]] — 11:11 ( #daily)
+- [[buckets/daily/2024-07-25_Thursday]] — 08:42 ( #daily)
+- [[buckets/daily/2024-07-27_Saturday]] — 10:08 ( #daily)
+- [[buckets/daily/2024-07-29_Monday]] — 09:21 ( #daily)
+- [[buckets/daily/2024-08-08_Thursday]] — 15:43 ( #daily)
+- [[buckets/daily/2024-08-09_Friday]] — 13:18 ( #daily)
+- [[buckets/daily/2024-08-12_Monday]] — 16:34 ( #daily)
+- [[buckets/daily/2024-08-15_Thursday]] — 14:01 ( #daily)
+- [[buckets/daily/2024-08-22_Thursday]] — 15:34 ( #daily)
+- [[buckets/daily/2024-08-26_Monday]] — 11:16 ( #daily)
+- [[buckets/daily/2024-08-28_Wednesday]] — 15:38 ( #daily)
+- [[buckets/daily/2024-08-29_Thursday]] — 10:07 ( #daily)
+- [[buckets/daily/2024-08-30_Friday]] — 09:03 ( #daily)
+- [[buckets/daily/2024-09-02_Monday]] — 10:20 ( #daily)
+- [[buckets/daily/2024-09-03_Tuesday]] — 10:19 ( #daily)
+- [[buckets/daily/2024-09-04_Wednesday]] — 11:23 ( #daily)
+- [[buckets/daily/2024-09-06_Friday]] — 10:48 ( #daily)
+- [[buckets/daily/2024-09-08_Sunday]] — 22:14 ( #daily)
+- [[buckets/daily/2024-09-09_Monday]] — 13:41 ( #daily)
+- [[buckets/daily/2024-09-10_Tuesday]] — 10:29 ( #daily)
+- [[buckets/daily/2024-09-11_Wednesday]] — 09:51 ( #daily)
+- [[buckets/daily/2024-09-13_Friday]] — 10:38 ( #daily)
+- [[buckets/daily/2024-09-22_Sunday]] — 17:35 ( #daily)
+- [[buckets/daily/2024-09-25_Wednesday]] — 15:23 ( #daily)
+- [[buckets/daily/2024-09-26_Thursday]] — 10:28 ( #daily)
+- [[buckets/daily/2024-09-29_Sunday]] — 15:31 ( #daily)
+- [[buckets/daily/2024-10-05_Saturday]] — 13:24 ( #daily)
+- [[buckets/daily/2024-10-08_Tuesday]] — 17:53 ( #daily)
+- [[buckets/daily/2024-10-10_Thursday]] — 11:11 ( #daily)
+- [[buckets/daily/2024-10-11_Friday]] — 15:18 ( #daily)
+- [[buckets/daily/2024-10-12_Saturday]] — 13:33 ( #daily)
+- [[buckets/daily/2024-10-21_Monday]] — 09:15 ( #daily)
+- [[buckets/daily/2024-10-24_Thursday]] — 14:29 ( #daily)
+- [[buckets/daily/2024-10-25_Friday]] — 10:38 ( #daily)
+- [[buckets/daily/2024-10-28_Monday]] — 10:03 ( #daily)
+- [[buckets/daily/2024-10-30_Wednesday]] — 11:32 ( #daily)
+- [[buckets/daily/2024-11-05_Tuesday]] — 11:30 ( #daily)
+- [[buckets/daily/2024-11-06_Wednesday]] — 15:41 ( #daily)
+- [[buckets/daily/2024-11-08_Friday]] — 09:44 ( #daily)
+- [[buckets/daily/2024-11-10_Sunday]] — 20:37 ( #daily)
+- [[buckets/daily/2024-11-15_Friday]] — 16:39 ( #daily)
+- [[buckets/daily/2024-11-19_Tuesday]] — 08:54 ( #daily)
+- [[buckets/daily/2024-11-20_Wednesday]] — 12:29 ( #daily)
+- [[buckets/daily/2024-11-25_Monday]] — 13:09 ( #daily)
+- [[buckets/daily/2024-11-27_Wednesday]] — 09:30 ( #daily)
+- [[buckets/daily/2024-11-29_Friday]] — 18:12 ( #daily)
+- [[buckets/daily/2024-12-02_Monday]] — 13:53 ( #daily)
+- [[buckets/daily/2024-12-03_Tuesday]] — 13:06 ( #daily)
+- [[buckets/daily/2024-12-04_Wednesday]] — 10:01 ( #daily)
+- [[buckets/daily/2024-12-05_Thursday]] — 13:27 ( #daily)
+- [[buckets/daily/2024-12-11_Wednesday]] — 13:39 ( #daily)
+- [[buckets/daily/2024-12-12_Thursday]] — 11:11 ( #daily)
+- [[buckets/daily/2024-12-19_Thursday]] — 18:28 ( #daily)
+- [[buckets/daily/2024-12-24_Tuesday]] — 13:23 ( #daily)
+- [[buckets/daily/2024-12-25_Wednesday]] — 15:43 ( #daily)
+- [[buckets/daily/2024-12-27_Friday]] — 18:13 ( #daily)
+- [[buckets/daily/2024-12-28_Saturday]] — 19:30 ( #daily)
+- [[buckets/daily/2024-12-31_Tuesday]] — 17:46 ( #daily)
+- [[buckets/daily/2025-01-06_Monday]] — 08:40 ( #daily)
+- [[buckets/daily/2025-01-12_Sunday]] — 17:48 ( #daily)
+- [[buckets/daily/2025-01-20_Monday]] — 16:51 ( #daily)
+- [[buckets/daily/2025-01-24_Friday]] — 17:39 ( #daily)
+- [[buckets/daily/2025-02-05_Wednesday]] — 08:37 ( #daily)
+- [[buckets/daily/2025-02-07_Friday]] — 09:12 ( #daily)
+- [[buckets/daily/2025-02-08_Saturday]] — 15:00 ( #daily)
+- [[buckets/daily/2025-02-13_Thursday]] — 15:35 ( #daily)
+- [[buckets/daily/2025-02-14_Friday]] — 13:14 ( #daily)
+- [[buckets/daily/2025-02-15_Saturday]] — 21:12 ( #daily)
+- [[buckets/daily/2025-02-17_Monday]] — 08:57 ( #daily)
+- [[buckets/daily/2025-02-18_Tuesday]] — 13:33 ( #daily)
+- [[buckets/daily/2025-02-21_Friday]] — 13:23 ( #daily)
+- [[buckets/daily/2025-02-25_Tuesday]] — 10:21 ( #daily)
+- [[buckets/daily/2025-03-03_Monday]] — 18:49 ( #daily)
+- [[buckets/daily/2025-03-06_Thursday]] — 14:12 ( #daily)
+- [[buckets/daily/2025-03-07_Friday]] — 09:38 ( #daily)
+- [[buckets/daily/2025-03-13_Thursday]] — 10:12 ( #daily)
+- [[buckets/daily/2025-03-17_Monday]] — 09:27 ( #daily)
+- [[buckets/daily/2025-03-19_Wednesday]] — 11:35 ( #daily)
+- [[buckets/daily/2025-03-21_Friday]] — 17:52 ( #daily)
+- [[buckets/daily/2025-03-26_Wednesday]] — 14:03 ( #daily)
+- [[buckets/daily/2025-03-27_Thursday]] — 17:46 ( #daily)
+- [[buckets/daily/2025-03-28_Friday]] — 14:22 ( #daily)
+- [[buckets/daily/2025-04-02_Wednesday]] — 09:48 ( #daily)
+- [[buckets/daily/2025-04-10_Thursday]] — 22:12 ( #daily)
+- [[buckets/daily/2025-04-11_Friday]] — 09:48 ( #daily)
+- [[buckets/daily/2025-04-15_Tuesday]] — 09:58 ( #daily)
+- [[buckets/daily/2025-04-25_Friday]] — 13:12 ( #daily)
+- [[buckets/daily/2025-04-28_Monday]] — 13:01 ( #daily)
+- [[buckets/daily/2025-05-08_Thursday]] — 13:55 ( #daily)
+- [[buckets/daily/2025-05-15_Thursday]] — 16:17 ( #daily)
+- [[buckets/daily/2025-05-16_Friday]] — 14:00 ( #daily)
+- [[buckets/daily/2025-05-22_Thursday]] — 13:07 ( #daily)
+- [[buckets/daily/2025-05-26_Monday]] — 14:31 ( #daily)
+- [[buckets/daily/2025-05-29_Thursday]] — 18:45 ( #daily)
+- [[buckets/daily/2025-05-30_Friday]] — 10:10 ( #daily)
+- [[buckets/daily/2025-06-03_Tuesday]] — 14:29 ( #daily)
+- [[buckets/daily/2025-06-04_Wednesday]] — 16:19 ( #daily)
+- [[buckets/daily/2025-06-05_Thursday]] — 13:59 ( #daily)
+- [[buckets/daily/2025-06-09_Monday]] — 16:00 ( #daily)
+- [[buckets/daily/2025-06-10_Tuesday]] — 16:17 ( #daily)
+- [[buckets/daily/2025-06-13_Friday]] — 17:50 ( #daily)
+- [[buckets/daily/2025-06-17_Tuesday]] — 09:28 ( #daily)
+- [[buckets/daily/2025-06-24_Tuesday]] — 09:34 ( #daily)
+- [[buckets/daily/2025-06-25_Wednesday]] — 10:03 ( #daily)
+- [[buckets/daily/2025-09-24_Wednesday]] — 11:26 ( #daily)
+- [[buckets/daily/2025-09-26_Friday]] — 09:23 ( #daily)
+- [[buckets/daily/2026-01-22_Thursday]] — 14:42 ( #daily)
+- [[buckets/daily/2026-01-26_Monday]] — 14:45 ( #daily)
+- [[buckets/daily/2026-01-27_Tuesday]] — 10:09 ( #daily)
+- [[buckets/daily/2026-02-23_Monday]] — 22:32 ( #daily)
+- [[buckets/daily/2026-02-25_Wednesday]] ( #daily)
+- [[buckets/daily/2026-03-10_Tuesday]] — 17:05 ( #daily)
+- [[buckets/daily/2026-03-11_Wednesday]] — 13:05 ( #daily)
+- [[buckets/daily/2026-03-12_Thursday]] — 17:06 ( #daily)
+- [[buckets/daily/2026-03-13_Friday]] — 09:53 ( #daily)
+- [[buckets/daily/2026-03-17_Tuesday]] — 11:51 ( #daily)
+- [[buckets/daily/2026-03-18_Wednesday]] — 18:03 ( #daily)
+- [[buckets/daily/2026-03-20_Friday]] — 14:22 ( #daily)
+- [[buckets/daily/2026-03-22_Sunday]] — 19:00 ( #daily)
+- [[buckets/daily/2026-03-25_Wednesday]] — 14:44 ( #daily)
+- [[buckets/daily/2026-03-27_Friday]] — 16:30 ( #daily)
+- [[buckets/daily/2026-04-03_Friday]] — 16:02 ( #daily)
+- [[buckets/daily/2026-04-08_Wednesday]] — 09:29 ( #daily)
+- [[buckets/daily/2026-04-13_Monday]] — 09:43 ( #daily)
+- [[buckets/daily/2026-04-15_Wednesday]] — 18:00 ( #daily)
+- [[buckets/daily/2026-04-16_Thursday]] — 11:23 ( #daily)
+- [[buckets/daily/2026-04-17_Friday]] — 17:03 ( #daily)
+- [[buckets/daily/2026-04-24_Friday]] — 11:08 ( #daily)
+- [[buckets/daily/2026-05-07_Thursday]] — 09:39 ( #daily)
+- [[buckets/daily/2026-05-21_Thursday]] — 14:41 ( #daily)
+- [[buckets/daily/2026-05-25_Monday]] — 09:34 ( #daily)
+- [[buckets/daily/2026-05-29_Friday]] — 09:48 ( #daily)
+- [[buckets/daily/2026-06-01_Monday]] — 10:20 ( #daily)
+- [[buckets/daily/2026-06-04_Thursday]] — 14:13 ( #daily)
+- [[buckets/daily/2026-06-08_Monday]] — 11:14 ( #daily)
+- [[buckets/daily/2026-06-15_Monday]] — 09:58 ( #daily)
+- [[buckets/daily/2026-06-19_Friday]] — 20:18 ( #daily)
+- [[buckets/daily/2026-06-22_Monday]] — 10:02 ( #daily)
+- [[buckets/daily/2026-07-03_Friday]] — 14:55 ( #daily)
+- [[buckets/work-experience/360/360]] — https://juejin.cn/post/6917816624040902670#heading-43
+- [[buckets/work-experience/360/360-Learn]] — [ ] Typescript 类型推断 & VSCode [^1]
+- [[buckets/work-experience/360/360-OKR]] — 嵌入式金融金融开放平台上线
+- [[buckets/templater/Obsidian：Quick Day]] — <% ( #daily)
+- [[buckets/learn/anchor]] — https://2x.antdv.com/components/anchor-cn#components-anchor-demo-customizeHighlight
+- [[buckets/learn/android-install]] — title: Android 模拟器安装过程
+- [[buckets/learn/Antd]]
+- [[buckets/learn/Antd-Vue]]
+- [[buckets/learn/APi]] — 车辆余额信息
+- [[buckets/workspce/Archives File]] — dataviewjs
+- [[buckets/learn/AST&DSL]] — https://segmentfault.com/a/1190000018753707
+- [[buckets/learn/Async]] — async / await 只是语法糖，最终会编译成 Promise。
+- [[buckets/learn/async-validator]]
+- [[buckets/work-experience/max-optics/Attr - 动态表单Slots设计]] — 支持 json 数据动态生成
+- [[buckets/work-experience/max-optics/Attr - 动态表单优化]] — ad-note
+- [[buckets/work-experience/max-optics/Attr - 动态表单设计]] — 表单动态渲染
+- [[buckets/excalidraw/scripts/Downloaded/Auto Layout]] — /
+- [[buckets/learn/Axios]] — https://juejin.cn/post/6844903969152565261
+- [[buckets/learn/Axios 超时]] — Axios 超时
+- [[buckets/learn/Babel]] — npm install --save-dev babel-cli babel-core babel-loader babel-preset-env
+- [[buckets/learn/Bazel]] — http://www.philo.top/2021/01/15/bazelboost/
+- [[buckets/technology/Beyond_Compare]] — 打开 Beyond Compare 选择 Install Command Line tools
+- [[buckets/technology/Beyond_Compare_Use]] — 下载：
+- [[buckets/excalidraw/scripts/Downloaded/Box Each Selected Groups]] — /
+- [[buckets/technology/brew]] — [toc]
+- [[buckets/work-experience/pab/bsdiff]] — https://segmentfault.com/a/1190000025182793
+- [[buckets/workspce/Buckets]] — dataview
+- [[buckets/technology/Charles]] — 1. 打开 vpn，不要使用自动代理模式。
+- [[buckets/technology/chrome-cvim]] — 从 Chrome 应用商店中下载，[cVim](https://chrome.google.com/webstore/detail/cvim/ihlenndgcmojhcghmfjfneahoeklbjjh)。
+- [[buckets/technology/Clash]] — [clash 客户端快速添加搬瓦工 Just my socks 机场节点？](https://www.jamesdailylife.com/just-my-socks-clash)
+- [[buckets/technology/cli-tools]] — https://github.com/you-dont-need/You-Dont-Need-GUI
+- [[buckets/learn/Code]] — var timer = function(options, callback) {
+- [[buckets/interest/Comic]] — [1]: https://www.bilibili.com/read/cv12208209/	"如何做一个合格的本地漫画党：了解漫画＋下载漫画＋漫画阅读器推荐"
+- [[buckets/work-records/command-exa]] — zsh
+- [[buckets/learn/Command FQA]] — shell
+- [[buckets/work-records/command-fzf]] — ad-note
+- [[buckets/work-records/command-tldr]] — ad-note
+- [[buckets/work-records/command-tree]] — 树状图列出目录的内容
+- [[buckets/excalidraw/scripts/Downloaded/Convert selected text elements to sticky notes]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Copy Selected Element Styles to Global]] — /
+- [[buckets/learn/css-3d]] — title: css 3d
+- [[buckets/learn/css-layout]] — 这是我很想聊的一个话题，也是自己颇为自信的一个话题。即便当下 react ／ vue 等mv框架如火如荼，但对 CSS 领域的热爱依旧不减，我喜欢这个装饰者，如果没有她，就没有漂亮的UI。
+- [[buckets/learn/css-triangle]] — title: css triangle
+- [[buckets/technology/Cydia]] — https://cydia-app.com/alternative/
+- [[buckets/work-experience/360/Daily]] — https://jishuin.proginn.com/p/763bfbd30378
+- [[buckets/workspce/Daily Record]] — sh
+- [[buckets/learn/Data structure and algorithm]] — 它与具体的常系数无关，O(n) 和 O(2n) 表示的是同样的复杂度
+- [[buckets/learn/Database]] — 响应时间：系统对请求做出响应的时间，一般取平均响应时间
+- [[buckets/Day Planner/202210/Day Planner-20221019]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221020]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221021]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221024]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221025]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221026]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221027]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221028]] — mermaid
+- [[buckets/Day Planner/202210/Day Planner-20221031]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221101]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221102]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221103]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221104]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221107]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221108]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221109]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221110]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221111]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221114]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221115]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221116]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221117]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221118]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221121]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221122]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221123]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221124]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221125]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221128]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221129]] — mermaid
+- [[buckets/Day Planner/202211/Day Planner-20221130]] — mermaid
+- [[buckets/Day Planner/Day Planner-20221201]] — mermaid
+- [[buckets/Day Planner/Day Planner-20221202]] — mermaid
+- [[buckets/Day Planner/Day Planner-20221205]] — mermaid
+- [[buckets/Day Planner/Day Planner-20221206]] — mermaid
+- [[buckets/Day Planner/Day Planner-20221207]] — mermaid
+- [[buckets/Day Planner/Day Planner-20221208]] — mermaid
+- [[buckets/daily/delete]] — 202311010950008 [Git-忽略规则(.gitignore配置）不生效原因和解决（转载记录） - 知乎](https://zhuanlan.zhihu.com/p/102890728)<br>[Git忽略规则(.gitignore配置）不生效原因和解决 - 星宸如愿 - 博客园](https://www.cnblogs.com/rainbowk/p/10932322.html)<br
+- [[buckets/learn/Docker]] — https://www.google.com/search?q=windows+docker+%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83&lr=langzh-CN&newwindow=1&rlz=1C1GCEUzh-CNHK973HK974&biw=1536&bih=722&tbs=lr%3Alang1zh-CN&sxsrf=AOa
+- [[buckets/learn/Docker 学习]] — [在K8S上跑一个helloworld](https://www.jianshu.com/p/02e7b07ff463)
+- [[buckets/learn/docker 学习笔记]] — <!-- MarkdownTOC -->
+- [[buckets/workspce/Draft]] — [web前端动态表单实现方案汇总 - 掘金](https://juejin.cn/post/6971391174846201870)
+- [[buckets/excalidraw/Drawing 2022-10-19 13.53.49.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2022-10-19 14.00.10.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2022-10-21 14.45.36.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2022-10-21 14.46.44.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2022-10-28 13.13.38.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2022-10-28 13.50.23.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2023-05-10 11.26.57.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2023-05-17 09.53.43.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2023-06-25 10.04.09.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/excalidraw/Drawing 2023-06-25 15.32.07.excalidraw]] — ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== ( #excalidraw)
+- [[buckets/learn/ECMAScript]] — 2015年6月17日发布的JavaScript语言标准ECMAScript 2015(即：ES6)是最具里程杯意义的一个语言标准。在该标准中，不仅引入了众多新的语言特性，而且制定了新的ECMAScript标准的发布策略。本文将对ECMAScript标准的最新发布流程做相关介绍。
+- [[buckets/excalidraw/scripts/Downloaded/Elbow connectors]] — /
+- [[buckets/learn/ESlint]] — [TOC]
+- [[buckets/learn/ESlint 配置]] — [TOC]
+- [[buckets/excalidraw/scripts/Downloaded/Expand rectangles horizontally]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Expand rectangles horizontally keep text centered]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Expand rectangles vertically]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Expand rectangles vertically keep text centered]] — /
+- [[buckets/learn/export & import]] — [Module 的语法](https://es6.ruanyifeng.com/?search=export&x=0&y=0#docs/module)
+- [[buckets/technology/Fast_Configure_Of_Sublime_Text]] — 我是一枚 FE，接触 Sublime Text 有几年时间了，一直在 windows 和 osx 两个平台上使用，感觉非常的棒！这期间有很多心得和总结想要跟大家分享，所以写了此文。 ( #sublime)
+- [[buckets/technology/firefox]] — signon.autofillForms.http
+- [[buckets/learn/firmiana]] — [toc]
+- [[buckets/excalidraw/scripts/Downloaded/Fixed horizontal distance between centers]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Fixed inner distance]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Fixed spacing]] — /
+- [[buckets/learn/flexible]] — [flexible.js原理解析](https://juejin.cn/post/6844903833697517576)
+- [[buckets/learn/form 表单]] — https://blog.csdn.net/yuuuuchang/article/details/78982590
+- [[buckets/learn/formdata]]
+- [[buckets/technology/freebook]] — [1]: https://savalone.com/recreation/how-to-find-free-books.html	"后 readfree 时代，如何免费找书"
+- [[buckets/workspce/Front-end Technology]] — banner: "https://images.unsplash.com/photo-1621839673705-6617adf9e890?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1332&q=80"
+- [[buckets/learn/gameboy-go]] — https://github.com/HFO4/gameboy.live
+- [[buckets/game/GBA]]
+- [[buckets/learn/Git]] — shell ( #git)
+- [[buckets/work-records/git-blame]] — git
+- [[buckets/learn/git-commit]] — http://www.ruanyifeng.com/blog/2016/01/commitmessagechangelog.html ( #git)
+- [[buckets/learn/Git-flow]] ( #git)
+- [[buckets/work-records/git-flow]] — git
+- [[buckets/learn/git-helper]] — [Git error: Unable to append to .git/logs/refs/remotes/origin/master: Permission denied](https://stackoverflow.com/questions/2642836/git-error-unable-to-append-to-git-logs-refs-remotes-origin-master-p ( #git)
+- [[buckets/learn/git-multiple-coexist]] — Git是一个开源的分布式版本控制系统，用以有效、高速的处理从很小到非常大的项目版本管理。
+- [[buckets/work-records/git-open]] — sh
+- [[buckets/learn/git-problem-sets]] — title: Git Problem Sets
+- [[buckets/learn/git-recommended]] — 1. 当发出提测申请时，就要拉出 release 分支，之后将进入 bugfix 阶段，所有的代码都只提交 release 分支；
+- [[buckets/work-records/git-remote-host-identification-has-changed]] — 早上来公司，打算更新本地代码，出现以上问题。
+- [[buckets/learn/git-submodule]] — git submodule add codeaddress
+- [[buckets/learn/git-useing]] — title: Git useing
+- [[buckets/learn/git-workflow]] — <!-- MarkdownTOC -->
+- [[buckets/work-records/Git 分支管理建议]] — Git 分支管理规范（Git Flow for GitLab）
+- [[buckets/learn/Git 实践]] — [toc] ( #git)
+- [[buckets/learn/gitlab]] — <!-- MarkdownTOC -->
+- [[buckets/learn/Gitmoji Commit Workflow]] — Gitmoji Commit Workflow ( #git #automation #undone)
+- [[buckets/learn/golang]] — https://goproxy.io/docs/getting-started.html
+- [[buckets/technology/gpc]] — https://www.youtube.com/watch?v=FgXR0HKvvw0
+- [[buckets/excalidraw/scripts/Downloaded/Grid Selected Images]] — /
+- [[buckets/game/HeroEmblems]] — <!-- MarkdownTOC -->
+- [[buckets/learn/highlight]] — https://windcoder.com/nuxtanxuyinruhighlightdaimagaoliangzujian
+- [[buckets/templates/Obsidian：brew-weekly-template]] — {{一句话总结本期更新气质，而不是内容}} ( #homebrew #cli #macos)
+- [[buckets/learn/HTML&CSS&JS]] — 前端的三大基础毫无疑问就是HTML、CSS和JS。我称之为前端的骨、肉和魂。
+- [[buckets/learn/html&word]] — html
+- [[buckets/learn/HTTPS混合内容解析]] — https://www.w3ctech.com/topic/1563
+- [[buckets/learn/Hybrid]] — 1. API注入
+- [[buckets/lifestyle/iCloud]] — [科普：进一步了解 iCloud「照片」、「照片图库」和「照片流」](https://sspai.com/post/31553)
+- [[buckets/learn/idea]]
+- [[buckets/learn/ie-filter-transition]] — title: ie视觉滤镜和动画效果
+- [[buckets/learn/ie6-select]] — title: ie6 select 覆盖层问题
+- [[buckets/work-experience/insaic/insaic]] — 线上地址
+- [[buckets/work-experience/max-optics/InversifyJS]] — [The Implementation of Inversion of Control based on TypeScript - Jeff Tian](https://jeff-tian.jiwai.win/posts/inversion-of-control-implementation-based-on-typescript-3fl6/)
+- [[buckets/omnivore/2023-06-30/iOS - Carthage - 掘金]] — %%45c5da3b-e52f-4b2c-9f67-2b1372dc43a0start%%
+- [[buckets/learn/iphone-header]] — viewport-fit cover无效
+- [[buckets/technology/ish-app]] — https://nofwl.com/blog/technology/ios-shell/
+- [[buckets/learn/Javascrip 装饰器]] — [javascript 设计模式之装饰者模式 - 掘金](https://juejin.cn/post/6962439378266226696#heading-3) ( #undone)
+- [[buckets/work-records/javascript-async-await]] — js
+- [[buckets/work-experience/ctrip/javascript-style-guide]] — [总体指导原则](#总体指导原则)
+- [[buckets/work-experience/ctrip/javascript-style-guide-ctrip]] — 本文档的目标是使 JavaScript 代码风格保持一致，容易被理解和被维护。
+- [[buckets/work-experience/ctrip/javascript 去重]] — [三种常用的js数组去重方法](http://blog.csdn.net/yangkaihudong/article/details/22858723) ( #javascript)
+- [[buckets/work-experience/ctrip/js-loadscript]] — 最近在做页面性能优化，发现项目的 index.template.html 文件中引入了多个外部 JS 脚本，且写法还不一样。大致可归为以下几类：
+- [[buckets/work-experience/ctrip/js-ubt]] — 使用 lizard 2.0+ 的框架，就无需做其他事情，lizard 2.0 框架默认会加载采集脚本，H5 和 Hybrid 下都一样。
+- [[buckets/learn/JSX & TSX]] — [toc]
+- [[buckets/learn/k8s-ingress]] — [Kubernetes专栏—Ingress-nginx详解](https://juejin.im/post/6844904054477291534)
+- [[buckets/workspce/Kanban]] — [ ] [[Orca 模块化方案]]
+- [[buckets/learn/Kindle]] — [TOC]
+- [[buckets/learn/Learn]] — https://www.google.com/search?newwindow=1&safe=strict&sxsrf=ACYBGNSq5iCafp4RH4GjA9CQj6Ms6evw:1577627693803&q=lerna%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5&sa=X&ved=2ahUKEwigiZuSgdvmAhWQop4KHXrYBmcQ1QIoCHo
+- [[buckets/learn/Leetcode]] — https://github.com/FrankKai/leetcode-js
+- [[buckets/learn/lerna]] — https://blog.staleclosure.com/monorepo-yarn-workspace/
+- [[buckets/learn/lock 文件]] — https://juejin.cn/post/6844904106834804749
+- [[buckets/learn/lorem-ipsum]] — https://segmentfault.com/a/1190000023118163
+- [[buckets/lifestyle/Mac]] — https://zhuangzhuang.io/2021/06/22/mac-commands.html
+- [[buckets/lifestyle/mac-command]] — title: mac环境下命令的使用
+- [[buckets/lifestyle/mac-crack]] — Install Command Line Tools:
+- [[buckets/lifestyle/Mac-FQA]] — bash
+- [[buckets/lifestyle/mac-ntfs]] — diskutil list
+- [[buckets/lifestyle/Mac-SSD]] — 2013 年入手第一台 Apple 产品，MacBook Pro。此后依次买了iPad，换了5s ，6sp  。
+- [[buckets/work-records/mac-tips]] — Cmd + Shift + . 查看隐藏文件
+- [[buckets/lifestyle/mac-utils]] — <img src="./images/mac-utils/20191119202623.png" alt="tig的界面" style="zoom:25%;" />
+- [[buckets/lifestyle/Mac 下载利器：axel & aria2c]] — [aria2c](https://aria2.github.io/)
+- [[buckets/lifestyle/Mac 开发环境配置]]
+- [[buckets/lifestyle/Mac 开箱食谱]] — <!-- MarkdownTOC --> ( #macos)
+- [[buckets/lifestyle/Mac-软件]]
+- [[buckets/lifestyle/mac2012]]
+- [[buckets/work-experience/pab/merge-request]] — 本文适应于 gitlab flow 工作流。
+- [[buckets/work-experience/max-optics/mind - Attr 动态表单组件关系图]]
+- [[buckets/excalidraw/scripts/Downloaded/Mindmap format]] — /
+- [[buckets/workspce/Mobile Development]] — [基于等比缩放的大屏自适应方案 - 掘金](https://juejin.cn/post/6966103143402700837)
+- [[buckets/lifestyle/moneywiz]] — https://github.com/chuckiefan/Alfred-Moneywiz-Bill-Importer
+- [[buckets/work-experience/pab/mWechat]] — 使用 wepy 搭建，类Vue开发风格，可以使用ES6语法。
+- [[buckets/work-experience/ctrip/myctrip-javascript]] — [Google JavaScript Style Guide](http://google.github.io/styleguide/javascriptguide.xml)
+- [[buckets/learn/mysql]] — 安装mysql
+- [[buckets/learn/new操作符底层做了什么]] — 1、创建了一个空的js对象（即{}）
+- [[buckets/learn/NextJS]] — [TOC]
+- [[buckets/learn/nginx]] — title: nginx 学习
+- [[buckets/learn/Nginx FQA]] — nginx
+- [[buckets/learn/node]] — 没有权限。
+- [[buckets/learn/node & shell]] — 有段时间经常遇到代码打包构建的过程中，抛出 “ fatal: write error: No space left on device ” 的错误，导致构建失败。追查了原因，发现是磁盘满了。解决思路很简单，检测磁盘的容量空间，写一个 Shell 脚本定时去清理磁盘，就能解决。
+- [[buckets/learn/node-awesome]] — https://github.com/ykfe/fe-dev-playbook
+- [[buckets/work-records/node-commands]] — node
+- [[buckets/learn/node core]] — [[译] Node.js 日志记录指南](https://zhuanlan.zhihu.com/p/67729324)
+- [[buckets/learn/Node FQA]] — [[nodejs] Error: listen EACCES: permission denied 127.0.0.1:8080 - 掘金](https://juejin.cn/post/7012177280944472095)
+- [[buckets/learn/Node learn]] — Nemesia
+- [[buckets/omnivore/2023-06-30/Node.js 中遇到大数处理精度丢失如何解决？前端也适用！ - 掘金]] — %%25e2d3e6-3f21-4a6b-85a6-073a68065793start%%
+- [[buckets/work-experience/pab/nori]] — \>= node v10.x
+- [[buckets/work-experience/pab/nori-help]] — https://www.yuque.com/easy-team/ves/introduction
+- [[buckets/learn/npm]] — [TOC]
+- [[buckets/learn/npm-doc]] — https://www.google.com/search?newwindow=1&safe=strict&biw=1420&bih=738&sxsrf=ACYBGNQEs8rYwDZqFHJinmekp9ipja8Ezw%3A1575265202658&ei=sqPkXazfJ4K7tgWn7iABA&q=npm+%E5%8F%91%E5%B8%83%E5%8C%85+%E4%BC%9A%E8%
+- [[buckets/learn/npm-package]] — [toc]
+- [[buckets/learn/npm-utils]] — https://github.com/pnpm/pnpm
+- [[buckets/learn/nuxt]] — shell
+- [[buckets/learn/nuxt-optimize]]
+- [[buckets/learn/nuxt-settings]] — [toc]
+- [[buckets/learn/nuxt-ts]] — Half tutorial, half exploration, I want to check out how far I can get with Nuxt+TypeScript in a full application from scratch.
+- [[buckets/technology/nvm]] — shell
+- [[buckets/learn/nWriter]] — npm install -S vue vue-router vuex axios element-ui js-cookie nprogress lodash
+- [[buckets/technology/Obsidian]] — https://forum-zh.obsidian.md/t/topic/8728
+- [[buckets/templates/Obsidian：Day Planner Template]] — mermaid
+- [[buckets/templates/Obsidian：Read Record Template]] — annotation-target::
+- [[buckets/templates/Obsidian：日记模板]] ( #daily)
+- [[buckets/learn/Oh My Zsh]] — sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+- [[buckets/technology/Omnigraffle]] — [OmnigraffleStencil](https://github.com/greenzorro/ColaUX-OmnigraffleStencil)
+- [[buckets/work-experience/max-optics/Orca - 功能梳理和优化建议]] — <!--
+- [[buckets/work-experience/max-optics/Orca - 功能流程图和时序图]] — mermaid
+- [[buckets/work-experience/max-optics/Orca 模块化方案]] — 代码可复用性低
+- [[buckets/technology/PDF]] — 用户手册：https://max.book118.com/html/2017/0528/109931592.shtm
+- [[buckets/learn/Pnpm]] — shell
+- [[buckets/learn/PowerShell]] — https://segmentfault.com/a/1190000023054090
+- [[buckets/learn/PowerShell Command]] — [TOC]
+- [[buckets/learn/Promise]]
+- [[buckets/technology/Proxifier]] — L6Z8A-XY2J4-BTZ3P-ZZ7DF-A2Q9C（Portable Edition）
+- [[buckets/work-records/proxy]] — Run the container detached, forward internal port 25500 to host port 25500
+- [[buckets/learn/pull&fetch]] — [toc]
+- [[buckets/lifestyle/python]] — [TOC]
+- [[buckets/lifestyle/Python by Mac OS]] — http://stackoverflow.com/questions/24265772/how-to-setup-virtualenvwrapper-in-zsh-under-linux-mint
+- [[buckets/daily/query]]
+- [[buckets/learn/React]] — https://github.com/uniquemo/react-netease-music
+- [[buckets/learn/React Countup]] — [react-transition-group动画以及数字滚动效果实现 - 简书](https://www.jianshu.com/p/d25b68119e8d) ( #react #undone)
+- [[buckets/learn/react-native]] — [react-native技术的优劣](http://mp.weixin.qq.com/s?biz=MzI3OTU0MzI4MQ==&mid=2247485690&idx=1&sn=44537ca3fcfb5347df3dde1a388cc4dc&chksm=eb476464dc30ed72a0a9f1cabd86375a0a18bd1478e8ca7e17bb7bcc81bc9ebc553b5f
+- [[buckets/learn/React 性能优化]]
+- [[buckets/Read Record/Read Record-20230625]] — annotation-target:: buckets/books/[图灵程序设计丛书].函数式编程思维 ([美] Neal Ford) (Z-Library).pdf
+- [[buckets/work-experience/max-optics/Reflect Metadata]] — [[译] RxJS Observable 与 Promises 和 Async-Await 交互 · rxjs-articles-translation rxjs优秀文章翻译](https://xiangwan.gitbooks.io/rxjs-articles-translation/content/articles/RxJS-Observable-Interop-With-Promises-A
+- [[buckets/learn/RegExp]] — [js正则验证输入表情 - 前端复盘 - 博客园](https://www.cnblogs.com/front-boy/p/9288907.html)
+- [[buckets/excalidraw/scripts/Downloaded/Rename Image]] — /
+- [[buckets/learn/Responsive-layout]]
+- [[buckets/learn/RFC-Vue]] — 大部分情况下，我们希望可以凭借直觉写代码，而不是参考文档。
+- [[buckets/work-experience/max-optics/RxJS]] — [最简Rxjs入门教程--别再被Rxjs的概念淹没了 - 掘金](https://juejin.cn/post/7003328753556258846#heading-2)
+- [[buckets/learn/Scoop]] — [TOC]
+- [[buckets/learn/Serverless]]
+- [[buckets/excalidraw/scripts/Downloaded/Set Dimensions]] — /
+- [[buckets/work-records/shell-scripts]] — 以树形结构列举目录
+- [[buckets/learn/ssh]] — [TOC]
+- [[buckets/learn/Stereotyped Writing]]
+- [[buckets/learn/Storybook]] — https://juejin.cn/user/1081575169076430/posts
+- [[buckets/learn/Style]] — scss
+- [[buckets/lifestyle/sublime-plugin]] — title: Sublime Text 学习笔记
+- [[buckets/lifestyle/Sublime-Simple-Configuration]] — 打开 Preferences -> Settings - User，在 Preferences.sublime-settings 中编辑：
+- [[buckets/lifestyle/sublime-vintageous]] — 通过 Sublime Package Control 安装 Vintageous。
+- [[buckets/lifestyle/Sublime-搭建 Geek 写作体验]] — [Markdown Editing package.](https://github.com/SublimeText-Markdown/MarkdownEditing) ( #sublime #markdown)
+- [[buckets/work-experience/insaic/Task]] — [x] Nginx 配置
+- [[buckets/work-experience/insaic/Temp]] — vpn.insaic.com
+- [[buckets/excalidraw/scripts/Downloaded/Text Arch]] — /
+- [[buckets/excalidraw/scripts/Downloaded/Text to Sticky Notes]] — /
+- [[buckets/learn/Typescript]] — json
+- [[buckets/learn/typescript 类型推断]]
+- [[buckets/technology/Typora]] — https://www.jianshu.com/p/d8baf921c9f4
+- [[buckets/learn/Ubuntu]] — [TOC]
+- [[buckets/learn/unit-test]] — Jasmine
+- [[buckets/templater/update-time]] — <%
+- [[buckets/learn/Utils]]
+- [[buckets/work-records/view-chartsview]] — chartsview
+- [[buckets/work-records/view-flowchart]] — mermaid
+- [[buckets/learn/Vite]] — [TOC]
+- [[buckets/learn/vite-antd]] — 理想
+- [[buckets/learn/VSCode]] — json
+- [[buckets/interest/VSCode & Vim settings]] — [跳转引用、禅模式...VS Code 中 11 个快捷键/操作，让你的效率与舒适度翻倍！ - 腾讯云开发者社区-腾讯云](https://cloud.tencent.com/developer/article/1803313?cpskey=1d358d18a7a17b4a6df8d67a62fd3d3d)
+- [[buckets/work-records/vscode-markdown]] — 在 Markdown 中使用, 复制一个 URL 到剪贴板, Hit "Command + Shift + P" and then type Paste URL and hit enter. 会在当前光标位置生成 Markdown 风格的 Link.
+- [[buckets/work-records/vscode-vim]] — motion 可以理解为字符范围，分类如：
+- [[buckets/work-records/vscode-vim-easymotion]] — 在 vim 中使用 easymotion 需要先开启，还可以在 vim 中修改<leader>对应的键位
+- [[buckets/work-records/vscode-vim-fold]] — zc - 折叠光标所在位置
+- [[buckets/work-records/vscode-vim-indent-object]] — <operator>ii - 当前缩进块
+- [[buckets/work-records/vscode-vim-multicursor]] — [Multiple Cursors | Barbarian Meets Coding](https://www.barbarianmeetscoding.com/boost-your-coding-fu-with-vscode-and-vim/multiple-cursors/)
+- [[buckets/work-records/vscode-vim-navigation]] — 先激活文件导航窗口，再 Ctrl+w ，可以切换多个窗口。
+- [[buckets/work-records/vscode-vim-replace]] — r + 字符：替换当前光标所在字符
+- [[buckets/work-records/vscode-vim-search]] — 通常我们在一行代码中时，有可能需要这里编辑一下那里编辑一下，虽然之前讲过的移动光标的命令也基本够用了，但可能在某些情况下，代码比较长之类的，可能用行内搜索命令是不错的方式。
+- [[buckets/work-records/vscode-vim-sneak]] — Motion Command
+- [[buckets/work-records/vscode-vim-surround]] — vim-surround 插件可以快速编辑围绕在内容两端的字符（pairs of things surrounding things），比如成对出现的括号、引号，甚至HTML/XML标签等。
+- [[buckets/work-records/vscode-vim-text-object]] — 在 vim 中，文本是结构化的存在，即 文本对象（text—object）；而 vim 对于文本对象，专门有一部分语法，用于快速对文本对象进行编辑操作。
+- [[buckets/learn/Vue 3 Admin & Components]] — [Vite2 + Vue3 + TypeScript + Pinia 搭建一套企业级的开发脚手架【值得收藏】 - 掘金](https://juejin.cn/post/7036745610954801166#heading-26) ( #undone #vue)
+- [[buckets/learn/Vue 富文本]] — [手把手带你写 Vue 可视化拖拽页面编辑器 - 掘金](https://juejin.cn/post/6924156555617271821#heading-10) ( #undone)
+- [[buckets/learn/Vue&React]]
+- [[buckets/learn/VuePress]] — https://segmentfault.com/a/1190000022777990
+- [[buckets/learn/webpack]] — bundle-loader是一个用来在运行时异步加载模块的loader
+- [[buckets/learn/webpack-dev-server]] — Vue 2.0+ (全家桶，e.g. vue-router, vuex, axios)
+- [[buckets/technology/webstorm]] — WebStorm 2020 激活
+- [[buckets/lifestyle/windows]] — 如果本地有安全软件，也可以通过安全软件防止其修改 hosts，例如火绒。
+- [[buckets/lifestyle/windows-command]] — <!-- MarkdownTOC -->
+- [[buckets/work-records/windows-settings]] — 1. 申请机器；
+- [[buckets/lifestyle/Windows Terminal]] — [TOC]
+- [[buckets/lifestyle/Windows Terminal & Scoop]] — [解决OpenSSL SSLread: Connection was reset, errno 10054问题51CTO博客openssl.ssl.wantreaderror](https://blog.51cto.com/u15326986/3328947)
+- [[buckets/lifestyle/WSL2]] — [TOC]
+- [[buckets/lifestyle/WSL2 网络设置]] — [node.js - Docker - 入门（二），docker&nodeJs制作镜像与本地部署个人文章 - SegmentFault 思否](https://segmentfault.com/a/1190000022873951)
+- [[buckets/lifestyle/Yak Shaving]] — First Content Paint (FCP)：即首次内容绘制。浏览器第一次文本绘制的时间，这个指标对于没有使用ssr技术的web app意义并不大，因为第一绘制发生的时间通常JS还没加载完毕。
+- [[buckets/learn/yarn]] — shell
+- [[buckets/work-experience/za/za-kj]] — vue2 bootstarp sass webpack2 jquery yarn node
+- [[buckets/interest/zsh 高阶玩法]] — https://medium.com/@b4b4r07/writing-my-own-zsh-plugin-manager-a4e51de15ec6#.ncw51qbby
+- [[buckets/templates/Obsidian：Blog]] ( #标签1 #标签2)
+- [[buckets/technology/代码提交规范与版本控制]] — [toc]
+- [[buckets/technology/代码自动格式化]] — https://www.xiaoboy.com/topic/202108302255.html
+- [[buckets/work-experience/max-optics/全局变量设计]] — mathjs 二次扩展
+- [[buckets/frontend/前端代码构建部署]] — https://www.zhihu.com/question/20790576
+- [[buckets/frontend/前端工程自动化实践-文档篇]] — commitizen
+- [[buckets/frontend/前端开发调试新姿势 - Windows + WSL + VSCode]] — [TOC]
+- [[buckets/frontend/前端数据请求方式]] — https://www.google.com/search?q=prettier+vue+%E5%B1%9E%E6%80%A7%E6%8D%A2%E8%A1%8C&newwindow=1&rlz=1C1GCEUzh-CNHK973HK974&biw=1536&bih=722&sxsrf=AOaemvLntH0SgN8fVFOeC8eeIJlO0r3uCw%3A1635479858629&ei=Mn
+- [[buckets/frontend/前端监控]]
+- [[buckets/omnivore/2023-06-30/在 macOS 下为 Markdown 文件开启全文检索 - Piglei]] — %%8657024a-dc2d-4cc2-ae2a-66e0c6f9f9f3start%%
+- [[buckets/lifestyle/如何优雅的使用 Mac]] — <h1></h1>
+- [[buckets/learn/学习]] — https://juejin.cn/post/7017710911443959839
+- [[buckets/work-experience/360/富文本]] — https://juejin.cn/post/6878197659962703885
+- [[buckets/travel/岛国游]] — 2016、匆匆而去，17不约而至。 ( #travel)
+- [[buckets/frontend/当下还有人知道 buble 吗？]] — “俱往矣，数风流人物，还看今朝。“，这句话很好的总结了前端领域的境况。
+- [[buckets/technology/持续学习]] — https://stackoverflow.blog/2020/02/03/is-it-time-for-a-front-end-framework/
+- [[buckets/technology/查漏补缺]] — [TOC]
+- [[buckets/learn/正则]] — https://juejin.cn/post/7021672733213720613
+- [[buckets/technology/流程图]] — Mermaid
+- [[buckets/frontend/混合开发]] — https://juejin.im/post/6844904136450768909
+- [[buckets/finance/理财]] — http://blog.yxjxx.com/2017/02/26/MoneyWiz.html
+- [[buckets/work-experience/pab/组件化配置“积木工厂”接口文档]] — 1、新增项目接口
+- [[buckets/learn/网易云]]
+- [[buckets/learn/英文简历]] — markdown
+- [[buckets/technology/调研]] — MStack Overflow
+- [[buckets/learn/软考]] — [TOC]
+- [[buckets/work-experience/za/钉钉开发指南]] — [toc]
+
+## Misc
+
+- [[misc/web-adamchanadam-github-io-agent-handoff-kit]] — Adam Chan 的 npm 工具 @adamchanadam/agent-handoff-kit（v0.3.56）:一句 init 在项目文件夹铺好交接文件 + 分任务工作规则包,让本地 AI agent(Claude Code/Codex/Gemini CLI 等)跨会话「开工/收工」接力,高风险操作强制停手确认。 ( #ai-tools #ai-agents #Claude #arc)
+- [[misc/claude-code-agent-teams-ppt-content]] — 基于 20 份一手资料的 Claude Code Agent Teams 综合指南（5 幻灯片）：架构四柱（独立 context / Mailbox IPC / 文件锁 / Lead 调度）、配置方法（5 种显示模式）、实践场景（对抗式调试）、9 项限制、与 omo / BMad 三方案对比。 ( #claude-code #agent-teams #multi-agent #llm-tooling)
+- [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] — 视频教程：Claude Code Opus 4.6 引入 Agent Teams 新模式，与 Default / Subagents 形成三模式分工；含 tmux 配置、team leader 委派、race-condition 任务锁、模型分级调度、shared memory MD 等工程细节。 ( #claude-code #ai-agents #opus-4 #tmux #workflow)
+- [[misc/web-gamebrew-org-wiki-neods]] — GameBrew Wiki NeoDS 主页(2024-12-26 Wayback 快照 oldid=186632):作者链 Ben Ingram (Ingramb) → j03lpr86/nitendo/indy13 + 当前版本 0.2.1.b (2020-08-26) + 4 个 fork + 完整 changelog(0.1.0→0.2.0) + GitHub Yardape8000/NeoDS 仓库 + DLDI patch 步骤。 ( #retro-gaming #nds #handheld #neogeo #emulator #wiki)
+- [[misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036]] — GBAtemp 论坛 DSTWO supercard 在 DS Lite 上接触不良的诊断与 4 种 fix 路径（清洁卡槽 / 卡槽更换 / microSD 楔片 / 电路板抬升 tape 法），含二极管与 pin 弹性衰减原理。 ( #retro-gaming #nds #handheld #forum)
+- [[misc/web-gbatemp-net-threads-help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds-612585]] — GBAtemp 帖子 612585 (Nikokaro OP 2022-05-21):NDS 端 NeoDS 模拟器怎么调 uni-bios 菜单切地区/模式。最终答案:ROM 加载时按 A+B+X;副产物包括 cheat 菜单 R+Start、BIOS 嵌入机制、DS Lite vs DSi 摇杆差异。 ( #retro-gaming #nds #handheld #neogeo #emulator #forum)
+- [[misc/web-gbatemp-net-threads-neods-a-guide-to-using-one-of-the-greatest-ds-emulators-291225]] — GBAtemp NeoDS 0.2.0 教程（Nathan Drake 2011）：NDS 上运行 NeoGeo 街机游戏的完整 4 阶段流程（下载 → MAME ROM 转换 → microSD 部署 → 运行），含 56 回复里 2016 年后的兼容性过时警告。 ( #retro-gaming #nds #handheld #neogeo #emulator #forum)
+- [[misc/web-wiki-gbatemp-net-wiki-dstwo-plugin]] — GBAtemp WikiTemp 的 DSTwo Plugin 索引(2025-03-20 Wayback 快照):SuperCard DSTwo 烧录卡的 3 文件 plugin 协议(`/_dstwoplug/` 目录 + BMP 16bit 40x42 + INI + .nds/.plg 同名约束),含 4 类别(Emulators/Utilities/Multimedia/Games)100+ 插件清单。 ( #retro-gaming #nds #handheld #dstwo #emulator #wiki)
+- [[misc/web-medium-com-devsecops-ai-how-google-stitch-claude-codes-mcp-integration]] — 通过 Stitch MCP 把 Google Stitch 的 UI 设计以结构化形式喂给 Claude Code，消除 design→code 的人工搬运；两种鉴权（API key header vs Google Cloud OAuth proxy）路径。 ( #ai-coding #Claude #stitch #mcp #ux #ai-agents)
+- [[misc/web-github-com-livecontainer-issues-1456]] — LiveContainer nightly 3.7.14 + iPadOS 26.3 下，SideStore 内置\"Refresh All\"触发 Unable to manage profiles；维护者结论是 iOS 26+ 须用 RPPairing 替代旧 Lockdown 配对文件。 ( #mobile #Feather #bug #troubleshooting)
+- [[misc/web-kashw1n-com-blog-nodejs-2025]] — 2025 现代 Node.js 范式综述：ESM + node: 前缀取代 CommonJS、fetch/AbortController 内置替代 axios、node:test 取代 Jest、Streams + Web Streams 互转、Worker Threads 真并行、--watch/--env-file 取代 nodemon/dotenv、permission model、single executable application (SEA)、diagnostics_channel 监控。 ( #nodejs #esm #web-standards #runtime #misc)
+- [[misc/web-www-ruanyifeng-com-blog-2020-rsync]] — 阮一峰 2020 年发布的 rsync 教程汇总：安装、基本参数、排除规则、SSH 远程同步、--link-dest 增量备份脚本模式、常用配置项速查。 ( #rsync #linux #file-sync #backup #ssh)
+- [[misc/web-github-com-gsdios-sdautolayout]] — gsdios/SDAutoLayout 是 iOS UIKit 链式 AutoLayout DSL(2015-2018,v2.1.3,MIT-like):view.sd_layout.leftSpaceToView().topSpaceToView().heightIs() 一行搞定布局,内置 UITableView cell 高度自动管理 + Flow 网格布局。 ( #ios #autolayout #uikit #dsl #chain-api #objc-category)
+- [[misc/web-fatbobman-com-mixing-text-and-graphics-with-text-in-swiftui]] — Fatbobman 2022 + 2024-06 增补:SwiftUI Text 图文混排 4 种思路(预制图缩放 / overlay占位 / ImageRenderer / TextRenderer 协议),核心目标是"Text 中嵌入带圆角背景的标签"。 ( #swiftui #text #inline-graphic #dynamic-type #textrenderer #fatbobman #article #iOS-18)
+- [[misc/web-xda-developers-com-the-last-generation-of-fully-upgradeable-pcs]] — XDA 2026 评论：soldered RAM + LPDDR 扩散到桌面是 AI 工作负载驱动，可升级 DIY PC 可能正成为最后一代。涵盖 Framework Desktop 妥协、Framework Laptop 仍半模块化、Intel Lunar Lake/Apple M-series/Qualcomm Snapdragon X 已全面板载。 ( #pc-hardware #sodimm-vs-lpddr #right-to-repair #ai-pc-trend #misc)
+- [[misc/web-zhuanlan-zhihu-com-p-2013213227740325799]] — 知乎文章系统梳理 Claude Code 的两层项目记忆：开发者手写的 CLAUDE.md（显式规则）与 Claude 自维护的 MEMORY.md/Auto Memory（自动积累经验），含作用域、200 行限制、@ 导入、.claude/rules/ 与子智能体记忆。 ( #Claude #arc #ai-tools)
+- [[misc/web-brainz-fun-bitcoin-seizure]] — brain-zhang 博文论证：美国政府近年大额比特币没收案并非攻破了密码算法，而是利用了弱私钥生成漏洞（MT19937 弱随机数）。以 2025 年 DOJ 没收陈志/太子集团约 12.7 万枚 BTC 为中心案例。 ( #bitcoin #security #prng #seizure #cryptography)
+
+## Sources
+
+- [[sources/andrej-karpathy-zero-to-hero]] — Karpathy 的「Neural Networks: Zero to Hero」视频系列，从 micrograd 手写反向传播一路推到 GPT 与 tokenizer 共 8 讲，是 LLM 学习的事实标准入门路径。 ( #llm #education #research)
+- [[sources/anthropic-claude-code-agent-teams-docs]] — Anthropic 官方文档（v2.1.178+）：Agent Teams 实验性功能架构、teammateMode 五种显示模式、3 个 hook 事件、Mailbox JSON 协议、TaskList 文件锁防 race、9 项已知限制。 ( #claude-code #ai-agents #anthropic #opus-4 #source)
+- [[sources/dakingrai-mech-interp-papers]] — Dakingrai 维护的机制可解释性论文清单，按 taxonomy 分组（Techniques/Evaluation/Findings/Tools），配套 Rai et al. 2024 综述（arXiv:2407.02646）。 ( #llm #interpretability #research)
+- [[sources/telegraph-image-github]] — Telegraph-Image 是 CloudFlare ImgBed 的上游：基于 Cloudflare Pages + Telegram Bot API 的免费图床， 把图片存到 Telegram 服务器。其局限（getFile ≤20MB、速率限制、免费配额）正是催生 fork 的动因。 ( #cloudflare #image-hosting #telegram #open-source)
+- [[sources/csdn-agent-teams-multi-process]] — CSDN 技术博客：从工程实现角度解析 Agent Teams 的 Swarm / TaskList / Mailbox / AI Agent 并行调度，IPC 进程通信层细节。 ( #claude-code #ai-agents #multi-process #architecture #source)
+- [[sources/cnblogs-agent-teams-complete-guide]] — 博客园 _朝晖 的 Claude Code Agent Teams 中文完整教程：环境变量启用、4 类典型用法、3 层 teammates 模型（lead/同事/观察员）、生命周期 + 局限性 + 与单 session 的 token 成本对比。 ( #claude-code #ai-agents #chinese #tutorial #source)
+- [[sources/cloudflare-imgbed-docs]] — CloudFlare ImgBed 官方文档站：给出完整能力清单与技术架构——Vue 3 + Element Plus 前端、 Pages Functions/Workers/Hono 后端、KV 或 D1 数据层、PBKDF2 + HttpOnly Cookie 鉴权。 ( #cloudflare #image-hosting #serverless #documentation)
+- [[sources/czlonkowski-n8n-mcp]] — czlonkowski 出品的 n8n-mcp：把 n8n API 包成 MCP server，让 Claude Desktop / Claude Code / Windsurf / Cursor 用自然语言构建 n8n workflow，npx 一行配置。 ( #mcp #n8n #ai-agents #claude #dev-tools)
+- [[sources/getdesign-md-marketplace]] — VoltAgent 团队运营的 DESIGN.md 目录服务，把 awesome-design-md 仓库的 74 个站点以 /<site>/design-md URL 形式对外暴露；提供 /request 入口支持私人订制。 ( #design-system #ai-coding #voltagent #marketplace #source)
+- [[sources/stitch-design-md-docs]] — Google Stitch 官方的 DESIGN.md 文档站点，包含 overview 与 specification 两页。Stitch 用自然语言生成 UI 时自动产出 DESIGN.md，agent 后续读取该文件保持视觉一致。 ( #stitch #design-system #ai-coding #google-labs #source)
+- [[sources/google-design-md-spec]] — Google Labs 出品的 DESIGN.md 规范仓库 + npm CLI（@google/design.md, v0.4.0）。权威定义 DESIGN.md 文件 schema、token 类型、section 顺序，并提供 lint/diff 工具。 ( #design-system #ai-coding #stitch #google-labs-code #open-spec #source)
+- [[sources/cloudflare-imgbed-github]] — CloudFlare ImgBed 主仓库：自托管文件/图床，支持 Cloudflare Serverless + Docker 双部署， 多存储后端（Telegram/R2/S3/Discord/HuggingFace/WebDAV），MIT 许可，脱胎自 Telegraph-Image。 ( #cloudflare #image-hosting #serverless #open-source)
+- [[sources/n8n-2-0-release]] — n8n 2.0 (2025-12) 关键新特性：原生 multi-agent 编排、内建 Data Tables（无需外部 DB）、MCP Client Trigger + MCP Server Tool 节点、智能项目管理。 ( #n8n #release-notes #ai-agents #mcp)
+- [[sources/n8n-github-repo]] — n8n-io/n8n 官方仓库：198.7k stars，TypeScript/Node.js 编写，双许可（Sustainable Use License + Enterprise），1500+ 集成，MCP client/server、LangChain 集成。 ( #workflow-automation #open-source #ai-agents #n8n)
+- [[sources/n8n-queue-mode]] — n8n 生产部署官方扩展方案：main + webhook + worker 三角色解耦，Redis BullMQ 任务队列，Postgres 元数据，6 类常见可靠性陷阱。 ( #n8n #system-architecture #devops #scaling #queue #redis #postgres)
+- [[sources/n8n-official-home]] — n8n 官方营销页：定位 AI workflow automation platform，强调「可视化+代码」、500+ 集成、4.7/5 G2、200k+ 社区用户、Microsoft/NVIDIA/Meta 等企业客户、SOC 2/GDPR 合规。 ( #workflow-automation #marketing #n8n)
+- [[sources/sebastian-raschka-llms-from-scratch-book]] — Raschka 的「Build a Large Language Model (From Scratch)」Manning 书与同名 GitHub 仓库（≈9k+ stars），从零用 PyTorch 实现 GPT 全流程：数据→注意力→模型→预训练→指令微调。 ( #llm #book #education)
+- [[sources/stanford-cs336-spring2025]] — Stanford CS336（Hashimoto & Liang 主讲，Spring 2025）从零实现一个 LLM：数据、架构、训练系统、对齐全栈覆盖；含 5 次作业（Basics/Systems/Scaling/Data/Alignment）。 ( #llm #education #research)
+- [[sources/awesome-design-md-repo]] — VoltAgent 团队维护的 DESIGN.md 精选集，含 74 个真实站点（Claude / Vercel / Notion / Linear / Stripe 等）的 design analysis，遵循 Google Labs 官方 DESIGN.md 规范。 ( #design-system #ai-coding #stitch #awesome-list #voltagent #source)
+- [[sources/li-hongyi-genai-2025]] — 台大李宏毅 2025 春《生成式AI导论》13 讲中文课，零 ML 背景友好：ML/DL 基础 → 各模态生成模型 → 指令微调 → Agent → 测试时计算 → AI 安全对齐。 ( #llm #education #course)

@@ -132,3 +132,8 @@ $ exit                           # 退出 subshell
 - 原始抓取: `_raw/_archived/github-kunchenguid-treehouse.txt`
 - AGENTS.md(项目内 agent 指南)
 - VISION.md(项目愿景)
+
+
+## Related
+
+- [[synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default|worktree 池模式 × 破坏性操作的默认安全设计]] — synthesis(return 会 reset 回 default branch HEAD,却无 opt-in 护栏;--if-lease-id 只防并发不防数据丢失)
