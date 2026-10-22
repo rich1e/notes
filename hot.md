@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-22T06:41:08Z
-pages: 1450
+updated: 2026-10-22T06:55:12Z
+pages: 663
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-22] QUERY query=如何关闭wiki-capture自动执行? result_pages=0 mode=normal ...
-- [2026-10-22] LINT issues_found=8 orphans=0 broken_links=38 ...
 - [2026-10-22] CROSS_LINK pages_scanned=25 links_added=10 typed_relations_written=10 ...
+- [2026-10-22] LINT_FIX broken_links_fixed=2 typed_relations_fixed=1 confidence_fields_added=2 ...
+- [2026-10-22] INGEST source=vault:.okignore 排除 buckets/ 进入 wiki 层 pages_created=0 pages_updated=0 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-对 #ai-agents 簇(25 页,cohesion 0.107)做定点补链:主要缺口是「相关」段里把源页名写成了纯文本(n8n 系列 3 个 sources 页、czlonkowski 源页),已改为 wikilink;另补 figwright 生成策略↔构建流程的兄弟链、两个 agent-memory synthesis 页的互链。9 对共享 tag 里只认领了 4 对(其余分数落在 AMBIGUOUS,按规则跳过)。
+buckets/ 已通过 vault-root .okignore 排除出 wiki 知识层:它是 PARA 工作区与 Obsidian 日记,无 frontmatter 也无 wikilink 网络,与 concepts/entities/skills 不是同一类内容。框架所有 iter_md 扫描(lint / graph-analyse / memory index / trust-record / context-pack)从此看不到该目录,文件仍留在磁盘与 git 中。
 
 ## Flagged Contradictions
 

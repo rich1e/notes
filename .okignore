@@ -9,9 +9,13 @@
 # memory index / trust-record / context-pack。
 # 被排除的文件仍留在磁盘与 git 中,只是不再被当作知识页。
 #
-# 背景:本 vault 是混合库。buckets/ 是用户的 PARA 工作区
-# (daily / learn / work-records / lifestyle / technology ...),
-# 2026-07 前后的 Obsidian 日记与随手记,无 frontmatter、无 wikilink 网络,
-# 与 concepts/entities/skills 等知识层不是同一类东西。
+# 背景:本 vault 是混合库。以下目录是用户的个人 Obsidian 内容,
+# 无 frontmatter、无 wikilink 网络,与 concepts/entities/skills 等知识层
+# 不是同一类东西。
+#   buckets/   PARA 工作区 + Obsidian 日记(2022-10 起逐日记录)
+#   Chronicle/ 按年归档的日记(2021 / 2023 / 2024 / 2026)
+#   Dashboard/ 插件自动生成的派生报告(Auto Link Suggestions / Batch Link Report)
 
 buckets
+Chronicle
+Dashboard
