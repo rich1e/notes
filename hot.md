@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-22T07:16:02Z
-pages: 601
+updated: 2026-10-22T07:59:23Z
+pages: 554
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-22] LINT_FIX broken_links_fixed=2 typed_relations_fixed=1 confidence_fields_added=2 ...
-- [2026-10-22] INGEST source=vault:.okignore 排除 buckets/ 进入 wiki 层 pages_created=0 pages_updated=0 ...
 - [2026-10-22] INGEST source=vault:.okignore 再排除 Chronicle/ 与 Dashboard/ pages_created=0 pages_updated=0 ...
+- [2026-10-22] INGEST source=vault:.okignore 再排除 Clippings/ pages_created=0 pages_updated=0 ...
+- [2026-10-22] INGEST source=vault:.okignore 加 _meta 与四个根文件,trust-record 解锁 pages_created=0 pages_updated=0 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-buckets/、Chronicle/、Dashboard/ 三个个人内容目录已全部排除出 wiki 知识层。Dashboard/ 是插件自动生成的派生报告(Auto Link Suggestions / Batch Link Report),它一个文件就曾贡献 127 条「指向 buckets 日记」的假断链 —— Obsidian 仍能解析,只有框架扫描看不到。Clippings/ 暂未排除(剪藏带 frontmatter,是摄入来源而非知识页)。
+trust-record 之前在混合 vault 上完全无法运行 —— iter_trust_pages 返回全部页,_trust_metadata 在无 frontmatter 的页上抛 ValueError,而 TRUST_RESERVED_STEMS 只排除了 index/log/hot/_insights,漏掉 wiki-setup 自己装的 AGENTS.md/CLAUDE.md/GEMINI.md/README.md。用 .okignore 显式排除后解锁:信任页 554,已审 7、待审 547。lint 的 fail 现在只由 broken_links 驱动,而其中 24 条是代码块里的 bash 双括号与 TypeScript 元组被 wikilink 正则误判 —— 本 vault 结构上无法达到 pass。
 
 ## Flagged Contradictions
 

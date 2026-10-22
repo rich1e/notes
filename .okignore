@@ -16,8 +16,19 @@
 #   Chronicle/ 按年归档的日记(2021 / 2023 / 2024 / 2026)
 #   Dashboard/ 插件自动生成的派生报告(Auto Link Suggestions / Batch Link Report)
 #   Clippings/ Obsidian Web Clipper 抓取的一手文章,是 wiki-ingest 的摄入来源
+#   _meta/     框架自己的记忆面(profile 事实表 / taxonomy / todo 索引)
+#   四个根文件   wiki-setup 装的 AGENTS.md(CLAUDE/GEMINI 是它的符号链接)+ vault 自述
+#
+# 最后两条是 workaround:obsidian_wiki/trust.py 的 TRUST_RESERVED_STEMS
+# 只排除了 index/log/hot/_insights,没排这五个,导致 trust-record 在任何
+# 用 wiki-setup 建起来的 vault 上都因「missing frontmatter」整体失败。
 
 buckets
 Chronicle
 Dashboard
 Clippings
+_meta
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+README.md

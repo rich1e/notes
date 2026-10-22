@@ -1,0 +1,51 @@
+{
+  "method": "manual-lineage-and-claim-coverage-v1",
+  "not_applicable": [],
+  "pages": {
+    "concepts/emotion-wave-visualization.md": {
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:dbca34bb6f1529e2c039e9c8c913303e29fbc20fa00a6568c41a99444a141609",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.78
+    },
+    "projects/dayfold/dayfold.md": {
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:976025d63757eab9651fb2a7d57ada5ec3e2a59bc72e870625c02fdf99c38fbf",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.78
+    },
+    "skills/hybrid-vault-lint-metric-interpretation.md": {
+      "lifecycle": "draft",
+      "material_fingerprint": "sha256:e111b087ffeaaa1d8ff37e9cb7533a7177c6ad6893b9e9888776de6e537a14b7",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.88
+    },
+    "skills/manifest-delta-accounting-traps.md": {
+      "lifecycle": "draft",
+      "material_fingerprint": "sha256:c6a1947e1863d27145428bfc72a0468b0d07d06e743b0cd9bab8bf589b5cd6df",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.85
+    },
+    "skills/obsidian-wiki-daily-cron-macos.md": {
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:75b8bba2424efd33478563c92c33f619832187f4e238e92c8045a09365b3bce3",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.92
+    },
+    "skills/obsidian-wiki-memory-surface-gotchas.md": {
+      "lifecycle": "draft",
+      "material_fingerprint": "sha256:be339e0774297522097e14e6703de69f94f373219de7d014d807333f957695e5",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.85
+    },
+    "skills/vault-audit-pitfalls.md": {
+      "lifecycle": "draft",
+      "material_fingerprint": "sha256:e6c54c0c646f57df6fb5c9c1519c0adb0854c15800924e06c864dde34610913f",
+      "reviewed_at": "2026-10-22T07:40:00Z",
+      "reviewed_confidence": 0.82
+    }
+  },
+  "removed_not_applicable": [],
+  "reviewed_at": "2026-10-22T07:40:00Z",
+  "schema_version": 1
+}

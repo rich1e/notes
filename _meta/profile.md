@@ -16,7 +16,7 @@ table round-trips. Confidence is the writer's own calibration, not a measurement
 
 | Fact | Value | Confidence | Source | Updated |
 |---|---|---|---|---|
-| capture_autoprompt | 已确认关闭方式为 WIKI_STOP_CAPTURE=false 写入 ~/.claude/settings.json 的 env 块(2026-10-22 因 auto mode 分类器拦截未落盘,待用户手动或切出 auto mode 补上)。注意该 hook 不读 vault 配置,写 .env 无效 | 0.90 | session:2026-10-22 | 2026-10-22 |
+| capture_autoprompt | WIKI_STOP_CAPTURE=false 已于 2026-10-22 写入 ~/.claude/settings.json 的 env 块(28 个键之一),Stop hook 仍注册但被 kill switch 短路 —— 保留登记、只停提醒。该 hook 不读 vault 配置,写 .env 或 ~/.obsidian-wiki/config 无效 | 0.90 | session:2026-10-22 | 2026-10-22 |
 | shell_preference | shell 脚本偏好 POSIX sh + 零第三方运行时依赖；开发侧用 bats/shellcheck/shfmt | 0.85 | session:2026-10-21 | 2026-10-21 |
 | tmux_setup | tmux 3.8 + oh-my-tmux（gpakosz fork），自定义层在 ~/.config/tmux/tmux.conf.local | 0.90 | session:2026-10-21 | 2026-10-21 |
-| vault_structure | 混合 vault:552 页 wiki 层(有 category:)+ 900 页个人层(buckets/Chronicle/Clippings)。框架 lint/graph 扫全库,missing_frontmatter 等指标几乎全是个人层噪音 —— 读任何指标前先按 category: 分层 | 0.80 | session:2026-10-22 | 2026-10-22 |
+| vault_structure | 混合 vault,已用 vault-root .okignore 把个人层(buckets/Chronicle/Dashboard/Clippings 共约 900 页)挡在 wiki 扫描之外 —— 框架只扫 554 个知识页,index.md 也是这 9 段。文件仍在磁盘与 git 里。新增个人目录时同步加进 .okignore,否则 lint 会重新被个人层噪音淹没 | 0.85 | session:2026-10-22 | 2026-10-22 |
