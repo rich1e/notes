@@ -25,6 +25,8 @@ updated: 2026-09-09T03:30:00Z
 relationships:
   - target: "[[entities/google-stitch]]"
     type: uses
+  - target: "[[concepts/emotion-wave-visualization]]"
+    type: uses
 ---
 
 

@@ -47,7 +47,7 @@ npx lazycodex-ai install — 看 [lazycodex.ai](https://lazycodex.ai)
 
 > "We are restructuring the codebase to support multiple agent harnesses (OpenCode, Codex, Pi, Claude Code, and others)."
 
-读 [ROADMAP.md](./ROADMAP.md) 再贡献。PR 用 `ROADMAP` label。
+读 [ROADMAP.md](https://github.com/code-yeongyu/oh-my-openagent/blob/main/ROADMAP.md) 再贡献。PR 用 `ROADMAP` label。
 
 ### Building in Public
 

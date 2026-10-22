@@ -25,7 +25,7 @@ relationships:
   - target: "[[concepts/twelve-emotion-energy-valence-grid]]"
     type: related_to
   - target: "[[projects/dayfold/dayfold]]"
-    type: used_by
+    type: related_to
 ---
 
 # Emotion Wave 可视化范式

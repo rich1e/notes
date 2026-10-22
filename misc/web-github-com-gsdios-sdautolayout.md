@@ -99,7 +99,7 @@ Pod 集成:`pod 'SDAutoLayout', '~> 2.1.3'`
 
 ## Entities
 
-- **gsdios**(作者) — 同时维护 [[references/sdautolayout-package]] 本库 + 完整微信 demo [GSD_WeiXin](https://github.com/gsdios/GSD_WeiXin),中文 iOS 社区 2015-2018 时期的活跃开源作者
+- **gsdios**(作者) — 同时维护 SDAutoLayout 本库([gsdios/SDAutoLayout](https://github.com/gsdios/SDAutoLayout)) + 完整微信 demo [GSD_WeiXin](https://github.com/gsdios/GSD_WeiXin),中文 iOS 社区 2015-2018 时期的活跃开源作者
 
 ## Open Questions
 
