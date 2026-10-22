@@ -7,6 +7,7 @@ summary: Auto-generated consolidation report from wiki-lint --consolidate run on
 lifecycle: draft
 lifecycle_changed: 2026-09-03
 tier: peripheral
+base_confidence: 0.9
 created: 2026-09-03T02:30:00Z
 updated: 2026-09-03T02:30:00Z
 ---

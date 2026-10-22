@@ -23,6 +23,8 @@ relationships:
     type: related_to
   - target: "[[entities/claude-code]]"
     type: related_to
+  - target: "[[synthesis/concepts-claude-mem-memory-architecture × skills-claude-code-settings]]"
+    type: related_to
 ---
 
 # agent-operating-system × claude-code
@@ -77,4 +79,4 @@ relationships:
 - [[concepts/claude-mem-memory-architecture]]
 - [[concepts/claude-code-hooks-lifecycle]]
 - [[misc/web-adamchanadam-github-io-agent-handoff-kit]]
-
+- [[synthesis/concepts-claude-mem-memory-architecture × skills-claude-code-settings]] — 记忆层实现：claude-mem 的存储/注入 vs AOS 的文件层分工

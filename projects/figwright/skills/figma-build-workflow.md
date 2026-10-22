@@ -15,6 +15,9 @@ provenance:
   extracted: 0.50
   inferred: 0.45
   ambiguous: 0.05
+relationships:
+  - target: "[[projects/figwright/concepts/provider-first-codegen]]"
+    type: related_to
 ---
 
 # figma-build 工作流
@@ -77,4 +80,5 @@ figma-build:    Code/Spec ──(plan canvas)──→ Figma
 
 - [[projects/figwright/figwright]] 项目主页
 - 正向方向 [[projects/figwright/skills/figma-codegen-workflow]]
+- 生成策略 [[projects/figwright/concepts/provider-first-codegen]]
 - 工具速查 [[projects/figwright/references/figwright-tool-taxonomy]]

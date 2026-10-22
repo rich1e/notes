@@ -15,6 +15,9 @@ provenance:
   extracted: 0.75
   inferred: 0.20
   ambiguous: 0.05
+relationships:
+  - target: "[[projects/figwright/skills/figma-build-workflow]]"
+    type: related_to
 ---
 
 # provider-first codegen
@@ -72,4 +75,5 @@ candidate.status='unmapped'      → 新建:用项目风格构建;若 instanceCo
 - [[projects/figwright/figwright]] 项目主页
 - [[projects/figwright/concepts/design-context-grounding]] `get_design_context` 抽象
 - [[projects/figwright/skills/figma-codegen-workflow]] 完整工作流
+- [[projects/figwright/skills/figma-build-workflow]] 构建侧工作流（本页讲生成策略，那页讲落地流程）
 - 同类概念 [[concepts/design-md-format-spec]] / [[concepts/design-md-anti-patterns]]

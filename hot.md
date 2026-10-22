@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-10-22T06:17:45Z
+updated: 2026-10-22T06:41:08Z
 pages: 1450
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-22] INGEST source=vault:2 page updates (memory-surface 陷阱 +3/+4,daily-cron §6... pages_created=0 pages_updated=2 ...
-- [2026-10-22] INGEST source=vault:4 page updates (memory-surface §3-§4, daily-cron §6-§... pages_created=0 pages_updated=3 ...
 - [2026-10-22] QUERY query=如何关闭wiki-capture自动执行? result_pages=0 mode=normal ...
+- [2026-10-22] LINT issues_found=8 orphans=0 broken_links=38 ...
+- [2026-10-22] CROSS_LINK pages_scanned=25 links_added=10 typed_relations_written=10 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-记忆面的三条下游缺陷被查清并写入 wiki:memory hot 的 Active Threads 取 ID 最小的 7 条(表格行序被当优先级);recap 超 350 词会把 markdown 截塌并优先杀掉「最近活动」段;lint 的 wikilink 正则不剥离代码块,wiki 层 38 条断链里 17 条以上是 bash 双括号被误判,真断链约 6 条。daily cron 侧:state id 按路径字符串 hash 会产生重复目录,且 OBSIDIAN_VAULT_PATH 写相对路径时 launchd 下探测器根本没读过 manifest —— 二者已于 2026-10-22 修复。
+对 #ai-agents 簇(25 页,cohesion 0.107)做定点补链:主要缺口是「相关」段里把源页名写成了纯文本(n8n 系列 3 个 sources 页、czlonkowski 源页),已改为 wikilink;另补 figwright 生成策略↔构建流程的兄弟链、两个 agent-memory synthesis 页的互链。9 对共享 tag 里只认领了 4 对(其余分数落在 AMBIGUOUS,按规则跳过)。
 
 ## Flagged Contradictions
 

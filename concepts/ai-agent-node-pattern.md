@@ -17,6 +17,11 @@ base_confidence: 0.70
 lifecycle: draft
 lifecycle_changed: "2026-07-30"
 tier: supporting
+relationships:
+  - target: "[[sources/n8n-2-0-release]]"
+    type: derived_from
+  - target: "[[entities/czlonkowski-n8n-mcp]]"
+    type: related_to
 ---
 
 # AI Agent 节点模式
@@ -81,6 +86,6 @@ Chat memory 节点（保留对话状态）
 
 - [[entities/n8n]]
 - [[concepts/workflow-automation-platform]]
-- n8n-2-0-release
-- czlonkowski-n8n-mcp（反向应用：让 Claude 帮你搭 n8n workflow）
+- [[sources/n8n-2-0-release]]
+- [[entities/czlonkowski-n8n-mcp]]（反向应用：让 Claude 帮你搭 n8n workflow）
 - [[synthesis/Research: n8n]]

@@ -23,6 +23,8 @@ relationships:
     type: related_to
   - target: "[[skills/claude-code-settings]]"
     type: related_to
+  - target: "[[synthesis/concepts-agent-operating-system × entities-claude-code]]"
+    type: related_to
 ---
 
 # claude-mem-memory-architecture × claude-code-settings
@@ -76,3 +78,4 @@ relationships:
 - [[concepts/mcp-server-protocol-quirks]]
 - [[skills/claude-mem-memory-usage]]
 - [[entities/claude-mem]]
+- [[synthesis/concepts-agent-operating-system × entities-claude-code]] — 上层架构：AOS 五层 memory 分工与 claude-code 的边界

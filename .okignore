@@ -1,0 +1,17 @@
+# .okignore — 排除个人 Obsidian 内容,不进入 wiki 知识层
+#
+# 语法(obsidian_wiki/vault.py::okignored,gitignore 子集):
+#   - 不含 "/" 的模式匹配任意路径分量 → `buckets` 排除整个 buckets/ 树
+#   - 含 "/" 的模式锚定到 vault 根     → `/buckets` 等价
+#   - 不支持 `!` 反选
+#
+# 生效范围:所有走 iter_md() 的框架扫描 —— lint / graph-analyse /
+# memory index / trust-record / context-pack。
+# 被排除的文件仍留在磁盘与 git 中,只是不再被当作知识页。
+#
+# 背景:本 vault 是混合库。buckets/ 是用户的 PARA 工作区
+# (daily / learn / work-records / lifestyle / technology ...),
+# 2026-07 前后的 Obsidian 日记与随手记,无 frontmatter、无 wikilink 网络,
+# 与 concepts/entities/skills 等知识层不是同一类东西。
+
+buckets

@@ -15,6 +15,9 @@ base_confidence: 0.55
 lifecycle: draft
 lifecycle_changed: "2026-07-30"
 tier: peripheral
+relationships:
+  - target: "[[sources/czlonkowski-n8n-mcp]]"
+    type: derived_from
 ---
 
 # czlonkowski/n8n-mcp
@@ -65,5 +68,5 @@ n8n 是可视化拖拽工具，但**写复杂 workflow 仍要反复配置几十�
 
 - [[entities/n8n]]
 - [[concepts/ai-agent-node-pattern]]
-- czlonkowski-n8n-mcp
+- [[sources/czlonkowski-n8n-mcp]] — GitHub 仓库源页（czlonkowski/n8n-mcp）
 - [[synthesis/Research: n8n]]

@@ -21,6 +21,13 @@ lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
+relationships:
+  - target: "[[sources/n8n-github-repo]]"
+    type: derived_from
+  - target: "[[sources/n8n-2-0-release]]"
+    type: derived_from
+  - target: "[[sources/czlonkowski-n8n-mcp]]"
+    type: derived_from
 ---
 
 # Research: n8n
@@ -63,11 +70,11 @@ n8n 是一款以「**fair-code 开源 + 自托管 + AI 原生**」为核心定�
 
 ### 一手
 
-- n8n-github-repo — GitHub 仓库 README（198.7K stars / 1500+ 集成 / 双许可声明）
+- [[sources/n8n-github-repo]] — GitHub 仓库 README（198.7K stars / 1500+ 集成 / 双许可声明）
 - n8n-official-home — n8n.io 官方主页（产品定位 / 商业客户 / 合规）
 - n8n-queue-mode — docs.n8n.io Queue Mode 文档 + n8n-hosting docker-compose（生产架构）
-- czlonkowski-n8n-mcp — czlonkowski/n8n-mcp GitHub 仓库（反身性 MCP 工具）
-- n8n-2-0-release — n8n blog 2.0 release highlights + 二手汇编
+- [[sources/czlonkowski-n8n-mcp]] — czlonkowski/n8n-mcp GitHub 仓库（反身性 MCP 工具）
+- [[sources/n8n-2-0-release]] — n8n blog 2.0 release highlights + 二手汇编
 
 ### 二手
 
