@@ -15,7 +15,7 @@ created: "2026-09-09T03:50:00Z"
 updated: "2026-09-09T03:50:00Z"
 summary: "gsdios/SDAutoLayout 是 iOS UIKit 链式 AutoLayout DSL(2015-2018,v2.1.3,MIT-like):view.sd_layout.leftSpaceToView().topSpaceToView().heightIs() 一行搞定布局,内置 UITableView cell 高度自动管理 + Flow 网格布局。"
 affinity:
-  "[[projects/dayfold/dayfold]]": 3
+  dayfold: 3
 promotion_status: misc
 stub: false
 provenance:

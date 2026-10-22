@@ -22,6 +22,9 @@ relationships:
     type: related_to
   - target: "[[concepts/frontend-storage-cache]]"
     type: related_to
+  - target: "[[misc/web-kashw1n-com-blog-nodejs-2025]]"
+    type: related_to
+
 ---
 
 # JavaScript 事件循环（Event Loop）
@@ -120,6 +123,7 @@ Event Loop 是实现 JavaScript 异步的核心机制：
 - 主线程空闲时从队列取任务执行
 
 ## 相关页面
+- [[misc/web-kashw1n-com-blog-nodejs-2025|Modern Node.js in 2025]] — 运行时侧:ESM / fetch / node:test / Streams / Workers
 
 - [[concepts/browser-process-model]] — 浏览器多进程架构，JS 线程所在的 Renderer 进程
 - [[concepts/frontend-storage-cache]] — 浏览器存储与缓存，与异步请求密切相关

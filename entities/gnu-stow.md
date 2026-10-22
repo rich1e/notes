@@ -3,6 +3,9 @@ title: >-
   GNU Stow — Entity
 category: entities
 tags: [stow, dotfiles, tools, entity]
+relationships:
+  - target: "[[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager]]"
+    type: related_to
 sources:
   - "https://chezmoi.io/"
   - "https://github.com/twpayne/chezmoi/discussions/2673"
@@ -76,6 +79,7 @@ Stow 是流派 2（目录镜像 + 符号链接）的代表；chezmoi 是流派 3
 Stow 的"极简"心智模型（直接建镜像目录 + `stow <pkg>` 一键出 symlink）是其最大优势，也是其在表达力上的瓶颈：无法表达"按 hostname 切换"、"加密"、"模板变量替换"，这些场景必须让位给 chezmoi 或 Nix home-manager。
 
 ## 相关链接
+- [[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager|Dotfile 管理工具谱系]] — stow 在谱系中属「中级:symlink farm」
 
 - [[concepts/dotfile-manager]]
 - [[entities/chezmoi]]

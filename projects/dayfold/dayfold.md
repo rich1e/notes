@@ -91,3 +91,4 @@ Stitch Design System Asset ID：`assets/4b1bee32e3894e98a837dda03816a473`
 ## 引用
 
 - [[projects/dayfold/references/source-tree]] — 当前源码目录布局与各模块职责。
+- [[projects/dayfold/references/app-icon-resources-layout]] — 5 个图标(1 主 + 4 alternate)的三处资源分布与 Info.plist 命名约束。

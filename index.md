@@ -274,11 +274,12 @@ generated_by: obsidian-wiki memory index
 - [[skills/ique-dsi-sound]] — iQue DSi 趣音的麦克风录音、声音变换效果、SD 卡 AAC 音乐播放、声音叠加等完整操作指南。 ( #nintendo #ique #media #nds)
 - [[skills/macos-keychain-getBase64Key]] — macOS `security find-generic-password -s SERVICE -w` 返回密码值,但部分 go-keyring / chezmoi 工具链写入时用 `go-keyring-base64:` 前缀 + base64 编码;读取需先 strip 前缀再 `base64 -d` 解码。完整 pattern:`security find-generic-password -s SVC -w | sed 's|^go-keyring-base64:||' | base64 -d`。 ( #macos #keychain #security-command #base64 #secret-management)
 - [[skills/xcode-multiple-installation]] — macOS 并存多个 Xcode 版本时,临时切换工具链首选 `DEVELOPER_DIR` 环境变量而非 `sudo xcode-select -s`,避免交互密码与全局副作用。 ( #xcode #macos #toolchain #environment #devicectl)
+- [[skills/manifest-delta-accounting-traps]] — 手算 .manifest.json 增量时三个必踩的坑:content_hash 存裸 hex 而非 sha256: 前缀;_raw/ 提升到 _raw/_archived/ 后键不更新导致假 missing;给 cache-check 传目录会被当作单个源。 ( #vault-health #cli #debugging)
 - [[skills/mmx-cli-image-generation]] — 用 `mmx image generate` 生成图像的 CLI 流程：模型 `image-01`、3:4→1200×1600、`--prompt-optimizer` 提升稳定性，以及官方未文档化的 1500 字符提示词硬限制与 `--yes` 参数陷阱。 ( #mmx-cli #image-generation #minimax #cli #prompt-engineering #skill)
 - [[skills/neods-bios-menu-access]] — NeoDS v0.2.0 上进入 uni-bios 通用 BIOS 菜单（切地区/模式）与内置 cheat 菜单的键位组合：ROM 加载瞬间 A+B+X 触发 BIOS，游戏中 R+Start 触发 cheat，与桌面 MAME/NeoGeo 实体的 A+B+C 不同。 ( #retro-gaming #nds #handheld #keybinding)
 - [[skills/notebooklm-mcp-setup]] — ⚠ DEPRECATED — superseded by [[entities/gemini-notebook-mcp-cli]] (unified CLI + 43-tool MCP). Use [[skills/gemini-notebook-mcp-cli-setup]] instead. This page kept only for users still on the legacy `notebooklm-mcp-server`. ( #mcp #claude-code #notebooklm #llm #deprecated)
-- [[skills/obsidian-wiki-daily-cron-macos]] — 用 launchd 给 obsidian-wiki 装每日维护定时任务的完整流程与关键机制：改 LaunchAgents 副本而非 repo 模板、RunAtLoad 补跑语义、bootstrap 取代废弃的 load、幂等 zshrc 提醒、改时间需 bootout+bootstrap 重载。 ( #obsidian-wiki #launchd #workflow #claude-code)
-- [[skills/obsidian-wiki-memory-surface-gotchas]] — doctor 报的 index drift 对嵌套页是永不收敛的误报(比的是链接文本而非规范路径,判据应看 changed);memory sync 会清空迁移前 hot.md 的手写 Active Threads 且不承接进 todos.md。 ( #vault-health #cli #debugging #tools)
+- [[skills/obsidian-wiki-daily-cron-macos]] — 用 launchd 给 obsidian-wiki 装每日维护定时任务的完整流程与关键机制：改 LaunchAgents 副本而非 repo 模板、RunAtLoad 补跑语义、bootstrap 取代废弃的 load、幂等 zshrc 提醒、改时间需 bootout+bootstrap 重载。另含两个实测坑：state id 按路径字符串 hash 会产生重复目录，OBSIDIAN_VAULT_PATH 必须是绝对路径否则 launchd 下探测器永远读不到 manifest。 ( #obsidian-wiki #launchd #workflow #claude-code)
+- [[skills/obsidian-wiki-memory-surface-gotchas]] — doctor 报的 index drift 对嵌套页是永不收敛的误报(比的是链接文本而非规范路径,判据应看 changed);memory sync 会清空迁移前 hot.md 的手写 Active Threads 且不承接进 todos.md;memory hot 的 Active Threads 永远取 ID 最小的 7 条 open todo,新线程被饿死;recap 超 350 词会截塌 markdown 结构并优先杀掉「最近活动」段。 ( #vault-health #cli #debugging #tools)
 - [[skills/obsidian-wiki-trust-ledger]] — trust-record 记录逐页 reviewed_confidence + material_fingerprint 基线,只用于事后漂移检测,不控制任何晋级;--all 在本 vault 会扫全库约 1400 页并把未复审页面标为已审阅。 ( #vault-health #cli #debugging)
 - [[skills/omo-install-and-setup]] — omo 安装指南：强烈推荐让 LLM agent 代为安装（避免人工配置 11 agent 订阅/模型/鉴权出错），推荐 $49/月（ChatGPT+Kimi+GLM）vs Claude Code $200 的订阅组合。 ( #omo #install #setup #llm-agent #skill)
 - [[skills/openlore-cli]] — OpenLore 命令速查:install/orient/review/prove/enforce/mcp/drift,核心 MCP 工具族(navigate/change/remember/verify/coordinate/federate),6 capability family,substrate preset 默认。 ( #cli #openlore #ai-agents #static-analysis #mcp #commit-gate)
@@ -314,6 +315,7 @@ generated_by: obsidian-wiki memory index
 - [[skills/throttlestop-alienware-thermals]] — 通过 ThrottleStop 的 FIVR 负压（offset voltage）对 Dell Alienware 笔记本进行 CPU 降压，以降低温度、缓解 thermal throttling 并延长续航。涵盖 BIOS 解锁、配置流程、稳定性验证、风险。 ( #throttlestop #undervolt #alienware #laptop #intel #散热 #降压)
 - [[skills/gemini-notebook-mcp-cli-setup]] — 安装 gemini-notebook-mcp-cli,通过 `nlm setup add` 为任意 AI 工具配置 MCP,再通过 CDP 驱动的浏览器登录完成认证。 ( #mcp #claude-code #notebooklm #install #google)
 - [[skills/vault-audit-pitfalls]] — 按字节窗口读 frontmatter 会在长 sources 列表上误报缺字段(实际犯过);taxonomy 覆盖不全,大量在用 tag 非规范;`memory` 的规范义是 ARC 内存管理,不是认知记忆。 ( #vault-health #debugging #markdown)
+- [[skills/hybrid-vault-lint-metric-interpretation]] — 本 vault 是混合结构:552 页 wiki 层(有 category:)+ 900 页个人层(buckets/Chronicle/Clippings)。框架 lint/graph 扫全库,所以 missing_frontmatter 901、trust_metadata_errors 359 几乎全是个人层噪音。wiki 层 39 条断链里 17 条以上是代码块里的 bash 双括号测试被 wikilink 正则误判,真断链约 6 条。 ( #vault-health #cli #debugging)
 - [[skills/pattern-study-method]] — 如何把 Totoro-jam/battle-tested-patterns 当系统学习材料：分阶段路径、配套练习、给 AI 编程助手装 adopt-pattern/audit-pattern 技能。 ( #learning-method #design-patterns #interview-prep #study-plan)
 - [[skills/terminal-music]] — 用 macOS 内置的 afplay + shell 函数实现终端随机播放本地音乐，支持关键字检索、切歌、暂停、自动续播。 ( #macos #cli #tools)
 - [[skills/hackintosh-mini-build]] — 面向程序员的小尺寸高性能黑苹果方案（约 5000 元），对标 M1 Mac Studio 多核性能，支持 macOS/Windows/Linux 三系统。 ( #macos #tools #programming)
@@ -1493,7 +1495,3 @@ generated_by: obsidian-wiki memory index
 - [[sources/stanford-cs336-spring2025]] — Stanford CS336（Hashimoto & Liang 主讲，Spring 2025）从零实现一个 LLM：数据、架构、训练系统、对齐全栈覆盖；含 5 次作业（Basics/Systems/Scaling/Data/Alignment）。 ( #llm #education #research)
 - [[sources/awesome-design-md-repo]] — VoltAgent 团队维护的 DESIGN.md 精选集，含 74 个真实站点（Claude / Vercel / Notion / Linear / Stripe 等）的 design analysis，遵循 Google Labs 官方 DESIGN.md 规范。 ( #design-system #ai-coding #stitch #awesome-list #voltagent #source)
 - [[sources/li-hongyi-genai-2025]] — 台大李宏毅 2025 春《生成式AI导论》13 讲中文课，零 ML 背景友好：ML/DL 基础 → 各模态生成模型 → 指令微调 → Agent → 测试时计算 → AI 安全对齐。 ( #llm #education #course)
-
-## Uncategorized
-
-- [[Untitled]]

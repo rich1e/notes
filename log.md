@@ -214,3 +214,10 @@ title: Wiki Log
 - [2026-10-21T04:17:16Z] INGEST_URL source=https://software-dc.com/blog/4-claude-code-tmux-how-i-got-notifications-working pages_created=1 pages_updated=5 mode=misc
 - [2026-10-21T04:25:57Z] INGEST_URL source=https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyuan-bei-qiang-de-jie-jue.html pages_created=2 pages_updated=4 mode=misc
 - [2026-10-21T11:02:49Z] INGEST source="raw:batch-2026-10-21 (10 files)" pages_created=9 pages_updated=8 mode=raw
+- [2026-10-21T11:34:06Z] CROSS_LINK pages_scanned=535 links_added=14 typed_relations_written=13 pages_modified=14 orphans_remaining=11 misc_affinity_updated=2 promotion_candidates=1
+- [2026-10-22T02:07:44Z] INGEST source="raw:batch-2026-10-22 (2 files)" pages_created=2 pages_updated=2 mode=raw
+- [2026-10-22T02:47:39Z] QUERY query="obsidian-wiki 日常维护如何做?上一个问题要如何处理?" result_pages=10 mode=normal escalated=false candidates_seen=31 candidates_used=10 dropped=21
+- [2026-10-22T03:09:10Z] INGEST source="vault:2 page updates (memory-surface 陷阱 +3/+4,daily-cron §6-§9)" pages_created=0 pages_updated=2 mode=update
+- [2026-10-22T03:15:30Z] INGEST source="vault:4 page updates (memory-surface §3-§4, daily-cron §6-§9, hybrid-vault §5)" pages_created=0 pages_updated=3 mode=update
+- [2026-10-22T03:30:34Z] QUERY query=如何关闭wiki-capture自动执行? result_pages=0 mode=normal escalated=true candidates_seen=8 candidates_used=0 dropped=8
+- [2026-10-22T06:18:15Z] LINT issues_found=8 orphans=0 broken_links=38 stale=48 contradictions=0 prov_issues=154 missing_summary=903 fragmented_clusters=22 visibility_issues=1 promotion_candidates=1 synthesis_gaps=47 relationship_issues=1 temporal_issues=0 lifecycle_issues=1

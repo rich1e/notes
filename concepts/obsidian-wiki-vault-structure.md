@@ -25,6 +25,9 @@ relationships:
     type: related_to
   - target: "[[concepts/wiki-framework-self-reference]]"
     type: related_to
+  - target: "[[concepts/multi-vault-routing]]"
+    type: related_to
+
 ---
 
 # obsidian-wiki vault 标准结构
@@ -115,6 +118,7 @@ updated: <ISO timestamp>
 - 8 个类目(concepts 74 / entities 39 / skills 36 / references 25 / synthesis 38 / projects 4 / journal 3 / misc 5)
 
 ## 相关
+- [[concepts/multi-vault-routing|多 vault 切换机制]] — 多 vault 的 profile 与 config 目录布局
 
 - 框架本体:[[entities/obsidian-wiki-framework]]
 - 自我引用拓扑:[[concepts/wiki-framework-self-reference]]

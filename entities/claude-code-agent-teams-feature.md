@@ -38,6 +38,9 @@ relationships:
     type: related_to
   - target: [[concepts-agent-operating-system × concepts-deterministic-agent-memory]]
     type: related_to
+  - target: "[[misc/claude-code-agent-teams-ppt-content]]"
+    type: related_to
+
 ---
 
 # Claude Code Agent Teams 功能
@@ -133,6 +136,7 @@ Anthropic 演示了用 **16 个 agents** 自主构建 C 编译器的用例（ant
 | [[concepts/ai-tool-specialization]] | 按模型分级调度是成本控制核心 |
 
 ## Related
+- [[misc/claude-code-agent-teams-ppt-content|Claude Code Agent Teams 完整指南(PPT 综合)]] — 20 份一手资料的 5 幻灯片综合
 
 - [[synthesis/Research: Claude Code Agent Teams]] — 综合分析
 - anthropic-claude-code-agent-teams-docs — 官方一手文档

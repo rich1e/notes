@@ -37,6 +37,9 @@ relationships:
     type: derived_from
   - target: [[concepts-agent-operating-system × concepts-deterministic-agent-memory]]
     type: related_to
+  - target: "[[misc/claude-code-agent-teams-ppt-content]]"
+    type: related_to
+
 ---
 
 # Claude Code Agent Teams 工程机制
@@ -161,6 +164,7 @@ project/
 **结论**：以账单为准，dashboard 时长只算主 leader 不算所有 agent。
 
 ## Related
+- [[misc/claude-code-agent-teams-ppt-content|Claude Code Agent Teams 完整指南(PPT 综合)]] — 5 幻灯片版的一手资料综合
 
 - [[sources/cnblogs-agent-teams-complete-guide]] — 中文社区教程（二手，与官方 4 字段对齐）
 - [[sources/csdn-agent-teams-multi-process]] — CSDN 多进程通信视角（二手，Opus 4.6 实测）

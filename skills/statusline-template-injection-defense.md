@@ -22,6 +22,9 @@ relationships:
     type: uses
   - target: "[[skills/claude-code-settings]]"
     type: related_to
+  - target: "[[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense]]"
+    type: related_to
+
 ---
 
 ## 问题
@@ -90,6 +93,7 @@ fi
 共同修复模式:env 值含 `{{` / 长度明显异常 / 含已知错误前缀(如 `go-keyring-base64:` 未解码) → 视为缺失 → fail-closed 到下一个数据源。**不要 fail-open**:宁可多走一次 keychain 查询,不要把明显非密钥的字符串发到上游。
 
 ## 相关
+- [[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense|chezmoi 模板 × statusline 注入防御]] — 消费者侧的另一半
 
 - [[concepts/unrendered-chezmoi-template-env-leak]] — 概念化:chezmoi 渲染态 × env 注入的耦合
 - [[concepts/chezmoi-workflow]] — chezmoi 工作流:四个动词 + 一次更新(渲染在 `apply` 阶段)

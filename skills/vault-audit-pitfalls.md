@@ -101,6 +101,8 @@ grep -cE "\`$t\`" _meta/taxonomy.md    # 0 = 非规范
 
 - [[skills/obsidian-wiki-memory-surface-gotchas]] — doctor drift 的同类误报
 - [[skills/obsidian-wiki-trust-ledger]] — 信任层的字段要求
+- [[skills/manifest-delta-accounting-traps]] — 同源问题的另外三个实例:哈希前缀 / 归档键漂移 / 目录当源
+- [[skills/hybrid-vault-lint-metric-interpretation]] — 同一根因:指标必须先对齐到正确的页面集
 - [[skills/wiki-lint]] — tag 归一由它执行
 - [[concepts/obsidian-wiki-vault-structure]] — `_meta/` 在结构中的位置
 

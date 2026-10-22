@@ -23,6 +23,8 @@ lifecycle_changed: 2026-07-25
 relationships:
   - target: "[[entities/chezmoi]]"
     type: related_to
+  - target: "[[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense]]"
+    type: related_to
 
 ---
 
@@ -162,5 +164,6 @@ X-CMD 教程还列出 1Password、Bitwarden、LastPass、KeePassXC、gopass、pa
 - [[references/chezmoi-templating-guide]]
 
 ## 相关页面
+- [[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense|chezmoi 模板 × statusline 注入防御]] — 模板注入密钥与 env-first 消费者的耦合陷阱
 
 - [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — synthesis

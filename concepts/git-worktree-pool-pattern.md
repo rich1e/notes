@@ -33,6 +33,9 @@ relationships:
     type: extends
   - target: "[[concepts/safe-destroy-by-default]]"
     type: related_to
+  - target: "[[synthesis/Research: treehouse]]"
+    type: related_to
+
 ---
 
 # git worktree 池模式
@@ -127,5 +130,6 @@ relationships:
 
 
 ## Related
+- [[synthesis/Research: treehouse|Research: treehouse]] — 池模式的演进史与每条线背后的痛点
 
 - [[synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default|worktree 池模式 × 破坏性操作的默认安全设计]] — synthesis(池有两个破坏性操作,契约只覆盖了 destroy/prune;缺口落在用户最不知道自己在删什么的 return 上)

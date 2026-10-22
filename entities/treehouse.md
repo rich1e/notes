@@ -36,6 +36,9 @@ relationships:
     type: related_to
   - target: "[[concepts/agent-operating-system]]"
     type: related_to
+  - target: "[[synthesis/Research: treehouse]]"
+    type: related_to
+
 ---
 
 # treehouse — AI agent 并行 worktree 池 CLI
@@ -135,5 +138,6 @@ $ exit                           # 退出 subshell
 
 
 ## Related
+- [[synthesis/Research: treehouse|Research: treehouse]] — 从 12 个版本迭代读出的演化主线
 
 - [[synthesis/concepts-git-worktree-pool-pattern × concepts-safe-destroy-by-default|worktree 池模式 × 破坏性操作的默认安全设计]] — synthesis(return 会 reset 回 default branch HEAD,却无 opt-in 护栏;--if-lease-id 只防并发不防数据丢失)

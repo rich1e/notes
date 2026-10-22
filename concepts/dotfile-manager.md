@@ -3,6 +3,9 @@ title: >-
   Dotfile Manager — 概念与设计空间
 category: concepts
 tags: [dotfiles, chezmoi, stow, yadm, concept]
+relationships:
+  - target: "[[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager]]"
+    type: related_to
 sources:
   - "https://chezmoi.io/"
   - "https://github.com/twpayne/chezmoi/discussions/2673"
@@ -83,5 +86,6 @@ dotfile manager 是 [[concepts/chezmoi-three-state-model]] 这类"声明式状�
 - [[entities/gnu-stow]]
 
 ## 相关页面
+- [[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager|Dotfile 管理工具谱系]] — 工具选择的核心权衡是配置复杂度 × 跨机需求
 
 - [[synthesis/concepts-dotfile-manager × entities-chezmoi]] — synthesis

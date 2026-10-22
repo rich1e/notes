@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-21T11:02:50Z
-pages: 1449
+updated: 2026-10-22T06:17:45Z
+pages: 1450
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-21] INGEST_URL source=https://software-dc.com/blog/4-claude-code-tmux-how-i-got-n... pages_created=1 pages_updated=5 ...
-- [2026-10-21] INGEST_URL source=https://zhangjoto.github.io/tmuxzhuo-mian-tong-zhi-ji-rssyu... pages_created=2 pages_updated=4 ...
-- [2026-10-21] INGEST source=raw:batch-2026-10-21 (10 files) pages_created=9 pages_updated=8 ...
+- [2026-10-22] INGEST source=vault:2 page updates (memory-surface 陷阱 +3/+4,daily-cron §6... pages_created=0 pages_updated=2 ...
+- [2026-10-22] INGEST source=vault:4 page updates (memory-surface §3-§4, daily-cron §6-§... pages_created=0 pages_updated=3 ...
+- [2026-10-22] QUERY query=如何关闭wiki-capture自动执行? result_pages=0 mode=normal ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批量提升 10 个 _raw 草稿为 9 页。最大收获是一条贯穿法则:配置覆盖由执行顺序决定而非优先级标记——gpakosz 的 #!important 只是提前 source 的 pass,抢不过 run -b 后台加载的 TPM 插件;oh-my-tmux 主题重算在 .local 之后覆盖状态栏补丁;starship 在 oh-my-zsh 之后整体丢弃主题 PROMPT。正解不是抢顺序而是自愈(在真正需要生效时幂等地补)。另一组是 tmux 内部 API 的静默失败族:hooks 是数组、无 key 的 set-hook 会清空他人条目;user option 跨作用域影子遮蔽;show 不带 -v 读回整行。
+记忆面的三条下游缺陷被查清并写入 wiki:memory hot 的 Active Threads 取 ID 最小的 7 条(表格行序被当优先级);recap 超 350 词会把 markdown 截塌并优先杀掉「最近活动」段;lint 的 wikilink 正则不剥离代码块,wiki 层 38 条断链里 17 条以上是 bash 双括号被误判,真断链约 6 条。daily cron 侧:state id 按路径字符串 hash 会产生重复目录,且 OBSIDIAN_VAULT_PATH 写相对路径时 launchd 下探测器根本没读过 manifest —— 二者已于 2026-10-22 修复。
 
 ## Flagged Contradictions
 

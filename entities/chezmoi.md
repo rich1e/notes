@@ -3,6 +3,9 @@ title: >-
   chezmoi — Entity
 category: entities
 tags: [chezmoi, dotfiles, tools, entity]
+relationships:
+  - target: "[[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager]]"
+    type: related_to
 sources:
   - "https://chezmoi.io/"
   - "https://github.com/twpayne/chezmoi"
@@ -88,6 +91,7 @@ lifecycle_changed: 2026-07-25
 - [[references/chezmoi-nix-darwin-integration]]
 
 ## 相关页面
+- [[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager|Dotfile 管理工具谱系]] — chezmoi vs stow vs dotbot 的三层谱系
 
 - [[synthesis/concepts-dotfile-manager × entities-chezmoi]] — synthesis
 - [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — synthesis

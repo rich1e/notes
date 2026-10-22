@@ -24,6 +24,9 @@ base_confidence: 0.78
 lifecycle: draft
 lifecycle_changed: 2026-09-03
 tier: peripheral
+affinity:
+  dayfold: 1
+
 ---
 
 # SwiftUI 中用 Text 实现图文混排的 4 种方案 — Fatbobman

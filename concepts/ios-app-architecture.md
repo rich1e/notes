@@ -10,6 +10,8 @@ tags:
 relationships:
   - target: "[[projects/dayfold/dayfold]]"
     type: related_to
+  - target: "[[misc/web-github-com-gsdios-sdautolayout]]"
+    type: related_to
 sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
 created: 2026-07-01T00:00:00Z
 updated: 2026-08-03T05:47:33Z
@@ -156,6 +158,7 @@ func reducer(state: AppState, action: AppAction) -> AppState {
 - [[entities/ios17-app-development-book]] — 来源书籍
 
 ## 相关
+- [[misc/web-github-com-gsdios-sdautolayout|SDAutoLayout]] — UIKit 时代的链式 AutoLayout DSL,SwiftUI 声明式布局的前身
 
 - [[ios-data-persistence]] — ios-data-persistence
 - [[synthesis/programming-pattern-categories × ios-app-architecture]] — 架构层如何与代码级模式互补

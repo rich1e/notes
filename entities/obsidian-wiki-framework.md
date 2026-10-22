@@ -28,6 +28,9 @@ relationships:
     type: related_to
   - target: "[[concepts/wiki-framework-self-reference]]"
     type: related_to
+  - target: "[[concepts/multi-vault-routing]]"
+    type: related_to
+
 ---
 
 # obsidian-wiki 框架
@@ -92,9 +95,12 @@ https://github.com/Ar9av/obsidian-wiki — set up my wiki
 Ingest 这个仓库时,**应避免重复 distill** 框架自带内容(已存在于本 vault 的 hot.md / CLAUDE.md / 各 skill 的引用中)。本次 ingest 只创建框架本体 / owner / 自指概念 3 页,**不复制架构 / skill 列表 / CLI 文档**。详见 [[concepts/wiki-framework-self-reference]]。
 
 ## 相关
+- [[concepts/multi-vault-routing|多 vault 切换机制]] — `/wiki-switch` 持久默认与 `@name` 单次路由的双轨设计
 
 - 框架 owner:[[entities/Ar9av]]
 - 标准 vault 结构:[[concepts/obsidian-wiki-vault-structure]]
 - 自我引用拓扑:[[concepts/wiki-framework-self-reference]]
+- 增量核算陷阱:[[skills/manifest-delta-accounting-traps]]（`content_hash` 裸 hex、归档键漂移、`cache-check` 按单文件处理）
+- 指标解读:[[skills/hybrid-vault-lint-metric-interpretation]]（本 vault 是混合结构,lint 指标需先按 `category:` 分层）
 - README:https://github.com/Ar9av/obsidian-wiki
 - PyPI:https://pypi.org/project/obsidian-wiki/
