@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-22T06:55:12Z
-pages: 663
+updated: 2026-10-22T07:16:02Z
+pages: 601
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-22] CROSS_LINK pages_scanned=25 links_added=10 typed_relations_written=10 ...
 - [2026-10-22] LINT_FIX broken_links_fixed=2 typed_relations_fixed=1 confidence_fields_added=2 ...
 - [2026-10-22] INGEST source=vault:.okignore 排除 buckets/ 进入 wiki 层 pages_created=0 pages_updated=0 ...
+- [2026-10-22] INGEST source=vault:.okignore 再排除 Chronicle/ 与 Dashboard/ pages_created=0 pages_updated=0 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-buckets/ 已通过 vault-root .okignore 排除出 wiki 知识层:它是 PARA 工作区与 Obsidian 日记,无 frontmatter 也无 wikilink 网络,与 concepts/entities/skills 不是同一类内容。框架所有 iter_md 扫描(lint / graph-analyse / memory index / trust-record / context-pack)从此看不到该目录,文件仍留在磁盘与 git 中。
+buckets/、Chronicle/、Dashboard/ 三个个人内容目录已全部排除出 wiki 知识层。Dashboard/ 是插件自动生成的派生报告(Auto Link Suggestions / Batch Link Report),它一个文件就曾贡献 127 条「指向 buckets 日记」的假断链 —— Obsidian 仍能解析,只有框架扫描看不到。Clippings/ 暂未排除(剪藏带 frontmatter,是摄入来源而非知识页)。
 
 ## Flagged Contradictions
 

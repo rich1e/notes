@@ -1,6 +1,18 @@
 {
   "recentFiles": [
     {
+      "basename": "todos",
+      "path": "_meta/todos.md"
+    },
+    {
+      "basename": "taxonomy",
+      "path": "_meta/taxonomy.md"
+    },
+    {
+      "basename": "profile",
+      "path": "_meta/profile.md"
+    },
+    {
       "basename": "index",
       "path": "index.md"
     },
@@ -187,14 +199,6 @@
     {
       "basename": "web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036",
       "path": "misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036.md"
-    },
-    {
-      "basename": "dstwo-contact-fix",
-      "path": "concepts/dstwo-contact-fix.md"
-    },
-    {
-      "basename": "designable-iframe-component-bridge",
-      "path": "projects/flow-design-system/concepts/designable-iframe-component-bridge.md"
     }
   ],
   "omittedPaths": [],

@@ -15,7 +15,9 @@
 #   buckets/   PARA 工作区 + Obsidian 日记(2022-10 起逐日记录)
 #   Chronicle/ 按年归档的日记(2021 / 2023 / 2024 / 2026)
 #   Dashboard/ 插件自动生成的派生报告(Auto Link Suggestions / Batch Link Report)
+#   Clippings/ Obsidian Web Clipper 抓取的一手文章,是 wiki-ingest 的摄入来源
 
 buckets
 Chronicle
 Dashboard
+Clippings
