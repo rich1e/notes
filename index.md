@@ -65,6 +65,7 @@ generated_by: obsidian-wiki memory index
 - [[concepts/no-llm-hot-path]] — 把昂贵 / 非确定性 / 依赖网络的 LLM 调用挪出 hot path(每次 agent 都跑):确定性算法跑 hot,LLM 只在生成 / 验证 / 整合等冷路径 opt-in 介入。 ( #ai-architecture #ai-agents #hot-path #determinism #openlore #safety)
 - [[concepts/inshellisense-reload-compat]] — inshellisense 是 shell wrapper 模式（source → 启动 is daemon → exit），reload 需 ISTERM 守卫避免破坏 daemon 状态 ( #topic/zsh #topic/inshellisense #topic/shell-wrapper)
 - [[concepts/ios-app-architecture]] — iOS 主流架构模式对比：MVC（UIKit 默认）、MVVM（SwiftUI 推荐）、VIPER（大型项目）、Redux/MVI（单向数据流）及反模式速查。 ( #ios #swiftui #app-architecture #state-management)
+- [[concepts/iterm2-tmux-bottom-gap]] — tmux 状态栏与 iTerm2 窗口底边之间的缝隙，根因是 iTerm2 网格行数向下取整留下的余数， 与 tmux 配置无关；余数为 0 或 1 时 iTerm2 会少放一整行，缝隙会突然跳到一整行。 ( #tmux #macos #debugging #cli #shell)
 - [[concepts/javascript-event-loop]] — JavaScript 单线程执行模型与事件循环机制：调用栈、任务队列、微任务与宏任务的执行顺序；附 Win32 消息循环历史背景与 Java 定时器对比。 ( #javascript #browser)
 - [[concepts/jsonl-session-tree]] — pi-coding-agent session 是 JSONL 树:第一行 header(type/version/id/timestamp/cwd/parentSession),后续行是 entries 带 id/parentId 形成树。entry 类型 8 种 + AgentMessage union 7 种。compaction entry 用 firstKeptEntryId 标记 token 边界。open-codesign / dsh / CoDesign 都用此模式或其变体。 ( #jsonl #session #tree-structure #pi-coding-agent #compaction #append-only #concept)
 - [[concepts/kimi-delta-attention]] — Moonshot AI 在 Kimi K3 中提出的 Attention 变体，针对长上下文推理时 KV 缓存内存爆炸问题，声称在 100 万 token 上下文下解码速度提升最高 6.3×。 ( #chinese-ai #attention-mechanism #long-context)
@@ -587,3 +588,7 @@ generated_by: obsidian-wiki memory index
 - [[sources/stanford-cs336-spring2025]] — Stanford CS336（Hashimoto & Liang 主讲，Spring 2025）从零实现一个 LLM：数据、架构、训练系统、对齐全栈覆盖；含 5 次作业（Basics/Systems/Scaling/Data/Alignment）。 ( #llm #education #research)
 - [[sources/awesome-design-md-repo]] — VoltAgent 团队维护的 DESIGN.md 精选集，含 74 个真实站点（Claude / Vercel / Notion / Linear / Stripe 等）的 design analysis，遵循 Google Labs 官方 DESIGN.md 规范。 ( #design-system #ai-coding #stitch #awesome-list #voltagent #source)
 - [[sources/li-hongyi-genai-2025]] — 台大李宏毅 2025 春《生成式AI导论》13 讲中文课，零 ML 背景友好：ML/DL 基础 → 各模态生成模型 → 指令微调 → Agent → 测试时计算 → AI 安全对齐。 ( #llm #education #course)
+
+## Uncategorized
+
+- [[Untitled]]

@@ -227,3 +227,4 @@ title: Wiki Log
 - [2026-10-22T07:16:01Z] INGEST source="vault:.okignore 再排除 Chronicle/ 与 Dashboard/" pages_created=0 pages_updated=0 mode=config
 - [2026-10-22T07:28:03Z] INGEST source="vault:.okignore 再排除 Clippings/" pages_created=0 pages_updated=0 mode=config
 - [2026-10-22T07:59:22Z] INGEST source="vault:.okignore 加 _meta 与四个根文件,trust-record 解锁" pages_created=0 pages_updated=0 mode=config
+- [2026-10-23T07:32:35Z] CAPTURE type=concepts page=concepts/iterm2-tmux-bottom-gap.md title="iTerm2 底部缝隙：网格取整余数与 tmux 状态栏"

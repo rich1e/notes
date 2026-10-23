@@ -1,6 +1,14 @@
 {
   "recentFiles": [
     {
+      "basename": "index",
+      "path": "index.md"
+    },
+    {
+      "basename": "README",
+      "path": "README.md"
+    },
+    {
       "basename": "todos",
       "path": "_meta/todos.md"
     },
@@ -11,10 +19,6 @@
     {
       "basename": "profile",
       "path": "_meta/profile.md"
-    },
-    {
-      "basename": "index",
-      "path": "index.md"
     },
     {
       "basename": "zustand-core-architecture × zustand",
@@ -169,10 +173,6 @@
       "path": "AGENTS.md"
     },
     {
-      "basename": "README",
-      "path": "README.md"
-    },
-    {
       "basename": "mame-rom-to-neods-conversion",
       "path": "concepts/mame-rom-to-neods-conversion.md"
     },
@@ -195,10 +195,6 @@
     {
       "basename": "nds-flashcard",
       "path": "entities/nds-flashcard.md"
-    },
-    {
-      "basename": "web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036",
-      "path": "misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036.md"
     }
   ],
   "omittedPaths": [],

@@ -3,8 +3,8 @@ title: Owner Profile
 category: _meta
 tags: [meta/profile]
 sources: [conversation]
-created: 2026-10-22
-updated: 2026-10-22
+created: 2026-10-23
+updated: 2026-10-23
 generated_by: obsidian-wiki memory profile
 ---
 
@@ -18,5 +18,6 @@ table round-trips. Confidence is the writer's own calibration, not a measurement
 |---|---|---|---|---|
 | capture_autoprompt | WIKI_STOP_CAPTURE=false 已于 2026-10-22 写入 ~/.claude/settings.json 的 env 块(28 个键之一),Stop hook 仍注册但被 kill switch 短路 —— 保留登记、只停提醒。该 hook 不读 vault 配置,写 .env 或 ~/.obsidian-wiki/config 无效 | 0.90 | session:2026-10-22 | 2026-10-22 |
 | shell_preference | shell 脚本偏好 POSIX sh + 零第三方运行时依赖；开发侧用 bats/shellcheck/shfmt | 0.85 | session:2026-10-21 | 2026-10-21 |
+| terminal_setup | 主终端是 iTerm2 3.7.4（Retina 2x，MapleMono-NF-CN-Regular 13pt，行高 18pt，标签栏 40pt）；tmux 状态栏与底边的缝隙由 ~/store/pkg/oh-my-tmux/iterm-fit.sh 处理，prefix+J 手动 + client-attached 自动 | 0.88 | session:2026-10-23 | 2026-10-23 |
 | tmux_setup | tmux 3.8 + oh-my-tmux（gpakosz fork），自定义层在 ~/.config/tmux/tmux.conf.local | 0.90 | session:2026-10-21 | 2026-10-21 |
 | vault_structure | 混合 vault,已用 vault-root .okignore 把个人层(buckets/Chronicle/Dashboard/Clippings 共约 900 页)挡在 wiki 扫描之外 —— 框架只扫 554 个知识页,index.md 也是这 9 段。文件仍在磁盘与 git 里。新增个人目录时同步加进 .okignore,否则 lint 会重新被个人层噪音淹没 | 0.85 | session:2026-10-22 | 2026-10-22 |

@@ -3,8 +3,8 @@ title: Todo Index
 category: _meta
 tags: [meta/todos]
 sources: [conversation]
-created: 2026-10-22
-updated: 2026-10-22
+created: 2026-10-23
+updated: 2026-10-23
 generated_by: obsidian-wiki memory todo
 ---
 
@@ -27,6 +27,7 @@ safe to edit by hand — the table round-trips. An open item untouched for
 | t13 | open | 修 manifest 键漂移:12 条 _raw/X 键与 22 个已归档源补录,stats 三字段重算 | wiki-status 10-22 | 2026-10-22 | 2026-10-22 |
 | t14 | open | 修 38 条 wiki 层断链,历史 consolidation-* 报告页按约定不改 | wiki-status 10-22 | 2026-10-22 | 2026-10-22 |
 | t15 | open | 处理 31 个 stale core 页:剪藏直转未改写的需重写不是刷新 | wiki-status 10-22 | 2026-10-22 | 2026-10-22 |
+| t16 | open | 验证 concepts/iterm2-tmux-bottom-gap 的 PAD=2 是否随显示缩放变化：接非 Retina 外接屏或改窗口缩放后重跑 iterm-fit.sh --calibrate，对比三个常量是否稳定 | concepts/iterm2-tmux-bottom-gap.md | 2026-10-23 | 2026-10-23 |
 | t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
