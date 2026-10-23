@@ -29,6 +29,8 @@ relationships:
     type: related_to
   - target: "[[concepts/agent-team-mailbox-protocol]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad Party Mode 四种模式

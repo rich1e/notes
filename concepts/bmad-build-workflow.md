@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[concepts/bmad-preventing-agent-conflicts]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad Build 工作流（最少人工、最大安全）

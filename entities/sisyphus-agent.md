@@ -29,6 +29,8 @@ relationships:
     type: related_to
   - target: "[[concepts/omo-discipline-agents]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # Sisyphus Agent

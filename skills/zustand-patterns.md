@@ -32,6 +32,8 @@ relationships:
     type: related_to
   - target: "[[projects/trek/trek]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
 ---
 
 # Zustand 最佳实践与常见模式

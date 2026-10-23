@@ -25,6 +25,8 @@ relationships:
     type: related_to
   - target: "[[projects/trek/concepts/auth-system]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/trek.txt|trek.txt]]"
 ---
 
 # Trek 环境变量配置参考

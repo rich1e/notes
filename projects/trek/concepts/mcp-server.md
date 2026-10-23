@@ -29,6 +29,8 @@ relationships:
     type: uses
   - target: "[[synthesis/trek-auth-system × trek-mcp-server]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/trek.txt|trek.txt]]"
 ---
 
 # Trek MCP 服务器 — AI 集成接口

@@ -16,6 +16,8 @@ provenance:
   extracted: 0.85
   inferred: 0.15
   ambiguous: 0.0
+snapshots:
+  - "[[_raw/_archived/2026-09-06-ios26-xcode26-required|2026-09-06-ios26-xcode26-required]]"
 ---
 
 # iOS 26 真机调试要求 Xcode 26.x —— DDI 缺失陷阱

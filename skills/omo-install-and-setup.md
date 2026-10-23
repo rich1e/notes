@@ -26,6 +26,8 @@ relationships:
   - target: "[[concepts/omo-editions-ultimate-vs-light]]"
     type: related_to
 summary: "omo 安装指南：强烈推荐让 LLM agent 代为安装（避免人工配置 11 agent 订阅/模型/鉴权出错），推荐 $49/月（ChatGPT+Kimi+GLM）vs Claude Code $200 的订阅组合。"
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # omo 安装与设置（让 LLM agent 帮你装）

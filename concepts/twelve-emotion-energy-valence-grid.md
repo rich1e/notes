@@ -24,6 +24,8 @@ tier: supporting
 relationships:
   - target: "[[concepts/emotion-wave-visualization]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/Emotion-Wave|Emotion-Wave]]"
 ---
 
 # 12 情绪 Energy × Valence 二维坐标系

@@ -28,7 +28,8 @@ relationships:
     type: related_to
   - target: "[[concepts/bmad-delivery-loop]]"
     type: related_to
-
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 # BMad 命名 Agent
 

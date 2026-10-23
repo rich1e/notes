@@ -25,6 +25,9 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 created: 2026-09-02
 updated: 2026-09-02
 tier: supporting
+snapshots:
+  - "[[_raw/_archived/2026-09-02-nstextattachment-bounds-overflow|2026-09-02-nstextattachment-bounds-overflow]]"
+  - "[[_raw/_archived/2026-09-02-uikit-nstextattachment-imagebounds-api-gap|2026-09-02-uikit-nstextattachment-imagebounds-api-gap]]"
 ---
 
 # UIKit 与 AppKit 的 NSTextAttachment API 差异

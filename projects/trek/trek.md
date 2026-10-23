@@ -33,6 +33,8 @@ relationships:
     type: related_to
   - target: "[[entities/zustand]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/trek.txt|trek.txt]]"
 ---
 
 # Trek — 自托管实时协同旅行计划器

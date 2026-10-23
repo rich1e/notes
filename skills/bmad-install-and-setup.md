@@ -25,6 +25,8 @@ relationships:
     type: related_to
   - target: "[[skills/bmad-customize-skill]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad 安装与设置

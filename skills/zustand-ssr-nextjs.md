@@ -27,6 +27,8 @@ relationships:
     type: uses
   - target: "[[concepts/zustand-middleware-system]]"
     type: uses
+snapshots:
+  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
 ---
 
 # Zustand SSR 与 Next.js 集成

@@ -27,6 +27,8 @@ relationships:
     type: related_to
   - target: "[[projects/trek/concepts/mcp-server]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/trek.txt|trek.txt]]"
 ---
 
 # Trek 插件系统（Addon System）

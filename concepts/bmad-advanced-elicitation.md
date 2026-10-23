@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[concepts/bmad-build-workflow]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad 高级 Elicitation（结构化推理方法）

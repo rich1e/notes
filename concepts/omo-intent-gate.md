@@ -24,6 +24,8 @@ relationships:
   - target: "[[concepts/omo-ultrawork-mode]]"
     type: related_to
 summary: "omo IntentGate：行动前分析用户真实意图而非字面解读，Ultimate 有完整 IntentGate，Light Edition 仅识别 ultrawork/ulw 关键词触发全 agent 模式。"
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # omo IntentGate（行动前分析真实意图）

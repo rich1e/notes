@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[projects/dayfold/dayfold]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/Emotion-Wave|Emotion-Wave]]"
 ---
 
 # Emotion Wave 可视化范式

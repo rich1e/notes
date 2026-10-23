@@ -31,6 +31,8 @@ relationships:
     type: uses
   - target: "[[synthesis/trek-auth-system × trek-mcp-server]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/trek.txt|trek.txt]]"
 ---
 
 # Trek 认证与安全系统

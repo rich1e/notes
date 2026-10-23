@@ -2151,6 +2151,123 @@
       "pages_produced": [
         "skills/hybrid-vault-lint-metric-interpretation.md"
       ]
+    },
+    "_raw/_archived/zustand.txt": {
+      "content_hash": "89f5c3e308e5088e13a9a8cb89d68c86dcdbf216e7ec1262eebae5fae7236abe",
+      "last_ingested": "2026-10-23T09:50:32.455034+00:00",
+      "pages_produced": [
+        "concepts/zustand-core-architecture.md",
+        "concepts/zustand-middleware-system.md",
+        "concepts/zustand-react-integration.md",
+        "entities/zustand.md",
+        "skills/zustand-patterns.md",
+        "skills/zustand-ssr-nextjs.md",
+        "skills/zustand-typescript.md"
+      ]
+    },
+    "_raw/_archived/2026-09-02-nstextattachment-bounds-overflow.md": {
+      "content_hash": "f7f20bd63b6d390d9a3bbe6040370ab409b0d0f43a2972a0cbd31b98b0fbf6ca",
+      "last_ingested": "2026-10-23T09:51:35.783774+00:00",
+      "pages_produced": [
+        "projects/dayfold/skills/nstextattachment-bounds-overflow.md",
+        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md",
+        "references/uikit-nstextattachment-vs-appkit.md"
+      ]
+    },
+    "_raw/_archived/2026-09-02-swiftui-editor-scrollview-vs-attachment.md": {
+      "content_hash": "2dc0a01c4bc1c069ba5ac4a52c58cc22d6f6146f3cd801274470d4e4e386fe41",
+      "last_ingested": "2026-10-23T09:51:35.870814+00:00",
+      "pages_produced": [
+        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md"
+      ]
+    },
+    "_raw/_archived/2026-09-02-uikit-nstextattachment-imagebounds-api-gap.md": {
+      "content_hash": "74a869a780dd50114e56efa8603283391105f2774da13753092c8140adc4e6f4",
+      "last_ingested": "2026-10-23T09:51:35.959479+00:00",
+      "pages_produced": [
+        "references/uikit-nstextattachment-vs-appkit.md"
+      ]
+    },
+    "_raw/_archived/2026-09-06-ios-bundle-id-case-sensitivity.md": {
+      "content_hash": "e4fa1000e012a797191c8168ab2092ab3f1cdd551d4b9bc434a26fa9661fc68d",
+      "last_ingested": "2026-10-23T09:51:36.043652+00:00",
+      "pages_produced": [
+        "projects/dayfold/skills/ios-bundle-id-case-sensitivity.md"
+      ]
+    },
+    "_raw/_archived/2026-09-06-ios26-xcode26-required.md": {
+      "content_hash": "9b422e3eae5678253cf7590b1a9dbf7d606c7f6794d9821ff5632d2e99b0e8fa",
+      "last_ingested": "2026-10-23T09:51:36.126189+00:00",
+      "pages_produced": [
+        "projects/dayfold/skills/ios26-xcode26-required.md"
+      ]
+    },
+    "_raw/_archived/2026-09-06-xcode-multiple-installation.md": {
+      "content_hash": "291d2ff4ab380375137c4f22509579bde7318e25215200f7d03559a3f73b45bb",
+      "last_ingested": "2026-10-23T09:51:36.215414+00:00",
+      "pages_produced": [
+        "skills/xcode-multiple-installation.md"
+      ]
+    },
+    "_raw/_archived/agent-operating-system.txt": {
+      "content_hash": "2febfeaedb4c46a4df6c4254e3206f67867d5d37d38b6468197adb9216b412b1",
+      "last_ingested": "2026-10-23T09:51:36.303263+00:00",
+      "pages_produced": [
+        "concepts/agent-operating-system.md"
+      ]
+    },
+    "_raw/_archived/github-bmad-code-org-bmad-method.txt": {
+      "content_hash": "e9576407155b8233e47a601ead20efa87eb8a817d3d78b9a29d2ae4dd7b847f0",
+      "last_ingested": "2026-10-23T09:51:36.396896+00:00",
+      "pages_produced": [
+        "concepts/bmad-advanced-elicitation.md",
+        "concepts/bmad-build-workflow.md",
+        "concepts/bmad-clarify-analyze-plan.md",
+        "concepts/bmad-delivery-loop.md",
+        "concepts/bmad-named-agent-architecture.md",
+        "concepts/bmad-party-mode-modes.md",
+        "concepts/bmad-preventing-agent-conflicts.md",
+        "entities/bmad-method.md",
+        "entities/bmad-named-agent.md",
+        "entities/bmad-party-mode.md",
+        "references/bmad-method-github-readme.md",
+        "skills/bmad-customize-skill.md",
+        "skills/bmad-install-and-setup.md"
+      ]
+    },
+    "_raw/_archived/github-code-yeongyu-oh-my-openagent.txt": {
+      "content_hash": "a2e135e2e0c8832f7467063ed75f9adba1ca1d74a5c3957c09ea7ff69345f2f7",
+      "last_ingested": "2026-10-23T09:51:36.490378+00:00",
+      "pages_produced": [
+        "concepts/omo-agent-category-routing.md",
+        "concepts/omo-discipline-agents.md",
+        "concepts/omo-editions-ultimate-vs-light.md",
+        "concepts/omo-hashline-edits.md",
+        "concepts/omo-intent-gate.md",
+        "concepts/omo-skill-embedded-mcps.md",
+        "concepts/omo-team-mode.md",
+        "concepts/omo-ultrawork-mode.md",
+        "entities/hephaestus-agent.md",
+        "entities/oh-my-openagent.md",
+        "entities/sisyphus-agent.md",
+        "references/omo-github-readme.md",
+        "references/omo-team-mode-config-schema.md",
+        "skills/omo-install-and-setup.md"
+      ]
+    },
+    "_raw/_archived/trek.txt": {
+      "content_hash": "1e6b6da041569cfa79fc89c1ab04b5288f3de16d103714ba69124766e3f9a1cc",
+      "last_ingested": "2026-10-23T09:51:36.584030+00:00",
+      "pages_produced": [
+        "projects/trek/concepts/addon-system.md",
+        "projects/trek/concepts/architecture-overview.md",
+        "projects/trek/concepts/auth-system.md",
+        "projects/trek/concepts/mcp-server.md",
+        "projects/trek/concepts/realtime-sync.md",
+        "projects/trek/references/database-schema.md",
+        "projects/trek/references/environment-variables.md",
+        "projects/trek/trek.md"
+      ]
     }
   },
   "stats": {

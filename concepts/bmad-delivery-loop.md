@@ -28,6 +28,8 @@ relationships:
     type: related_to
   - target: [[concepts-agent-operating-system × concepts-deterministic-agent-memory]]
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad 交付闭环（Clarify → Plan → Build → Learn）

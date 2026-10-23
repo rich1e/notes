@@ -35,6 +35,8 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 created: 2026-09-02
 updated: 2026-09-02
 tier: supporting
+snapshots:
+  - "[[_raw/_archived/2026-09-02-nstextattachment-bounds-overflow|2026-09-02-nstextattachment-bounds-overflow]]"
 ---
 
 # NSTextAttachment 在 UITextView 中被纵向拉伸的根因与修复

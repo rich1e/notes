@@ -27,6 +27,8 @@ relationships:
     type: derived_from
   - target: "[[concepts/zustand-react-integration]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
 ---
 
 # Zustand 中间件系统

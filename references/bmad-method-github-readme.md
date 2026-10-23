@@ -20,6 +20,8 @@ base_confidence: 0.85
 lifecycle: reviewed
 lifecycle_changed: "2026-08-05"
 tier: core
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad Method GitHub README

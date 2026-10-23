@@ -31,6 +31,9 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 created: 2026-09-02
 updated: 2026-09-02
 tier: supporting
+snapshots:
+  - "[[_raw/_archived/2026-09-02-nstextattachment-bounds-overflow|2026-09-02-nstextattachment-bounds-overflow]]"
+  - "[[_raw/_archived/2026-09-02-swiftui-editor-scrollview-vs-attachment|2026-09-02-swiftui-editor-scrollview-vs-attachment]]"
 ---
 
 # 图文混排下外层 ScrollViewReader.scrollTo 的反行为

@@ -27,6 +27,8 @@ relationships:
     type: related_to
   - target: "[[skills/bmad-customize-skill]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad 三腿凳：Skill / 命名 Agent / Customization

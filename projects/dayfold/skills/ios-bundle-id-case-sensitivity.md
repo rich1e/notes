@@ -16,6 +16,8 @@ provenance:
   extracted: 0.8
   inferred: 0.2
   ambiguous: 0.0
+snapshots:
+  - "[[_raw/_archived/2026-09-06-ios-bundle-id-case-sensitivity|2026-09-06-ios-bundle-id-case-sensitivity]]"
 ---
 
 # iOS Bundle ID 大小写与 Provisioning Profile 不匹配

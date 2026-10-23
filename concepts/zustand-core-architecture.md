@@ -28,6 +28,8 @@ relationships:
     type: uses
   - target: "[[synthesis/zustand-core-architecture × zustand]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
 ---
 
 # Zustand 核心架构 — createStore 与 StoreApi

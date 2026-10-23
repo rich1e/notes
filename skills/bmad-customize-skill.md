@@ -27,6 +27,8 @@ relationships:
     type: related_to
   - target: "[[skills/bmad-install-and-setup]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
 ---
 
 # BMad Customize Skill（TOML 覆盖系统）

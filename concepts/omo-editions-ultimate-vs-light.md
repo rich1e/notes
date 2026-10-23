@@ -26,6 +26,8 @@ relationships:
   - target: "[[skills/omo-install-and-setup]]"
     type: related_to
 summary: "omo 两个发行版对比：Ultimate（OpenCode harness，11 agents / 54 hooks / 5 MCP，全功能）vs Light（Codex CLI，8 组件，轻量便携），相同 SUL-1.0 许可。"
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # omo Editions 对比（Ultimate vs Light）

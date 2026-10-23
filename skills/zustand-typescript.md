@@ -29,6 +29,8 @@ relationships:
     type: uses
   - target: "[[skills/zustand-patterns]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
 ---
 
 # Zustand TypeScript 使用指南

@@ -26,6 +26,8 @@ relationships:
     type: derived_from
   - target: "[[entities/oh-my-openagent]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # omo Team Mode 11 字段配置 Schema

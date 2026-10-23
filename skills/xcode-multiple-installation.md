@@ -16,6 +16,8 @@ provenance:
   extracted: 1.0
   inferred: 0.0
   ambiguous: 0.0
+snapshots:
+  - "[[_raw/_archived/2026-09-06-xcode-multiple-installation|2026-09-06-xcode-multiple-installation]]"
 ---
 
 # macOS 多 Xcode 共存时如何切换

@@ -26,6 +26,8 @@ relationships:
     type: derived_from
   - target: "[[concepts/zustand-middleware-system]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
 ---
 
 # Zustand React 集成 — useSyncExternalStore 与选择器

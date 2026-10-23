@@ -33,7 +33,8 @@ relationships:
     type: related_to
   - target: "[[concepts/omo-editions-ultimate-vs-light]]"
     type: related_to
-
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 # Oh My OpenAgent (omo)
 

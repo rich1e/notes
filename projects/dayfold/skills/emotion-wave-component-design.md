@@ -26,6 +26,8 @@ relationships:
     type: uses
   - target: "[[projects/dayfold/skills/warm-theme-tokens]]"
     type: uses
+snapshots:
+  - "[[_raw/_archived/Emotion-Wave|Emotion-Wave]]"
 ---
 
 # EmotionWave SwiftUI 组件设计

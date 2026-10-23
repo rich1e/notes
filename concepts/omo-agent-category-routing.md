@@ -27,6 +27,8 @@ relationships:
   - target: "[[entities/hephaestus-agent]]"
     type: related_to
 summary: "omo 根据工作类型自动选模型的路由机制：visual-engineering / deep / quick / ultrabrain 四 category，避免每次手动指定模型。"
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # omo Agent Category Routing（4 类工作自动选模型）

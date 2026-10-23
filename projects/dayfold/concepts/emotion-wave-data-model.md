@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[projects/dayfold/dayfold]]"
     type: extends
+snapshots:
+  - "[[_raw/_archived/Emotion-Wave|Emotion-Wave]]"
 ---
 
 # EmotionWave 数据模型

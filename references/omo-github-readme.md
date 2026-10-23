@@ -20,6 +20,8 @@ base_confidence: 0.82
 lifecycle: reviewed
 lifecycle_changed: "2026-08-05"
 tier: core
+snapshots:
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
 ---
 
 # omo GitHub README
