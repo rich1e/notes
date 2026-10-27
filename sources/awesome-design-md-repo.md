@@ -1,7 +1,7 @@
 ---
 title: "VoltAgent/awesome-design-md — 74 个真实站点的 DESIGN.md 精选集"
 category: references
-tags: [design-system, ai-coding, stitch, awesome-list, voltagent, source]
+tags: [design-system, ai-coding, stitch, voltagent, source]
 sources:
   - "https://github.com/VoltAgent/awesome-design-md"
 source_url: "https://github.com/VoltAgent/awesome-design-md"

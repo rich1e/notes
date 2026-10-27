@@ -2,7 +2,7 @@
 
 title: ThrottleStop 与 FIVR 降压原理
 category: concept
-tags: [throttlestop, fivr, msr-0x150, undervolt, intel, 降压]
+tags: [throttlestop, fivr, msr-0x150, undervolt, intel]
 relationships:
   - target: "[[references/ultrabookreview-throttlestop-guide-2026]]"
     type: related_to

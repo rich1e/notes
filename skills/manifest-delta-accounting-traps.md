@@ -77,9 +77,9 @@ if sha256_file(p) == strip_algo(entry.get('content_hash')):   # ✅
 本 vault 的 12 条陈旧键(全部是 2026-09 之前的旧批次):
 
 ```
-_raw/agent-operating-system.txt          → _raw/_archived/agent-operating-system.txt
-_raw/trek.txt                             → _raw/_archived/trek.txt
-_raw/zustand.txt                          → _raw/_archived/zustand.txt
+_raw/agent-operating-system.txt          → _raw/_archived/agent-operating-system.md
+_raw/trek.txt                             → _raw/_archived/trek.md
+_raw/zustand.txt                          → _raw/_archived/zustand.md
 _raw/github-bmad-code-org-bmad-method.txt
 _raw/github-code-yeongyu-oh-my-openagent.txt
 _raw/2026-09-02-nstextattachment-bounds-overflow.md

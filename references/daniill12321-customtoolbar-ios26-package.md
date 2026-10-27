@@ -4,8 +4,6 @@ category: references
 tags:
   - swiftui
   - ios-26
-  - github
-  - repository
   - safeareabar
   - glass-effect
   - tutorial

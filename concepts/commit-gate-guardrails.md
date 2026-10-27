@@ -6,7 +6,6 @@ tags:
   - ai-agents
   - commit-gate
   - safety
-  - drift-detection
   - openlore
 sources:
   - https://github.com/clay-good/OpenLore

@@ -3,7 +3,6 @@ title: "Sisyphus Agent"
 category: entities
 tags:
   - omo
-  - agent-orchestration
   - opus-5
   - kimi-k3
   - glm-5
@@ -30,7 +29,7 @@ relationships:
   - target: "[[concepts/omo-discipline-agents]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.md|github-code-yeongyu-oh-my-openagent]]"
 ---
 
 # Sisyphus Agent

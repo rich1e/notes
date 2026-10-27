@@ -4,14 +4,9 @@ category: references
 tags:
   - swift
   - ios
-  - uitextview
   - nstextattachment
-  - uitextviewdelegate
   - tap-detection
-  - rich-text
-  - hyperlink
   - attachment
-  - reference
 sources:
   - "[[skills/uiviewrepresentable-uitextview-rich-text]]"
   - "[[projects/dayfold/skills/entry-editor-image-dirty-tracking]]"

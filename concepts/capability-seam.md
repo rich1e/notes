@@ -2,7 +2,6 @@
 title: "Capability Seam — Service Definition / Provider / Consumer 三件套"
 category: concepts
 tags:
-  - cordis
   - capability-seam
   - service-definition
   - provider

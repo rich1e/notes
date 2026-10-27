@@ -6,7 +6,7 @@ tags:
   - crowdsec
   - ssh-hardening
   - ids
-  - skills
+  - skill
 summary: "Fail2Ban 与 CrowdSec 设置 skill：日志正则匹配 + iptables ban（Fail2Ban 范式），或社区共享 IP 黑名单（CrowdSec 现代替代）。包含 jail 模板 / email 告警 / 持久化 ban。"
 sources:
   - "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server#firewall-with-ufw-uncomplicated-firewall"

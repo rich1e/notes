@@ -29,7 +29,7 @@
       "topic": "外星人笔记本 ThrottleStop 降压降温"
     }
   ],
-  "last_updated": "2026-10-22T03:03:51Z",
+  "last_updated": "2026-10-27T07:31:58Z",
   "notes": {
     "last_updated_bump_2026-10-22": "last_updated 手工推进到本次 ingest 之后。此字段没有任何代码写入(cache-update / memory sync 均不碰它),而 daily-update.sh 的「有新源了吗」探测器恰恰以它为基准 —— 字段不推进就会把已摄入的源误报成 stale。本仓库里 daily-update.sh 的路径解析是相对当前工作目录的,而 launchd 任务的 CWD 是 /,所以 manifest 从未被真正读过,探测器一直报「up to date」。2026-10-22 同时把全局 config 的 OBSIDIAN_VAULT_PATH 从 '.' 改成绝对路径,探测器这才真正开始工作;两者必须一起修,否则会从「永远说没变化」变成「永远说有 10 个变化」。下一次 cache-update 后仍需手工推进本字段。",
     "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
@@ -1053,94 +1053,6 @@
       "size_bytes": 8893916,
       "source_type": "document"
     },
-    "_raw/2026-08-07-153809-flowimage-1.txt": {
-      "archived_to": null,
-      "capture_source": "claude-session",
-      "content_hash": "sha256:3eb2a358157367999a909b1732776d415fb46864df42b557a2d6e4fbe6086dd2",
-      "ingested_at": "2026-08-07T15:38:09Z",
-      "last_ingested": "2026-08-07T15:38:09Z",
-      "modified_at": "2026-08-07T15:38:09Z",
-      "pages_created": [
-        "projects/flow-design-system/flow-design-system",
-        "projects/flow-design-system/concepts/triple-repo-component-contract",
-        "projects/flow-design-system/concepts/designable-iframe-component-bridge",
-        "projects/flow-design-system/concepts/ai-component-library-runtime",
-        "projects/flow-design-system/concepts/ai-vs-core-component-source-routing",
-        "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
-        "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
-      ],
-      "pages_updated": [
-        "concepts/design-system-as-ai-context",
-        "concepts/ai-tool-specialization",
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "project": "flow-design-system",
-      "raw_missing_after_ingest": "原始 transcript 在 2026-08-07 ingest 后无法定位到磁盘（疑似外力删除/移动）；content_hash 仍保留以证明 distillation 真实发生过；wiki 页 7 张已完整保留。",
-      "size_bytes": 88745,
-      "source_type": "user_draft"
-    },
-    "_raw/2026-09-02-nstextattachment-bounds-overflow.md": {
-      "content_hash": "sha256:f7f20bd63b6d390d9a3bbe6040370ab409b0d0f43a2972a0cbd31b98b0fbf6ca",
-      "deleted": true,
-      "last_ingested": "2026-09-03T01:54:05Z",
-      "pages_produced": [
-        "projects/dayfold/skills/nstextattachment-bounds-overflow.md",
-        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md",
-        "references/uikit-nstextattachment-vs-appkit.md"
-      ],
-      "project": "dayfold",
-      "source_type": "document"
-    },
-    "_raw/2026-09-02-swiftui-editor-scrollview-vs-attachment.md": {
-      "content_hash": "sha256:2dc0a01c4bc1c069ba5ac4a52c58cc22d6f6146f3cd801274470d4e4e386fe41",
-      "deleted": true,
-      "last_ingested": "2026-09-03T01:54:05Z",
-      "pages_produced": [
-        "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md"
-      ],
-      "project": "dayfold",
-      "source_type": "document"
-    },
-    "_raw/2026-09-02-uikit-nstextattachment-imagebounds-api-gap.md": {
-      "content_hash": "sha256:74a869a780dd50114e56efa8603283391105f2774da13753092c8140adc4e6f4",
-      "deleted": true,
-      "last_ingested": "2026-09-03T01:54:05Z",
-      "pages_produced": [
-        "references/uikit-nstextattachment-vs-appkit.md"
-      ],
-      "project": null,
-      "source_type": "document"
-    },
-    "_raw/2026-09-06-ios-bundle-id-case-sensitivity.md": {
-      "content_hash": "sha256:e4fa1000e012a797191c8168ab2092ab3f1cdd551d4b9bc434a26fa9661fc68d",
-      "last_ingested": "2026-09-06T14:25:00Z",
-      "pages_produced": [
-        "projects/dayfold/skills/ios-bundle-id-case-sensitivity.md"
-      ],
-      "project": "dayfold",
-      "source_type": "document"
-    },
-    "_raw/2026-09-06-ios26-xcode26-required.md": {
-      "content_hash": "sha256:9b422e3eae5678253cf7590b1a9dbf7d606c7f6794d9821ff5632d2e99b0e8fa",
-      "last_ingested": "2026-09-06T14:25:00Z",
-      "pages_produced": [
-        "projects/dayfold/skills/ios26-xcode26-required.md"
-      ],
-      "project": "dayfold",
-      "source_type": "document"
-    },
-    "_raw/2026-09-06-xcode-multiple-installation.md": {
-      "content_hash": "sha256:291d2ff4ab380375137c4f22509579bde7318e25215200f7d03559a3f73b45bb",
-      "last_ingested": "2026-09-06T14:25:00Z",
-      "pages_produced": [
-        "skills/xcode-multiple-installation.md"
-      ],
-      "project": null,
-      "source_type": "document"
-    },
     "_raw/_archived/Emotion-Wave.md": {
       "content_hash": "sha256:176cb327a94bc2f9c172eb034322545c209e7969cc64d1d6af918c70ba338835",
       "ingested_at": "2026-09-09T03:30:00Z",
@@ -1159,129 +1071,6 @@
       "raw_archived_to": "_raw/_archived/Emotion-Wave.md",
       "size_bytes": 12456,
       "source_type": "user_draft"
-    },
-    "_raw/agent-operating-system.txt": {
-      "archived_to": "_raw/_archived/agent-operating-system.txt",
-      "ingested_at": "2026-07-31T03:00:00Z",
-      "pages_produced": [
-        "concepts/agent-operating-system.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "project": null,
-      "source_type": "user_draft"
-    },
-    "_raw/github-bmad-code-org-bmad-method.txt": {
-      "archived_to": "_raw/_archived/github-bmad-code-org-bmad-method.txt",
-      "content_hash": "sha256:e9576407155b8233e47a601ead20efa87eb8a817d3d78b9a29d2ae4dd7b847f0",
-      "github_branch": "main",
-      "github_repo": "bmad-code-org/bmad-method",
-      "ingested_at": "2026-08-05T06:57:06Z",
-      "last_ingested": "2026-08-05T06:57:06Z",
-      "modified_at": "2026-08-05T06:57:06Z",
-      "pages_created": [
-        "entities/bmad-method.md",
-        "entities/bmad-named-agent.md",
-        "entities/bmad-party-mode.md",
-        "concepts/bmad-delivery-loop.md",
-        "concepts/bmad-named-agent-architecture.md",
-        "concepts/bmad-party-mode-modes.md",
-        "concepts/bmad-advanced-elicitation.md",
-        "concepts/bmad-build-workflow.md",
-        "concepts/bmad-preventing-agent-conflicts.md",
-        "concepts/bmad-clarify-analyze-plan.md",
-        "skills/bmad-install-and-setup.md",
-        "skills/bmad-customize-skill.md",
-        "references/bmad-method-github-readme.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "project": null,
-      "size_bytes": 2130468,
-      "source_type": "github_repo"
-    },
-    "_raw/github-code-yeongyu-oh-my-openagent.txt": {
-      "archived_to": "_raw/_archived/github-code-yeongyu-oh-my-openagent.txt",
-      "content_hash": "sha256:a2e135e2e0c8832f7467063ed75f9adba1ca1d74a5c3957c09ea7ff69345f2f7",
-      "github_branch": "main",
-      "github_repo": "code-yeongyu/oh-my-openagent",
-      "ingested_at": "2026-08-05T07:20:18Z",
-      "last_ingested": "2026-08-05T07:20:18Z",
-      "modified_at": "2026-08-05T07:20:18Z",
-      "pages_created": [
-        "entities/oh-my-openagent.md",
-        "entities/sisyphus-agent.md",
-        "entities/hephaestus-agent.md",
-        "concepts/omo-ultrawork-mode.md",
-        "concepts/omo-discipline-agents.md",
-        "concepts/omo-agent-category-routing.md",
-        "concepts/omo-hashline-edits.md",
-        "concepts/omo-team-mode.md",
-        "concepts/omo-skill-embedded-mcps.md",
-        "concepts/omo-intent-gate.md",
-        "concepts/omo-editions-ultimate-vs-light.md",
-        "skills/omo-install-and-setup.md",
-        "references/omo-github-readme.md",
-        "references/omo-team-mode-config-schema.md"
-      ],
-      "pages_updated": [
-        "index.md",
-        "log.md",
-        "hot.md",
-        ".manifest.json"
-      ],
-      "project": null,
-      "size_bytes": 4521485,
-      "source_type": "github_repo"
-    },
-    "_raw/trek.txt": {
-      "content_hash": "sha256:1e6b6da041569cfa79fc89c1ab04b5288f3de16d103714ba69124766e3f9a1cc",
-      "deleted": true,
-      "ingested_at": "2026-07-02T00:30:00Z",
-      "last_ingested": "2026-07-26T03:00:00Z",
-      "modified_at": "2026-07-02T00:00:00Z",
-      "pages_created": [
-        "projects/trek/trek.md",
-        "projects/trek/concepts/architecture-overview.md",
-        "projects/trek/concepts/addon-system.md",
-        "projects/trek/concepts/mcp-server.md",
-        "projects/trek/concepts/realtime-sync.md",
-        "projects/trek/concepts/auth-system.md",
-        "projects/trek/references/database-schema.md",
-        "projects/trek/references/environment-variables.md"
-      ],
-      "pages_updated": [],
-      "project": "trek",
-      "size_bytes": 0,
-      "source_type": "document"
-    },
-    "_raw/zustand.txt": {
-      "content_hash": "sha256:89f5c3e308e5088e13a9a8cb89d68c86dcdbf216e7ec1262eebae5fae7236abe",
-      "deleted": true,
-      "ingested_at": "2026-07-02T01:00:00Z",
-      "last_ingested": "2026-07-26T03:00:00Z",
-      "modified_at": "2026-07-02T00:00:00Z",
-      "pages_created": [
-        "entities/zustand.md",
-        "concepts/zustand-core-architecture.md",
-        "concepts/zustand-middleware-system.md",
-        "concepts/zustand-react-integration.md",
-        "skills/zustand-patterns.md",
-        "skills/zustand-ssr-nextjs.md",
-        "skills/zustand-typescript.md"
-      ],
-      "pages_updated": [],
-      "project": null,
-      "size_bytes": 0,
-      "source_type": "document"
     },
     "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html": {
       "ingested_at": "2026-07-31T00:00:00Z",
@@ -2152,19 +1941,6 @@
         "skills/hybrid-vault-lint-metric-interpretation.md"
       ]
     },
-    "_raw/_archived/zustand.txt": {
-      "content_hash": "89f5c3e308e5088e13a9a8cb89d68c86dcdbf216e7ec1262eebae5fae7236abe",
-      "last_ingested": "2026-10-23T09:50:32.455034+00:00",
-      "pages_produced": [
-        "concepts/zustand-core-architecture.md",
-        "concepts/zustand-middleware-system.md",
-        "concepts/zustand-react-integration.md",
-        "entities/zustand.md",
-        "skills/zustand-patterns.md",
-        "skills/zustand-ssr-nextjs.md",
-        "skills/zustand-typescript.md"
-      ]
-    },
     "_raw/_archived/2026-09-02-nstextattachment-bounds-overflow.md": {
       "content_hash": "f7f20bd63b6d390d9a3bbe6040370ab409b0d0f43a2972a0cbd31b98b0fbf6ca",
       "last_ingested": "2026-10-23T09:51:35.783774+00:00",
@@ -2172,51 +1948,139 @@
         "projects/dayfold/skills/nstextattachment-bounds-overflow.md",
         "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md",
         "references/uikit-nstextattachment-vs-appkit.md"
-      ]
+      ],
+      "project": "dayfold"
     },
     "_raw/_archived/2026-09-02-swiftui-editor-scrollview-vs-attachment.md": {
       "content_hash": "2dc0a01c4bc1c069ba5ac4a52c58cc22d6f6146f3cd801274470d4e4e386fe41",
       "last_ingested": "2026-10-23T09:51:35.870814+00:00",
       "pages_produced": [
         "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md"
-      ]
+      ],
+      "project": "dayfold"
     },
     "_raw/_archived/2026-09-02-uikit-nstextattachment-imagebounds-api-gap.md": {
       "content_hash": "74a869a780dd50114e56efa8603283391105f2774da13753092c8140adc4e6f4",
       "last_ingested": "2026-10-23T09:51:35.959479+00:00",
       "pages_produced": [
         "references/uikit-nstextattachment-vs-appkit.md"
-      ]
+      ],
+      "project": null
     },
     "_raw/_archived/2026-09-06-ios-bundle-id-case-sensitivity.md": {
       "content_hash": "e4fa1000e012a797191c8168ab2092ab3f1cdd551d4b9bc434a26fa9661fc68d",
       "last_ingested": "2026-10-23T09:51:36.043652+00:00",
       "pages_produced": [
         "projects/dayfold/skills/ios-bundle-id-case-sensitivity.md"
-      ]
+      ],
+      "project": "dayfold"
     },
     "_raw/_archived/2026-09-06-ios26-xcode26-required.md": {
       "content_hash": "9b422e3eae5678253cf7590b1a9dbf7d606c7f6794d9821ff5632d2e99b0e8fa",
       "last_ingested": "2026-10-23T09:51:36.126189+00:00",
       "pages_produced": [
         "projects/dayfold/skills/ios26-xcode26-required.md"
-      ]
+      ],
+      "project": "dayfold"
     },
     "_raw/_archived/2026-09-06-xcode-multiple-installation.md": {
       "content_hash": "291d2ff4ab380375137c4f22509579bde7318e25215200f7d03559a3f73b45bb",
       "last_ingested": "2026-10-23T09:51:36.215414+00:00",
       "pages_produced": [
         "skills/xcode-multiple-installation.md"
+      ],
+      "project": null
+    },
+    "gone:_raw/2026-08-07-153809-flowimage-1.txt": {
+      "archived_to": null,
+      "capture_source": "claude-session",
+      "content_hash": "sha256:3eb2a358157367999a909b1732776d415fb46864df42b557a2d6e4fbe6086dd2",
+      "ingested_at": "2026-08-07T15:38:09Z",
+      "last_ingested": "2026-08-07T15:38:09Z",
+      "modified_at": "2026-08-07T15:38:09Z",
+      "pages_created": [
+        "projects/flow-design-system/flow-design-system",
+        "projects/flow-design-system/concepts/triple-repo-component-contract",
+        "projects/flow-design-system/concepts/designable-iframe-component-bridge",
+        "projects/flow-design-system/concepts/ai-component-library-runtime",
+        "projects/flow-design-system/concepts/ai-vs-core-component-source-routing",
+        "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
+        "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
+      ],
+      "pages_updated": [
+        "concepts/design-system-as-ai-context",
+        "concepts/ai-tool-specialization",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ],
+      "project": "flow-design-system",
+      "raw_missing_after_ingest": "原始 transcript 在 2026-08-07 ingest 后无法定位到磁盘（疑似外力删除/移动）；content_hash 仍保留以证明 distillation 真实发生过；wiki 页 7 张已完整保留。",
+      "size_bytes": 88745,
+      "source_type": "user_draft",
+      "source_unavailable": true,
+      "note": "源文件为临时目录里的 gitingest 转储，已不可恢复；知识页与项目条目 projects.flow-design-system 均保留 provenance。改用伪键以避免被 cache-check 误报为 vault 内文件丢失。"
+    },
+    "_raw/_archived/2026-10-22-shell-tooling-shellcheck-shfmt-bats.md": {
+      "content_hash": "99d6fabbc976507e1407d953fe35fd333d23a3837f1a70c1aa4f72d68c78a90d",
+      "last_ingested": "2026-10-27T07:31:17.858849+00:00",
+      "pages_produced": [
+        "skills/shell-tooling-shellcheck-shfmt-bats.md"
+      ],
+      "source_type": "user_draft",
+      "project": "tmux-whistle"
+    },
+    "_raw/_archived/2026-10-22-stop-hook-auto-capture-and-kill-switch.md": {
+      "content_hash": "65653cd33be8364c24ece67ace19393244af1ddaaf03dbeab342c3c1e10001af",
+      "last_ingested": "2026-10-27T07:31:17.942558+00:00",
+      "pages_produced": [
+        "skills/claude-code-stop-hook-auto-capture.md"
+      ],
+      "source_type": "user_draft",
+      "project": null
+    },
+    "_raw/_archived/2026-10-22-symlinked-shell-cli-lib-resolution.md": {
+      "content_hash": "f718e880e67ce290d004b7d1419ce4e1af9a61560e02add8ac368266683b2602",
+      "last_ingested": "2026-10-27T07:31:18.025814+00:00",
+      "pages_produced": [
+        "skills/shell-cli-symlink-lib-resolution.md"
+      ],
+      "source_type": "user_draft",
+      "project": "tmux-whistle"
+    },
+    "_raw/_archived/2026-10-22-tmux-display-menu-command-semantics.md": {
+      "content_hash": "7a6624e88ad0d6d94b952f5f432a1628b2a806612ae81abd3a40ecfde3fc2192",
+      "last_ingested": "2026-10-27T07:31:18.113575+00:00",
+      "pages_produced": [
+        "skills/tmux-display-menu-command-semantics.md"
+      ],
+      "source_type": "user_draft",
+      "project": "tmux-whistle"
+    },
+    "_raw/_archived/Your Recursion Is Lying to You.md": {
+      "content_hash": "d4fa3117e653674ef51ddca976aedecca27be9d561f75b540f7309995a0d73e2",
+      "last_ingested": "2026-10-27T07:33:51.617670+00:00",
+      "pages_produced": [
+        "concepts/javascript-recursion-stack-limits.md"
       ]
     },
-    "_raw/_archived/agent-operating-system.txt": {
+    "_raw/_archived/agent-operating-system.md": {
       "content_hash": "2febfeaedb4c46a4df6c4254e3206f67867d5d37d38b6468197adb9216b412b1",
       "last_ingested": "2026-10-23T09:51:36.303263+00:00",
       "pages_produced": [
         "concepts/agent-operating-system.md"
+      ],
+      "project": null,
+      "ingested_at": "2026-07-31T03:00:00Z",
+      "pages_updated": [
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
       ]
     },
-    "_raw/_archived/github-bmad-code-org-bmad-method.txt": {
+    "_raw/_archived/github-bmad-code-org-bmad-method.md": {
       "content_hash": "e9576407155b8233e47a601ead20efa87eb8a817d3d78b9a29d2ae4dd7b847f0",
       "last_ingested": "2026-10-23T09:51:36.396896+00:00",
       "pages_produced": [
@@ -2233,9 +2097,34 @@
         "references/bmad-method-github-readme.md",
         "skills/bmad-customize-skill.md",
         "skills/bmad-install-and-setup.md"
+      ],
+      "project": null,
+      "ingested_at": "2026-08-05T06:57:06Z",
+      "modified_at": "2026-08-05T06:57:06Z",
+      "size_bytes": 2130468,
+      "pages_created": [
+        "entities/bmad-method.md",
+        "entities/bmad-named-agent.md",
+        "entities/bmad-party-mode.md",
+        "concepts/bmad-delivery-loop.md",
+        "concepts/bmad-named-agent-architecture.md",
+        "concepts/bmad-party-mode-modes.md",
+        "concepts/bmad-advanced-elicitation.md",
+        "concepts/bmad-build-workflow.md",
+        "concepts/bmad-preventing-agent-conflicts.md",
+        "concepts/bmad-clarify-analyze-plan.md",
+        "skills/bmad-install-and-setup.md",
+        "skills/bmad-customize-skill.md",
+        "references/bmad-method-github-readme.md"
+      ],
+      "pages_updated": [
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
       ]
     },
-    "_raw/_archived/github-code-yeongyu-oh-my-openagent.txt": {
+    "_raw/_archived/github-code-yeongyu-oh-my-openagent.md": {
       "content_hash": "a2e135e2e0c8832f7467063ed75f9adba1ca1d74a5c3957c09ea7ff69345f2f7",
       "last_ingested": "2026-10-23T09:51:36.490378+00:00",
       "pages_produced": [
@@ -2253,9 +2142,35 @@
         "references/omo-github-readme.md",
         "references/omo-team-mode-config-schema.md",
         "skills/omo-install-and-setup.md"
+      ],
+      "project": null,
+      "ingested_at": "2026-08-05T07:20:18Z",
+      "modified_at": "2026-08-05T07:20:18Z",
+      "size_bytes": 4521485,
+      "pages_created": [
+        "entities/oh-my-openagent.md",
+        "entities/sisyphus-agent.md",
+        "entities/hephaestus-agent.md",
+        "concepts/omo-ultrawork-mode.md",
+        "concepts/omo-discipline-agents.md",
+        "concepts/omo-agent-category-routing.md",
+        "concepts/omo-hashline-edits.md",
+        "concepts/omo-team-mode.md",
+        "concepts/omo-skill-embedded-mcps.md",
+        "concepts/omo-intent-gate.md",
+        "concepts/omo-editions-ultimate-vs-light.md",
+        "skills/omo-install-and-setup.md",
+        "references/omo-github-readme.md",
+        "references/omo-team-mode-config-schema.md"
+      ],
+      "pages_updated": [
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
       ]
     },
-    "_raw/_archived/trek.txt": {
+    "_raw/_archived/trek.md": {
       "content_hash": "1e6b6da041569cfa79fc89c1ab04b5288f3de16d103714ba69124766e3f9a1cc",
       "last_ingested": "2026-10-23T09:51:36.584030+00:00",
       "pages_produced": [
@@ -2267,14 +2182,54 @@
         "projects/trek/references/database-schema.md",
         "projects/trek/references/environment-variables.md",
         "projects/trek/trek.md"
+      ],
+      "project": "trek",
+      "ingested_at": "2026-07-02T00:30:00Z",
+      "modified_at": "2026-07-02T00:00:00Z",
+      "size_bytes": 0,
+      "pages_created": [
+        "projects/trek/trek.md",
+        "projects/trek/concepts/architecture-overview.md",
+        "projects/trek/concepts/addon-system.md",
+        "projects/trek/concepts/mcp-server.md",
+        "projects/trek/concepts/realtime-sync.md",
+        "projects/trek/concepts/auth-system.md",
+        "projects/trek/references/database-schema.md",
+        "projects/trek/references/environment-variables.md"
+      ]
+    },
+    "_raw/_archived/zustand.md": {
+      "content_hash": "89f5c3e308e5088e13a9a8cb89d68c86dcdbf216e7ec1262eebae5fae7236abe",
+      "last_ingested": "2026-10-23T09:50:32.455034+00:00",
+      "pages_produced": [
+        "concepts/zustand-core-architecture.md",
+        "concepts/zustand-middleware-system.md",
+        "concepts/zustand-react-integration.md",
+        "entities/zustand.md",
+        "skills/zustand-patterns.md",
+        "skills/zustand-ssr-nextjs.md",
+        "skills/zustand-typescript.md"
+      ],
+      "project": null,
+      "ingested_at": "2026-07-02T01:00:00Z",
+      "modified_at": "2026-07-02T00:00:00Z",
+      "size_bytes": 0,
+      "pages_created": [
+        "entities/zustand.md",
+        "concepts/zustand-core-architecture.md",
+        "concepts/zustand-middleware-system.md",
+        "concepts/zustand-react-integration.md",
+        "skills/zustand-patterns.md",
+        "skills/zustand-ssr-nextjs.md",
+        "skills/zustand-typescript.md"
       ]
     }
   },
   "stats": {
     "last_full_rebuild": null,
-    "total_pages": 534,
+    "total_pages": 560,
     "total_projects": 9,
-    "total_sources_ingested": 109
+    "total_sources_ingested": 126
   },
   "version": "1.0"
 }

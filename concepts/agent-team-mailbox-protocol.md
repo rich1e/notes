@@ -5,7 +5,6 @@ category: concepts
 tags:
   - claude-code
   - ai-agents
-  - ipc
   - json
   - mailbox
   - concept

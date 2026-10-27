@@ -1,7 +1,7 @@
 ---
 title: "Agentic Design — open-codesign v0.2.0 的 workspace-backed agent 抽象"
 category: concepts
-tags: [open-codesign, agentic-design, agent-loop, workspace, permissioned-tools, concept]
+tags: [open-codesign, agentic-design, agent-loop, workspace, concept]
 sources:
   - "[[references/open-codesign-readme]]"
   - "[[references/open-codesign-changelog]]"

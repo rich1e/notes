@@ -6,7 +6,7 @@ summary: Many Tricks 出品的付费窗口切换器，可同时存在多个切�
 sources:
   - https://manytricks.com/witch/
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-10-27T00:00:00Z
 tier: peripheral
 lifecycle: draft
 lifecycle_changed: "2026-07-07"
@@ -63,3 +63,7 @@ relationships:
 ## 相关
 
 - [[synthesis/macos-window-switcher × macos-window-switchers]] — 概念页和参考表都存在，但真正的综合洞见是：4 个独立开发者在同一时间段、用不同设计取舍解决同一问题——这暗示 macOS 内置 Cmd+Tab 的局限是**结构
+
+## Sources
+
+- https://manytricks.com/witch/

@@ -2,12 +2,12 @@
 title: >-
   Sebastian Raschka
 category: entities
-tags: [chinese-ai, education, book]
+tags: [llm, education, book]
 sources:
   - "https://github.com/rasbt/LLMs-from-scratch"
   - "https://sebastianraschka.com/"
 created: 2026-07-27T07:30:00Z
-updated: 2026-07-27T07:30:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   Sebastian Raschka：LLM 教育者与作者，著有《Build a Large Language Model (From Scratch)》（Manning 2024）和同名 GitHub 仓库；前 stanford-cs336 客座讲师。风格：工程化 PyTorch 实现，普通笔记本可跑。
 provenance:
@@ -19,8 +19,12 @@ lifecycle: reviewed
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.85"
 tier: supporting
 lifecycle_changed: 2026-07-27
+relationships:
+  - target: "[[entities/andrej-karpathy]]"
+    type: related_to
+  - target: "[[concepts/llm-training-pipeline]]"
+    type: related_to
 ---
-
 # Sebastian Raschka
 
 ## 简介
@@ -63,3 +67,8 @@ Sebastian Raschka 是一位专注 LLM 教育的 AI 研究者与作者。著有�
 - [[entities/andrej-karpathy]]
 - concepts/transformer-architecture
 - [[concepts/llm-training-pipeline]]
+
+## Sources
+
+- https://github.com/rasbt/LLMs-from-scratch
+- https://sebastianraschka.com/

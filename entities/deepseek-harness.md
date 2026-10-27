@@ -6,7 +6,6 @@ tags:
   - agent-harness
   - typescript
   - cordis
-  - monorepo
   - entity
 summary: "DeepSeek-AI 开源 agent harness（命令行工具 dsh），MIT 许可，基于 vendored Cordis 框架的「everything is a plugin」架构，TypeScript + pnpm monorepo，24 个 package group + CLI / Web / JSON-RPC / ACP 入口，仍在 developer preview 阶段。"
 sources:

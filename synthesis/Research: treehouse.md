@@ -7,7 +7,6 @@ tags:
   - ai-agents
   - worktree
   - cli-design
-  - durable-state
 sources:
   - https://github.com/kunchenguid/treehouse
   - _raw/_archived/github-kunchenguid-treehouse.txt (gitingest export, kunchenguid/treehouse, 2026-08-03)

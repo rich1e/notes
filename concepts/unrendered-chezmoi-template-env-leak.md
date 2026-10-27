@@ -1,7 +1,7 @@
 ---
 title: "未渲染 chezmoi 模板的 env 泄漏 — 渲染态 × env 注入耦合"
 category: concepts
-tags: [chezmoi, dotfiles, secrets, env-injection, gotcha, concept]
+tags: [chezmoi, dotfiles, secrets, env-injection, concept]
 sources:
   - "rich1e session (2026-08-24)"
 created: 2026-08-24

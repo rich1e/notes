@@ -6,7 +6,6 @@ tags:
   - security
   - hardening
   - checklist
-  - github-repo
   - synthesis
 sources:
   - "[[entities/imthenachoman-how-to-secure-a-linux-server]]"

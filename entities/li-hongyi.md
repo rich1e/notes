@@ -2,7 +2,7 @@
 title: >-
   李宏毅（Hung-yi Lee）
 category: entities
-tags: [chinese-ai, education, course]
+tags: [llm, education, course]
 sources:
   - "https://speech.ee.ntu.edu.tw/~hylee/genai/2025-spring.php"
 created: 2026-07-27T07:30:00Z

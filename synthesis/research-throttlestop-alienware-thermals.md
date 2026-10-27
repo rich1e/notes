@@ -2,7 +2,7 @@
 
 title: "Research: Alienware 笔记本 ThrottleStop 降压降温"
 category: synthesis
-tags: [research, throttlestop, alienware, undervolt, fivr, 散热, 降压]
+tags: [research, throttlestop, alienware, undervolt, fivr]
 relationships:
   - target: "[[skills/throttlestop-alienware-thermals]]"
     type: related_to

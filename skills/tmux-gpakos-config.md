@@ -202,3 +202,4 @@ bind c new-window -c '#{pane_current_path}' #!important
 - pane maximize 跨 window:[[concepts/tmux-pane-maximize-stateful]]
 - pane 布局重排（swap / join / break）:[[concepts/tmux-pane-layout-rearrangement]]
 - 通用 tmux 速查:[[skills/tmux]]
+- iTerm2 底部缝隙与 `iterm-fit.sh` 吸附:[[concepts/iterm2-tmux-bottom-gap]]

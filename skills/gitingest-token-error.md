@@ -6,7 +6,6 @@ tags:
   - github
   - token
   - tooling
-  - workaround
   - obsidian-wiki
 sources:
   - conversation:2026-08-04

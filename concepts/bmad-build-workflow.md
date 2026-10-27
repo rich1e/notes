@@ -27,7 +27,7 @@ relationships:
   - target: "[[concepts/bmad-preventing-agent-conflicts]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.md|github-bmad-code-org-bmad-method]]"
 ---
 
 # BMad Build 工作流（最少人工、最大安全）

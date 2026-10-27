@@ -2,7 +2,7 @@
 title: >-
   Mechanistic Interpretability — 机制可解释性
 category: concepts
-tags: [chinese-ai, interpretability, research]
+tags: [llm, interpretability, research]
 sources:
   - "https://github.com/Dakingrai/awesome-mechanistic-interpretability-lm-papers"
 created: 2026-07-27T07:30:00Z

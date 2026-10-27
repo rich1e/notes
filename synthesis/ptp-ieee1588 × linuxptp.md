@@ -13,7 +13,7 @@ sources:
   - "[[skills/ptp-implementation]]"
   - "[[references/ptp-book-overview]]"
 created: 2026-07-07T10:22:17Z
-updated: 2026-07-07T10:22:17Z
+updated: 2026-10-27T00:00:00Z
 summary: "PTP 协议文本规定的是协议行为的最少集合，LinuxPTP 揭示了协议必须解决的工程空白：PI 伺服、PHC 桥接、硬件时间戳三级精度分层。"
 provenance:
   extracted: 0.6
@@ -24,8 +24,14 @@ lifecycle: reviewed
 lifecycle_changed: "2026-08-12"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
+relationships:
+  - target: "[[concepts/ptp-ieee1588]]"
+    type: derived_from
+  - target: "[[entities/linuxptp]]"
+    type: derived_from
+  - target: "[[concepts/ptp-bmca]]"
+    type: derived_from
 ---
-
 # PTP × LinuxPTP
 
 ## The Connection
@@ -80,3 +86,15 @@ IEEE 1588 文本规定了"主时钟广播 Sync，从时钟回报 Delay_Req，双
 - [[skills/ptp-implementation]] — ptp-lite 约 1000 行参考实现
 - [[skills/ptp-troubleshooting]] — pmc 诊断实践
 - [[references/ptp-book-overview]] — 41 节书概览
+
+## Sources
+
+- [[concepts/ptp-ieee1588]]
+- [[entities/linuxptp]]
+- [[concepts/ptp-bmca]]
+- [[concepts/ptp-clock-types]]
+- [[concepts/ptp-delay-measurement]]
+- [[concepts/ptp-port-state-machine]]
+- [[concepts/ptp-message-types]]
+- [[skills/ptp-implementation]]
+- [[references/ptp-book-overview]]

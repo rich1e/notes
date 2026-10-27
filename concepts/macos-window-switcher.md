@@ -9,7 +9,7 @@ sources:
   - https://contexts.co/
   - https://manytricks.com/witch/
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-10-27T00:00:00Z
 tier: core
 lifecycle: draft
 lifecycle_changed: "2026-07-07"
@@ -84,3 +84,10 @@ macOS 自带的 `Cmd+Tab` 是 **app 粒度** 切换器——它只切换应用�
 ## Related
 
 - [[synthesis/skills-hackintosh-mini-build × concepts-macos-window-switcher]] — 同一哲学的硬件侧(攒机)实例
+
+## Sources
+
+- https://bettercmdtab.app/
+- https://alt-tab.app/zh-cn/features
+- https://contexts.co/
+- https://manytricks.com/witch/

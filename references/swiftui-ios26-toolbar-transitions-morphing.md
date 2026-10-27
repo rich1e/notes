@@ -7,8 +7,6 @@ tags:
   - xcode
   - toolbar
   - navigation
-  - liquid-glass
-  - wwdc-2025
 sources:
   - "https://hasanalidev.medium.com/ios-26-swiftui-toolbar-transitions-morphing-in-toolbar-0bd69fd803bf"
 source_url: "https://hasanalidev.medium.com/ios-26-swiftui-toolbar-transitions-morphing-in-toolbar-0bd69fd803bf"

@@ -56,6 +56,6 @@ iOS 移动端相册应用的多设备预览原型 — 自包含 React artifact �
 
 ## 相关通用概念
 
-- [[entities/figwright]] — 与本项目无关的另一套 Figma 集成方案(MCP server)
+- [[projects/figwright/figwright]] — 与本项目无关的另一套 Figma 集成方案(MCP server)
 - [[concepts/atomic-state-recovery]] — 类似思路:状态被破坏时的二次证据路径
 - [[concepts/design-md-format-spec]] — 项目用 DESIGN.md 做设计系统说明书,符合此规范

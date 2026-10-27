@@ -1,7 +1,7 @@
 ---
 title: "Research: OpenCoworkAI/open-codesign — AI 工作机制、Skill 系统、Session 设计"
 category: synthesis
-tags: [open-codesign, agentic-design, skill-system, jsonl-session, design-md, research]
+tags: [open-codesign, agentic-design, skill-system, design-md, research]
 sources:
   - "[[references/open-codesign-readme]]"
   - "[[references/open-codesign-changelog]]"

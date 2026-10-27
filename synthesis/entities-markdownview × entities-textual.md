@@ -7,7 +7,6 @@ tags:
   - markdownview
   - textual
   - gonzalezreal
-  - rendering-engine
 sources:
   - "[[entities/markdownview]]"
   - "[[entities/textual]]"

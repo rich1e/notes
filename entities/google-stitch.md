@@ -7,7 +7,7 @@ sources:
   - "https://stitch.withgoogle.com"
 source_url: "https://stitch.withgoogle.com"
 created: "2026-07-28T00:00:00Z"
-updated: "2026-07-28T12:00:00Z"
+updated: 2026-10-27T00:00:00Z
 summary: "Google Labs 出品的 AI 设计工具，基于 Gemini 2.5 Pro，用自然语言生成 UI 屏幕、组件和 DESIGN.md 设计系统，并通过 MCP 与 Claude Code 等 agent 对接。"
 tier: core
 lifecycle: draft
@@ -125,3 +125,8 @@ Claude Code Auto Mode 内置 Stage 2 分类器，会拦截：
 
 - [[synthesis/concepts-mcp-server-protocol-quirks × entities-google-stitch]]
 - [[synthesis/concepts-design-system-as-ai-context × entities-google-stitch|设计系统作为 AI 上下文 × Stitch 出口]] — synthesis
+
+## Sources
+
+- https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a
+- https://stitch.withgoogle.com

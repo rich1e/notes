@@ -1,12 +1,12 @@
 ---
 title: "AI 工具栈的专业化分工"
 category: concepts
-tags: [ai-coding, ai-agents, mcp, concept, chinese-ai]
+tags: [ai-coding, ai-agents, mcp, concept, llm]
 summary: "让每个 AI 工具承担自己擅长的窄任务（Stitch = 视觉、Claude Code = 逻辑），通过 MCP 做协议级协作，而不是堆砌一个全能的 mega-agent。这是从旧模式（描述→生成→修）转向新模式（拆任务→专业化→组合）的关键。"
 sources:
   - "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 created: "2026-07-28T00:00:00Z"
-updated: "2026-07-28T00:00:00Z"
+updated: 2026-10-27T00:00:00Z
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-07-28"
@@ -110,3 +110,7 @@ MCP 是专业化分工的**协议基础**——它让"窄而专"的 agent 能以
 
 - [[synthesis/concepts-ai-tool-specialization × entities-bmad-method]] — synthesis
 - [[synthesis/concepts-ai-tool-specialization × entities-bmad-named-agent|范式哲学 × 5 命名 Agent 派发]] — synthesis
+
+## Sources
+
+- https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a

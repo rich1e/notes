@@ -5,8 +5,6 @@ tags:
   - cli
   - ai-agents
   - static-analysis
-  - knowledge-graph
-  - rag
   - openlore
   - mcp
 sources:

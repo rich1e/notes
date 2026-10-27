@@ -5,7 +5,7 @@ tags: [ios, swift, swiftui, education, stanford]
 sources:
   - "https://www.youtube.com/watch?v=kCjDulwChRQ"
 created: 2026-07-10T14:30:00Z
-updated: 2026-07-10T14:30:00Z
+updated: 2026-10-27T00:00:00Z
 summary: Stanford CS193P Spring 2025 课程参考：Paul Hegarty 主讲，6周叙事式 App 开发 + 5次作业 + 3周自选项目，SwiftUI 协议导向编程核心课程。
 base_confidence: 0.83
 lifecycle: reviewed
@@ -117,3 +117,7 @@ VStack {        // 最后一个参数是 @ViewBuilder 闭包，可写在括号�
 - [[skills/xcode-ide-guide]] — Preview Canvas 最佳实践
 - [[entities/ios17-app-development-book]] — 配套书籍参考
 - [[concepts/ios-app-architecture]] — MVC/MVVM 在 iOS 中的实践
+
+## Sources
+
+- https://www.youtube.com/watch?v=kCjDulwChRQ

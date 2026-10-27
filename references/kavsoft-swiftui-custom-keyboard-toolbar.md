@@ -6,8 +6,6 @@ tags:
   - ios-26
   - xcode
   - kavsoft
-  - ui
-  - animation
   - tutorial
 sources:
   - "https://www.youtube.com/watch?v=W30FV6QBTok"

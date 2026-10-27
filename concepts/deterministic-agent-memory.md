@@ -8,7 +8,6 @@ tags:
   - deterministic
   - ai-safety
   - openlore
-  - claude-mem
 sources:
   - https://github.com/clay-good/OpenLore
   - _raw/_archived/github-clay-good-OpenLore.txt (gitingest export, clay-good/OpenLore, 2026-08-03)

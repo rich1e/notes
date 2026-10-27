@@ -89,6 +89,7 @@ tmux list-clients -F '#{client_name} #{client_session}' \
 - [[concepts/tmux-hook-semantics]] — 钩子侧的排查方法（`display-time` 同属"消息看不见"这一类）
 - [[entities/gpakosz-tmux]] — oh-my-tmux 的主题与状态栏结构
 - [[skills/tmux]] — 状态栏配置示例
+- [[concepts/iterm2-tmux-bottom-gap]] — 状态栏「位置」侧的另一类问题：终端网格取整留下的底部余数，与重绘时序无关
 
 ## Sources
 

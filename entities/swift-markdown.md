@@ -5,8 +5,6 @@ tags:
   - apple
   - swift
   - markdown
-  - parser
-  - library
   - cmark
   - entity
 sources:

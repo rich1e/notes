@@ -2,7 +2,7 @@
 
 title: ThrottleStop
 category: entity
-tags: [throttlestop, tool, undervolt, intel, unclewebb, techpowerup, fivr, windows, freeware]
+tags: [throttlestop, intel, unclewebb, fivr, windows]
 relationships:
   - target: "[[references/techpowerup-m16-r1-undervolt-thread]]"
     type: related_to

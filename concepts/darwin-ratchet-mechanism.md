@@ -2,7 +2,7 @@
 title: >-
   Darwin Ratchet Mechanism
 category: concepts
-tags: [darwin-skill, ratchet, optimization, hill-climbing, dim5, handoff-decision]
+tags: [darwin-skill, ratchet, optimization, hill-climbing, dim5]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T14:00:00Z

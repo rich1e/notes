@@ -6,7 +6,6 @@ tags:
   - security
   - hardening
   - github-repo
-  - reference-guide
   - entity
 summary: "GitHub 仓库 imthenachoman/How-To-Secure-A-Linux-Server：CC-BY-SA 4.0 的 Linux server hardening 实用指南，覆盖 SSH/防火墙/审计/入侵检测/sysctl 内核加固全栈 + 自带 nginx 子模块。"
 sources:

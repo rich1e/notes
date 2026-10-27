@@ -4,12 +4,9 @@ category: references
 tags:
   - swiftui
   - markdown
-  - rendering
   - liyanan
   - swift-markdown
   - rich-text
-  - swift-package
-  - iOS-16
 sources:
   - "[[entities/markdownview]]"
   - "[[entities/swift-markdown]]"

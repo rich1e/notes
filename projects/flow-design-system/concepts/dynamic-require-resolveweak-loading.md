@@ -7,7 +7,6 @@ tags:
   - designable
   - f2e
   - protocol-design
-  - plugin-system
 sources:
   - "_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
 created: 2026-08-07T15:38:09Z

@@ -1,7 +1,7 @@
 ---
 title: "google-labs-code/design.md — DESIGN.md 官方格式规范与 CLI"
 category: references
-tags: [design-system, ai-coding, stitch, google-labs-code, open-spec, source]
+tags: [design-system, ai-coding, stitch, google-labs-code, source]
 sources:
   - "https://github.com/google-labs-code/design.md"
   - "https://raw.githubusercontent.com/google-labs-code/design.md/main/README.md"

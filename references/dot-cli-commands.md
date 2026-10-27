@@ -6,7 +6,7 @@ sources:
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
   - "https://dotfiles.io"
 created: 2026-07-27T06:20:00Z
-updated: 2026-07-27T06:20:00Z
+updated: 2026-10-27T00:00:00Z
 summary: "sebastienrousseau Trusted Shell Platform 的 dot CLI 工具，53 条命令覆盖核心管理、诊断、安全、AI 集成等 8 个类别。"
 provenance:
   extracted: 0.92
@@ -134,3 +134,8 @@ relationships:
 - [[entities/sebastienrousseau-dotfiles]] — 主实体页
 - [[concepts/shell-alias-taxonomy]] — 1250+ 别名分类
 - [[entities/chezmoi]] — 底层状态管理
+
+## Sources
+
+- https://github.com/sebastienrousseau/dotfiles.github.io
+- https://dotfiles.io

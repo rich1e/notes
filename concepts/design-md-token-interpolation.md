@@ -8,7 +8,7 @@ sources:
   - "https://github.com/VoltAgent/awesome-design-md"
   - "https://www.designtokens.org/tr/2025.10/format/#abstract"
 created: "2026-07-28T01:00:00Z"
-updated: "2026-07-28T01:00:00Z"
+updated: 2026-10-27T00:00:00Z
 tier: supporting
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -148,3 +148,9 @@ button-primary:
 - [[concepts/design-md-format-spec]] — 文件整体结构
 - [[concepts/design-system-as-ai-context]] — token 引用为何是 AI agent 的硬约束
 - google-design-md-spec — 官方规范
+
+## Sources
+
+- https://github.com/google-labs-code/design.md
+- https://github.com/VoltAgent/awesome-design-md
+- https://www.designtokens.org/tr/2025.10/format/#abstract

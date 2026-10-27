@@ -5,11 +5,8 @@ tags:
   - claude-code
   - agent-teams
   - race-condition
-  - file-locking
   - deterministic
   - memory
-  - scheduling
-  - openlore
 sources:
   - "[[concepts/agent-team-race-condition-task-claim]]"
   - "[[concepts/deterministic-agent-memory]]"

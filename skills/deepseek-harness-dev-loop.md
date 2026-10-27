@@ -6,7 +6,7 @@ tags:
   - ci-gates
   - pre-push
   - pnpm
-  - skills
+  - skill
 summary: "dsh 开发 loop skill：从 pnpm install 到 pre-push 检查的全流程。CI coverage gate 是 test:coverage（per-file 100%）而非 test。Host sandbox 失败先用 narrowest escalation 试一次。匹配证据到 surface：focused tests / snapshots / doc-sync / build-hygiene / real-API e2e。"
 sources:
   - "https://github.com/deepseek-ai/deepseek-harness/blob/main/AGENTS.md"

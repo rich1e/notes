@@ -2,7 +2,7 @@
 
 title: Kevin Glynn (UncleWebb)
 category: entity
-tags: [people, throttlestop, unclewebb, kevin-glynn, intel, fivr]
+tags: [throttlestop, unclewebb, kevin-glynn, intel, fivr]
 relationships:
   - target: "[[references/techpowerup-m16-r1-undervolt-thread]]"
     type: related_to

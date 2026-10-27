@@ -21,7 +21,7 @@ lifecycle: reviewed
 lifecycle_changed: "2026-08-05"
 tier: core
 snapshots:
-  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.md|github-bmad-code-org-bmad-method]]"
 ---
 
 # BMad Method GitHub README

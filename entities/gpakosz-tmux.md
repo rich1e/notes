@@ -5,7 +5,6 @@ tags:
   - tmux
   - dotfiles
   - cli
-  - multiplexer
   - configuration
   - gpakosz
 sources:
@@ -119,6 +118,7 @@ cp .tmux/.tmux.conf.local ~/.tmux.conf.local
 ## 相关
 - [[concepts/config-load-order-and-override|配置加载顺序法则]] — 本仓库的 `run -b` 插件加载与主题重算时序
 - [[skills/tpm-plugin-loading|tpm 插件加载机制]] — `*.tmux` 当可执行文件;`clean_plugins` 会删未声明目录
+- [[concepts/iterm2-tmux-bottom-gap|iTerm2 底部缝隙]] — 这套配置的状态栏在 iTerm2 里贴不到窗口底边时的取整成因与吸附修法
 
 - 仓库:[github.com/gpakosz/.tmux](https://github.com/gpakosz/.tmux)
 - 自述:[README.md](https://github.com/gpakosz/.tmux/blob/master/README.md)

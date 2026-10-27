@@ -7,8 +7,6 @@ tags:
   - tmux
   - iterm2
   - pane-management
-  - feature-flag
-  - experimental
 sources:
   - "[[concepts/agent-team-display-modes]]"
   - "[[entities/claude-code-agent-teams-feature]]"

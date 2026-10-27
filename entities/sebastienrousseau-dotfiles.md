@@ -6,7 +6,7 @@ sources:
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
   - "https://dotfiles.io"
 created: 2026-07-27T06:20:00Z
-updated: 2026-07-27T06:20:00Z
+updated: 2026-10-27T00:00:00Z
 summary: "Sebastien Rousseau 的跨平台 shell 分发版，基于 chezmoi 管理，集成 Zsh/Neovim/tmux，提供 53 条 dot CLI 命令和 1250+ 别名。"
 provenance:
   extracted: 0.90
@@ -85,3 +85,8 @@ relationships:
 - XDG 基础目录规范合规
 - 无私有依赖
 - `dot encrypt-check`、`dot firewall`、`dot dns-doh` 等安全命令
+
+## Sources
+
+- https://github.com/sebastienrousseau/dotfiles.github.io
+- https://dotfiles.io

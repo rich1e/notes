@@ -33,7 +33,7 @@ Figwright 项目作者。GitHub @awdr74100,根 `package.json` `author` 字段记
 
 ## 项目产出
 
-- **Figwright** [[entities/figwright]] —— 双向 Figma MCP server(MIT),pnpm monorepo + 3 packages + 2 skills
+- **Figwright** [[projects/figwright/figwright]] —— 双向 Figma MCP server(MIT),pnpm monorepo + 3 packages + 2 skills
 
 ## 公开信息边界
 
@@ -41,7 +41,7 @@ Figwright 项目作者。GitHub @awdr74100,根 `package.json` `author` 字段记
 
 ## 相关
 
-- [[entities/figwright]] —— 主项目
+- [[projects/figwright/figwright]] —— 主项目
 
 ## Related
 - [[projects/figwright/concepts/design-context-grounding]]

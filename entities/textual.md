@@ -6,10 +6,6 @@ tags:
   - text-rendering
   - markdown
   - gonzalezreal
-  - swiftui-text
-  - rendering-engine
-  - iOS-18
-  - library
   - entity
 sources:
   - https://github.com/gonzalezreal/textual

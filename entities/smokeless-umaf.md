@@ -2,7 +2,7 @@
 
 title: Smokeless_UMAF
 category: entity
-tags: [smokeless-umaf, bios, uefi, tool, alienware, undervolt-protection]
+tags: [smokeless-umaf, bios, uefi, alienware, undervolt-protection]
 relationships:
   - target: "[[synthesis/research-throttlestop-alienware-thermals]]"
     type: related_to

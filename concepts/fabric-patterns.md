@@ -1,12 +1,12 @@
 ---
 title: Fabric Patterns — AI 增强的可复用 Prompt 模块
 category: concepts
-tags: [prompt-engineering, ai-tools, chinese-ai, open-source]
+tags: [prompt-engineering, ai-tools, llm, open-source]
 sources:
   - "https://github.com/danielmiessler/Fabric"
   - "https://github.com/danielmiessler/fabric/tree/main/data/patterns"
 created: 2026-07-09T08:00:00Z
-updated: 2026-07-09T08:00:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   Fabric Patterns 是结构化、可复用的 AI Prompt 单元，用 Markdown 编写，组织在独立目录中，覆盖 290+ 真实任务场景。
 lifecycle: reviewed
@@ -14,8 +14,12 @@ tier: supporting
 base_confidence: 0.75
 lifecycle_changed: "2026-08-12"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
+relationships:
+  - target: "[[entities/fabric-ai]]"
+    type: related_to
+  - target: "[[concepts/prompt-caching]]"
+    type: related_to
 ---
-
 # Fabric Patterns
 
 **Patterns** 是 [[entities/fabric-ai|Fabric]] 框架的核心抽象：将 AI 能力封装为**标准化、可复用、可分享的 Prompt 单元**，每个 Pattern 对应一个真实世界的具体任务。
@@ -139,3 +143,8 @@ fabric --pattern my-pattern -v '#role:expert' -v '#points:30'
 - [[concepts/prompt-caching]] — LLM 提示缓存机制（相关背景）
 - [[Research: Fabric AI Framework]] — Research: Fabric AI Framework
 - [[synthesis/fabric-patterns × claude-code-settings]] — Prompt 层的 AI 标准化 vs 工具层的行为标准化
+
+## Sources
+
+- https://github.com/danielmiessler/Fabric
+- https://github.com/danielmiessler/fabric/tree/main/data/patterns

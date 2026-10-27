@@ -30,7 +30,7 @@ relationships:
   - target: "[[synthesis/zustand-core-architecture × zustand]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
+  - "[[_raw/_archived/zustand.md|zustand]]"
 ---
 
 # Zustand — 轻量级 React 状态管理库

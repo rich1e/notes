@@ -2,7 +2,7 @@
 
 title: Dell KB — 外星人笔记本 CPU 高温排查
 category: references
-tags: [dell, alienware, support, thermal, tcc, kb]
+tags: [dell, alienware, support, thermal, tcc]
 relationships:
   - target: "[[entities/smokeless-umaf]]"
     type: related_to

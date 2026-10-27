@@ -32,3 +32,10 @@ AGENTS.md
 CLAUDE.md
 GEMINI.md
 README.md
+HANDOFF.md
+
+# log.md 是流水账,不是知识页:里面 292 条 wikilink 引用的是历史页名,
+# 其中一部分页早已改名/合并。lint 把它们算成断链(且框架不跳过代码块,
+# bash 的 [[ -z "$x" ]] 也会被当成链接),这类"悬空"是流水账的固有属性,
+# 不该靠改历史记录来消除。框架的 graph 分析本来就排除 log,这里对齐。
+log.md

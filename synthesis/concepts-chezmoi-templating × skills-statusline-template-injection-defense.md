@@ -1,7 +1,7 @@
 ---
 title: "密钥注入 dotfile 的耦合陷阱 — chezmoi template × statusline env-first"
 category: synthesis
-tags: [chezmoi, templating, secrets, statusline, env-injection, macos-keychain, synthesis]
+tags: [chezmoi, templating, secrets, statusline, synthesis]
 sources:
   - "[[concepts/chezmoi-templating]]"
   - "[[concepts/unrendered-chezmoi-template-env-leak]]"

@@ -6,8 +6,7 @@ tags:
   - security
   - hardening
   - sshd
-  - 2fa
-  - skills
+  - skill
 summary: "SSH 服务端硬化操作 skill：`/etc/ssh/sshd_config` 关键指令（PermitRootLogin/PasswordAuthentication/AllowGroups/MaxAuthTries）+ Diffie-Hellman 弱密钥剔除 + Google Authenticator PAM 2FA + ssh-keysign 失能。Pre-flight 警告：改 SSH 配置前必须留 console fallback 物理访问。"
 sources:
   - "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server#the-ssh-server"

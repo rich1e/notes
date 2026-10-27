@@ -2,7 +2,7 @@
 
 title: Alienware HX 平台 BIOS UnderVolt 解锁
 category: concept
-tags: [alienware, bios, undervolt-protection, smokeless-umaf, m16-r1, 13代hx]
+tags: [alienware, bios, undervolt-protection, smokeless-umaf, m16-r1]
 relationships:
   - target: "[[references/techpowerup-m16-r1-undervolt-thread]]"
     type: related_to

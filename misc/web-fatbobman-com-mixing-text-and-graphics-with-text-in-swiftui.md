@@ -4,11 +4,8 @@ category: misc
 tags:
   - swiftui
   - text
-  - inline-graphic
-  - dynamic-type
   - textrenderer
   - fatbobman
-  - article
   - iOS-18
 sources:
   - https://fatbobman.com/zh/posts/mixing_text_and_graphics_with_text_in_swiftui/

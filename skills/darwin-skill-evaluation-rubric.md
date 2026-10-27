@@ -2,7 +2,7 @@
 title: >-
   Darwin-Skill Evaluation Rubric — 9 维评分框架
 category: skills
-tags: [darwin-skill, evaluation, rubric, skill-optimization, dim8, score-system]
+tags: [darwin-skill, evaluation, rubric, skill-optimization, dim8]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T13:50:00Z

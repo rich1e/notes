@@ -11,7 +11,7 @@ sources:
   - https://baoyu.io/blog/2026-04-06/claude-code-token-optimization
   - https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a
 created: 2026-06-29
-updated: 2026-07-28
+updated: 2026-10-27T00:00:00Z
 tier: core
 lifecycle: draft
 lifecycle_changed: "2026-07-25"
@@ -163,3 +163,8 @@ Claude Code 团队在社区讨论中公开回应了几条流传很广的"配额�
 - [[entities/google-stitch]] — 视觉侧的 AI 设计工具
 - [[entities/claude-code]] — 逻辑侧的编码 agent
 - [[skills/wiki-token-threshold-mechanics]] — wiki vault 侧的 token 账:为何 wiki-status 超阈值常是假警报
+
+## Sources
+
+- https://baoyu.io/blog/2026-04-06/claude-code-token-optimization
+- https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a

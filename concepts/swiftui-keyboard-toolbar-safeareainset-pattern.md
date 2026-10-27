@@ -3,7 +3,6 @@ title: SwiftUI 键盘跟随工具栏 safeAreaInset 模式
 category: concepts
 tags:
   - swiftui
-  - layout
   - keyboard
   - safeareainset
   - ux

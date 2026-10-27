@@ -1,7 +1,7 @@
 ---
 title: "Open CoDesign — MIT 开源设计 agent 桌面应用"
 category: entities
-tags: [open-codesign, opencoworkai, electron, design-agent, byok, mit-license]
+tags: [open-codesign, opencoworkai, electron, design-agent, byok]
 sources:
   - "[[references/open-codesign-readme]]"
   - "[[references/open-codesign-changelog]]"

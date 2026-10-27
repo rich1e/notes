@@ -28,7 +28,7 @@ relationships:
   - target: "[[projects/trek/trek]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/trek.txt|trek.txt]]"
+  - "[[_raw/_archived/trek.md|trek]]"
 ---
 
 # Trek 数据库表结构参考

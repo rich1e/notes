@@ -6,7 +6,6 @@ tags:
   - uikit
   - nstextattachment
   - uitextview
-  - rich-text
   - research
 sources:
   - "[[references/apple-developer-nstextattachment-docs]]"

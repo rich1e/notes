@@ -6,7 +6,6 @@ tags:
   - fresh-agent
   - workflow
   - immutable-objective
-  - handoff
   - concept
 summary: "dsh 的 Ralph loop 抽象：一个 fresh-agent workflow run 朝向 immutable objective 推进；不是 same-session goal、不是 agent-loop mode、不是 scheduler、不是通用 workflow 脚本。核心：每个 round = 新建 child session，child 收不到父 / prior-child conversation seed，跨 round 状态靠 shared workspace + bounded Ralph handoff 传递。"
 sources:

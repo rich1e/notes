@@ -1,7 +1,7 @@
 ---
 title: "DESIGN.md Shared Memory — 设计 token 文件作为 agent 上下文"
 category: concepts
-tags: [design-md, shared-memory, design-tokens, agent-context, versioning, concept]
+tags: [design-md, shared-memory, design-tokens, agent-context, concept]
 sources:
   - "[[references/open-codesign-readme]]"
   - "[[references/open-codesign-changelog]]"

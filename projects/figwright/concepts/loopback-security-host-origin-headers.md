@@ -1,7 +1,7 @@
 ---
 title: loopback 安全与 Host/Origin 头
 category: concept
-tags: [security, dns-rebinding, cors, host-header, origin-header, mcp, figwright]
+tags: [security, dns-rebinding, cors, origin-header, mcp]
 sources:
   - https://github.com/awdr74100/figwright
 created: 2026-08-14T08:00:00Z

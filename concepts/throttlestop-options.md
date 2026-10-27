@@ -2,7 +2,7 @@
 
 title: ThrottleStop 选项速查
 category: concept
-tags: [throttlestop, fivr, tpl, speed-shift, bd-prochot, undervolt]
+tags: [throttlestop, fivr, speed-shift, bd-prochot, undervolt]
 relationships:
   - target: "[[synthesis/research-throttlestop-alienware-thermals]]"
     type: related_to

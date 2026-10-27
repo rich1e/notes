@@ -7,7 +7,6 @@ tags:
   - placement
   - ios-26
   - ux
-  - toolbarcontentbuilder
 sources:
   - "https://developer.apple.com/documentation/swiftui/toolbaritemplacement"
   - "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder"

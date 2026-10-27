@@ -4,7 +4,7 @@ category: entities
 tags: [nintendo, ique, game, handheld, nds]
 sources: ["buckets/books/DSiSoftware.pdf"]
 created: 2026-07-01T00:00:00Z
-updated: 2026-07-01T00:00:00Z
+updated: 2026-10-27T00:00:00Z
 summary: iQue DSi 内置任天狗狗虚拟宠物游戏，最多养5只小狗，用手写笔和麦克风互动训练。
 base_confidence: 0.67
 lifecycle: draft
@@ -75,3 +75,7 @@ relationships:
 ## 相关
 
 - [[references/ique-dsi-system-settings]] — iQue DSi 主机设置四页全部选项的快速参考，含软件管理、亮度、用户信息、闹钟、亲子管理、触摸屏校准、键盘操作等。
+
+## Sources
+
+- `buckets/books/DSiSoftware.pdf`（个人层文件，不在知识层扫描范围）

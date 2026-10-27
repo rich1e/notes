@@ -1,13 +1,13 @@
 ---
 title: "google-labs-code/design.md"
 category: entities
-tags: [github-repo, stitch, ux, open-spec, ai-coding, entity]
+tags: [github-repo, stitch, ux, ai-coding, entity]
 sources:
   - "https://github.com/google-labs-code/design.md"
   - "https://registry.npmjs.org/@google/design.md"
 source_url: "https://github.com/google-labs-code/design.md"
 created: "2026-07-28T01:00:00Z"
-updated: "2026-07-28T01:00:00Z"
+updated: 2026-10-27T00:00:00Z
 summary: "Google Labs 出品的 DESIGN.md 官方规范仓库与 npm CLI（@google/design.md, v0.4.0）。Apache-2.0 许可、26.5K stars，权威定义文件 schema 与 token 语法。"
 tier: core
 lifecycle: reviewed
@@ -93,3 +93,8 @@ npx -p @google/design.md designmd lint DESIGN.md
 - [[entities/awesome-design-md]] — 最大样本集
 - [[concepts/design-md-format-spec]] — 本仓库定义的规范
 - [[concepts/design-md-token-interpolation]] — `{path.to.token}` 引用语法
+
+## Sources
+
+- https://github.com/google-labs-code/design.md
+- https://registry.npmjs.org/@google/design.md

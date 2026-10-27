@@ -4,14 +4,8 @@ category: entities
 tags:
   - swiftui
   - markdown
-  - rendering
   - commonmark
   - liyanan
-  - streaming
-  - latex
-  - svg
-  - iOS-16
-  - library
   - entity
 sources:
   - https://github.com/LiYanan2004/MarkdownView

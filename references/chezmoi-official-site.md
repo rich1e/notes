@@ -7,7 +7,7 @@ sources:
   - "https://chezmoi.io/"
 source_url: "https://chezmoi.io/"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T02:27:13Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi.io 官网首页。覆盖核心理念、单命令引导、五大特性（模板/密码管理器/导入归档/加密/脚本）。
 provenance:
@@ -18,8 +18,12 @@ base_confidence: 0.67
 lifecycle: draft
 tier: supporting
 lifecycle_changed: 2026-07-25
+relationships:
+  - target: "[[entities/chezmoi]]"
+    type: related_to
+  - target: "[[concepts/chezmoi-three-state-model]]"
+    type: related_to
 ---
-
 # chezmoi — Official Site
 
 - **URL**: https://chezmoi.io/
@@ -30,7 +34,7 @@ lifecycle_changed: 2026-07-25
 
 - **维护者**: Tom Payne（twpayne），版权 2018 起
 - **仓库**: github.com/twpayne/chezmoi（MIT）
-- **当前版本**: 2.71.1
+- **当前版本**: 2.73.3（2026-10-27 本机 Homebrew 实测，`brew info` stable 一致；页内此前记录的是 2.71.1）
 - **文档站**: MkDocs Material 构建，文档位于 chezmoi.io
 - **支持平台**: Linux / macOS / Windows / 容器与虚拟机
 
@@ -75,3 +79,7 @@ sh -c "$(curl -fsLS https://chezmoi.io/get)" -- init --apply $GITHUB_USERNAME
 - [[concepts/chezmoi-three-state-model]]
 - [[concepts/chezmoi-templating]]
 - [[concepts/chezmoi-attribute-prefixes]]
+
+## Sources
+
+- https://chezmoi.io/

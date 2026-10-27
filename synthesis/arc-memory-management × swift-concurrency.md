@@ -11,7 +11,7 @@ sources:
   - "[[skills/ios-networking]]"
   - "[[entities/ios17-app-development-book]]"
 created: 2026-07-07T10:22:17Z
-updated: 2026-07-07T10:22:17Z
+updated: 2026-10-27T00:00:00Z
 summary: "ARC 解决引用类型的生命周期问题（堆上何时释放），Actor 解决引用类型的并发访问问题（多线程何时安全读写）——两套机制作用在同一类型上但维度正交。"
 provenance:
   extracted: 0.55
@@ -22,8 +22,12 @@ lifecycle: reviewed
 lifecycle_changed: "2026-08-12"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
+relationships:
+  - target: "[[concepts/arc-memory-management]]"
+    type: derived_from
+  - target: "[[concepts/swift-concurrency]]"
+    type: derived_from
 ---
-
 # ARC × Swift Concurrency
 
 ## The Connection
@@ -93,3 +97,13 @@ ARC 与 Actor **不是替代关系**——ARC 处理"对象何时死"，Actor �
 - [[skills/ios-networking]]
 - [[entities/ios17-app-development-book]] — 来源书籍
 - [[projects/dayfold/concepts/core-data-cloudkit-fallback]] — CoreData 是引用类型，ARC 必须正确
+
+## Sources
+
+- [[concepts/arc-memory-management]]
+- [[concepts/swift-concurrency]]
+- [[concepts/swift-fundamentals]]
+- [[concepts/ios-app-architecture]]
+- [[skills/ios-multithreading]]
+- [[skills/ios-networking]]
+- [[entities/ios17-app-development-book]]

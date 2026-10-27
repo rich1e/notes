@@ -6,7 +6,6 @@ tags:
   - quantum-ai
   - science-for-ai
   - ai-for-science
-  - llm-boundary
   - concept
 summary: 姚期智 2026 WAIC 演讲核心论点：AI 受图灵机/物理定律边界约束（停机问题、密码学、量子密钥分发），但「Science for AI」（量子 + 数学 + 物理赋能 AI）将开启「量子 AI」新范式，与「AI for Science」并列成为下一个 5-10 年的两条主轴。
 sources:

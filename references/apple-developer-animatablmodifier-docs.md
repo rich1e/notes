@@ -3,7 +3,6 @@ title: "Apple Developer Documentation: AnimatableModifier"
 category: references
 tags:
   - swiftui
-  - animation
   - animatable
   - animatablemodifier
   - apple-developer

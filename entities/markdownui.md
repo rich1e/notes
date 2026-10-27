@@ -4,12 +4,8 @@ category: entities
 tags:
   - swiftui
   - markdown
-  - rendering
   - theme
   - gonzalezreal
-  - maintenance-mode
-  - iOS-15
-  - library
   - entity
 sources:
   - https://github.com/gonzalezreal/swift-markdown-ui

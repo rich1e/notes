@@ -8,7 +8,7 @@ summary: JavaScript 单线程执行模型与事件循环机制：调用栈、任
 sources:
   - https://www.zhoulujun.cn/html/webfront/ECMAScript/js6/2015_1110_345.html
 created: 2026-06-29
-updated: 2026-07-25
+updated: 2026-10-27T00:00:00Z
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-07-25"
@@ -166,3 +166,11 @@ service.scheduleAtFixedRate(runnable, 10, 5, TimeUnit.SECONDS);
 3. **约定良好的周期设置**
 
 **关键类比**：ScheduledExecutorService ≈ JavaScript 中"用 setTimeout 模拟 setInterval"——都是用递归 + 显式延时来避免累积效应。
+
+## Related
+
+- [[concepts/javascript-recursion-stack-limits]] — 调用栈的物理上限、尾调用位置的定义与 TCO 在 JS 里为何不可依赖
+
+## Sources
+
+- https://www.zhoulujun.cn/html/webfront/ECMAScript/js6/2015_1110_345.html

@@ -1,7 +1,7 @@
 ---
 title: "Research: n8n"
 category: synthesis
-tags: [workflow-automation, n8n, ai-agents, mcp, langchain, research]
+tags: [workflow-automation, n8n, ai-agents, mcp, research]
 sources:
   - "https://github.com/n8n-io/n8n"
   - "https://n8n.io/"
@@ -26,7 +26,7 @@ relationships:
     type: derived_from
   - target: "[[sources/n8n-2-0-release]]"
     type: derived_from
-  - target: "[[sources/czlonkowski-n8n-mcp]]"
+  - target: "[[sources/n8n-mcp-repo-readme]]"
     type: derived_from
 ---
 
@@ -73,7 +73,7 @@ n8n 是一款以「**fair-code 开源 + 自托管 + AI 原生**」为核心定�
 - [[sources/n8n-github-repo]] — GitHub 仓库 README（198.7K stars / 1500+ 集成 / 双许可声明）
 - n8n-official-home — n8n.io 官方主页（产品定位 / 商业客户 / 合规）
 - n8n-queue-mode — docs.n8n.io Queue Mode 文档 + n8n-hosting docker-compose（生产架构）
-- [[sources/czlonkowski-n8n-mcp]] — czlonkowski/n8n-mcp GitHub 仓库（反身性 MCP 工具）
+- [[sources/n8n-mcp-repo-readme]] — czlonkowski/n8n-mcp GitHub 仓库（反身性 MCP 工具）
 - [[sources/n8n-2-0-release]] — n8n blog 2.0 release highlights + 二手汇编
 
 ### 二手

@@ -4,8 +4,6 @@ category: references
 tags:
   - swiftui
   - navigation
-  - sheet
-  - matchedTransitionSource
   - zoom-transition
   - serialcoder
   - tutorial

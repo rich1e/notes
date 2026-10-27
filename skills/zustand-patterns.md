@@ -33,7 +33,7 @@ relationships:
   - target: "[[projects/trek/trek]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
+  - "[[_raw/_archived/zustand.md|zustand]]"
 ---
 
 # Zustand 最佳实践与常见模式

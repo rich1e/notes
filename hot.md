@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-23T07:32:35Z
-pages: 556
+updated: 2026-10-27T08:41:15Z
+pages: 559
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-22] INGEST source=vault:.okignore 再排除 Clippings/ pages_created=0 pages_updated=0 ...
-- [2026-10-22] INGEST source=vault:.okignore 加 _meta 与四个根文件,trust-record 解锁 pages_created=0 pages_updated=0 ...
-- [2026-10-23] CAPTURE type=concepts page=concepts/iterm2-tmux-bottom-gap.md title=iTerm2 底部缝隙：网格取整余数与 tmux 状态栏
+- [2026-10-27] MAINTENANCE fix='log.md 加入 .okignore: 流水账里的悬空页名属固有属性，不做历史改写；对齐 graph 分析既有的排... broken_links_before=44 broken_links_after=36
+- [2026-10-27] TAG_NORMALIZE tags_renamed=4 pages_modified=6 new_tags_added=0
+- [2026-10-27] TAG_NORMALIZE tags_renamed=9 pages_modified=138 new_tags_added=13
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-tmux 状态栏下方缝隙的根因在终端模拟器的网格取整而非 tmux：iTerm2 网格顶部对齐、底部留 PAD 余量，行数=floor((窗口高−标签栏−PAD)/行高)；余数为 0/1 时少放一整行，缝隙跳到 18~19pt，按取模判断会误判成已对齐。诊断可迁移的三层比对：pty winsize / 终端 app 自己的网格（iTerm2 AppleScript rows 读网格不读 pty）/ 多路复用器客户区，三者一致就查渲染侧而非同步侧。
+标签控制层补齐：taxonomy 新增 Project/Product Clusters 章节（11 个项目锚点）+ synthesis / skill 两个 type 标签，别名清零；124 个超限页压到 ≤5，唯一标签数 771→682。
 
 ## Flagged Contradictions
 

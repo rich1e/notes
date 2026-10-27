@@ -5,9 +5,7 @@ tags:
   - cordis
   - plugin-framework
   - typescript
-  - capability-seam
   - registry
-  - lifecycle
   - concept
 summary: "Cordis 插件框架的三件套：Service（ctx.<key> 共享服务）/ Typed Events（waterfall/serial/registry-subject 三种）/ Reversible Effects（注册时 dispose）。dsh 完全基于此实现「everything is a plugin」，agent loop 本身也是 plugin。"
 sources:

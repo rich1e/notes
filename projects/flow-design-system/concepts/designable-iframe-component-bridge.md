@@ -3,7 +3,6 @@ title: Designable iframe 组件桥 — postMessage 上送组件库
 category: concepts
 tags:
   - designable
-  - formily
   - f2e
   - design-system
   - protocol-design

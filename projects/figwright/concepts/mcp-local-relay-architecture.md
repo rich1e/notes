@@ -1,7 +1,7 @@
 ---
 title: MCP local-relay 架构
 category: concept
-tags: [mcp, websocket, figma, leader-election, figwright, relay]
+tags: [mcp, websocket, figma, figwright, relay]
 sources:
   - https://github.com/awdr74100/figwright
 created: 2026-08-14T08:00:00Z

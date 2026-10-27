@@ -28,7 +28,7 @@ relationships:
   - target: [[concepts-agent-operating-system × concepts-deterministic-agent-memory]]
     type: related_to
 snapshots:
-  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.md|github-bmad-code-org-bmad-method]]"
 ---
 
 # BMad 架构护栏防多 Agent 冲突

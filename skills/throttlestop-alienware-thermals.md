@@ -2,7 +2,7 @@
 
 title: 外星人笔记本 ThrottleStop 降压降温
 category: skill
-tags: [throttlestop, undervolt, alienware, laptop, intel, 散热, 降压]
+tags: [throttlestop, undervolt, alienware, intel, 降压]
 relationships:
   - target: "[[references/techpowerup-m16-r1-undervolt-thread]]"
     type: related_to

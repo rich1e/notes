@@ -6,7 +6,6 @@ tags:
   - crowdsec
   - ids
   - security
-  - comparison
   - concept
 summary: "Fail2Ban vs CrowdSec 选型对比：成熟度（20+ vs 5+ 年）、学习曲线、社区共享 IP 黑名单、跨机器同步、容器友好度、资源占用。结论：传统 / 极简 → Fail2Ban；现代 / 多机 / 容器 → CrowdSec。"
 sources:

@@ -6,7 +6,7 @@ sources:
   - "https://artificialintelligence-news.com/2025/07/kimi-k3-3-trillion-parameters/"
 source_url: "https://artificialintelligence-news.com/2025/07/kimi-k3-3-trillion-parameters/"
 created: 2026-07-23T08:00:00Z
-updated: 2026-07-23T08:00:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   AI News 对 Kimi K3 的技术深度分析，涵盖 2.8T MoE 架构、Delta Attention、QAT、基准结果、定价和地缘政治影响。
 provenance:
@@ -15,6 +15,7 @@ provenance:
   ambiguous: 0.05
 base_confidence: 0.67
 lifecycle: draft
+tier: peripheral
 lifecycle_changed: 2026-07-23
 ---
 
@@ -63,3 +64,7 @@ lifecycle_changed: 2026-07-23
 - [[concepts/mixture-of-experts]] — MoE 架构概念
 - [[concepts/kimi-delta-attention]] — Delta Attention 技术
 - [[synthesis/Research: Kimi K3]] — 综合研究报告
+
+> [!note] 归档型参考页
+> AI News 2026-07 首发时的技术解读，是 K3 数字（2.8T / 896 专家 / 6.3× / 1.4TB）的一手出处。
+> 内容定格在发布时，不随后续版本更新 —— 因此 `tier: peripheral`，即使它仍有 ≥5 条入链。需要跟随 K3 进展的是 [[entities/kimi-k3]]，不是本页。

@@ -3,7 +3,6 @@ title: UIViewRepresentable 桥接 UITextView 富文本编辑器
 category: skills
 tags:
   - swiftui
-  - uikit
   - uiviewrepresentable
   - uitextview
   - rich-text

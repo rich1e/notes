@@ -1,12 +1,12 @@
 ---
 title: "Google Stitch + Claude Code MCP 工作流"
 category: misc
-tags: [ai-coding, Claude, stitch, mcp, ux, ai-agents]
+tags: [ai-coding, claude-code, stitch, mcp, ai-agents]
 sources:
   - "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 source_url: "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 created: "2026-07-28T00:00:00Z"
-updated: "2026-07-28T00:00:00Z"
+updated: 2026-10-27T00:00:00Z
 summary: "通过 Stitch MCP 把 Google Stitch 的 UI 设计以结构化形式喂给 Claude Code，消除 design→code 的人工搬运；两种鉴权（API key header vs Google Cloud OAuth proxy）路径。"
 affinity:
   "[[skills/claude-code-mcp-auth-patterns]]": 3
@@ -22,8 +22,12 @@ base_confidence: 0.45
 lifecycle: draft
 tier: supporting
 lifecycle_changed: "2026-07-28"
+relationships:
+  - target: "[[concepts/ai-tool-specialization]]"
+    type: related_to
+  - target: "[[concepts/design-system-as-ai-context]]"
+    type: related_to
 ---
-
 # Google Stitch + Claude Code MCP 工作流
 
 ## Overview
@@ -77,3 +81,7 @@ Sachin Sharma 在 DevSecOps & AI 发表的一篇实操文章：用 Google Stitch
 - [[concepts/design-system-as-ai-context]] — 抽取的核心概念。
 - [[concepts/ai-tool-specialization]] — 文章末尾"专业化优于全能"的抽象。
 - [[concepts/mcp-server-protocol-quirks]] — `-s user` 行为背景。
+
+## Sources
+
+- https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a

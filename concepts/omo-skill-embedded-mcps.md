@@ -28,7 +28,7 @@ relationships:
     type: related_to
 summary: "omo 的 MCP context 优化策略：MCP servers 随 skill 按需 spin up 而非常驻主 context，避免 tools/schemas 占满 context window，任务结束自动 spin down。"
 snapshots:
-  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.md|github-code-yeongyu-oh-my-openagent]]"
 ---
 
 # omo Skill-Embedded MCPs（skill 自带 MCP）

@@ -2,7 +2,7 @@
 title: >-
   LLM Learning Path — 从零到能用的系统化路径
 category: concepts
-tags: [chinese-ai, education, career]
+tags: [llm, education, career]
 sources:
   - "https://github.com/rasbt/LLMs-from-scratch"
   - "https://github.com/karpathy/nn-zero-to-hero"

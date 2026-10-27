@@ -7,7 +7,7 @@ sources:
   - "https://github.com/twpayne/chezmoi/discussions/2673"
   - "https://www.chezmoi.io/reference/source-state-attributes/"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T02:27:13Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi 三态模型：源态（声明）在源目录，目标态（期望）经模板渲染，实际态（现状）在 home。`apply` 把目标态同步到实际态。
 provenance:
@@ -18,8 +18,14 @@ base_confidence: 0.65
 lifecycle: draft
 tier: core
 lifecycle_changed: 2026-07-25
+relationships:
+  - target: "[[entities/chezmoi]]"
+    type: related_to
+  - target: "[[concepts/chezmoi-attribute-prefixes]]"
+    type: related_to
+  - target: "[[concepts/chezmoi-workflow]]"
+    type: related_to
 ---
-
 # chezmoi Three-State Model — 源态/目标态/实际态
 
 chezmoi 把 dotfile 管理抽象成**三个独立状态**的协调问题。
@@ -67,3 +73,8 @@ chezmoi 把 dotfile 管理抽象成**三个独立状态**的协调问题。
 - [[concepts/chezmoi-attribute-prefixes]]
 - [[concepts/chezmoi-workflow]]
 - [[entities/chezmoi]]
+
+## Sources
+
+- https://github.com/twpayne/chezmoi/discussions/2673
+- https://www.chezmoi.io/reference/source-state-attributes/

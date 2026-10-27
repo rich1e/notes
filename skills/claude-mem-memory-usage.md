@@ -10,7 +10,7 @@ sources:
   - https://github.com/thedotmack/claude-mem
   - "本地插件 v13.12.4 skills/ + settings.json"
 created: 2026-07-29T09:04:00Z
-updated: 2026-07-29T09:04:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   claude-mem 实操手册：插件市场装（别用 npm -g）→ 第二次会话起自动注入记忆 → 用 search/timeline/
   get_observations 3 层查历史 → /knowledge-agent 建知识大脑 → settings.json 调优。
@@ -21,8 +21,12 @@ provenance:
 base_confidence: 0.7
 lifecycle: draft
 lifecycle_changed: "2026-07-29"
+relationships:
+  - target: "[[entities/claude-mem]]"
+    type: related_to
+  - target: "[[concepts/claude-mem-memory-architecture]]"
+    type: related_to
 ---
-
 # 在 Claude 中用 claude-mem 管理长期记忆
 
 回答「如何在 Claude 中用 [[entities/claude-mem]] 管理长期记忆」的完整操作指南。原理见 [[concepts/claude-mem-memory-architecture]]，hook 机制见 [[concepts/claude-code-hooks-lifecycle]]。
@@ -113,3 +117,8 @@ query_corpus name="hooks-expertise" question="5 个生命周期 hook 分别何�
 - [[entities/claude-mem]] / [[concepts/claude-mem-memory-architecture]] / [[concepts/claude-code-hooks-lifecycle]]
 - [[skills/claude-code-token-optimization]] — 记忆检索也是 token 预算的一部分
 - [[skills/claude-code-settings]] — 配置作用域
+
+## Sources
+
+- https://github.com/thedotmack/claude-mem
+- 本地插件 v13.12.4 的 skills/ + settings.json（**已过时**：2026-10-27 实测本机 `~/.claude/plugins/cache/thedotmack/claude-mem/` 下为 13.18.0 与 14.0.1，页内命令与目录结构需按 14.x 复核）^[ambiguous]

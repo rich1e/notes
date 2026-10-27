@@ -5,7 +5,6 @@ tags:
   - cordis
   - plugin-framework
   - typescript
-  - agent-harness
   - design-patterns
   - synthesis
 sources:

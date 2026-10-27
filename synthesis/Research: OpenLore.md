@@ -5,10 +5,8 @@ tags:
   - synthesis
   - openlore
   - ai-agents
-  - static-analysis
   - mcp
   - commit-gate
-  - ai-safety
 sources:
   - https://github.com/clay-good/OpenLore
   - _raw/_archived/github-clay-good-OpenLore.txt (gitingest export, clay-good/OpenLore, 2026-08-03)

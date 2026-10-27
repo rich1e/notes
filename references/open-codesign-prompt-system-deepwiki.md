@@ -1,7 +1,7 @@
 ---
 title: "open-codesign Prompt System & Design Skills — DeepWiki 4.2"
 category: references
-tags: [open-codesign, skills, prompt-system, deepwiki, progressive-disclosure]
+tags: [open-codesign, skill, prompt-system, deepwiki, progressive-disclosure]
 sources:
   - "https://deepwiki.com/OpenCoworkAI/open-codesign/4.2-prompt-system-and-design-skills"
 source_url: "https://deepwiki.com/OpenCoworkAI/open-codesign/4.2-prompt-system-and-design-skills"

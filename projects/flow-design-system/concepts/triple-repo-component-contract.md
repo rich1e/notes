@@ -3,7 +3,6 @@ title: 三仓组件注册契约 — 新增业务组件的 9 步 SOP
 category: concepts
 tags:
   - design-system
-  - formily
   - f2e
   - designable
   - ai-coding

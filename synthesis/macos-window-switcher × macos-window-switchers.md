@@ -10,7 +10,7 @@ sources:
   - "[[entities/contexts]]"
   - "[[entities/witch]]"
 created: 2026-07-07T10:22:17Z
-updated: 2026-07-07T10:22:17Z
+updated: 2026-10-27T00:00:00Z
 summary: "概念页和参考表都存在，但真正的综合洞见是：4 个独立开发者在同一时间段、用不同设计取舍解决同一问题——这暗示 macOS 内置 Cmd+Tab 的局限是**结构性的**而非偶然的。"
 provenance:
   extracted: 0.7
@@ -20,8 +20,12 @@ base_confidence: 0.65
 lifecycle: draft
 lifecycle_changed: 2026-07-07
 tier: supporting
+relationships:
+  - target: "[[concepts/macos-window-switcher]]"
+    type: derived_from
+  - target: "[[references/macos-window-switchers]]"
+    type: derived_from
 ---
-
 # macOS 窗口切换器 — 概念 × 对比
 
 ## The Connection
@@ -67,6 +71,15 @@ macOS 系统本身**从 10.x 到现在**都没原生提供 window 级别的切�
 - **多显示器场景的统一抽象**——macOS 26 的 Stage Manager 抽象了多显示器，但 4 款工具在多显示器下的行为**各不相同**（Contexts 自动按显示器分组、BetterCmdTab 列出所有、AltTab 列出所有、Witch 列出所有）。**是否存在跨工具的"显示器分组"标准模式**？
 
 ## Related
+
+- [[concepts/macos-window-switcher]]
+- [[references/macos-window-switchers]]
+- [[entities/alttab]]
+- [[entities/bettercmdtab]]
+- [[entities/contexts]]
+- [[entities/witch]]
+
+## Sources
 
 - [[concepts/macos-window-switcher]]
 - [[references/macos-window-switchers]]

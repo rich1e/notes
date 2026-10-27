@@ -1,12 +1,12 @@
 ---
 title: "Claude Code MCP 鉴权模式：API Key 头 vs OAuth Proxy"
 category: skills
-tags: [mcp, claude-code, oauth, api-key, stitch, skill]
+tags: [mcp, claude-code, oauth, api-key, skill]
 summary: "两种把外部 MCP server 接进 Claude Code 的鉴权范式：(1) HTTP API key 作为 header 直接传，适合轻量服务；(2) Google Cloud OAuth + community proxy，适合长期重度使用。用 Stitch MCP 作为示例，分别给出命令、陷阱和故障清单。"
 sources:
   - "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 created: "2026-07-28T00:00:00Z"
-updated: "2026-07-28T00:00:00Z"
+updated: 2026-10-27T00:00:00Z
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-07-28"
@@ -172,3 +172,7 @@ npx @_davideast/stitch-mcp serve -p YOUR_PROJECT_ID   # 本地 dev server 预览
 - [[entities/awesome-design-md]] — 74 个真实站点 DESIGN.md 精选集，可直接复用到项目根
 - [[synthesis/Research: DESIGN.md 工作流]] — 综合研究页
 - [[concepts/ai-cli-hard-limits]] — AI provider CLI 通用隐藏陷阱抽象（HTTP 200 但 `error.message` 承载真因、boolean flag 风格不统一等），与本文"文档-实测落差"主题同构
+
+## Sources
+
+- https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a

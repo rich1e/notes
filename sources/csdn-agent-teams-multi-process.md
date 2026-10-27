@@ -5,7 +5,7 @@ tags:
   - claude-code
   - ai-agents
   - multi-process
-  - architecture
+  - design-patterns
   - source
 sources:
   - "https://blog.csdn.net/2501_92593481/article/details/161169482"

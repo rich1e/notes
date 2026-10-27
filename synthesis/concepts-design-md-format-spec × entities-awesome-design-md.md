@@ -5,7 +5,6 @@ tags:
   - design-md
   - stitch
   - voltagent
-  - awesome-list
   - design-system
   - ai-context
 sources:

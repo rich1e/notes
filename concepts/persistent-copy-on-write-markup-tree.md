@@ -2,14 +2,11 @@
 title: Persistent Copy-on-Write Markup Tree
 category: concepts
 tags:
-  - data-structure
   - value-type
   - persistent
   - copy-on-write
   - swift
   - markdown
-  - ast
-  - design-pattern
 sources:
   - "[[entities/swift-markdown]]"
 created: 2026-09-03T04:30:00Z

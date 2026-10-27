@@ -5,7 +5,6 @@ tags:
   - ids
   - security
   - linux
-  - audit
   - stack
   - concept
 summary: "Linux 入侵检测工具全景：网络层（PSAD/Fail2Ban/CrowdSec）+ 主机层（AIDE/ClamAV/rkhunter/chrootkit/Lynis/OSSEC）+ 日志层（logwatch/ss）。每层定位、覆盖范围、选型。"

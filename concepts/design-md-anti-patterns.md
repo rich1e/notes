@@ -7,7 +7,7 @@ sources:
   - "https://github.com/VoltAgent/awesome-design-md"
   - "https://github.com/google-labs-code/design.md"
 created: "2026-07-28T01:00:00Z"
-updated: "2026-07-28T01:00:00Z"
+updated: 2026-10-27T00:00:00Z
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-07-28"
@@ -125,3 +125,8 @@ token 决定**能用什么值**；Do's and Don'ts 决定**在什么场景用哪�
 - [[concepts/design-system-as-ai-context]] — 上游：DESIGN.md 为何是硬约束
 - [[concepts/ai-tool-specialization]] — 决策与执行分离原则
 - [[entities/google-stitch]] — Stitch 是 DESIGN.md 的天然生产者
+
+## Sources
+
+- https://github.com/VoltAgent/awesome-design-md
+- https://github.com/google-labs-code/design.md

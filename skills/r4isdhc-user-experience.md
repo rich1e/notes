@@ -6,7 +6,7 @@ tags:
   - flashcard
   - retro-gaming
   - user-experience
-  - skills
+  - skill
 summary: R4iSDHC 内核 UX 教训：菜单只扫一层目录、4 槽 RTS 仅 2 槽可用（SAVE C/D 灰禁），通过 HxD 把 SD:/R4iMenu/R4i.sav 中 `23 23` 附近的 `23` 改成 `AB` 可强制开启 4 槽。以及「为什么还是 DSTwo 香」结论。
 sources:
   - "https://jixun.uk/posts/2016/r4isdhc-simple-review/"

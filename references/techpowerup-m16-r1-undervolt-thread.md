@@ -2,7 +2,7 @@
 
 title: How to unlock Alienware m16 R1 undervolt for ThrottleStop (TechPowerUp Forum)
 category: references
-tags: [alienware, m16-r1, throttlestop, undervolt, techpowerup, alienware-melting]
+tags: [alienware, m16-r1, throttlestop, undervolt, techpowerup]
 relationships:
   - target: "[[references/ultrabookreview-throttlestop-guide-2026]]"
     type: related_to

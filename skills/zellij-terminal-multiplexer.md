@@ -10,7 +10,7 @@ summary: Rust 写的现代化终端复用器，状态栏+提示键开箱即用�
 sources:
   - https://blog.csdn.net/2301_79518550/article/details/147495379
 created: 2026-07-26
-updated: 2026-07-26
+updated: 2026-10-27T00:00:00Z
 tier: peripheral
 lifecycle: draft
 lifecycle_changed: "2026-07-26"
@@ -209,3 +209,7 @@ copy_command "xclip -selection clipboard" # Linux
 
 - [[skills/tmux]] — tmux 快捷键速查、配置、插件管理（TPM）
 - [[concepts/dotfile-manager]] — 通过 [[entities/chezmoi.md|chezmoi]] 等工具管理 Zellij 配置（`config.kdl` + layouts）
+
+## Sources
+
+- https://blog.csdn.net/2301_79518550/article/details/147495379

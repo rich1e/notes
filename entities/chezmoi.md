@@ -14,7 +14,7 @@ sources:
   - "https://juejin.cn/post/7589477341766352942"
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-27T06:20:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi：twpayne 维护的跨平台 dotfile 管理工具，单 Go 二进制分发，三态模型 + 模板 + 加密 + 脚本。
 provenance:
@@ -33,7 +33,7 @@ lifecycle_changed: 2026-07-25
 - **仓库**: https://github.com/twpayne/chezmoi
 - **维护者**: Tom Payne (twpayne)
 - **首发**: 2018
-- **当前版本**: 2.71.1（截至 2026-07）
+- **当前版本**: 2.73.3（2026-10-27 本机 Homebrew 实测；`brew info chezmoi` 的 stable 同为 2.73.3，构建于 2026-10-20）
 - **许可**: MIT
 - **实现语言**: Go（单二进制静态链接，无依赖）
 - **发音**: /ʃeɪ mwa/ (shay-mwa)

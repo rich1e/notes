@@ -1,7 +1,7 @@
 ---
 title: "n8n Queue Mode 生产架构与扩展"
 category: sources
-tags: [n8n, system-architecture, devops, scaling, queue, redis, postgres]
+tags: [n8n, system-architecture, queue, redis, postgres]
 sources:
   - "https://docs.n8n.io/hosting/scaling/queue-mode/"
   - "https://github.com/n8n-io/n8n-hosting"

@@ -9,7 +9,7 @@ tags:
 sources:
   - "https://github.com/Totoro-jam/battle-tested-patterns"
 created: 2026-07-08T07:14:00Z
-updated: 2026-07-08T07:14:00Z
+updated: 2026-10-27T00:00:00Z
 summary: Totoro-jam 出品的开源文档项目，从 React/Linux/Go/Redis/PostgreSQL 等生产代码库提炼 46 个代码级编程模式，每个模式附精确到行号的源码引用与多语言实现。
 tier: core
 lifecycle: reviewed
@@ -121,3 +121,7 @@ lint → typecheck → test → verify-code → verify-mermaid → check:content
 - [[concepts/programming-pattern-categories]] — 五大分类（数据结构/并发/系统/内存/行为）思路
 - [[skills/pattern-study-method]] — 怎样用这个项目当系统学习材料
 - [[synthesis/battle-tested-patterns × ios-design-patterns]] — 代码级 46 模式与 GoF 23 种对象模式的坐标差异
+
+## Sources
+
+- https://github.com/Totoro-jam/battle-tested-patterns

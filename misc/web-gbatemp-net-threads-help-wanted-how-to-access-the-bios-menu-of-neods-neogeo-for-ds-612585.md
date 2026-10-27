@@ -5,8 +5,6 @@ tags:
   - retro-gaming
   - nds
   - handheld
-  - neogeo
-  - emulator
   - forum
 sources:
   - "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/"

@@ -7,10 +7,6 @@ tags:
   - deterministic
   - openlore
   - static-analysis
-  - knowledge-graph
-  - claude-mem
-  - commit-gate
-  - no-llm-hot-path
 sources:
   - "[[concepts/deterministic-agent-memory]]"
   - "[[entities/openlore]]"

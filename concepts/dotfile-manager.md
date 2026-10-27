@@ -10,7 +10,7 @@ sources:
   - "https://chezmoi.io/"
   - "https://github.com/twpayne/chezmoi/discussions/2673"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T02:27:13Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   Dotfile 管理工具的设计空间：从裸 git/symlink 到声明式状态机的演进，分类与取舍。
 provenance:
@@ -89,3 +89,8 @@ dotfile manager 是 [[concepts/chezmoi-three-state-model]] 这类"声明式状�
 - [[synthesis/concepts-chezmoi-workflow × concepts-dotfile-manager|Dotfile 管理工具谱系]] — 工具选择的核心权衡是配置复杂度 × 跨机需求
 
 - [[synthesis/concepts-dotfile-manager × entities-chezmoi]] — synthesis
+
+## Sources
+
+- https://chezmoi.io/
+- https://github.com/twpayne/chezmoi/discussions/2673

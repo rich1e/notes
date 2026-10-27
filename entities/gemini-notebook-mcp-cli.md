@@ -8,7 +8,6 @@ tags:
   - notebooklm
   - google
   - ai-coding
-  - python
 summary: 由 Jacob Ben-David 开发的统一 `nlm` CLI + 43 工具 MCP server,面向 Google NotebookLM,MIT 许可。取代了旧版的 `notebooklm-mcp-server`。
 sources:
   - https://github.com/jacob-bd/gemini-notebook-mcp-cli

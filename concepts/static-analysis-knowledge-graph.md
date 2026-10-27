@@ -4,7 +4,6 @@ category: concepts
 tags:
   - static-analysis
   - knowledge-graph
-  - code-archaeology
   - ai-agents
   - openlore
   - rag

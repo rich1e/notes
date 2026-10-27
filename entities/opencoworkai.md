@@ -1,7 +1,7 @@
 ---
 title: "OpenCoworkAI"
 category: entities
-tags: [organization, opencoworkai, open-source, mit, ai-coding, entity]
+tags: [organization, opencoworkai, open-source, ai-coding, entity]
 sources:
   - "https://github.com/OpenCoworkAI/open-codesign"
   - "https://github.com/OpenCoworkAI/open-codesign/blob/main/CHANGELOG.md"

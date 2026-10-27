@@ -6,7 +6,6 @@ tags:
   - ai-agents
   - tmux
   - iterm2
-  - ux
   - concept
 summary: "Claude Code Agent Teams 的 teammateMode 五种值：in-process / split-panes / auto / tmux / iterm2。CLI flag --teammate-mode 单次设置，与 settings.json 等效。"
 sources:

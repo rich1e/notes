@@ -1,7 +1,7 @@
 ---
 title: "OpenCoworkAI/open-codesign README — 项目总览"
 category: references
-tags: [open-codesign, electron, react, vite, tailwind, byok, monorepo]
+tags: [open-codesign, electron, react, vite, tailwind]
 sources:
   - "https://github.com/OpenCoworkAI/open-codesign"
 source_url: "https://github.com/OpenCoworkAI/open-codesign"

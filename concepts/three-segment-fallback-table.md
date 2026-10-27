@@ -2,7 +2,7 @@
 title: >-
   三段式 Fallback 表 — 失败模式编码的具体形态
 category: concepts
-tags: [fallback-design, error-recovery, darwin-skill, dim3, skill-pattern, failure-mode-encoding]
+tags: [fallback-design, error-recovery, darwin-skill, dim3, skill-pattern]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T13:35:00Z

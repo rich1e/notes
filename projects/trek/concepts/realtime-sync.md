@@ -29,7 +29,7 @@ relationships:
   - target: "[[entities/zustand]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/trek.txt|trek.txt]]"
+  - "[[_raw/_archived/trek.md|trek]]"
 ---
 
 # Trek 实时同步机制

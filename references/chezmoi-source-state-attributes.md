@@ -7,7 +7,7 @@ sources:
   - "https://www.chezmoi.io/reference/source-state-attributes/"
 source_url: "https://www.chezmoi.io/reference/source-state-attributes/"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T02:27:13Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi 参考手册——源态属性。完整列出 dot_/private_/executable_/encrypted_ 等 17 个前缀及 2 个后缀。
 provenance:
@@ -99,3 +99,7 @@ relationships:
 - [[concepts/chezmoi-three-state-model]]
 - [[concepts/dotfile-manager]]
 - [[references/chezmoi-templating-guide]]
+
+## Sources
+
+- https://www.chezmoi.io/reference/source-state-attributes/

@@ -153,7 +153,7 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `nds` | `NDS` | Nintendo DS family — DSi is a distinct console and has its own tag |
 | `ique` | — | iQue Player (Chinese Nintendo) |
 | `retro-gaming` | `emulator`, `neo-geo`, `neogeo`, `NEOGEO`, `MAME`, `download-play`, `pictochat` | Retro gaming and emulation |
-| `fire-emblem` | `Fire-Emblem`, `fire-emblem` | Fire Emblem game series |
+| `fire-emblem` | `Fire-Emblem` | Fire Emblem game series |
 | `flashcard` | `R4`, `DSTWO` | DS flashcard hardware |
 | `handheld` | `virtual-pet` | Portable gaming hardware — the broader `hardware` tag stays separate |
 | `dsi` | — | Nintendo DSi specifically — a distinct console within the NDS family |
@@ -176,6 +176,24 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `photography` | — | Photography |
 | `productivity` | — | Personal productivity, workflows, GTD, time management |
 
+### Project / Product Clusters
+
+项目 / 产品锚点。一个工具或框架在 vault 里长出 3 页以上的知识簇时给它一个 canonical 标签，让整个簇可被一次检索捞出来。**不加别名为「更窄的技术概念」** —— `fivr`、`undervolt` 与 `throttlestop` 是三个不同层次的东西，各自独立。
+
+| Canonical | Aliases | Usage |
+|-----------|---------|-------|
+| `bmad-method` | — | BMAD method agent 框架簇 |
+| `omo` | `oh-my-openagent` | oh-my-openagent agent 框架簇 |
+| `figwright` | — | Figwright Figma MCP server 簇 |
+| `openlore` | — | OpenLore 静态分析知识图谱簇 |
+| `treehouse` | — | treehouse git worktree 池簇 |
+| `open-codesign` | — | open-codesign 设计 agent 簇 |
+| `darwin-skill` | — | Darwin Skill 优化器簇 |
+| `cordis` | — | Cordis agent 框架簇 |
+| `throttlestop` | — | ThrottleStop 调优簇（与 `fivr` / `undervolt` 并列，不互相归并） |
+| `gpakosz` | — | gpakosz/.tmux 配置簇 |
+| `dayfold` | — | DayFold iOS 项目簇 |
+
 ---
 
 ## Type Tags
@@ -193,6 +211,8 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `concept` | Concept-level pages (alias for `concepts/`) |
 | `entity` | Entity-level pages (alias for `entities/`) |
 | `source` | Source-material pages (alias for `sources/`) |
+| `synthesis` | Cross-cutting synthesis pages (alias for `synthesis/`) |
+| `skill` | How-to pages (alias for `skills/`; `skills` normalizes to this) |
 | `consolidation` | wiki-lint consolidation reports |
 | `education` | Educational resources / courses |
 
@@ -286,6 +306,8 @@ google-stitch → stitch
 google-labs → stitch
 low-code → workflow-automation
 no-code → workflow-automation
+skills → skill
+oh-my-openagent → omo
 ```
 
 > **模板例外**：`buckets/templates/` 下的 `标签1`/`标签2`/`关键字1` 是博客模板的填充占位符（配合 Templater `{{title}}` 等），**不是知识页 tag，tag 治理时跳过**。同理 `_meta/`、`Clippings/`、`.obsidian/` 不纳入 tag 审计。

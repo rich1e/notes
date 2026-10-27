@@ -7,7 +7,7 @@ sources:
   - "https://www.chezmoi.io/reference/source-state-attributes/"
   - "https://chezmoi.io/"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T02:27:13Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi 把 dot_/private_/executable_/encrypted_/modify_ 等 17 个属性嵌入文件名。命名即元数据，源码可读、可审计。
 provenance:
@@ -90,3 +90,8 @@ chezmoi 的核心理念：**不用额外 YAML/JSON 描述文件属性，直接�
 ## 相关页面
 
 - [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — synthesis
+
+## Sources
+
+- https://www.chezmoi.io/reference/source-state-attributes/
+- https://chezmoi.io/

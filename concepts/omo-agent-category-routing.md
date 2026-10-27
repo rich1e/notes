@@ -28,7 +28,7 @@ relationships:
     type: related_to
 summary: "omo 根据工作类型自动选模型的路由机制：visual-engineering / deep / quick / ultrabrain 四 category，避免每次手动指定模型。"
 snapshots:
-  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.md|github-code-yeongyu-oh-my-openagent]]"
 ---
 
 # omo Agent Category Routing（4 类工作自动选模型）

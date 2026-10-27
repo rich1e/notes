@@ -6,11 +6,6 @@ tags:
   - ios
   - attributed-string
   - rich-text
-  - markdown
-  - html
-  - rztime
-  - iOS-11
-  - library
   - entity
 sources:
   - https://github.com/rztime/RZColorfulSwift

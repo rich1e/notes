@@ -134,6 +134,8 @@ tmux -L "$WHISTLE_TEST_SOCK" -f /dev/null new-session -d -s main
 
 ## Related
 
+- [[skills/shell-tooling-shellcheck-shfmt-bats]] — 同一项目的工具链侧：shfmt 方言分流、`.bats` 不能格式化、`.shellcheckrc` 语法
+- [[skills/shell-cli-symlink-lib-resolution]] — 同一项目的打包侧：symlink 安装后 `$0` 定位 lib/ 失败
 - [[concepts/tmux-user-option-pitfalls]] — 同一项目的 tmux 侧静默陷阱
 - [[concepts/tmux-hook-semantics]] — 同类静默失败
 - [[skills/tpm-plugin-loading]] — 同项目的插件加载机制

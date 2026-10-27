@@ -7,7 +7,6 @@ tags:
   - animatable
   - animatablemodifier
   - viewmodifier
-  - ios-26
 sources:
   - "https://developer.apple.com/documentation/swiftui/animatablemodifier"
   - "https://www.hackingwithswift.com/quick-start/swiftui"

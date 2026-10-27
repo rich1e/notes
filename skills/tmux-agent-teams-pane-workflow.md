@@ -6,7 +6,7 @@ tags:
   - claude-code
   - agent-teams
   - workflow
-  - skills
+  - skill
 summary: Claude Code Agent Teams 选 tmux 模式后的 pane 工作流：3 个 pane 操作技巧（zoom / detach / scroll）、CLAUDE.md 共享上下文协议、Delegate 模式防抢活、5 大常见故障排查（teammateMode 未生效、终端太小、prefix 冲突、剪贴板不通、session 残留）。
 sources:
   - "https://blog.csdn.net/qq_60735796/article/details/157912075"

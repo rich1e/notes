@@ -29,7 +29,7 @@ relationships:
   - target: "[[concepts/omo-agent-category-routing]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.md|github-code-yeongyu-oh-my-openagent]]"
 ---
 
 # Hephaestus Agent

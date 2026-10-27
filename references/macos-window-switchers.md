@@ -9,7 +9,7 @@ sources:
   - https://contexts.co/
   - https://manytricks.com/witch/
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-10-27T00:00:00Z
 tier: core
 lifecycle: draft
 lifecycle_changed: "2026-07-07"
@@ -89,3 +89,10 @@ relationships:
 | Windows 转 Mac + 多组粒度切换 | Witch |
 | 屏幕阅读器/中文等本地化 | AltTab |
 | 多显示器 + 每显示器独立列 | Contexts / BetterCmdTab |
+
+## Sources
+
+- https://bettercmdtab.app/
+- https://alt-tab.app/zh-cn/features
+- https://contexts.co/
+- https://manytricks.com/witch/

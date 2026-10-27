@@ -7,7 +7,6 @@ tags:
   - uikit
   - dsl
   - chain-api
-  - objc-category
 sources:
   - "https://github.com/gsdios/SDAutoLayout"
 source_url: "https://github.com/gsdios/SDAutoLayout"

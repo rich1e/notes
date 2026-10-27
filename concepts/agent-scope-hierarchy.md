@@ -6,7 +6,6 @@ tags:
   - agent-scope
   - scope-key
   - shadowing
-  - scoped-dispatch
   - concept
 summary: "Cordis agent scope 模型：scope = 单 agent 注册的 per-agent 注册单位（global vs scoped 两层，扁平）；scope key = opaque 标识（habit：live agent 自己）；agent.ctx = scope-scoped 上下文；scoped dispatch 按 scope carrier 过滤；shadowing 解决同名注册；setup window 是创建期 slot。"
 sources:

@@ -21,7 +21,7 @@ lifecycle: reviewed
 lifecycle_changed: "2026-08-05"
 tier: core
 snapshots:
-  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.md|github-code-yeongyu-oh-my-openagent]]"
 ---
 
 # omo GitHub README

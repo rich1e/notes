@@ -1,7 +1,7 @@
 ---
 title: "JSONL Session Tree — pi-coding-agent 的 append-only 树形事件流"
 category: concepts
-tags: [jsonl, session, tree-structure, pi-coding-agent, compaction, append-only, concept]
+tags: [jsonl, session, pi-coding-agent, compaction, concept]
 sources:
   - "[[references/pi-coding-agent-session-format]]"
 created: 2026-08-24

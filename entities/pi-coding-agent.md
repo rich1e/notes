@@ -1,7 +1,7 @@
 ---
 title: "pi-coding-agent — Mario Zechner 的 agent loop 框架"
 category: entities
-tags: [pi-coding-agent, mariozechner, pi-ai, agent-loop, jsonl, session-format]
+tags: [pi-coding-agent, mariozechner, pi-ai, agent-loop, jsonl]
 sources:
   - "[[references/pi-coding-agent-session-format]]"
   - "[[references/open-codesign-readme]]"

@@ -12,3 +12,9 @@
 .obsidian/workspace.json
 
 .obsidian/plugins/recent-files-obsidian/data.json
+
+# graph 分析缓存（obsidian-wiki graph-analyse 自动生成，可重建）
+.graph-cache.json
+
+# 会话交接快照（handoff skill 产出，易失工作记录，不进版本库）
+HANDOFF.md

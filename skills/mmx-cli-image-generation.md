@@ -1,7 +1,7 @@
 ---
 title: "mmx-cli 图像生成：CLI 用法与提示词硬限制"
 category: skills
-tags: [mmx-cli, image-generation, minimax, cli, prompt-engineering, skill]
+tags: [mmx-cli, image-generation, cli, prompt-engineering, skill]
 summary: "用 `mmx image generate` 生成图像的 CLI 流程：模型 `image-01`、3:4→1200×1600、`--prompt-optimizer` 提升稳定性，以及官方未文档化的 1500 字符提示词硬限制与 `--yes` 参数陷阱。"
 sources:
   - "session:2026-09-04-mmx-image-character-sheet"

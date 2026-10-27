@@ -5,10 +5,7 @@ tags:
   - design-system
   - f2e
   - react
-  - formily
   - designable
-  - umi
-  - koa
   - ai-coding
 sources:
   - _raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)

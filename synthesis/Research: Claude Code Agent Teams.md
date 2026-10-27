@@ -4,7 +4,6 @@ category: synthesis
 tags:
   - claude-code
   - ai-agents
-  - anthropic
   - opus-4
   - multi-agent
   - research

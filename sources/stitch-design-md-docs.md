@@ -1,7 +1,7 @@
 ---
 title: "Google Stitch DESIGN.md 官方文档入口"
 category: references
-tags: [stitch, design-system, ai-coding, google-labs, source]
+tags: [stitch, design-system, ai-coding, source]
 sources:
   - "https://stitch.withgoogle.com/docs/design-md/overview/"
   - "https://stitch.withgoogle.com/docs/design-md/specification/"

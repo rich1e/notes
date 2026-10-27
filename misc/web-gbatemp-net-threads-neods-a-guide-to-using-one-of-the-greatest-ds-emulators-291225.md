@@ -5,8 +5,6 @@ tags:
   - retro-gaming
   - nds
   - handheld
-  - neogeo
-  - emulator
   - forum
 sources:
   - "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/"

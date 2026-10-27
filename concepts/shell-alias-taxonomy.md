@@ -6,7 +6,7 @@ sources:
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
   - "https://dotfiles.io"
 created: 2026-07-27T06:20:00Z
-updated: 2026-07-27T06:20:00Z
+updated: 2026-10-27T00:00:00Z
 summary: "Shell 别名的系统化分类方法，以 sebastienrousseau/dotfiles 的 48 类 1250+ 别名为案例，展示工程级别名体系设计。"
 provenance:
   extracted: 0.80
@@ -123,3 +123,8 @@ Shell 别名（alias）是提升命令行效率的核心机制。从零散的个
 - [[references/dot-cli-commands]] — 与别名配合的 CLI 工具
 - [[concepts/dotfile-manager]] — 管理别名的工具框架
 - [[skills/tmux]] — tmux 别名所属工具
+
+## Sources
+
+- https://github.com/sebastienrousseau/dotfiles.github.io
+- https://dotfiles.io

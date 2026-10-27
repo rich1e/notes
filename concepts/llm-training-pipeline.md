@@ -2,12 +2,12 @@
 title: >-
   LLM Training Pipeline — 大模型训练三阶段
 category: concepts
-tags: [chinese-ai, training, alignment]
+tags: [llm, training, alignment]
 sources:
   - "https://github.com/karpathy/nn-zero-to-hero"
   - "http://cs336.stanford.edu/spring2025/"
 created: 2026-07-27T07:30:00Z
-updated: 2026-07-27T07:30:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   现代 LLM 训练分三阶段：预训练（读课本）→ 监督微调 SFT（看例题）→ 强化学习 RLHF/RLVR（做练习）。这是 2025 年所有主流 LLM 的标准流程。
 provenance:
@@ -19,8 +19,12 @@ lifecycle: reviewed
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.85"
 tier: core
 lifecycle_changed: 2026-07-27
+relationships:
+  - target: "[[concepts/mixture-of-experts]]"
+    type: related_to
+  - target: "[[synthesis/Research: 学习AI大模型]]"
+    type: related_to
 ---
-
 # LLM Training Pipeline — 大模型训练三阶段
 
 ## 核心定义
@@ -93,3 +97,8 @@ RLVR 是 2024 末–2025 的关键转向，代表作：DeepSeek-R1、OpenAI o1/o
 
 - [[synthesis/Research: 学习AI大模型]] — 综合页:三阶段训练流程 + Engineer/Scientist 双轨
 - [[synthesis/concepts-llm-training-pipeline × concepts-transformer-architecture]] — synthesis:架构给容量、训练给能力的正交两轴
+
+## Sources
+
+- https://github.com/karpathy/nn-zero-to-hero
+- http://cs336.stanford.edu/spring2025/

@@ -7,8 +7,6 @@ tags:
   - token-cost
   - feature-flag
   - experimental
-  - linear-scaling
-  - subagent
 sources:
   - "[[concepts/agent-team-cost-overhead]]"
   - "[[entities/claude-code-agent-teams-feature]]"

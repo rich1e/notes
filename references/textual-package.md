@@ -3,11 +3,9 @@ title: Textual Package — MarkdownUI 继任者
 category: references
 tags:
   - swiftui
-  - text-rendering
   - gonzalezreal
   - markdownui
   - textual
-  - swift-package
   - iOS-18
 sources:
   - "[[entities/textual]]"

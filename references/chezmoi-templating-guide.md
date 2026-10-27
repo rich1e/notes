@@ -7,7 +7,7 @@ sources:
   - "https://www.chezmoi.io/user-guide/templating/"
 source_url: "https://www.chezmoi.io/user-guide/templating/"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T02:27:13Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi 用户指南——模板系统。基于 Go text/template + sprig 扩展，介绍变量来源、语法、可复用模板。
 provenance:
@@ -139,3 +139,7 @@ chezmoi 可在模板渲染时调用：
 - [[concepts/chezmoi-three-state-model]]
 - [[references/chezmoi-source-state-attributes]]
 - [[references/chezmoi-workflow-discussion]]
+
+## Sources
+
+- https://www.chezmoi.io/user-guide/templating/

@@ -5,7 +5,6 @@ tags:
   - agent-loop
   - turn
   - step
-  - waterfall
   - session-event
   - concept
 summary: "dsh agent loop 的 turn/step 模型：turn = drain admitted input（一次 drain）；step = 一次模型请求 + 它引发的工具调用；turn 包含 0+ steps。turn 内的事件流：turn/start → agent/pre-step → step/start → agent/request → llm/stream → assistant/chunk* → tool/call* → tools/* → step/end → turn/end。"

@@ -5,8 +5,6 @@ tags:
   - retro-gaming
   - nds
   - handheld
-  - neogeo
-  - emulator
   - wiki
 sources:
   - "https://www.gamebrew.org/wiki/NeoDS"

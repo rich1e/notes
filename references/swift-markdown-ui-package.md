@@ -4,12 +4,9 @@ category: references
 tags:
   - swiftui
   - markdown
-  - rendering
   - gonzalezreal
   - markdownui
   - textual
-  - maintenance-mode
-  - swift-package
 sources:
   - "[[entities/markdownui]]"
   - "[[entities/swift-markdown]]"

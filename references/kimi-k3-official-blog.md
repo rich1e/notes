@@ -6,7 +6,7 @@ sources:
   - "https://www.kimi.com/blog/kimi-k3"
 source_url: "https://www.kimi.com/blog/kimi-k3"
 created: 2026-07-23T12:00:00Z
-updated: 2026-07-23T12:00:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   Kimi K3 官方发布博客全文：2.8T 参数 MoE 架构详情、代码/知识工作/视频编辑能力演示、完整基准表、API 定价和可用性说明。
 provenance:
@@ -15,6 +15,7 @@ provenance:
   ambiguous: 0.01
 base_confidence: 0.95
 lifecycle: reviewed
+tier: peripheral
 lifecycle_changed: "2026-08-24"
 relationships:
   - target: "[[entities/kimi-k3]]"
@@ -258,3 +259,7 @@ Kimi K3 的原生多模态架构（同一模型内理解文本、图像和视频
 - [[synthesis/Research: Kimi K3]] — 综合研究报告
 - [[references/kimi-k3-technical-overview]] — AI News 技术报道（第三方）
 - [[references/kimi-k3-geopolitical-context]] — 地缘政治背景分析
+
+> [!note] 归档型参考页
+> Moonshot 官方 2026-07 发布博客的全文摘录，是 K3 规格与定价的原始声明。
+> 内容定格在发布时，不随后续版本更新 —— 因此 `tier: peripheral`，即使它仍有 ≥5 条入链。需要跟随 K3 进展的是 [[entities/kimi-k3]]，不是本页。

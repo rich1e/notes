@@ -6,7 +6,6 @@ tags:
   - git
   - worktree
   - ai-agents
-  - pool-manager
   - treehouse
 sources:
   - https://github.com/kunchenguid/treehouse

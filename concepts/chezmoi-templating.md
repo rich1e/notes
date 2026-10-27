@@ -9,7 +9,7 @@ sources:
   - "https://yangzh.cn/posts/posts/chezmoi-dotfiles-secrets.html"
   - "https://cn.x-cmd.com/install/chezmoi"
 created: 2026-07-25T02:27:13Z
-updated: 2026-07-25T10:00:00Z
+updated: 2026-10-27T00:00:00Z
 summary: >-
   chezmoi 用 Go text/template + sprig 模板做差异化。.tmpl 后缀触发；变量来自内置/数据文件/config；可调用密码管理器与脚本。
 provenance:
@@ -167,3 +167,10 @@ X-CMD 教程还列出 1Password、Bitwarden、LastPass、KeePassXC、gopass、pa
 - [[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense|chezmoi 模板 × statusline 注入防御]] — 模板注入密钥与 env-first 消费者的耦合陷阱
 
 - [[synthesis/concepts-chezmoi-templating × concepts-chezmoi-attribute-prefixes]] — synthesis
+
+## Sources
+
+- https://www.chezmoi.io/user-guide/templating/
+- https://axionl.me/p/%E5%BD%92%E6%A1%A3-%E7%94%A8-chezmoi-%E7%AE%A1%E7%90%86%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6/
+- https://yangzh.cn/posts/posts/chezmoi-dotfiles-secrets.html
+- https://cn.x-cmd.com/install/chezmoi

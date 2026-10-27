@@ -1,7 +1,7 @@
 ---
 title: Screen 08 手账 · 相册墙 UI 设计
 category: concepts
-tags: [ui, codesign, react, figma, journal, inline-svg]
+tags: [ui, codesign, react, figma, journal]
 sources:
   - store/project for X/figma/App.jsx (PhotoWallScreen L1236-1609)
   - store/project for X/figma/DESIGN.md (Screen 07/08 spec)
@@ -79,4 +79,4 @@ const JOURNAL_PALETTE = {
 - [[projects/figma/figma]] — 项目概览
 - [[projects/figma/skills/codesign-session-jsonl-recovery]] — 屏8 源码已通过 session JSONL 重建过一次
 - [[concepts/atomic-state-recovery]] — 状态被破坏时的二次证据还原(类似思路)
-- [[entities/figwright]] — 与本项目无关的另一套 Figma 集成
+- [[projects/figwright/figwright]] — 与本项目无关的另一套 Figma 集成

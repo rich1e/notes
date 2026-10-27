@@ -6,7 +6,6 @@ tags:
   - ios-26
   - toolbar
   - animation
-  - animatable
   - research
 sources:
   - "[[references/kavsoft-swiftui-custom-keyboard-toolbar]]"

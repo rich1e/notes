@@ -27,7 +27,7 @@ relationships:
   - target: "[[concepts/zustand-middleware-system]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/zustand.txt|zustand.txt]]"
+  - "[[_raw/_archived/zustand.md|zustand]]"
 ---
 
 # Zustand React 集成 — useSyncExternalStore 与选择器

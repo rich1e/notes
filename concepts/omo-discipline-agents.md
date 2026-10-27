@@ -27,7 +27,7 @@ relationships:
     type: related_to
 summary: "omo 的 5 专家 agent 架构：Sisyphus 作为 orchestrator 协调 Hephaestus（深度执行）/ Oracle / Librarian / Explore / Prometheus，按职能而非 persona 划分。"
 snapshots:
-  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.txt|github-code-yeongyu-oh-my-openagent.txt]]"
+  - "[[_raw/_archived/github-code-yeongyu-oh-my-openagent.md|github-code-yeongyu-oh-my-openagent]]"
 ---
 
 # omo Discipline Agents（Sisyphus 协调 specialists）

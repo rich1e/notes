@@ -2,7 +2,7 @@
 title: >-
   Test-Time Compute / RLVR — 2025 推理模型新范式
 category: concepts
-tags: [chinese-ai, reasoning, alignment]
+tags: [llm, reasoning, alignment]
 sources:
   - "http://cs336.stanford.edu/spring2025/"
   - "https://speech.ee.ntu.edu.tw/~hylee/genai/2025-spring.php"

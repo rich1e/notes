@@ -1,7 +1,7 @@
 ---
 title: "Agent Operating System (AOS)"
 category: concepts
-tags: [ai-agents, arc, handoff, compact, chinese-ai]
+tags: [ai-agents, arc, handoff, compact, llm]
 sources:
   - "_raw/agent-operating-system.txt"
 source_url: "_raw/agent-operating-system.txt"
@@ -17,7 +17,7 @@ lifecycle: draft
 lifecycle_changed: "2026-07-31"
 tier: core
 snapshots:
-  - "[[_raw/_archived/agent-operating-system.txt|agent-operating-system.txt]]"
+  - "[[_raw/_archived/agent-operating-system.md|agent-operating-system]]"
 ---
 
 # Agent Operating System (AOS)

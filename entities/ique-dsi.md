@@ -5,7 +5,7 @@ category: entities
 tags: [nintendo, handheld, game, ique]
 sources: ["buckets/books/DSiSoftware.pdf"]
 created: 2026-07-01T00:00:00Z
-updated: 2026-07-01T00:00:00Z
+updated: 2026-10-27T00:00:00Z
 summary: 神游科技（iQue）发行的中国版 Nintendo DSi，型号 TWL-001(CHN)，双摄像头、触摸屏、Wi-Fi、内置软件齐全。
 base_confidence: 0.67
 lifecycle: draft
@@ -102,3 +102,7 @@ iQue DSi 是 Nintendo DSi 的中国本地化版本，由**神游科技（中国�
 ## Related
 
 - [[skills/ique-ds-download-play]] — iQue DS 下载游戏操作指南
+
+## Sources
+
+- `buckets/books/DSiSoftware.pdf`（个人层文件，不在知识层扫描范围）

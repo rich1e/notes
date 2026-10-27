@@ -6,7 +6,6 @@ tags:
   - session-event
   - durability
   - model-history
-  - event-sourcing
   - concept
 summary: "dsh 的 durable session log：append-only 的 SessionEvent 序列，是 model history 的 source of truth（不是 message buffer）。fork / resume / transcript / telemetry 全部从 log 派生。invariant：「Model-visible ⟺ logged」— 任何到模型的内容必须能从 log 重建。"
 sources:

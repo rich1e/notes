@@ -7,7 +7,6 @@ tags:
   - markdown
   - package
   - cmark-gfm
-  - source-repo
 sources:
   - https://github.com/swiftlang/swift-markdown
   - https://swiftlang.github.io/swift-markdown/documentation/markdown/

@@ -9,7 +9,7 @@ tags:
 sources:
   - "https://github.com/Totoro-jam/battle-tested-patterns"
 created: 2026-07-08T07:14:00Z
-updated: 2026-07-08T07:14:00Z
+updated: 2026-10-27T00:00:00Z
 summary: battle-tested-patterns 提出的"代码级"模式分类法：数据结构/并发/系统/内存/行为，按运行时职责切分，与 GoF 设计模式互补而非替代。
 tier: supporting
 lifecycle: draft
@@ -95,3 +95,7 @@ relationships:
 - [[skills/pattern-study-method]] — 怎么用这套分类法系统学习
 - [[references/ios-design-patterns]] — Apple 生态的对象级设计模式（对照）
 - [[synthesis/programming-pattern-categories × ios-app-architecture]] — 代码级模式 vs 架构层模式的两层视角
+
+## Sources
+
+- https://github.com/Totoro-jam/battle-tested-patterns

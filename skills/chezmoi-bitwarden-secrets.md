@@ -6,7 +6,7 @@ sources:
   - "https://yangzh.cn/posts/posts/chezmoi-dotfiles-secrets.html"
   - "https://cn.x-cmd.com/install/chezmoi"
 created: 2026-07-25
-updated: 2026-07-25
+updated: 2026-10-27T00:00:00Z
 summary: 使用 chezmoi 模板从 Bitwarden 等密码管理器运行时注入 secret，并用 macOS Keychain 或 Windows DPAPI 自动解锁 Bitwarden CLI；同时说明首次 bootstrap、历史泄露清理与多机安全边界。
 provenance:
   extracted: 0.88
@@ -16,8 +16,12 @@ base_confidence: 0.67
 lifecycle: draft
 lifecycle_changed: 2026-07-25
 tier: peripheral
+relationships:
+  - target: "[[entities/chezmoi]]"
+    type: related_to
+  - target: "[[concepts/chezmoi-templating]]"
+    type: uses
 ---
-
 # chezmoi Bitwarden 密钥注入与跨平台解锁
 
 ## 目标
@@ -82,3 +86,8 @@ Git Bash 中可通过 `powershell.exe` 读取并转成临时 `BW_PASSWORD`，再
 - [[entities/chezmoi]]
 - [[concepts/chezmoi-attribute-prefixes]]
 - [[references/chezmoi-encryption-backends]] — GPG / Keyring / KeePassXC 加密后端对比
+
+## Sources
+
+- https://yangzh.cn/posts/posts/chezmoi-dotfiles-secrets.html
+- https://cn.x-cmd.com/install/chezmoi

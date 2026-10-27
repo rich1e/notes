@@ -1,7 +1,7 @@
 ---
 title: Day One 风格照片库多选与预热加载
 category: project
-tags: [ios, swiftui, photos, phasset, performance, app-architecture]
+tags: [ios, swiftui, photos, performance, app-architecture]
 relationships:
   - target: "[[projects/dayfold/skills/entry-editor-image-dirty-tracking]]"
     type: related_to

@@ -2,7 +2,7 @@
 
 title: CPU 降压（Undervolting）
 category: concept
-tags: [undervolting, fivr, msr, intel, throttlestop, 降压, 散热]
+tags: [undervolting, fivr, intel, throttlestop, 降压]
 relationships:
   - target: "[[entities/kevin-glynn]]"
     type: related_to

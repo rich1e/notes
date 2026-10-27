@@ -6,7 +6,7 @@ summary: 开源 macOS 窗口切换器（lwouis 出品），免费版已覆盖核
 sources:
   - https://alt-tab.app/zh-cn/features
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-10-27T00:00:00Z
 tier: peripheral
 lifecycle: draft
 lifecycle_changed: "2026-07-07"
@@ -67,3 +67,7 @@ macOS 10.13 High Sierra → 最新，Intel 与 Apple Silicon 原生。
 ## 相关
 
 - [[synthesis/macos-window-switcher × macos-window-switchers]] — 概念页和参考表都存在，但真正的综合洞见是：4 个独立开发者在同一时间段、用不同设计取舍解决同一问题——这暗示 macOS 内置 Cmd+Tab 的局限是**结构
+
+## Sources
+
+- https://alt-tab.app/zh-cn/features

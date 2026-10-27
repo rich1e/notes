@@ -21,7 +21,7 @@ summary: 双向 Figma MCP server(awdr74100, MIT, pnpm monorepo + 3 packages + 2 
 ## 项目元信息
 
 - **仓库**:`https://github.com/awdr74100/figwright`
-- **作者**:Roya(@awdr74100)
+- **作者**:Roya(@awdr74100) —— 实体页 [[entities/awdr74100-roya]]
 - **License**:MIT
 - **运行时**:Node.js >= 24.0.0(package.json `engines`,与 README "20.19+/22.12+" 矛盾 ^[ambiguous])
 - **包管理**:pnpm@11.21.0,Corepack 锁定
@@ -68,6 +68,7 @@ figwright/
 - **vs Google Stitch** [[entities/google-stitch]]:Stitch 是 AI 生成设计(design 产出);Figwright 是 design ↔ code 双向;两者可串联("用 Stitch 出设计 → 用 Figwright 落代码"或反向)
 - **vs 设计系统 MD 类** [[concepts/design-system-as-ai-context]]:DESIGN.md 是给 agent 的硬约束输入文本;Figwright 是给 agent 的活体 Figma API 桥
 - **vs Figma 官方 Dev Mode MCP**:官方只读 + 付费;Figwright 双向 + 零成本
+- **vs 截图转代码工具**:Figwright 走结构化 MCP 工具 + 设计 token 解析,不是 OCR/视觉猜测 —— 拿到的是节点树与 token 真值,不是像素近似
 - **MCP 多客户端范式** 与 vault [[concepts/mcp-multi-tool-installer]] 同源 —— "检测而非创建 + 进程运行拒写" 的 `nlm setup add` 模式可对标 `npx skills add`
 
 ## vault 内部页面索引

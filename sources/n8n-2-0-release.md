@@ -61,7 +61,7 @@ lifecycle_changed: "2026-07-30"
 ## 局限性
 
 - 一手 release notes 未直接获取到全文（本会话走的是二手 + 综述），具体 minor features 可能漏列
-- "MCP 原生支持"的具体协议版本兼容范围需实测验证（与 [[sources/czlonkowski-n8n-mcp]] 中提到的 MCP 协议版本冲突是潜在雷点）
+- "MCP 原生支持"的具体协议版本兼容范围需实测验证（与 [[sources/n8n-mcp-repo-readme]] 中提到的 MCP 协议版本冲突是潜在雷点）
 
 ## 相关
 

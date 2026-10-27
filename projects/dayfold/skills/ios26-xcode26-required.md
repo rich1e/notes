@@ -1,7 +1,7 @@
 ---
 title: iOS 26 真机调试要求 Xcode 26.x —— DDI 缺失陷阱
 category: skills
-tags: [ios, xcode, real-device, debugging, ddi, devicectl]
+tags: [ios, xcode, real-device, debugging, devicectl]
 sources:
   - "dayfold session (2026-09-06)"
 created: 2026-09-06

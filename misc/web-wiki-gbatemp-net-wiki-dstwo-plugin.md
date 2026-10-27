@@ -5,8 +5,7 @@ tags:
   - retro-gaming
   - nds
   - handheld
-  - dstwo
-  - emulator
+  - flashcard
   - wiki
 sources:
   - "https://wiki.gbatemp.net/wiki/DSTwo_Plugin"

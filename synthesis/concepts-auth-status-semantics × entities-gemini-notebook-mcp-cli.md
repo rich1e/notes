@@ -4,7 +4,6 @@ category: synthesis
 tags:
   - authentication
   - mcp
-  - health-check
   - cli
   - semantics
   - synthesis

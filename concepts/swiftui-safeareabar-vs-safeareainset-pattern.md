@@ -3,11 +3,9 @@ title: "SwiftUI safeAreaBar vs safeAreaInset 模式 — iOS 26 自定义底部�
 category: concepts
 tags:
   - swiftui
-  - layout
   - safeareabar
   - safeareainset
   - ios-26
-  - ux
   - ios
 sources:
   - "https://github.com/DaniilL12321/customToolbar_iOS26"

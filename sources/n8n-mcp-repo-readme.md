@@ -1,12 +1,12 @@
 ---
-title: "czlonkowski/n8n-mcp — 让 Claude 用自然语言搭工作流"
+title: "czlonkowski/n8n-mcp — 仓库源页（让 Claude 用自然语言搭工作流）"
 category: sources
 tags: [mcp, n8n, ai-agents, claude, dev-tools]
 sources:
   - "https://github.com/czlonkowski/n8n-mcp"
 source_url: "https://github.com/czlonkowski/n8n-mcp"
 created: "2026-07-30"
-updated: "2026-07-30"
+updated: "2026-10-27"
 summary: "czlonkowski 出品的 n8n-mcp：把 n8n API 包成 MCP server，让 Claude Desktop / Claude Code / Windsurf / Cursor 用自然语言构建 n8n workflow，npx 一行配置。"
 provenance:
   extracted: 0.65
@@ -20,6 +20,8 @@ lifecycle_changed: "2026-07-30"
 # czlonkowski/n8n-mcp
 
 > 来源：GitHub `czlonkowski/n8n-mcp`（一手） + 多篇 CSDN 教程（二手实操）
+>
+> 本页是**源材料页**（一手 README 与同类项目对比的原始记录）；工具本体的蒸馏知识在 [[entities/czlonkowski-n8n-mcp]]。
 
 ## 项目定位
 

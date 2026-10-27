@@ -25,7 +25,7 @@ relationships:
   - target: "[[entities/bmad-named-agent]]"
     type: related_to
 snapshots:
-  - "[[_raw/_archived/github-bmad-code-org-bmad-method.txt|github-bmad-code-org-bmad-method.txt]]"
+  - "[[_raw/_archived/github-bmad-code-org-bmad-method.md|github-bmad-code-org-bmad-method]]"
 ---
 
 # BMad Clarify & Analyze 阶段（Idea → Foundation）

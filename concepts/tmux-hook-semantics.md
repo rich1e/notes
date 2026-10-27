@@ -148,6 +148,7 @@ tmux kill-session -t hooktest
 - [[misc/web-zhangjoto-github-io-tmuxzhuo-mian-tong-zhi-ji]] — 8 个 hook 事件类型的基础介绍
 - [[skills/tpm-plugin-loading]] — 插件如何被加载（决定了重载幂等的重要性）
 - [[concepts/tmux-statusline-rendering]] — 状态栏侧的另一组时序陷阱
+- [[skills/tmux-display-menu-command-semantics]] — 同一台命令解析器的另一面：`display-menu` 条目与 `switch-client -t` 的参数语义
 
 ## Sources
 

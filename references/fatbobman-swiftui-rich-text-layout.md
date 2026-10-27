@@ -3,15 +3,10 @@ title: SwiftUI 富文本 layout 深度解析 — MarkdownView / MarkdownText / R
 category: references
 tags:
   - swiftui
-  - text-rendering
-  - layout-protocol
   - text-selection
-  - inline-attachment
   - richtext
   - markdownview
   - fatbobman
-  - liyanan
-  - iOS-26
 sources:
   - https://fatbobman.com/zh/posts/a-deep-dive-into-swiftui-rich-text-layout/
   - https://github.com/LiYanan2004/MarkdownView

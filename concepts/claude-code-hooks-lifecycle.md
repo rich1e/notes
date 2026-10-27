@@ -59,6 +59,7 @@ Claude Code 的 hook 系统允许插件在会话生命周期的特定节点执�
 - [[concepts/mcp-server-protocol-quirks]] — MCP 服务器作用域
 
 ## Related
+- [[skills/claude-code-stop-hook-auto-capture]] — 同一套 Stop hook 的另一面：obsidian-wiki 的自动捕获、kill switch、以及 hook 不读 vault 配置
 - [[skills/claude-code-hook-notification-fields|Claude Code hook 做通知]] — matcher 语义、`async:true`、osascript 静默失败
 - [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g|Claude Code × tmux 通知 — hook + bell 转发]] — 事件驱动的替代路线(仅限有 hook 的工具);Stop / PermissionRequest 可直接驱动终端通知
 

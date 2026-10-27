@@ -6,8 +6,7 @@ tags:
   - kernel
   - hardening
   - linux
-  - network
-  - skills
+  - skill
 summary: "Linux sysctl 内核加固操作 skill：网络栈（IPv4/IPv6 forwarding / ICMP redirect / source route）+ ASLR / 内核指针隐藏 / BPF / ptrace / 文件系统保护。完整表格见 [[references/sysctl-hardening-table]]。"
 sources:
   - "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server/blob/main/linux-kernel-sysctl-hardening.md"

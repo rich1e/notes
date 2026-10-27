@@ -6,9 +6,7 @@ tags:
   - installer
   - safety
   - dry-run
-  - backup
   - gpakosz
-  - design-pattern
 sources:
   - https://github.com/gpakosz/.tmux
   - _raw/_archived/github-gpakosz-tmux.txt (gitingest export, gpakosz/.tmux master, 2026-08-03)

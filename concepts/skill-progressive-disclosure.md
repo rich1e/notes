@@ -1,7 +1,7 @@
 ---
 title: "Progressive Skill Disclosure — 技能不烤进 prompt,按需加载"
 category: concepts
-tags: [skills, progressive-disclosure, prompt-engineering, token-economy, concept]
+tags: [skill, progressive-disclosure, prompt-engineering, token-economy, concept]
 sources:
   - "[[references/open-codesign-prompt-system-deepwiki]]"
 created: 2026-08-24

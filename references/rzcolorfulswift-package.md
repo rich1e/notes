@@ -5,10 +5,8 @@ tags:
   - swift
   - ios
   - attributed-string
-  - rich-text
   - rztime
   - swift-package
-  - iOS-11
 sources:
   - "[[entities/rzcolorfulswift]]"
 created: 2026-09-03T05:20:00Z

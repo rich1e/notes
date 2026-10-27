@@ -7,7 +7,6 @@ tags:
   - ios
   - uikit
   - nstextattachment
-  - textkit
 sources:
   - https://developer.apple.com/documentation/uikit/nstextattachment
   - https://developer.apple.com/documentation/uikit/nstextattachmentlayout

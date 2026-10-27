@@ -10,7 +10,7 @@ summary: LLM 提示缓存机制：将已计算的 KV 缓存存储复用，读取
 sources:
   - https://baoyu.io/blog/2026-04-06/claude-code-token-optimization
 created: 2026-06-29
-updated: 2026-06-29
+updated: 2026-10-27T00:00:00Z
 tier: core
 lifecycle: draft
 lifecycle_changed: "2026-06-29"
@@ -63,3 +63,7 @@ Claude Code 输入结构（从前到后）：
 ## 相关页面
 
 - [[skills/claude-code-token-optimization]] — 基于缓存原理的实操策略
+
+## Sources
+
+- https://baoyu.io/blog/2026-04-06/claude-code-token-optimization

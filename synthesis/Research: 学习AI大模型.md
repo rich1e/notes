@@ -2,7 +2,7 @@
 title: >-
   Research: 学习 AI 大模型 — 系统化路径与资源地图
 category: synthesis
-tags: [chinese-ai, education, research, career]
+tags: [llm, education, research, career]
 sources:
   - "https://github.com/karpathy/nn-zero-to-hero"
   - "https://github.com/rasbt/LLMs-from-scratch"
