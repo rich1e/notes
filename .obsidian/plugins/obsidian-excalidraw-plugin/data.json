@@ -49101,11 +49101,7 @@
     }
   },
   "defaultTrayMode": false,
-<<<<<<< HEAD
-  "previousRelease": "1.9.28",
-=======
   "previousRelease": "2.0.17",
->>>>>>> 321d495 (update 20240117)
   "showReleaseNotes": true,
   "showNewVersionNotification": true,
   "latexBoilerplate": "\\color{blue}",
@@ -49439,8 +49435,6 @@
     "DECAY_TIME": 1000,
     "COLOR": "#ff0000"
   },
-<<<<<<< HEAD
-=======
   "embeddableMarkdownDefaults": {
     "useObsidianDefaults": false,
     "backgroundMatchCanvas": false,
@@ -49747,6 +49741,5 @@
     }
   },
   "slidingPanesSupport": false,
->>>>>>> 321d495 (update 20240117)
   "mathjaxSourceURL": "https://cdn.jsdelivr.net/npm/mathjax@3.2.1/es5/tex-svg.js"
 }

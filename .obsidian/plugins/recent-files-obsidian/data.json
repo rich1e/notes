@@ -1,8 +1,16 @@
 {
   "recentFiles": [
     {
+      "basename": "Untitled",
+      "path": "Untitled.md"
+    },
+    {
       "basename": "index",
       "path": "index.md"
+    },
+    {
+      "basename": "zustand-core-architecture × zustand",
+      "path": "synthesis/zustand-core-architecture × zustand.md"
     },
     {
       "basename": "README",
@@ -19,10 +27,6 @@
     {
       "basename": "profile",
       "path": "_meta/profile.md"
-    },
-    {
-      "basename": "zustand-core-architecture × zustand",
-      "path": "synthesis/zustand-core-architecture × zustand.md"
     },
     {
       "basename": "浅谈 R4iSDHC 用户体验",

@@ -12452,11 +12452,7 @@ var renderArticleContnet = async (article, template, highlightOrder, dateHighlig
       labels: renderLabels(highlight.labels),
       color: (_b2 = highlight.color) != null ? _b2 : "yellow",
       positionPercent: highlight.highlightPositionPercent,
-<<<<<<< HEAD
-      positionAnchorIndex: highlight.highlightPositionAnchorIndex
-=======
       positionAnchorIndex: highlight.highlightPositionAnchorIndex + 1
->>>>>>> 321d495 (update 20240117)
     };
   });
   const dateSaved = formatDate(article.savedAt, dateSavedFormat);

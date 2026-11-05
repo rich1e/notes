@@ -14,11 +14,7 @@
   "filename": "{{{title}}}",
   "filenameDateFormat": "yyyy-MM-dd",
   "attachmentFolder": "Omnivore/attachments",
-<<<<<<< HEAD
-  "version": "1.7.1",
-=======
   "version": "1.9.1",
->>>>>>> 321d495 (update 20240117)
   "isSingleFile": true,
   "frequency": 0,
   "intervalId": 0,

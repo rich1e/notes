@@ -14,10 +14,7 @@
   "timelineStartColor": "#006466",
   "timelineEndColor": "#4d194d",
   "timestampFormat": "HH:mm",
-<<<<<<< HEAD
-=======
   "hourFormat": "H",
->>>>>>> 321d495 (update 20240117)
   "dataviewSource": "",
   "showDataviewMigrationWarning": true,
   "extendDurationUntilNext": false,
@@ -26,14 +23,11 @@
   "unscheduledTasksHeight": 100,
   "showUncheduledTasks": true,
   "showUnscheduledNestedTasks": true,
-<<<<<<< HEAD
-=======
   "showNow": true,
   "showNext": true,
   "circularProgress": true,
   "nowAndNextInStatusBar": true,
   "showHelp": true,
->>>>>>> 321d495 (update 20240117)
   "customFolder": "Day Planners",
   "mode": 1,
   "mermaid": true,
