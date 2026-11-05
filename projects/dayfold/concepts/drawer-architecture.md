@@ -24,7 +24,7 @@ lifecycle_changed: 2026-08-03
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: supporting
 created: 2026-06-29T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-10-30T00:00:00Z
 ---
 
 # 抽屉式导航实现
@@ -95,3 +95,7 @@ tab 切换（`.paperDrop` transition 走 `easeOut(0.38)`）、侧栏行点击全
 抽屉整体使用 `withAnimation(.spring(...))`；两者不冲突，因为 `NotebookDetailView` 是
 `fullScreenCover` 独立呈现，抽屉本身已经处于关闭态。`MainTabView` 抽屉内若要支持
 右滑关闭，可考虑用 `simultaneousGesture` 把抽屉开合手势与列表左滑手势解耦。
+
+## Related
+
+- [[synthesis/misc-web-youtube-com-watch-v-iolpclpxgsy × projects-dayfold-concepts-drawer-architecture]] — 本页"几何比例 + 状态位移"与 Kavsoft 圆角缩放的同构性，及向视差/动态渐变的推广

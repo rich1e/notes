@@ -2223,6 +2223,14 @@
         "skills/zustand-ssr-nextjs.md",
         "skills/zustand-typescript.md"
       ]
+    },
+    "_raw/_archived/youtube-IoLPClPxgsY.md": {
+      "content_hash": "02b9a5452066abf2a3d49f460ed2d22109544a25be0d04a313f2791facc1984c",
+      "last_ingested": "2026-10-30T02:40:52.462026+00:00",
+      "pages_produced": [
+        "misc/web-youtube-com-watch-v-iolpclpxgsy.md",
+        "concepts/swiftui-scrollposition-paging-pattern.md"
+      ]
     }
   },
   "stats": {

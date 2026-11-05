@@ -234,3 +234,7 @@ title: Wiki Log
 - [2026-10-27T08:21:26Z] MAINTENANCE fix="'log.md 加入 .okignore: 流水账里的悬空页名属固有属性，不做历史改写；对齐 graph 分析既有的排除逻辑'" broken_links_before=44 broken_links_after=36
 - [2026-10-27T08:29:40Z] TAG_NORMALIZE tags_renamed=4 pages_modified=6 new_tags_added=0
 - [2026-10-27T08:41:15Z] TAG_NORMALIZE tags_renamed=9 pages_modified=138 new_tags_added=13
+- [2026-10-30T02:42:44Z] INGEST source="url:youtube IoLPClPxgsY (Kavsoft iOS 26 Onboarding, 无字幕抽帧转录)" pages_created=2 pages_updated=2 mode=append
+- [2026-10-30T10:45:10Z] WIKI_SYNTHESIZE pages_scanned=561 synthesis_created=2 candidates_skipped=3
+- [2026-11-05T07:21:33Z] QUERY query=wiki-ingest创建的单个文件大小超过1M之后，obsidian打开会崩溃，有解决方案吗？ result_pages=0 mode=normal escalated=false candidates_seen=15 candidates_used=0 dropped=15
+- [2026-11-05T07:45:37Z] CAPTURE type=concept page=concepts/obsidian-large-markdown-renderer-oom.md title="Obsidian 超大 markdown 触发渲染进程 OOM"

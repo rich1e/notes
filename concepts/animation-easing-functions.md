@@ -6,7 +6,7 @@ summary: 把线性进度 (0→1) 映射为非线性运动曲线的函数族。�
 sources:
   - https://www.davepagurek.com/blog/easing-functions/
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-10-30
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-07-07"
@@ -138,3 +138,4 @@ Dave Pagurek（p5.js 贡献者）的判断：
 
 - [[synthesis/concepts-fourier-series × concepts-animation-easing-functions]] — 频域合成的另一条曲线构造路线
 - [[synthesis/references-mechanical-watch-mechanics × concepts-animation-easing-functions]] — 反馈控制(PD/PID)的物理实现:摆轮+擒纵
+- [[synthesis/concepts-swiftui-scrollposition-paging-pattern × concepts-animation-easing-functions]] — 状态空间分页对 time-independent seek 困难的消解 + 分页动效曲线分工

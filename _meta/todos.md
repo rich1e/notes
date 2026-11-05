@@ -3,8 +3,8 @@ title: Todo Index
 category: _meta
 tags: [meta/todos]
 sources: [conversation]
-created: 2026-10-23
-updated: 2026-10-23
+created: 2026-11-05
+updated: 2026-11-05
 generated_by: obsidian-wiki memory todo
 ---
 
@@ -28,7 +28,11 @@ safe to edit by hand — the table round-trips. An open item untouched for
 | t14 | open | 修 38 条 wiki 层断链,历史 consolidation-* 报告页按约定不改 | wiki-status 10-22 | 2026-10-22 | 2026-10-22 |
 | t15 | open | 处理 31 个 stale core 页:剪藏直转未改写的需重写不是刷新 | wiki-status 10-22 | 2026-10-22 | 2026-10-22 |
 | t16 | open | 验证 concepts/iterm2-tmux-bottom-gap 的 PAD=2 是否随显示缩放变化：接非 Retina 外接屏或改窗口缩放后重跑 iterm-fit.sh --calibrate，对比三个常量是否稳定 | concepts/iterm2-tmux-bottom-gap.md | 2026-10-23 | 2026-10-23 |
+| t17 | open | 翻页动画中途反向时 SwiftUI 的插值接续曲线拼接策略是什么？影响『可中断性免费』的成立边界 | synthesis/concepts-swiftui-scrollposition-paging-pattern × concepts-animation-easing-functions.md | 2026-10-30 | 2026-10-30 |
+| t18 | open | iOS 18+ onScrollGeometryChange 与 scrollPosition 双向绑定，哪条通道做连续视差开销更低？需 120Hz 实测 | synthesis/misc-web-youtube-com-watch-v-iolpclpxgsy × projects-dayfold-concepts-drawer-architecture.md | 2026-10-30 | 2026-10-30 |
+| t19 | open | 每页独立渐变配色进入 Item 模型后，切页中间态色标插值是否需要 animatableData 辅助？ | synthesis/misc-web-youtube-com-watch-v-iolpclpxgsy × projects-dayfold-concepts-drawer-architecture.md | 2026-10-30 | 2026-10-30 |
 | t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t4 | done | dayfold 图文混排编辑器 5 页集群(2026-09-03 ingest 完成):uitextview-intrinsic-width-overflow + nstextattachment-bounds-overflow + swiftui-editor-scrollview-vs-attachment + auto-expanding-texteditor-scroll + references/uikit-nstextattachment-vs-appkit,5 页 cross-link 全部到位。下一步候选 wiki-synthesize:与 concepts/swiftui-framework 或 references/ios-design-patterns 跨域合成,或与 concepts/textkit-layout 做 TextKit 内核深度链接 | hot.md 2026-09-03 ingest | 2026-10-20 | 2026-10-20 |
+| t20 | done | wiki-ingest 页面体积约束的落点未定：改 pipx 包(_data/skills)会被 pipx upgrade/setup 覆盖；倾向新建本地 skill wiki-page-limit + AGENTS.md 常驻规则，但独立 skill 不会被 wiki-ingest 自动调用，需确认挂载方式 | concepts/obsidian-large-markdown-renderer-oom.md | 2026-11-05 | 2026-11-05 |

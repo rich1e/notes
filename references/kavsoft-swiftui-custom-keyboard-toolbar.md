@@ -11,7 +11,7 @@ sources:
   - "https://www.youtube.com/watch?v=W30FV6QBTok"
 source_url: "https://www.youtube.com/watch?v=W30FV6QBTok"
 created: "2026-09-06T14:35:00Z"
-updated: "2026-09-06T14:35:00Z"
+updated: "2026-10-30T00:00:00Z"
 summary: "Kavsoft 教程：iOS 26 自定义可展开键盘工具栏（仿 Apple Notes 风格），核心是 safeAreaInset 与键盘同步、可复用的 ExpandableGlassMenu<Content, Label>: View, Animatable 组件。"
 affinity:
   ios: 1.0
@@ -189,4 +189,6 @@ Button {
 - [[projects/dayfold/dayfold]] — 含 [[projects/dayfold/skills/entry-editor-image-dirty-tracking]] 等笔记编辑器相关 skill，本教程的"键盘工具栏 + 自定义格式按钮"模式可迁移到 dayfold 的 [[projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment]] 编辑器场景
 - [[references/swiftui-ios26-toolbar-transitions-morphing]] — **iOS 26 同代姊妹资源**：屏幕间工具栏变形（DefaultToolbarItem + ToolbarSpacer + toolbar(id:)），与本键盘工具栏主题互补
 - [[concepts/swiftui-animatablemodifier-pattern]] — `ExpandableGlassMenu: View, Animatable` 的协议抽象提炼（vault 总结）
+- [[misc/web-youtube-com-watch-v-iolpclpxgsy]] — **同作者姊妹教程**（2026-02）：iOS 26 风格 Onboarding 动画，双 ScrollView 共享 currentIndex 的程序驱动分页 + 截图圆角比例缩放 + 每页独立 zoomScale/zoomAnchor；与本篇的 Animatable 连续插值路线互补
+- [[concepts/swiftui-scrollposition-paging-pattern]] — 上述 Onboarding 教程提炼的分页模式概念页
 - [[synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26]] — 3 轮研究综合 master synthesis，含 vault iOS 26 toolbar 10 页 + 1 master 矩阵

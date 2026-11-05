@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-10-27T08:41:15Z
-pages: 559
+updated: 2026-11-05T07:45:37Z
+pages: 565
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-27] MAINTENANCE fix='log.md 加入 .okignore: 流水账里的悬空页名属固有属性，不做历史改写；对齐 graph 分析既有的排... broken_links_before=44 broken_links_after=36
-- [2026-10-27] TAG_NORMALIZE tags_renamed=4 pages_modified=6 new_tags_added=0
-- [2026-10-27] TAG_NORMALIZE tags_renamed=9 pages_modified=138 new_tags_added=13
+- [2026-10-30] WIKI_SYNTHESIZE pages_scanned=561 synthesis_created=2 candidates_skipped=3
+- [2026-11-05] QUERY query=wiki-ingest创建的单个文件大小超过1M之后，obsidian打开会崩溃，有解决方案吗？ result_pages=0 mode=normal ...
+- [2026-11-05] CAPTURE type=concept page=concepts/obsidian-large-markdown-renderer-oom.md title=Obsidian 超大 markdown 触发渲染进程 OOM
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-标签控制层补齐：taxonomy 新增 Project/Product Clusters 章节（11 个项目锚点）+ synthesis / skill 两个 type 标签，别名清零；124 个超限页压到 ≤5，唯一标签数 771→682。
+vault 内单个 md ≳1MB 即可让 Obsidian 渲染进程在启动时涨到 3.5GB 后崩溃白屏；userIgnoreFilters 只挡显示不挡读取，源头规避要用 .txt，治理需在 ingest 产出侧按主题拆页。
 
 ## Flagged Contradictions
 
