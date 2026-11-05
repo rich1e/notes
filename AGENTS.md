@@ -68,6 +68,7 @@ Skills live in `.skills/<name>/SKILL.md`. Match the user's intent to the right s
 | "wiki insights" / "hubs" / "wiki structure" | `wiki-status` (insights mode) |
 | "what do I know about X" / "find info on Y" / any question | `wiki-query` |
 | "audit" / "lint" / "find broken links" / "wiki health" | `wiki-lint` |
+| "/wiki-link-limit" / "check page size" / "页面太大" / "有没有超过 1MB 的页面" / "Obsidian 白屏排查" | `wiki-link-limit` |
 | "dedup my wiki" / "find duplicate pages" / "merge duplicates" / "identity resolution" / "consolidate my wiki" | `wiki-dedup` |
 | "rebuild" / "start over" / "archive" / "restore" | `wiki-rebuild` |
 | "link my pages" / "cross-reference" / "connect my wiki" | `cross-linker` |
