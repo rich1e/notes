@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-05T07:45:37Z
-pages: 565
+updated: 2026-11-09T07:58:07Z
+pages: 567
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-10-30] WIKI_SYNTHESIZE pages_scanned=561 synthesis_created=2 candidates_skipped=3
-- [2026-11-05] QUERY query=wiki-ingest创建的单个文件大小超过1M之后，obsidian打开会崩溃，有解决方案吗？ result_pages=0 mode=normal ...
-- [2026-11-05] CAPTURE type=concept page=concepts/obsidian-large-markdown-renderer-oom.md title=Obsidian 超大 markdown 触发渲染进程 OOM
+- [2026-11-09] LINT issues_found=14 orphans=0 broken_links=0 ...
+- [2026-11-09] CROSS_LINK links_added=19 pages_touched=12 clusters=ios,llm,mcp,ai-agents ...
+- [2026-11-09] INGEST source=https://www.ifanr.com/1687094 pages_created=3 pages_updated=0 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-vault 内单个 md ≳1MB 即可让 Obsidian 渲染进程在启动时涨到 3.5GB 后崩溃白屏；userIgnoreFilters 只挡显示不挡读取，源头规避要用 .txt，治理需在 ingest 产出侧按主题拆页。
+Karpathy 用 Claude Code 两小时做出 HackerTube：复刻 YouTube 界面，但把排序信号从平台参与度指标换成 Hacker News 二十年的人类推荐行为。它不是视频平台重建，而是建立在现有平台之上的个人策展层——AI agent 承担完整工程链路后，这类信息入口重建的成本降到个人可负担。
 
 ## Flagged Contradictions
 

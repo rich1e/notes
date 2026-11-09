@@ -6,7 +6,7 @@ tags: [llm, education, research]
 sources:
   - "https://github.com/karpathy/nn-zero-to-hero"
 created: 2026-07-27T07:30:00Z
-updated: 2026-10-27T00:00:00Z
+updated: 2026-11-09T07:58:07Z
 tier: peripheral
 summary: >-
   Andrej Karpathy：前 Tesla AI 总监、OpenAI 创始成员，现独立教育者。以「Neural Networks: Zero to Hero」视频系列、nanoGPT、nanochat 著称——LLM 教育的事实标准制定者。
@@ -60,8 +60,10 @@ Andrej Karpathy 是当代最有影响力的 AI 教育者之一。前 Tesla AI �
 
 - andrej-karpathy-zero-to-hero
 - [[entities/sebastian-raschka]]
-- concepts/transformer-architecture
+- [[concepts/transformer-architecture]]
 - [[concepts/llm-training-pipeline]]
+- [[misc/web-ifanr-com-1687094]] — 2026-11 用 Claude Code 两小时做出 HackerTube（HN 推荐信号重排 YouTube）
+- [[concepts/human-curated-recommendation]] — 该项目的核心机制抽象
 
 ## Sources
 

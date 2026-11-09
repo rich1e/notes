@@ -29,7 +29,7 @@
       "topic": "外星人笔记本 ThrottleStop 降压降温"
     }
   ],
-  "last_updated": "2026-10-27T07:31:58Z",
+  "last_updated": "2026-11-09T07:56:28Z",
   "notes": {
     "last_updated_bump_2026-10-22": "last_updated 手工推进到本次 ingest 之后。此字段没有任何代码写入(cache-update / memory sync 均不碰它),而 daily-update.sh 的「有新源了吗」探测器恰恰以它为基准 —— 字段不推进就会把已摄入的源误报成 stale。本仓库里 daily-update.sh 的路径解析是相对当前工作目录的,而 launchd 任务的 CWD 是 /,所以 manifest 从未被真正读过,探测器一直报「up to date」。2026-10-22 同时把全局 config 的 OBSIDIAN_VAULT_PATH 从 '.' 改成绝对路径,探测器这才真正开始工作;两者必须一起修,否则会从「永远说没变化」变成「永远说有 10 个变化」。下一次 cache-update 后仍需手工推进本字段。",
     "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
@@ -2235,13 +2235,30 @@
         "misc/web-youtube-com-watch-v-iolpclpxgsy.md",
         "concepts/swiftui-scrollposition-paging-pattern.md"
       ]
+    },
+    "https://www.ifanr.com/1687094": {
+      "ingested_at": "2026-11-09T07:56:28Z",
+      "last_ingested": "2026-11-09T07:56:28Z",
+      "pages_created": [
+        "misc/web-ifanr-com-1687094.md",
+        "concepts/human-curated-recommendation.md",
+        "concepts/product-level-reverse-engineering.md"
+      ],
+      "pages_updated": [
+        "entities/andrej-karpathy.md"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://www.ifanr.com/1687094",
+      "stub": false
     }
   },
   "stats": {
     "last_full_rebuild": null,
-    "total_pages": 560,
+    "total_pages": 570,
     "total_projects": 9,
-    "total_sources_ingested": 126
+    "total_sources_ingested": 128
   },
   "version": "1.0"
 }
