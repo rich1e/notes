@@ -1,12 +1,16 @@
 {
   "recentFiles": [
     {
-      "basename": "Untitled",
-      "path": "Untitled.md"
-    },
-    {
       "basename": "index",
       "path": "index.md"
+    },
+    {
+      "basename": "AGENTS",
+      "path": "AGENTS.md"
+    },
+    {
+      "basename": "log",
+      "path": "log.md"
     },
     {
       "basename": "zustand-core-architecture × zustand",
@@ -55,10 +59,6 @@
     {
       "basename": "swiftui-safeareabar-vs-safeareainset-pattern",
       "path": "concepts/swiftui-safeareabar-vs-safeareainset-pattern.md"
-    },
-    {
-      "basename": "log",
-      "path": "log.md"
     },
     {
       "basename": "Pnpm + git-worktree",
@@ -171,10 +171,6 @@
     {
       "basename": "_insights",
       "path": "_insights.md"
-    },
-    {
-      "basename": "AGENTS",
-      "path": "AGENTS.md"
     },
     {
       "basename": "mame-rom-to-neods-conversion",

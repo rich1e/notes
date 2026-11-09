@@ -4,7 +4,8 @@
   "accentColor": "",
   "theme": "obsidian",
   "enabledCssSnippets": [
-    "theme-minimal-excalidraw"
+    "theme-minimal-excalidraw",
+    "obsidian-wiki-folders"
   ],
   "baseFontSize": 14,
   "interfaceFontFamily": "Maple Mono NF CN",
