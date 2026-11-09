@@ -1,6 +1,14 @@
 {
   "recentFiles": [
     {
+      "basename": "emotion-wave-visualization",
+      "path": "concepts/emotion-wave-visualization.md"
+    },
+    {
+      "basename": "twelve-emotion-energy-valence-grid",
+      "path": "concepts/twelve-emotion-energy-valence-grid.md"
+    },
+    {
       "basename": "index",
       "path": "index.md"
     },
@@ -191,10 +199,6 @@
     {
       "basename": "dstwo-plugin-system",
       "path": "concepts/dstwo-plugin-system.md"
-    },
-    {
-      "basename": "nds-flashcard",
-      "path": "entities/nds-flashcard.md"
     }
   ],
   "omittedPaths": [],
