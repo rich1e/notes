@@ -151,6 +151,7 @@ generated_by: obsidian-wiki memory index
 - [[concepts/multi-vault-routing]] — obsidian-wiki 框架用 symlink + 全局 config 目录管理多个 vault profile,/wiki-switch 改持久默认、@name 单次路由、Config Resolution Protocol 是查找入口。理解这两套机制才能在多 vault 工作流里不踩坑。 ( #obsidian-wiki #framework #configuration #vault #routing)
 - [[concepts/workflow-automation-platform]] — 用可视化拖拽 + 预制集成节点把跨应用任务流编排为 DAG 的低代码平台，主流代表：Zapier（云 SaaS 老大）、Make（视觉最强）、n8n（开源+自托管+代码注入）。 ( #workflow-automation #workflow #n8n #zapier #make)
 - [[concepts/weak-rng-key-generation]] — 私钥安全不取决于密码算法强度，而取决于生成私钥所用随机源的熵；用 MT19937 等弱 PRNG（仅 2^32 种子空间）生成的密钥可被暴力枚举。 ( #cryptography #security #prng #key-generation #bitcoin)
+- [[concepts/attribution-shield]] — 在查询发送到模型之前，先预测它会触发哪条敏感记忆，给出预警并把第一人称自我披露改写成一般性问题，从而在不损失回答质量的前提下削弱记忆系统对用户的归因。 ( #ai-agents #llm #prompt-engineering #security)
 - [[concepts/extensibility]] — 软件系统通过扩展点（plugin / hook / capability seam / 模块加载器）允许第三方扩展而无需修改核心代码。常见模式：插件注册表（registry）、依赖反转（DI 容器）、事件总线、零注册中心 require.resolveWeak。 ( #extensibility #plugin #hook #capability-seam #design-patterns)
 - [[concepts/telegram-as-blob-storage]] — 用 Telegram/Discord Bot API 把即时通讯平台当免费无限对象存储的模式：上传即发消息、读取即 getFile。 零成本但受制于速率、单文件大小与平台政策，是「白嫖」范式的典型。 ( #telegram #image-hosting #storage)
 - [[concepts/instruction-tuning]] — 指令微调(instruction tuning)在预训练后用「指令-回答」数据集有监督微调,使模型从「续写」转向「按指令办事」,是 InstructGPT/ChatGPT 对齐流程的关键一步。 ( #llm #deep-learning #concept)
@@ -163,6 +164,7 @@ generated_by: obsidian-wiki memory index
 - [[concepts/safe-destroy-by-default]] — 破坏性 CLI 默认 dry-run + 风险类别独立 opt-in;拒绝 blanket --force、跨池 wildcard、global delete-everything;treehouse v2.0.0 移除 --force 是教科书式安全 API 演进。 ( #cli-design #safety #destructive-ops #treehouse #api-design)
 - [[concepts/deterministic-agent-memory]] — 用确定性算法(图分析 / BM25 / grep / git diff / 签名比对)而非 embedding 检索,给 agent 提供"事实层"记忆:同问题同答案、stale 显式标注、引用可点回源码。 ( #ai-agents #memory #deterministic #ai-safety #openlore)
 - [[concepts/mobile-timer-accuracy]] — 移动端 setInterval/setTimeout 因锁屏、APP 后台、页面卡顿导致计时不准的根因与解决方案（visibilitychange + Web Worker）。 ( #ios #javascript #browser #debugging)
+- [[concepts/algorithmic-self-portrait]] — 由算法基于用户在私下对话中的自我披露，单方面构建的用户画像——不是记录「你说过什么」，而是判断「你是谁」；其写入主体、内容类别与忠实度都可以被量化审计。 ( #ai-agents #llm #alignment #security #research)
 - [[concepts/animation-easing-functions]] — 把线性进度 (0→1) 映射为非线性运动曲线的函数族。传统 Robert Penner 缓动（easeIn/easeOut/easeInOut/elastic/back）来自 2001；Apple 提出参数化运动学函数，学术上有卷积滤波与 PD/PID 反馈控制两条替代路线，各有取舍。 ( #animation #javascript)
 - [[concepts/programming-pattern-categories]] — battle-tested-patterns 提出的"代码级"模式分类法：数据结构/并发/系统/内存/行为，按运行时职责切分，与 GoF 设计模式互补而非替代。 ( #design-patterns #programming-patterns #taxonomy #concepts)
 - [[concepts/design-system-as-ai-context]] — 把设计系统（颜色 token、字号、布局规则）编码为 agent 可读的 DESIGN.md，作为 AI 编码 agent 的硬约束输入，避免 agent 在设计决策上反复猜测耗 token。 ( #ux #ai-context #design-tokens #concept #llm)
@@ -556,6 +558,7 @@ generated_by: obsidian-wiki memory index
 ## Misc
 
 - [[misc/web-adamchanadam-github-io-agent-handoff-kit]] — Adam Chan 的 npm 工具 @adamchanadam/agent-handoff-kit（v0.3.56）:一句 init 在项目文件夹铺好交接文件 + 分任务工作规则包,让本地 AI agent(Claude Code/Codex/Gemini CLI 等)跨会话「开工/收工」接力,高风险操作强制停手确认。 ( #ai-tools #ai-agents #claude-code #arc)
+- [[misc/web-ifanr-com-1686832]] — ACM Web Conference 2026 论文用 GDPR 数据访问权拿到 80 名真实用户的 2050 条 ChatGPT 记忆,发现 95.9% 由系统单方面写入、52% 含心理状态推断；研究还反向复刻了记忆提取器并造出「归因护盾」在发送前改写查询。 ( #ai-agents #llm #research #security #alignment)
 - [[misc/claude-code-agent-teams-ppt-content]] — 基于 20 份一手资料的 Claude Code Agent Teams 综合指南（5 幻灯片）：架构四柱（独立 context / Mailbox IPC / 文件锁 / Lead 调度）、配置方法（5 种显示模式）、实践场景（对抗式调试）、9 项限制、与 omo / BMad 三方案对比。 ( #claude-code #agent-teams #multi-agent #llm-tooling)
 - [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g]] — Claude Code 内置的 iTerm2 通知在 tmux 下失效(后台 pane 输出被缓冲、hook 输出不进终端);解法是 Stop/PermissionRequest hook 里 printf '\\a' > /dev/tty,配合 tmux 的 bell-action any + allow-passthrough 转发到终端。 ( #tmux #claude-code #shell #automation)
 - [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] — 视频教程：Claude Code Opus 4.6 引入 Agent Teams 新模式，与 Default / Subagents 形成三模式分工；含 tmux 配置、team leader 委派、race-condition 任务锁、模型分级调度、shared memory MD 等工程细节。 ( #claude-code #ai-agents #opus-4 #tmux #workflow)
