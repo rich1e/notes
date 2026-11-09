@@ -11,12 +11,12 @@ summary: "Emotion Wave 是把每日情绪记录转成一条平滑波形曲线的
 sources:
   - "_raw/Emotion-Wave.md"
 created: "2026-09-09T03:30:00Z"
-updated: "2026-09-09T03:30:00Z"
+updated: "2026-11-09T08:19:33Z"
 provenance:
   extracted: 0.85
   inferred: 0.12
   ambiguous: 0.03
-base_confidence: 0.78
+base_confidence: 0.32
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"

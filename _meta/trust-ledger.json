@@ -4,9 +4,9 @@
   "pages": {
     "concepts/emotion-wave-visualization.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:dbca34bb6f1529e2c039e9c8c913303e29fbc20fa00a6568c41a99444a141609",
-      "reviewed_at": "2026-10-22T07:40:00Z",
-      "reviewed_confidence": 0.78
+      "material_fingerprint": "sha256:f67a4e2b8f2cda7e7b6e95a0570096e3ee558ee4f9ee83ef0380f47fa55f6aa5",
+      "reviewed_at": "2026-11-09T08:19:33Z",
+      "reviewed_confidence": 0.32
     },
     "projects/dayfold/dayfold.md": {
       "lifecycle": "reviewed",
@@ -22,9 +22,9 @@
     },
     "skills/manifest-delta-accounting-traps.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:c6a1947e1863d27145428bfc72a0468b0d07d06e743b0cd9bab8bf589b5cd6df",
-      "reviewed_at": "2026-10-22T07:40:00Z",
-      "reviewed_confidence": 0.85
+      "material_fingerprint": "sha256:f88f20e40633fad99698fc62dbd42f2b9acb5287e1a11612382d1bb9a5cb97a4",
+      "reviewed_at": "2026-11-09T08:19:33Z",
+      "reviewed_confidence": 0.65
     },
     "skills/obsidian-wiki-daily-cron-macos.md": {
       "lifecycle": "reviewed",
@@ -45,7 +45,8 @@
       "reviewed_confidence": 0.82
     }
   },
+  "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-10-22T07:40:00Z",
+  "reviewed_at": "2026-11-09T08:19:33Z",
   "schema_version": 1
 }

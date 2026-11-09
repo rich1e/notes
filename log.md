@@ -241,3 +241,4 @@ title: Wiki Log
 - [2026-11-09T07:37:28Z] LINT issues_found=14 orphans=0 broken_links=0 stale=266 contradictions=0 prov_issues=0 missing_summary=0 fragmented_clusters=22 visibility_issues=0 promotion_candidates=0 synthesis_gaps=0 relationship_issues=0 oversized=0 duplicate_stems=2 undated_claims=10 confidence_stale=2
 - [2026-11-09T07:52:12Z] CROSS_LINK links_added=19 pages_touched=12 clusters=ios,llm,mcp,ai-agents method=extracted_stem_match
 - [2026-11-09T07:58:07Z] INGEST source=https://www.ifanr.com/1687094 pages_created=3 pages_updated=0 mode=misc
+- [2026-11-09T08:20:10Z] TRUST_REVIEW pages=2 reviewed_confidence=0.32,0.65 method=manual-lineage-and-claim-coverage

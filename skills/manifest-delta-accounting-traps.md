@@ -8,12 +8,12 @@ tags:
 sources:
   - "_raw/_archived/2026-10-22-manifest-delta-accounting-traps.md"
 created: 2026-10-22T10:05:00Z
-updated: 2026-10-22T10:05:00Z
+updated: 2026-11-09T08:19:33Z
 summary: "手算 .manifest.json 增量时三个必踩的坑:content_hash 存裸 hex 而非 sha256: 前缀;_raw/ 提升到 _raw/_archived/ 后键不更新导致假 missing;给 cache-check 传目录会被当作单个源。"
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-10-22"
-base_confidence: 0.85
+base_confidence: 0.65
 provenance:
   extracted: 0.85
   inferred: 0.13
@@ -74,7 +74,7 @@ if sha256_file(p) == strip_algo(entry.get('content_hash')):   # ✅
 **manifest 的键却仍指向提升前的 `_raw/X`**,于是查盘时找不到 → 判为 missing。
 实际是**假 missing**:内容一页没丢。
 
-本 vault 的 12 条陈旧键(全部是 2026-09 之前的旧批次):
+2026-10 审计时,本 vault 有 12 条陈旧键(全部是 2026-09 之前的旧批次)。**这些键已于 2026-10 修复,截至 2026-11-09 剩余 0 条**;下表保留为当时的现场记录:
 
 ```
 _raw/agent-operating-system.txt          → _raw/_archived/agent-operating-system.md
@@ -96,7 +96,7 @@ _raw/2026-09-06-xcode-multiple-installation.md
 **做法:** 判 missing 时,若 manifest 键落在 `_raw/` 且文件不在,
 **先查 `_raw/_archived/<同名>`** 再下"已删除"的结论。修复方式是改键,不是删条目。
 
-**注:** 另有 **22 个 `_raw/_archived/` 文件压根没有 manifest 条目** —— 已提升成页
+**注:** 2026-10 审计时另有 **22 个 `_raw/_archived/` 文件压根没有 manifest 条目**(截至 2026-11-09 仍剩 **15 个**) —— 已提升成页
 但从未记账。两类漂移方向相反(键没改 / 键没建),都指向同一件事:**归档这一步
 没有把 manifest 一起更新**。根治点应在提升流程里,而非事后补账。
 
