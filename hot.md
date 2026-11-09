@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-11-09T08:24:39Z
+updated: 2026-11-09T08:45:40Z
 pages: 567
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-09] CROSS_LINK links_added=19 pages_touched=12 clusters=ios,llm,mcp,ai-agents ...
 - [2026-11-09] INGEST source=https://www.ifanr.com/1687094 pages_created=3 pages_updated=0 ...
 - [2026-11-09] TRUST_REVIEW pages=2 reviewed_confidence=0.32,0.65 method=manual-lineage-and-claim-coverage
+- [2026-11-09] DAILY-UPDATE fresh=76 stale=3 missing=0 ...
 
 ## Active Threads
 
