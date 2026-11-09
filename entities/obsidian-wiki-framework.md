@@ -11,15 +11,15 @@ sources:
   - https://github.com/Ar9av/obsidian-wiki
   - _raw/_archived/github-Ar9av-obsidian-wiki.txt (gitingest export, Ar9av/obsidian-wiki main, 2026-08-04)
 created: 2026-08-04T11:35:00Z
-updated: 2026-08-04T11:35:00Z
-summary: GitHub 仓库 Ar9av/obsidian-wiki — 本 vault 使用的 SKILL-based Obsidian 知识库框架,39 个 markdown skill + Python CLI 包 + Chrome capture 扩展,源自 Andrej Karpathy 的 LLM Wiki gist,支持多 agent(Claude Code / Codex / Cursor / Windsurf / Gemini / Hermes / OpenClaw / Pi / Copilot / Kiro)。
+updated: 2026-11-09T07:47:40Z
+summary: GitHub 仓库 Ar9av/obsidian-wiki — 本 vault 使用的 SKILL-based Obsidian 知识库框架,40 个 markdown skill + Python CLI 包 + Chrome capture 扩展 + 可选的本地 QMD 语义检索,源自 Andrej Karpathy 的 LLM Wiki gist,支持多 agent(Claude Code / Codex / Cursor / Windsurf / Gemini / Hermes / OpenClaw / Pi / Copilot / Kiro)。
 tier: core
 lifecycle: verified
 lifecycle_changed: "2026-08-04"
 base_confidence: 0.95
 provenance:
-  extracted: 0.95
-  inferred: 0.04
+  extracted: 0.93
+  inferred: 0.06
   ambiguous: 0.01
 relationships:
   - target: "[[entities/Ar9av]]"
@@ -41,10 +41,11 @@ relationships:
 
 [Ar9av/obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) 是一个 SKILL-based Obsidian 知识库框架:
 
-- **39 个 markdown skill**(`wiki-ingest`、`wiki-query`、`wiki-lint`、`wiki-status`、`wiki-synthesize`、`wiki-history-ingest claude/codex/hermes/...` 等)
+- **40 个 markdown skill**(`wiki-ingest`、`wiki-query`、`wiki-lint`、`wiki-status`、`wiki-synthesize`、`wiki-context-pack`、`wiki-narrate`、`wiki-stage-commit`、`session-brain`、`session-search`、`code-understand`、`impl-validator`、`memory-bridge`、`obsidian-layout-adjustment`、`wiki-history-ingest claude/codex/hermes/...` 等)
 - **Python 包** `obsidian_wiki/` 提供 CLI、cache、graph analysis、lint、setup、session brain
 - **Chrome 扩展** `extensions/brain-capture/` 零构建捕获网页
-- **多 agent bootstrap**:`CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `.hermes.md` / `.cursor/rules/obsidian-wiki.mdc` 等覆盖 Claude Code / Codex / Cursor / Windsurf / Gemini / Hermes / OpenClaw / Pi / Copilot / Kiro / OpenCode / Aider / Droid / Trae / Antigravity 15+ 工具
+- **可选 QMD 语义检索**:接本地 markdown 搜索引擎 [tobi/qmd](https://github.com/tobi/qmd),用本地 embedding + 重排模型替代 grep 扫描;集合通过 `QMD_WIKI_COLLECTION` / `QMD_PAPERS_COLLECTION` 配置(知识页与原始素材必须分为不相交集合),`QMD_TRANSPORT` 选 `mcp` 或 `cli`
+- **多 agent bootstrap**:`CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `.hermes.md` / `.cursor/rules/obsidian-wiki.mdc` 等;本机 `obsidian-wiki doctor` 报告 **12 个 agent 安装**已就位(Claude Code / Codex / Hermes / OpenClaw / Copilot / Trae / Trae CN / Kiro / Pi / OpenCode·Aider·Droid·generic / Antigravity / Cursor)
 
 ## 一句话
 
@@ -84,9 +85,16 @@ https://github.com/Ar9av/obsidian-wiki — set up my wiki
 
 本 vault `/Users/rich1e/workspace/code/notes` 的:
 
-- `CLAUDE.md` / `AGENTS.md` —— 与 Ar9av/obsidian-wiki 的 `CLAUDE.md` 等价
-- `.claude/skills/*` —— 39 个 symlink 指向 `~/.local/pipx/venvs/obsidian-wiki/.../obsidian_wiki/_data/skills/`
+- `CLAUDE.md` / `AGENTS.md` —— 与 Ar9av/obsidian-wiki 的 `CLAUDE.md` 等价(本 vault 的 `AGENTS.md` 已按 2026.11.3 内容增量合并,另有 `wiki-link-limit` 等本地路由)
+- `~/.claude/skills/*` —— 40 个 symlink 指向 `~/.local/pipx/venvs/obsidian-wiki/.../obsidian_wiki/_data/skills/`
+- vault 内 `.skills/` 另存 **3 个本地定制 skill**(`github-ingest`、`wiki-link-limit`、`youtube-analyze`),不在 pipx bundle 里,升级不会被覆盖
 - `_meta/`, `_insights.md`, `_raw/` 等结构 —— 与框架文档完全一致
+
+### 2026.11 的三处行为变化
+
+1. **核心文件改由 `obsidian-wiki memory` 写入**:`index.md` / `log.md` / `hot.md` / `_meta/profile.md` / `_meta/todos.md` 加锁原子写,手改会有并发覆盖风险。
+2. **OKF 规范升到 v0.2**:`wiki-export` / `wiki-import` 的字段映射新增 `generated` / `status` / `verified`。
+3. **QMD 集成**:配置 `QMD_WIKI_COLLECTION` 后 `wiki-query` 先走语义检索再回落到 grep;`qmd update && qmd embed` 应作为每次 ingest 的收尾动作。
 
 也就是说:**本 vault 已经在用这个框架,本身就是它的"实例化"**。
 

@@ -331,7 +331,7 @@ performance issue. Read /tmp/context.md first."
 
 ## Slide 5: 与其他方案相比有什么区别
 
-### 三大方案对比
+### 三大方案对比（数据快照 as of 2026-08）
 
 | 维度 | Claude Code Agent Teams | omo Team Mode | BMad Party Mode |
 |------|------------------------|---------------|-----------------|
@@ -345,6 +345,8 @@ performance issue. Read /tmp/context.md first."
 | **严格度** | 任务级 File Lock | **11 字段资源 cap** | 降级链 |
 | **跨 IDE** | ❌ 仅原生终端 | OpenCode 兼容多 provider | ❌ 仅 Claude Code |
 | **适用场景** | 对抗式 Debug、独立模块并行 | 复杂长程任务、高频自动化审计 | 4 阶段交付、Persona 头脑风暴 |
+
+> 数据快照:2026-08（omo v4.x / BMad Party Mode v6.10）。团队规模与成本数字随版本变化，引用前请核对上游文档。
 
 ### 三大核心差异
 

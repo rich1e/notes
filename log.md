@@ -238,3 +238,4 @@ title: Wiki Log
 - [2026-10-30T10:45:10Z] WIKI_SYNTHESIZE pages_scanned=561 synthesis_created=2 candidates_skipped=3
 - [2026-11-05T07:21:33Z] QUERY query=wiki-ingest创建的单个文件大小超过1M之后，obsidian打开会崩溃，有解决方案吗？ result_pages=0 mode=normal escalated=false candidates_seen=15 candidates_used=0 dropped=15
 - [2026-11-05T07:45:37Z] CAPTURE type=concept page=concepts/obsidian-large-markdown-renderer-oom.md title="Obsidian 超大 markdown 触发渲染进程 OOM"
+- [2026-11-09T07:37:28Z] LINT issues_found=14 orphans=0 broken_links=0 stale=266 contradictions=0 prov_issues=0 missing_summary=0 fragmented_clusters=22 visibility_issues=0 promotion_candidates=0 synthesis_gaps=0 relationship_issues=0 oversized=0 duplicate_stems=2 undated_claims=10 confidence_stale=2

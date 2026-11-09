@@ -12,15 +12,15 @@ sources:
   - wiki-query SKILL.md (tiered retrieval, line 108/180)
   - 本 session 实测 (2026-08-04, KG 273 pages)
 created: 2026-08-04T13:00:00Z
-updated: 2026-08-04T13:00:00Z
-summary: wiki-status 报的 token footprint 是"全量入 context"的最坏情况(全 vault 字节÷4),但没有任何常规操作会全量加载;真实单次 query 因分层检索(index+top3+跳 peripheral)只 ~18K。超阈值多为假警报,根治靠调 WIKI_TOKEN_WARN_THRESHOLD 而非降 tier(降 tier 不删字节)。阈值应≈最坏单次加载量,与 vault 全量规模弱相关。
+updated: 2026-11-09T07:47:40Z
+summary: wiki-status 报的 token footprint 是"全量入 context"的最坏情况(全 vault 字节÷4),没有常规操作会全量加载;但它随 vault 线性增长,2026-11 已达 ~793K / 567 页,默认阈值 100K 早已被远超。真实单次 query 由索引扫描 + top3 页面构成,当前瓶颈是 index.md 本身(172KB ≈ 43K token)。调阈值治标,控 index 与 summary 长度治本。
 tier: supporting
 lifecycle: verified
 lifecycle_changed: "2026-08-04"
-base_confidence: 0.92
+base_confidence: 0.88
 provenance:
-  extracted: 0.6
-  inferred: 0.38
+  extracted: 0.7
+  inferred: 0.28
   ambiguous: 0.02
 relationships:
   - target: "[[skills/claude-code-token-optimization]]"
@@ -39,25 +39,28 @@ relationships:
 
 它回答的问题是:「假如把整个 vault 一次性塞进 context,要多少 token?」—— 但**没有任何常规操作会这么做**。
 
-## 真实成本 vs 全量指标(2026-08-04 实测,KG 273 页)
+## 真实成本 vs 全量指标(2026-11-09 实测,567 页 / 3.17 MB)
 
 | 操作 | 真实 token | 说明 |
 |---|---|---|
-| **index-only pass**(query 起手) | **~14.4K** | 只扫 frontmatter title+summary+tags |
-| **典型 query**(index + 展开 3 页) | **~18.6K** | 分层检索的实际负载 |
-| 全量加载(**阈值比的就是这个**) | ~227K | 永不发生 |
+| **index-only pass**(query 起手) | **~43K**(整读 index.md)/ 实际按 frontmatter 扫描时更低 | `index.md` 已达 172 KB |
+| **典型 query**(索引 + 展开 3 页) | **~45–50K** | 分层检索的实际负载 |
+| 全量加载(**阈值比的就是这个**) | **~793K** | 永不发生,但线性增长 |
+
+> 历史对照:2026-08-04 同一指标是 273 页 / 227K。三个月后页数翻倍、全量涨到 3.5 倍——**这个数不是常数,它跟着 ingest 一路涨**。
 
 wiki-query 是**分层检索**(wiki-query SKILL 第 108/180 行):
 1. 先扫 frontmatter 索引 → 打分排序
 2. **只 Read 前 3 页全文**
 3. **`skip peripheral pages unless they are the only match`** —— peripheral 默认被跳过
 
-所以进 context 的永远是「索引 + 少数几页」≈ 15-20K,离 100K 有 5 倍余量。
+所以进 context 的是「索引 + 少数几页」。2026-08 时这套分层还留了 5 倍余量;到 567 页时,**光把 index.md 整读一遍就吃掉默认 100K 阈值的 43%**——余量已经很小,继续增长会先撞上 index 这个天花板,而不是全量总和。
 
 ## 三个关键结论
 
 ### 1. 超阈值的成因
-- 页数多(273 页)+ supporting 占大头(143 页 / ~167K)+ 默认阈值 100K 对成熟 vault 偏低。
+- 页数 567(2026-08 时 273)+ 默认阈值 100K 对成熟 vault 明显偏低——全量 793K 是阈值的 **7.9 倍**。
+- 但这 7.9 倍里绝大部分是**永不加载**的长尾;真正天天进 context 的是 `index.md` 本身。
 - 大多数 supporting 页 in≥5,是「连接密集的健康页」,**不是冗余**。
 
 ### 2. 为何"降 tier 减 token"无效
@@ -74,12 +77,15 @@ wiki-query 是**分层检索**(wiki-query SKILL 第 108/180 行):
 | 真实 query 成本 | **几乎无关**(永远只读 top 3) |
 | index-only pass | 弱正相关(273 页才 14.4K,涨到 2000 页也才 ~100K) |
 
-**根治办法**:调高阈值到 ≈ 覆盖最坏单次加载的量级。本 vault 已设 `WIKI_TOKEN_WARN_THRESHOLD=250000`(见 `~/.obsidian-wiki/config`),留足增长空间;真到 25 万才该考虑拆 vault。设 `0` 可完全关闭。
+**现状(2026-11-09 复核)**:本 vault **并未设置** `WIKI_TOKEN_WARN_THRESHOLD`,走默认 100000。此前本页写「已设 250000」与磁盘不符,已更正。要静音,在 `~/.obsidian-wiki/config` 显式加 `WIKI_TOKEN_WARN_THRESHOLD=250000`;设 `0` 完全关闭。
+
+**但更该优先做的是压 `index.md`**:它是唯一被高频加载的大文件(172 KB ≈ 43K token),而全量 793K 里的长尾根本不会被读。压缩索引条目长度的收益,远大于调阈值。
 
 ## 何时才是真问题(不是假警报)
 
-- **单次 query 本身**逼近阈值(index-only 就几万 token)→ frontmatter/summary 写太长,或页数真的爆炸(数千页)。
-- 这时才该考虑:精简 summary、拆 vault、或对确实过时的长尾走 `wiki-rebuild` 归档。
+- **`index.md` 单文件**逼近几十万 token → 索引条目写太长(当前每条含 title + summary + tags,172 KB / 567 页)。**这是本 vault 当前第一个真实瓶颈**,比全量总和更值得盯。
+- **单次 query 本身**逼近阈值 → summary 写太长,或单页正文过大。
+- 这时才该考虑:精简索引条目与 summary、拆 vault、或对确实过时的长尾走 `wiki-rebuild` 归档。
 
 ## 相关
 

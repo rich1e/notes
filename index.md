@@ -597,7 +597,3 @@ generated_by: obsidian-wiki memory index
 - [[sources/stanford-cs336-spring2025]] — Stanford CS336（Hashimoto & Liang 主讲，Spring 2025）从零实现一个 LLM：数据、架构、训练系统、对齐全栈覆盖；含 5 次作业（Basics/Systems/Scaling/Data/Alignment）。 ( #llm #education #research)
 - [[sources/awesome-design-md-repo]] — VoltAgent 团队维护的 DESIGN.md 精选集，含 74 个真实站点（Claude / Vercel / Notion / Linear / Stripe 等）的 design analysis，遵循 Google Labs 官方 DESIGN.md 规范。 ( #design-system #ai-coding #stitch #voltagent #source)
 - [[sources/li-hongyi-genai-2025]] — 台大李宏毅 2025 春《生成式AI导论》13 讲中文课，零 ML 背景友好：ML/DL 基础 → 各模态生成模型 → 指令微调 → Agent → 测试时计算 → AI 安全对齐。 ( #llm #education #course)
-
-## Uncategorized
-
-- [[Untitled]]

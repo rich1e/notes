@@ -77,7 +77,7 @@ README 列出的 modes（不只是 `ultrawork`）：
 | **`ultrawork`** | 默认——所有 agent 全开，不停直到 done |
 | **`search`** | 检索模式 |
 | **`analyze`** | 分析模式 |
-| **`team`** | Team Mode（lead + 8 members） |
+| **`team`** | Team Mode（lead + 8 members，as of omo v4.0 / 2026-08） |
 | **`hyperplan`** | 5 hostile critics 拆 plan |
 
 按 **Tab** 进入 Prometheus mode（interview-based planning）→ 然后 `/start-work` 全 orchestration。

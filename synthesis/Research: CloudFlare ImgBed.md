@@ -50,7 +50,7 @@ CloudFlare ImgBed（`MarSeventh/CloudFlare-ImgBed`，MIT）是一个**开源自�
 
 ## Contradictions & Open Questions
 
-- **C1（次要计数噪音）**：仓库主页 WebFetch 抓到「~6k stars / ~7.5k forks」——forks 高于 stars 反常，几乎肯定是抓取误读，未采纳为可靠数字。star/fork 精确值需以仓库页实时为准。
+- **C1（次要计数噪音）**：仓库主页 WebFetch 抓到「~6k stars / ~7.5k forks」——forks 高于 stars 反常，几乎肯定是抓取误读，未采纳为可靠数字。star/fork 精确值需以仓库页实时为准（抓取时间 2026-07-31）。
 - **C2（覆盖缺口）**：官方文档 introduction 页未给出具体 **KV namespace binding 名称、环境变量清单、部署命令、上传 API 端点格式**——这些在 quick-start / 配置说明子页，本轮未深入抓取。若后续要实际部署，需补读这些子页。
 - **C3（血缘措辞）**：ImgBed「fork 自 Telegraph-Image」是基于两仓库特征与社区共识的推断；上游 README 未提及下游，属单向血缘。^[inferred]
 

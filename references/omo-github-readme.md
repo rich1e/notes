@@ -78,7 +78,7 @@ npx lazycodex-ai install — 看 [lazycodex.ai](https://lazycodex.ai)
 |---|---|---|
 | 🤖 **Discipline Agents** | Ultimate | Sisyphus 协调 Hephaestus / Oracle / Librarian / Explore |
 | 🧩 **Codex CLI Light Edition** | Light | Portable OMO 组件跑在 OpenAI Codex CLI 里 |
-| 👥 **Team Mode** (v4.0, opt-in) | Ultimate | lead + 8 members + tmux 可视化 + team_* tools |
+| 👥 **Team Mode** (v4.0, as of 2026-08-05, opt-in) | Ultimate | lead + 8 members + tmux 可视化 + team_* tools |
 | ⚡ **`ultrawork` / `ulw`** | Both | 一词触发，全 agent 激活，不停直到完成 |
 | 🚪 **IntentGate** | Ultimate | 分析真实意图，Light 只识别关键词 |
 | 🔗 **Hash-Anchored Edit Tool** | Ultimate | `LINE#ID` 内容哈希验证（受 oh-my-pi 启发）|

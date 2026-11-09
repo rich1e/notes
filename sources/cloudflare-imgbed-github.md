@@ -39,7 +39,7 @@ CloudFlare ImgBed 的权威一手仓库，实体页见 [[entities/cloudflare-img
 - **仓库结构**：`functions/`（serverless 逻辑）、`frontend-dist/`（前端产物）、`database/`、`deploy/`。
 - **数据层**：Cloudflare 部署用 KV 或 D1；Docker 用本地 SQLite。^[inferred]
 - **关联项目**：桌面客户端 MarSeventh/satellite；前端 MarSeventh/Sanyue-ImgHub。
-- **规模**：约 6k stars、1000+ commits（计数为 WebFetch 抓取值，forks 数字反常偏高，见综合页 flag）。^[ambiguous]
+- **规模**：约 6k stars、1000+ commits（WebFetch 抓取于 2026-07-31；forks 数字反常偏高，见综合页 flag）。^[ambiguous]
 
 ## 局限
 

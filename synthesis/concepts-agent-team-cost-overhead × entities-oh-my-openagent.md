@@ -46,7 +46,7 @@ lifecycle_changed: "2026-08-23"
 2. **硬 cap 取代警告**:Agent Teams 文档说"推荐 3-5";omo 用 `max_members: 8 / max_parallel_members: 4 / max_wall_clock_minutes: 120` 把推荐变成可执行的硬约束。线性曲线在 x>8 处被截断。
 3. **类别路由取代 uniform 模型**:visual-engineering/deep/quick/ultrabrain 4 类的存在意味着"同一个任务在 omo 下可能被路由到 Haiku 做 quick、用 Kimi 做 deep、用 Sonnet 做 ultrabrain",而不像 Agent Teams 默认全 Opus。
 
-但 **omo 没有消除线性,只是把线性预算从"用户钱包"转移到"配置字段"**。开启 8 members + 120min wall clock 的 omo Team Mode 单次会话账单仍是 4-8 teammate 单 agent 的数倍。这是产品可接受的(用户主动 opt-in),但仍是 linear。
+但 **omo 没有消除线性,只是把线性预算从"用户钱包"转移到"配置字段"**。开启 8 members + 120min wall clock（omo v4.0 配置上限，as of 2026-08-23）的 omo Team Mode 单次会话账单仍是 4-8 teammate 单 agent 的数倍。这是产品可接受的(用户主动 opt-in),但仍是 linear。
 
 ## Tensions and Trade-offs
 

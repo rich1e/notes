@@ -28,7 +28,7 @@ tier: core
 | 全名 | n8n (pronounced "nodemation") |
 | 创始人 | Jan Oberhauser |
 | 仓库 | github.com/n8n-io/n8n |
-| 仓库统计 | 198.7k stars · 59.8k forks · TypeScript |
+| 仓库统计 | 198.7k stars · 59.8k forks · TypeScript（as of 2026-07-30，实时数以 [n8n-io/n8n](https://github.com/n8n-io/n8n) 为准）|
 | License | **Sustainable Use License**（fair-code）+ Enterprise License |
 | 总部 | 德国柏林 |
 | 估值（2025-08） | $2.3B（4 个月前 $350M） |

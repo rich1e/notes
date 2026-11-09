@@ -109,7 +109,7 @@ npx @google/design.md lint DESIGN.md   # 结构 + WCAG + 引用闭环
 npx @google/design.md diff DESIGN.md DESIGN-v2.md   # 两份之间做 token-level + prose regression
 ```
 
-输出 JSON，severity ∈ {error, warning, info}。仓库 [google-labs-code/design.md](https://github.com/google-labs-code/design.md) 26.5K stars、Apache-2.0。
+输出 JSON，severity ∈ {error, warning, info}。仓库 [google-labs-code/design.md](https://github.com/google-labs-code/design.md) 26.5K stars（as of 2026-07-28）、Apache-2.0。
 
 详见 google-design-md-spec + [[entities/google-labs-code-design]]。
 

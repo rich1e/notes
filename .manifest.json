@@ -1809,8 +1809,12 @@
       "github_repo": "rickstaa/tmux-notify",
       "github_branch": "main",
       "project": null,
-      "pages_created": [],
-      "pages_updated": []
+      "pages_created": [
+        "entities/tmux-notify.md",
+        "concepts/appearance-based-process-completion-detection.md"
+      ],
+      "pages_updated": [],
+      "notes": "stub entry from github-ingest; canonical record is the 'repo:rickstaa/tmux-notify' key"
     },
     "repo:rickstaa/tmux-notify": {
       "content_hash": "cb03ce5a04e58cf73065a84a82b288f86cd1d0980cfa8c424703c968200d7f79",

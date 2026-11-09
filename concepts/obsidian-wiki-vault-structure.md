@@ -10,7 +10,7 @@ sources:
   - https://github.com/Ar9av/obsidian-wiki
   - _raw/_archived/github-Ar9av-obsidian-wiki.txt (gitingest export, 2026-08-04)
 created: 2026-08-04T11:35:00Z
-updated: 2026-08-04T11:35:00Z
+updated: 2026-11-09T07:47:40Z
 summary: obsidian-wiki vault 框架规定的目录结构:9 类目(concepts/entities/skills/references/synthesis/journal/projects/misc/sources) + 4 系统文件(index.md / log.md / hot.md / .manifest.json) + 3 内部目录(_meta/ / _insights.md / _raw/) + 2 可选目录(_staging/ / _readouts/),每个 wiki 页都有 title/category/tags/sources/created/updated 必备 frontmatter。
 tier: core
 lifecycle: verified
@@ -42,9 +42,12 @@ $OBSIDIAN_VAULT_PATH/
 ├── log.md                  # 时间序活动日志(ingest / update / lint)
 ├── hot.md                  # ~500 词语义快照,write skill 必须更新
 ├── .manifest.json          # 摄入 ledger:每条源路径 / 时间戳 / 产出页
+├── .okignore               # 可选:把非知识目录排除出框架扫描(lint / graph / memory index)
 │
 ├── _meta/                  # vault 内部元数据
 │   ├── taxonomy.md         # 受控标签词表
+│   ├── profile.md          # owner 事实表(memory skill 维护)
+│   ├── todos.md            # 跨 session 未完成待办(memory skill 维护)
 │   └── *.base              # Obsidian Bases dashboard 定义
 │
 ├── _insights.md            # wiki-status insights 模式产出(graph hubs / bridges / dead ends)
@@ -103,9 +106,14 @@ updated: <ISO timestamp>
 | `hot.md` | ingest / update / capture | ~500 词语义快照,**新 session 起步就靠它** |
 | `.manifest.json` | ingest | 摄入 ledger,cache-check 用来计算 delta |
 
+> **2026.11 起**:`index.md` / `log.md` / `hot.md` / `_meta/profile.md` / `_meta/todos.md` 由 `obsidian-wiki memory` 加锁后原子写入。手改这五个文件在并发运行时可能被覆盖——应走 `obsidian-wiki memory sync --verb <VERB> --field k=v`。唯一例外是 `hot.md` 的 `## Key Takeaways`,用 `memory hot --takeaways` 写。
+>
+> 时间戳也统一取 `obsidian-wiki memory now`(遵守 `index.md` 的 `timezone:` 键),不要用 `date -u` 自行推算。
+
 ## 链接约定
 
-- **默认**:`page-name` 或 `page-name` —— Obsidian 风格 wikilink
+- **默认**:`[[page-name]]` 或 `[[category/page-name|显示文本]]` —— Obsidian 风格 wikilink
+- **本 vault 用绝对路径形式**(`[[concepts/foo]]`):存在跨项目同名文件(`architecture-overview`、`source-tree` 各有两个),短名会解析歧义
 - **可切**:在 `~/.obsidian-wiki/config` 设 `OBSIDIAN_LINK_FORMAT=markdown`,改为标准 markdown `[text](url)` 链接
 
 ## 与本 vault 现状的关系
@@ -113,9 +121,10 @@ updated: <ISO timestamp>
 本 vault 完全遵循这套结构:
 
 - `_meta/` ✓
-- `_insights.md` ✓(2026-08-03 覆盖写)
-- `_raw/` ✓(treehouse / OpenLore / gpakosz-tmux 3 个 staging 副本)
-- 8 个类目(concepts 74 / entities 39 / skills 36 / references 25 / synthesis 38 / projects 4 / journal 3 / misc 5)
+- `_insights.md` ✓
+- `_raw/` ✓(46 个已消化源,全部位于 `_raw/_archived/`)
+- `.okignore` ✓(把 `buckets/` `Chronicle/` `Dashboard/` `Clippings/` 等约 895 个个人页挡在框架扫描之外)
+- 9 个类目(concepts 158 / entities 75 / skills 78 / references 56 / synthesis 91 / projects 61 / misc 21 / sources 20 / journal 4),合计 564 个知识页;加 `index.md` `log.md` `hot.md` 共 567 个被扫描文件
 
 ## 相关
 - [[concepts/multi-vault-routing|多 vault 切换机制]] — 多 vault 的 profile 与 config 目录布局
