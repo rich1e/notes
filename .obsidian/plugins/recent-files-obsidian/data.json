@@ -1,24 +1,48 @@
 {
   "recentFiles": [
     {
-      "basename": "Vault Health Check",
-      "path": "Dashboard/Vault Health Check.md"
+      "basename": "neovim-config-layout",
+      "path": "concepts/neovim-config-layout.md"
+    },
+    {
+      "basename": "lazy-nvim-readme",
+      "path": "sources/lazy-nvim-readme.md"
+    },
+    {
+      "basename": "lazy-nvim",
+      "path": "entities/lazy-nvim.md"
+    },
+    {
+      "basename": "neovim-plugin-manager-landscape",
+      "path": "concepts/neovim-plugin-manager-landscape.md"
+    },
+    {
+      "basename": "Research: Neovim 新手配置与使用",
+      "path": "synthesis/Research: Neovim 新手配置与使用.md"
     },
     {
       "basename": "index",
       "path": "index.md"
     },
     {
-      "basename": "Tag Links Generator",
-      "path": "Dashboard/Tag Links Generator.md"
+      "basename": "Auto Link Suggestions",
+      "path": "Dashboard/Auto Link Suggestions.md"
     },
     {
       "basename": "Batch Link Report",
       "path": "Dashboard/Batch Link Report.md"
     },
     {
-      "basename": "Auto Link Suggestions",
-      "path": "Dashboard/Auto Link Suggestions.md"
+      "basename": "HomePage",
+      "path": "Dashboard/HomePage.md"
+    },
+    {
+      "basename": "Tag Links Generator",
+      "path": "Dashboard/Tag Links Generator.md"
+    },
+    {
+      "basename": "Vault Health Check",
+      "path": "Dashboard/Vault Health Check.md"
     },
     {
       "basename": "浅谈 R4iSDHC 用户体验",
@@ -175,30 +199,6 @@
     {
       "basename": "gpakosz-tmux",
       "path": "entities/gpakosz-tmux.md"
-    },
-    {
-      "basename": "tmux-installer-safety-pattern",
-      "path": "concepts/tmux-installer-safety-pattern.md"
-    },
-    {
-      "basename": "Chezmoi 简明教程",
-      "path": "Chronicle/2026/Chezmoi 简明教程.md"
-    },
-    {
-      "basename": "NeoDS-模拟器使用指南",
-      "path": "Chronicle/2026/NeoDS-模拟器使用指南.md"
-    },
-    {
-      "basename": "ssh-server-hardening",
-      "path": "skills/ssh-server-hardening.md"
-    },
-    {
-      "basename": "rsync",
-      "path": "concepts/rsync.md"
-    },
-    {
-      "basename": "mame-rom-to-neods-conversion",
-      "path": "concepts/mame-rom-to-neods-conversion.md"
     }
   ],
   "omittedPaths": [],

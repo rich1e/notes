@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-09T08:57:23Z
-pages: 570
+updated: 2026-11-09T09:11:29Z
+pages: 580
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-09] TRUST_REVIEW pages=2 reviewed_confidence=0.32,0.65 method=manual-lineage-and-claim-coverage
 - [2026-11-09] DAILY-UPDATE fresh=76 stale=3 missing=0 ...
 - [2026-11-09] INGEST source=https://www.ifanr.com/1686832 pages_created=3 pages_updated=0 ...
+- [2026-11-09] WIKI_RESEARCH topic=Neovim 新手配置与使用（lazy.nvim） rounds=3 sources_fetched=9 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-ChatGPT 的记忆不是聊天记录，而是「算法自画像」：95.9% 由系统单方面写入，52% 含心理状态推断，本质是判断「你是谁」而非「你说过什么」。可复用的度量框架是写入主体、内容类别、忠实度三个维度；对应的缓解思路是发送前把第一人称自披露改写成一般性问题（归因护盾），94-100% 降低归因且不损失回答质量。
+Neovim 0.12 已内置实验性插件管理器 vim.pack，但新手路径仍是 lazy.nvim（惰性加载+生态）或 LazyVim（开箱）；真正的坑是三个：mapleader 必须在 lazy.setup 之前设、nvim-treesitter main 分支是完全重写且要 Nvim 0.12+ 与 0.26.1+ 的 tree-sitter CLI、lazy.nvim 会关掉原生插件加载因而不能与 vim.pack 共存。
 
 ## Flagged Contradictions
 
