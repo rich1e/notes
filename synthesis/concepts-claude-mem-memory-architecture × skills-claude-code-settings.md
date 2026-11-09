@@ -78,4 +78,4 @@ relationships:
 - [[concepts/mcp-server-protocol-quirks]]
 - [[skills/claude-mem-memory-usage]]
 - [[entities/claude-mem]]
-- [[synthesis/concepts-agent-operating-system × entities-claude-code]] — 上层架构：AOS 五层 memory 分工与 claude-code 的边界
+- [[synthesis/concepts-agent-operating-system × entities-claude-code]] — 上层架构：AOS 五层 memory 分工与 [[entities/claude-code|claude-code]] 的边界

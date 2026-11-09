@@ -96,7 +96,7 @@ lifecycle_changed: 2026-07-27
 - [[concepts/llm-training-pipeline]]
 - [[concepts/llm-learning-path]]
 - concepts/instruction-tuning
-- sebastian-raschka-llms-from-scratch-book
+- [[sources/sebastian-raschka-llms-from-scratch-book|sebastian-raschka-llms-from-scratch-book]]
 
 ## Related
 

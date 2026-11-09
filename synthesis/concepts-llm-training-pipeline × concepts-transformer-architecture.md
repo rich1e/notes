@@ -36,7 +36,7 @@ relationships:
 
 ## Where They Co-occur
 
-四个源页同时引用二者:[[concepts/instruction-tuning]](在固定架构上做 SFT)、[[concepts/scaling-laws]](架构容量 × 数据/算力如何联合决定 loss)、[[entities/andrej-karpathy]] 与 sebastian-raschka-llms-from-scratch-book(两份经典教程都是"先搭架构、再讲训练"的顺序)。它们反复把架构和训练摆在一起,却极少点破二者的分工。
+四个源页同时引用二者:[[concepts/instruction-tuning]](在固定架构上做 SFT)、[[concepts/scaling-laws]](架构容量 × 数据/算力如何联合决定 loss)、[[entities/andrej-karpathy]] 与 [[sources/sebastian-raschka-llms-from-scratch-book|sebastian-raschka-llms-from-scratch-book]](两份经典教程都是"先搭架构、再讲训练"的顺序)。它们反复把架构和训练摆在一起,却极少点破二者的分工。
 
 ## Cross-cutting Insight
 

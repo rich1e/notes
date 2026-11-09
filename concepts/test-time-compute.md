@@ -85,8 +85,8 @@ lifecycle_changed: 2026-07-27
 - [[concepts/llm-training-pipeline]]
 - concepts/rlvr
 - concepts/scaling-laws
-- stanford-cs336-spring2025
-- li-hongyi-genai-2025
+- [[sources/stanford-cs336-spring2025|stanford-cs336-spring2025]]
+- [[sources/li-hongyi-genai-2025|li-hongyi-genai-2025]]
 
 ## Related
 

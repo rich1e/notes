@@ -53,7 +53,7 @@ MCP 协议的"简洁性"不是一个优点,是一种**成本转嫁**:
 | JSON-RPC 2.0 envelope | RPC ID 漂移检测 |
 | stdio transport | 跨进程 leader 选举 |
 
-每个被甩出的复杂度,都会在 client 端**独立重新发明**。gemini-notebook-mcp-cli 重发明了 5 个机制(CDP/多 profile/5-state 词典/RPC 漂移/selective tool exposure),Figwright 重发明了 leader/follower 选举,claude-code-mcp-auth-patterns skill 总结了 OAuth proxy 与 API key header 的范式分裂。
+每个被甩出的复杂度,都会在 client 端**独立重新发明**。gemini-notebook-mcp-cli 重发明了 5 个机制(CDP/多 profile/5-state 词典/RPC 漂移/selective tool exposure),Figwright 重发明了 leader/follower 选举,[[skills/claude-code-mcp-auth-patterns|claude-code-mcp-auth-patterns]] skill 总结了 OAuth proxy 与 API key header 的范式分裂。
 
 **核心 insight**:MCP 协议层的简洁性等于"协议层 bug 数的下限"——但**总复杂度不变**,只是从协议文档挪到了 client 实现。vault 现有 5+ MCP-related 页都在 client 层,没有任何页是关于"协议层该不该更复杂"——这是社区默认"简洁更好"但未论证。
 
