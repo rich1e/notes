@@ -13,9 +13,8 @@ sources:
   - entities/sisyphus-agent
   - references/omo-team-mode-config-schema
   - skills/omo-install-and-setup
-summary: "把 agent team token 成本随 teammate 数线性扩展这条抽象约束,对照 omo 把它产品化为 4-category 路由 + 模型分级 + Team Mode 11 字段硬 cap。结论是 omo 用结构吸收线性成本的不可控性,但并未消除它。"
 created: 2026-08-23T09:00:00Z
-updated: 2026-08-23T09:00:00Z
+updated: 2026-11-13T04:18:09Z
 summary: 把"agent team token 成本随 teammate 数线性扩展"这个抽象成本约束,对照 omo 把成本转译为路由(4 category)+ 模型分级 + Team Mode cap 的产品化实战。结论是 omo 用结构吸收了纯线性成本的不可控性,但并未消除它。
 provenance:
   extracted: 0.15

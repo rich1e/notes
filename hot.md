@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-11-13T02:48:39Z
+updated: 2026-11-13T04:19:52Z
 pages: 606
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-13] CAPTURE type=concept page=concepts/codex-app-server-daemon-auth.md title=Codex 托管 app-server daemon 与凭据解析
-- [2026-11-13] UPDATE type=concept page=concepts/zsh-shell-config-patterns.md title=Zsh 个人配置文件优化模式
-- [2026-11-13] LINT issues_found=8 orphans=0 broken_links=0 ...
+- [2026-11-13] LINT issues_found=9 actionable_warnings=324 orphans=0 ...
+- [2026-11-13] DEDUP mode=audit pages_scanned=606 pairs_found=7 ...
+- [2026-11-13] DEDUP mode=merge pages_scanned=606 pairs_found=7 ...
 
 ## Active Threads
 
@@ -27,9 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-rattles 把 spinner 拆成三个正交决定：帧怎么表示、时间由谁驱动、输出由谁负责。它参数化后两者，于是 same 数据能跑 CLI、ratatui 与 no_std；与 cli-loaders 的对照构成 spinner 库设计空间。
-
-codex 0.167 把模型调用放进常驻的托管 app-server daemon，provider 的 env_key 由 daemon 自己的环境解析；daemon 环境是启动快照，改 key 或 shell 配置后必须 codex app-server daemon restart 才生效。
+Merged Trusted Shell Platform into sebastienrousseau/dotfiles as an alias with a redirect stub; fixed 7 frontmatter structural anomalies and revalidated lint.
 
 ## Flagged Contradictions
 

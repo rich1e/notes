@@ -10,7 +10,7 @@ sources:
   - https://www.claudecode.xyz/articles/claude-code-mm4tlbbs
   - https://moksaweb.com/claude-code-terminal-configuration/
 created: 2026-06-29
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-13T04:18:09Z
 tier: core
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
@@ -20,7 +20,6 @@ provenance:
   extracted: 0.90
   inferred: 0.08
   ambiguous: 0.02
-    type: related_to
 relationships:
   - target: "[[skills/tmux]]"
     type: related_to

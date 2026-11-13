@@ -7,7 +7,7 @@ sources:
   - "https://github.com/google-labs-code/design.md"
   - "https://github.com/VoltAgent/awesome-design-md"
 created: "2026-07-28T01:00:00Z"
-updated: 2026-10-27T00:00:00Z
+updated: 2026-11-13T04:18:09Z
 tier: core
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -17,7 +17,6 @@ provenance:
   extracted: 0.92
   inferred: 0.05
   ambiguous: 0.03
-    type: related_to
 relationships:
   - target: "[[concepts/design-system-as-ai-context]]"
     type: related_to

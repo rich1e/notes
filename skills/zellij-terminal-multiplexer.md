@@ -10,7 +10,7 @@ summary: Rust 写的现代化终端复用器，状态栏+提示键开箱即用�
 sources:
   - https://blog.csdn.net/2301_79518550/article/details/147495379
 created: 2026-07-26
-updated: 2026-10-27T00:00:00Z
+updated: 2026-11-13T04:18:09Z
 tier: peripheral
 lifecycle: draft
 lifecycle_changed: "2026-07-26"
@@ -19,7 +19,6 @@ provenance:
   extracted: 0.85
   inferred: 0.10
   ambiguous: 0.05
-    type: related_to
 relationships:
   - target: "[[entities/chezmoi]]"
     type: uses

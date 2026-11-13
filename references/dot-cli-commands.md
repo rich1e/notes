@@ -6,7 +6,7 @@ sources:
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
   - "https://dotfiles.io"
 created: 2026-07-27T06:20:00Z
-updated: 2026-10-27T00:00:00Z
+updated: 2026-11-13T04:18:09Z
 summary: "sebastienrousseau Trusted Shell Platform 的 dot CLI 工具，53 条命令覆盖核心管理、诊断、安全、AI 集成等 8 个类别。"
 provenance:
   extracted: 0.92
@@ -20,13 +20,11 @@ tier: peripheral
 relationships:
   - target: "[[entities/sebastienrousseau-dotfiles]]"
     type: related_to
-  - target: "[[entities/trusted-shell-platform]]"
-    type: related_to
 ---
 
 # dot CLI 命令参考
 
-[[entities/trusted-shell-platform]] 提供的统一管理命令行工具，共 **53 条命令**，覆盖 8 大类别。
+[[entities/sebastienrousseau-dotfiles|Trusted Shell Platform]] 提供的统一管理命令行工具，共 **53 条命令**，覆盖 8 大类别。
 
 ## Core（11 条）— 核心生命周期
 

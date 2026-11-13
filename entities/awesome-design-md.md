@@ -6,7 +6,7 @@ sources:
   - "https://github.com/VoltAgent/awesome-design-md"
 source_url: "https://github.com/VoltAgent/awesome-design-md"
 created: "2026-07-28T01:00:00Z"
-updated: 2026-10-27T00:00:00Z
+updated: 2026-11-13T04:18:09Z
 summary: "VoltAgent 团队的 awesome-design-md 仓库，74 个真实站点 DESIGN.md 精选集（Claude / Vercel / Notion / Stripe / Linear 等），是 Stitch DESIGN.md 规范的最大下游样本集。"
 tier: core
 lifecycle: reviewed
@@ -17,7 +17,6 @@ provenance:
   extracted: 0.92
   inferred: 0.05
   ambiguous: 0.03
-    type: derived_from
 relationships:
   - target: "[[entities/voltagent]]"
     type: related_to
@@ -26,7 +25,7 @@ relationships:
   - target: "[[entities/google-labs-code-design]]"
     type: related_to
 
-  - target: [[concepts-design-system-as-ai-context × entities-google-stitch]]
+  - target: "[[concepts-design-system-as-ai-context × entities-google-stitch]]"
     type: related_to
 ---
 

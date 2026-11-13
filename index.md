@@ -246,7 +246,7 @@ generated_by: obsidian-wiki memory index
 - [[entities/rzcolorfulswift]] — rztime 的 iOS NSAttributedString 富文本工具库:链式 API + markdown→HTML + HTML↔NSAttributedString + UILabel/UITextView/UIButton 富文本。Swift 版本(iOS 11+) + 配套 ObjC RZColorful + RZRichTextView 富文本编辑器。 ( #swift #ios #attributed-string #rich-text #entity)
 - [[entities/sanyue-imghub]] — MarSeventh/Sanyue-ImgHub：CloudFlare ImgBed 的前端仓库，Vue.js（Vue 3 + Element Plus）构建， 可独立定制后 build 出 dist 塞回主项目。MIT 许可。 ( #cloudflare #image-hosting #vue #f2e)
 - [[entities/sebastian-raschka]] — Sebastian Raschka：LLM 教育者与作者，著有《Build a Large Language Model (From Scratch)》（Manning 2024）和同名 GitHub 仓库；前 stanford-cs336 客座讲师。风格：工程化 PyTorch 实现，普通笔记本可跑。 ( #llm #education #book)
-- [[entities/sebastienrousseau-dotfiles]] — Sebastien Rousseau 的跨平台 shell 分发版，基于 chezmoi 管理，集成 Zsh/Neovim/tmux，提供 53 条 dot CLI 命令和 1250+ 别名。 ( #dotfiles #cli #chezmoi #zsh #tools)
+- [[entities/sebastienrousseau-dotfiles]] — Sebastien Rousseau 的跨平台 shell 分发版 Trusted Shell Platform，基于 chezmoi 管理，集成 Zsh/Neovim/tmux，提供 53 条 dot CLI 命令和 1250+ 别名。 ( #dotfiles #cli #chezmoi #zsh #tools)
 - [[entities/sisyphus-agent]] — omo 主 orchestrator agent：claude-opus-5 / kimi-k3 / glm-5 任选驱动。规划、委派 specialists、激进并行执行、不中途停止。Opus 5 + Kimi K3 推荐默认。 ( #omo #opus-5 #kimi-k3 #glm-5 #entity)
 - [[entities/smokeless-umaf]] — UEFI 模式下运行的 BIOS setup var 编辑器，常用于解锁 OEM 隐藏选项（如 Alienware HX 的 UnderVolt Protection）。基于 AMD 平台 Project UMAF 框架，Intel 平台通过临时镜像形式可用。 ( #smokeless-umaf #bios #uefi #alienware #undervolt-protection)
 - [[entities/sqlite]] — 全球部署量最大的数据库引擎，公有领域，嵌入式，进程内函数调用而非网络 daemon。2000 年首发，支持承诺至 2050 年，内置 FTS5 全文检索、JSON、递归 CTE，可通过扩展支持向量检索。 ( #persistence #database #embedded-database #open-source)
@@ -255,7 +255,7 @@ generated_by: obsidian-wiki memory index
 - [[entities/throttlestop]] — Kevin "UncleWebb" Glynn 开发的 Windows 笔记本 CPU 调参工具（2009 起 / 当前 v9.7 / freeware）。通过 MSR 0x150 写 FIVR Offset Voltage 实现降压，配套 FIVR / TPL / Speed Shift / BD PROCHOT 等开关控制 thermal throttling。是 Intel XTU 受限情况下的事实标准替代品。 ( #throttlestop #intel #unclewebb #fivr #windows)
 - [[entities/tmux-notify]] — rickstaa/tmux-notify —— TPM 可装的 tmux 插件,poll pane 渲染内容尾部是否匹配 shell 提示符后缀来判断进程结束,并经 OS / Telegram / Pushover / 自定义命令四种渠道通知。 ( #tmux #cli #shell #automation)
 - [[entities/treehouse]] — Go 编写的 git worktree 池管理 CLI,为并行 AI 编码 agent 提供可重用、预热的隔离工作树,无守护进程,支持 durable lease、原子 state 自愈、safe-by-default destroy。 ( #cli #git #worktree #ai-agents #treehouse)
-- [[entities/trusted-shell-platform]] — sebastienrousseau/dotfiles 项目的品牌名称，一个声明式、幂等的跨平台 shell 环境分发版，以 chezmoi 为核心。 ( #dotfiles #cli #tools #zsh)
+- [[entities/trusted-shell-platform]] — 已合并到 sebastienrousseau/dotfiles 的重定向页。
 - [[entities/voltagent]] — VoltAgent 是维护 awesome-design-md 仓库与 getdesign.md 目录服务的开源组织；也出品同名 AI agent 框架（voltagent）。 ( #open-source-org #ai-agents #ai-coding #ux #entity)
 - [[entities/awesome-design-md]] — VoltAgent 团队的 awesome-design-md 仓库，74 个真实站点 DESIGN.md 精选集（Claude / Vercel / Notion / Stripe / Linear 等），是 Stitch DESIGN.md 规范的最大下游样本集。 ( #github-repo #ux #voltagent #ai-coding #entity)
 - [[entities/white-rabbit]] — CERN 开发的 White Rabbit 协议，在 PTP 基础上增加 DMTD 相位测量和 L1_SYNC TLV，实现亚纳秒级同步 ( #ptp #time-sync #handheld #physics #cern)

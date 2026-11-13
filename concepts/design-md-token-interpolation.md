@@ -8,7 +8,7 @@ sources:
   - "https://github.com/VoltAgent/awesome-design-md"
   - "https://www.designtokens.org/tr/2025.10/format/#abstract"
 created: "2026-07-28T01:00:00Z"
-updated: 2026-10-27T00:00:00Z
+updated: 2026-11-13T04:18:09Z
 tier: supporting
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -18,7 +18,6 @@ provenance:
   extracted: 0.88
   inferred: 0.10
   ambiguous: 0.02
-    type: related_to
 relationships:
   - target: "[[concepts/design-md-format-spec]]"
     type: related_to
