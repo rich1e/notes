@@ -2288,13 +2288,42 @@
       "source_type": "url",
       "source_url": "https://www.ifanr.com/1686832",
       "stub": false
+    },
+    "_raw/github-cbmongithub-cli-loaders.txt": {
+      "content_hash": "6664790bf688442fda564cac1e8ef46a6b8e71be58062a5805b558a4821f0d68",
+      "last_ingested": "2026-11-12T08:57:36.981426+00:00",
+      "pages_produced": [
+        "entities/cli-loaders",
+        "references/cli-loaders-api",
+        "concepts/cli-loader-keyframe-model",
+        "concepts/terminal-carriage-return-animation",
+        "concepts/loader-naming-taxonomy",
+        "skills/cli-loaders-usage",
+        "skills/cli-loader-in-shell",
+        "concepts/cli-loader-preset-vs-framework"
+      ]
+    },
+    "_raw/github-vyfor-rattles.txt": {
+      "content_hash": "ebc391d785033c38143179f60d768b9b06929e4556c595ba17946890a65e1a0a",
+      "last_ingested": "2026-11-12T09:03:26.079719+00:00",
+      "pages_produced": [
+        "entities/rattles",
+        "references/rattles-api",
+        "concepts/rattler-drive-modes",
+        "concepts/spinner-frame-model",
+        "concepts/spinner-preset-taxonomy",
+        "concepts/no-std-spinner-design",
+        "skills/rattles-usage",
+        "skills/ratatui-spinner-integration",
+        "concepts/spinner-library-design-space"
+      ]
     }
   },
   "stats": {
     "last_full_rebuild": null,
-    "total_pages": 583,
+    "total_pages": 605,
     "total_projects": 9,
-    "total_sources_ingested": 129
+    "total_sources_ingested": 131
   },
   "version": "1.0"
 }

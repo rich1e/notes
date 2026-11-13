@@ -68,6 +68,7 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | Canonical | Aliases | Usage |
 |-----------|---------|-------|
 | `programming` | `software` | General programming concepts |
+| `rust` | — | Rust programming language |
 | `system-architecture` | `distributed`, `backend-architecture` | System/backend/distributed architecture (services, queues, monorepo) |
 | `model-architecture` | `network-architecture` | ML/neural-network model architecture (MoE, transformer blocks, etc.) |
 | `codebase-structure` | `source-tree`, `project-layout` | Repository/source-tree organization |

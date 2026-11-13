@@ -50,3 +50,4 @@ relationships:
 
 - [[entities/gemini-notebook-mcp-cli]] — 工具全貌
 - [[skills/gemini-notebook-mcp-cli-setup]] — 安装与配置
+- [[synthesis/concepts-mcp-server-protocol-quirks × concepts-ai-cli-hard-limits|MCP 作用域陷阱 × AI CLI 调用硬限制]] — synthesis(可选参数 = 未声明的默认值)

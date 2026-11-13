@@ -8,7 +8,7 @@ tags:
   - topic/homebrew
 summary: "Zsh 个人 dotfile 配置的实战优化模式：HOMEBREW_PREFIX 缓存、setopt 兼容性、chezmoi 密钥集成、inshellisense wrapper 末尾规则"
 created: 2026-08-23T18:20:00Z
-updated: 2026-08-23T18:20:00Z
+updated: 2026-11-13T02:39:00Z
 base_confidence: 0.8
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -131,10 +131,31 @@ _is_init="$HOME/.local/share/inshellisense/init/zsh/init.zsh"
 [[ -z "${ISTERM}" && -f "$_is_init" ]] && source "$_is_init"
 ```
 
+## 启动文件加载矩阵（.zshenv / .zprofile / .zshrc / .zlogin）
+
+zsh 按「是否登录」「是否交互」组合加载文件，`/etc` 下的同名文件先于家目录执行：
+
+| 文件 | 加载条件 | 适合放什么 |
+|---|---|---|
+| `~/.zshenv` | 所有 zsh，含 `zsh -c` 与脚本 | 必须对子进程可见的环境变量；保持极简、无输出 |
+| `~/.zprofile` | 登录 shell | `brew shellenv`、一次性 PATH 初始化 |
+| `~/.zshrc` | 交互式 shell | 提示符、插件、别名、补全、键位 |
+| `~/.zlogin` | 登录 shell（`.zshrc` 之后） | 罕见的登录收尾动作 |
+
+实践要点：
+
+- `.zshenv` 在每个 `zsh -c` 里都会执行，任何 stdout 输出都会污染 `$(...)` 命令替换，并可能破坏 `scp`/`rsync`。
+- 同一份 `export` 不要同时写在 `.zshenv` 和 `.zshrc`，登录交互 shell 会执行两次，PATH 会被追加两遍。
+- macOS 的 `/etc/zprofile` 会跑 `path_helper` 重排 PATH，所以 Homebrew 的 `brew shellenv` 通常放在 `.zprofile` 以压过它的顺序。
+- GUI（launchd）启动的应用既不读 `.zprofile` 也不读 `.zshrc`，这类场景要用 `launchctl setenv`。
+
+非交互上下文读取环境变量的真实需求，见 [[concepts/codex-app-server-daemon-auth]]。
+
 ## 相关
 
 - [[concepts/dotfile-manager]] — dotfile 管理范式总览
 - [[concepts/chezmoi-templating]] — chezmoi 模板机制
+- [[concepts/codex-app-server-daemon-auth]] — 托管 daemon 为何只能在非交互上下文拿到凭据
 - [[concepts/inshellisense-reload-compat]] — inshellisense reload 兼容细节
 - [[skills/safe-rm-wrapper-design]] — trash wrapper 的临时文件污染问题
 - [[entities/chezmoi]] — dotfile 管理器本体（待建）

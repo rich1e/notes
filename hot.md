@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-09T09:11:29Z
-pages: 580
+updated: 2026-11-13T02:48:39Z
+pages: 606
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-09] DAILY-UPDATE fresh=76 stale=3 missing=0 ...
-- [2026-11-09] INGEST source=https://www.ifanr.com/1686832 pages_created=3 pages_updated=0 ...
-- [2026-11-09] WIKI_RESEARCH topic=Neovim 新手配置与使用（lazy.nvim） rounds=3 sources_fetched=9 ...
+- [2026-11-13] CAPTURE type=concept page=concepts/codex-app-server-daemon-auth.md title=Codex 托管 app-server daemon 与凭据解析
+- [2026-11-13] UPDATE type=concept page=concepts/zsh-shell-config-patterns.md title=Zsh 个人配置文件优化模式
+- [2026-11-13] LINT issues_found=8 orphans=0 broken_links=0 ...
 
 ## Active Threads
 
@@ -27,11 +27,11 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-Neovim 0.12 已内置实验性插件管理器 vim.pack，但新手路径仍是 lazy.nvim（惰性加载+生态）或 LazyVim（开箱）；真正的坑是三个：mapleader 必须在 lazy.setup 之前设、nvim-treesitter main 分支是完全重写且要 Nvim 0.12+ 与 0.26.1+ 的 tree-sitter CLI、lazy.nvim 会关掉原生插件加载因而不能与 vim.pack 共存。
+rattles 把 spinner 拆成三个正交决定：帧怎么表示、时间由谁驱动、输出由谁负责。它参数化后两者，于是 same 数据能跑 CLI、ratatui 与 no_std；与 cli-loaders 的对照构成 spinner 库设计空间。
+
+codex 0.167 把模型调用放进常驻的托管 app-server daemon，provider 的 env_key 由 daemon 自己的环境解析；daemon 环境是启动快照，改 key 或 shell 配置后必须 codex app-server daemon restart 才生效。
 
 ## Flagged Contradictions
 
-- [[concepts/config-load-order-and-override]] contradicts [[concepts/tmux-config-importance-override]]
-- [[concepts/tmux-hook-semantics]] contradicts [[concepts/config-load-order-and-override]]
 - [[concepts/swiftui-safeareabar-vs-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]
 - [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]

@@ -111,3 +111,4 @@ set -g default-terminal "screen-256color"    #!important
 
 - [[concepts/config-load-order-and-override|配置加载顺序法则]] — `.local` 不是最后执行的,插件与主题重算都在它之后
 - [[concepts/iterm2-tmux-bottom-gap]] — `.local` 接线实例：`prefix + J` 与 `client-attached` 命名 hook 触发窗口高度吸附
+- [[synthesis/concepts-config-load-order-and-override × concepts-tmux-local-override-pattern|配置加载顺序 × tmux .local 覆写层]] — synthesis(`.local` 只是四层覆盖中的第一层)

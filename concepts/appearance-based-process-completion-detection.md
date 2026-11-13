@@ -167,3 +167,5 @@ README 对此的评价是"A naive approach"。这个自我评价是准确的 ^[e
 - [[concepts/agent-operating-system]] — 文件作为可观测状态的载体
 - [[skills/tmux]] — tmux 快捷键与插件速查
 - [[concepts/tmux-agent-teams-pane-workflow]] — 同一簇的 agent 场景用法
+- [[skills/cli-loader-in-shell]] — 互补：loader 只显示「还在跑」，不负责检测结束
+- [[concepts/terminal-carriage-return-animation]] — 同一条终端行的两种用途：覆盖动画 vs 结果反推

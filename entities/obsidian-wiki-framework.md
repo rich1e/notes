@@ -112,3 +112,6 @@ Ingest 这个仓库时,**应避免重复 distill** 框架自带内容(已存在�
 - 指标解读:[[skills/hybrid-vault-lint-metric-interpretation]]（本 vault 是混合结构,lint 指标需先按 `category:` 分层）
 - README:https://github.com/Ar9av/obsidian-wiki
 - PyPI:https://pypi.org/project/obsidian-wiki/
+- 结构 × 运行时的漂移:[[synthesis/concepts-obsidian-wiki-vault-structure × entities-obsidian-wiki-framework|vault 标准结构 × obsidian-wiki 框架]] — synthesis(自举系统的契约漂移)
+- 架构图集:[[references/obsidian-wiki-architecture-diagrams]] — 目录 / 数据流 / memory surface / 多 agent 四张 Mermaid
+- 横向对比:[[synthesis/obsidian-wiki × ai-knowledge-tools]] — 与 Logseq / Notion AI / Obsidian AI 插件的差异

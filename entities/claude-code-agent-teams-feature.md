@@ -145,3 +145,4 @@ Anthropic 演示了用 **16 个 agents** 自主构建 C 编译器的用例（ant
 - [[synthesis/concepts-agent-team-display-modes × entities-claude-code-agent-teams-feature|Agent Teams 显示模式 × Agent Teams 特性]] — synthesis(隔离域选择)
 - [[synthesis/concepts-agent-team-cost-overhead × entities-claude-code-agent-teams-feature|Agent Teams 成本曲线 × Agent Teams 特性]] — synthesis(线性扩展与功能门控)
 - [[synthesis/concepts-claude-code-three-modes × entities-claude-code-agent-teams-feature|三种工作模式 × Agent Teams 功能]] — synthesis(9 项限制的共同根因:没有自己的 session 层;AOS 文件层正在替它兜底)
+- [[synthesis/entities-claude-code-agent-teams-feature × entities-oh-my-openagent|Agent Teams × Oh My OpenAgent]] — synthesis(协调基座 vs 策略层，瓶颈转向停止条件)

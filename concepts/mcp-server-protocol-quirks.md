@@ -175,3 +175,4 @@ claude mcp add -s user notebooklm-mcp -- /home/$USER/.local/bin/notebooklm-mcp
 - [[concepts/mcp-multi-tool-installer]] — `nlm setup add <client>` 多工具分发模式
 - [[skills/claude-code-mcp-auth-patterns]] — 实战：MCP 鉴权与 scope 配置
 - [[synthesis/concepts-mcp-server-protocol-quirks × entities-gemini-notebook-mcp-cli|MCP 协议怪癖 × gemini-notebook-mcp-cli 实现]] — synthesis
+- [[synthesis/concepts-mcp-server-protocol-quirks × concepts-ai-cli-hard-limits|MCP 作用域陷阱 × AI CLI 调用硬限制]] — synthesis(省略参数＝接受一个未声明的默认值)

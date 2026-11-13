@@ -21,7 +21,7 @@ provenance:
   ambiguous: 0.03
 relationships:
   - target: "[[concepts/config-load-order-and-override]]"
-    type: contradicts
+    type: related_to
 snapshots:
   - "[[_raw/_archived/2026-10-21-tmux-hook-named-array-keys|2026-10-21-tmux-hook-named-array-keys]]"
   - "[[_raw/_archived/2026-10-21-tmux-client-attached-hooks|2026-10-21-tmux-client-attached-hooks]]"

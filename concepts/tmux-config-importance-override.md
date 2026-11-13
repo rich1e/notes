@@ -96,3 +96,4 @@ README 没给 perl 流程图,代码也没把 `#!important` 处理写得像下面
 ## Related
 
 - [[concepts/config-load-order-and-override#实例 A · gpakosz `#!important` 赢不了 TPM 插件|配置加载顺序法则]] — **修正本页的适用范围**:`#!important` 压不住 TPM 插件(插件是 `run -b` 后台加载)
+- [[synthesis/concepts-config-load-order-and-override × concepts-tmux-local-override-pattern|配置加载顺序 × tmux .local 覆写层]] — synthesis(`#!important` 只作用于 bind 键槽层)

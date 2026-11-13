@@ -3,8 +3,8 @@ title: Todo Index
 category: _meta
 tags: [meta/todos]
 sources: [conversation]
-created: 2026-11-05
-updated: 2026-11-05
+created: 2026-11-11
+updated: 2026-11-11
 generated_by: obsidian-wiki memory todo
 ---
 
@@ -31,6 +31,11 @@ safe to edit by hand — the table round-trips. An open item untouched for
 | t17 | open | 翻页动画中途反向时 SwiftUI 的插值接续曲线拼接策略是什么？影响『可中断性免费』的成立边界 | synthesis/concepts-swiftui-scrollposition-paging-pattern × concepts-animation-easing-functions.md | 2026-10-30 | 2026-10-30 |
 | t18 | open | iOS 18+ onScrollGeometryChange 与 scrollPosition 双向绑定，哪条通道做连续视差开销更低？需 120Hz 实测 | synthesis/misc-web-youtube-com-watch-v-iolpclpxgsy × projects-dayfold-concepts-drawer-architecture.md | 2026-10-30 | 2026-10-30 |
 | t19 | open | 每页独立渐变配色进入 Item 模型后，切页中间态色标插值是否需要 animatableData 辅助？ | synthesis/misc-web-youtube-com-watch-v-iolpclpxgsy × projects-dayfold-concepts-drawer-architecture.md | 2026-10-30 | 2026-10-30 |
+| t21 | open | 在不含 TPM 的原生 tmux 上验证四层覆盖模型：set / bind / set-hook 的覆盖语义是否真的互不相同，还是只有 hooks 例外 | synthesis/concepts-config-load-order-and-override × concepts-tmux-local-override-pattern.md | 2026-11-11 | 2026-11-11 |
+| t22 | open | 取 20 个真实 agent 提问并标注是否有唯一正确答案，量化确定性记忆层与叙述记忆层的覆盖边界（<30% 则两页结论应改写为分工而非范式） | synthesis/concepts-deterministic-agent-memory × concepts-claude-mem-memory-architecture.md | 2026-11-11 | 2026-11-11 |
+| t23 | open | 在 3 个未参与推导的 MCP server / CLI 上省略可选参数各跑一次，检查「返回成功但产物不符」是否复现（0/3 → 该模式降级为个别工具缺陷） | synthesis/concepts-mcp-server-protocol-quirks × concepts-ai-cli-hard-limits.md | 2026-11-11 | 2026-11-11 |
+| t24 | open | 用同一个模糊任务分别跑 Agent Teams 与 omo ultrawork，比较人工介入次数与完成度，检验「停止条件是新的可靠性瓶颈」 | synthesis/entities-claude-code-agent-teams-feature × entities-oh-my-openagent.md | 2026-11-11 | 2026-11-11 |
+| t25 | open | 统计 _meta/todos.md 与 HANDOFF.md 的维护待办中「框架自述与行为不一致」的占比（<20% → 自举漂移结论降级为框架 bug 清单） | synthesis/concepts-obsidian-wiki-vault-structure × entities-obsidian-wiki-framework.md | 2026-11-11 | 2026-11-11 |
 | t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |

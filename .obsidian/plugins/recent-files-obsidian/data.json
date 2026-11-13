@@ -1,12 +1,44 @@
 {
   "recentFiles": [
     {
-      "basename": "neovim-config-layout",
-      "path": "concepts/neovim-config-layout.md"
+      "basename": "Uneasy about easing functions",
+      "path": "Clippings/Uneasy about easing functions.md"
+    },
+    {
+      "basename": "Witch",
+      "path": "Clippings/Witch.md"
+    },
+    {
+      "basename": "Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具",
+      "path": "Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具.md"
+    },
+    {
+      "basename": "index",
+      "path": "index.md"
+    },
+    {
+      "basename": "tmux",
+      "path": "_readouts/tmux.md"
+    },
+    {
+      "basename": "obsidian-wiki-feature-article",
+      "path": "_readouts/obsidian-wiki-feature-article.md"
+    },
+    {
+      "basename": "obsidian-wiki",
+      "path": "_readouts/obsidian-wiki.md"
+    },
+    {
+      "basename": "vault-metrics-2026-11",
+      "path": "references/vault-metrics-2026-11.md"
     },
     {
       "basename": "lazy-nvim-readme",
       "path": "sources/lazy-nvim-readme.md"
+    },
+    {
+      "basename": "neovim-config-layout",
+      "path": "concepts/neovim-config-layout.md"
     },
     {
       "basename": "lazy-nvim",
@@ -19,10 +51,6 @@
     {
       "basename": "Research: Neovim 新手配置与使用",
       "path": "synthesis/Research: Neovim 新手配置与使用.md"
-    },
-    {
-      "basename": "index",
-      "path": "index.md"
     },
     {
       "basename": "Auto Link Suggestions",
@@ -141,14 +169,6 @@
       "path": "Clippings/tmux完全指南：让多个Claude Code Agent同时工作的终端基础.md"
     },
     {
-      "basename": "Witch",
-      "path": "Clippings/Witch.md"
-    },
-    {
-      "basename": "Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具",
-      "path": "Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具.md"
-    },
-    {
       "basename": "自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬",
       "path": "Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬.md"
     },
@@ -179,26 +199,6 @@
     {
       "basename": "figwright",
       "path": "entities/figwright.md"
-    },
-    {
-      "basename": "throttlestop-alienware-thermals",
-      "path": "skills/throttlestop-alienware-thermals.md"
-    },
-    {
-      "basename": "research-throttlestop-alienware-thermals",
-      "path": "synthesis/research-throttlestop-alienware-thermals.md"
-    },
-    {
-      "basename": "dell-kb-alienware-high-cpu-temp",
-      "path": "references/dell-kb-alienware-high-cpu-temp.md"
-    },
-    {
-      "basename": "tmux",
-      "path": "skills/tmux.md"
-    },
-    {
-      "basename": "gpakosz-tmux",
-      "path": "entities/gpakosz-tmux.md"
     }
   ],
   "omittedPaths": [],

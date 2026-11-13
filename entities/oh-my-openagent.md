@@ -167,3 +167,4 @@ OMO_CODEX_SEND_ANONYMOUS_TELEMETRY=0
 - [[references/omo-team-mode-config-schema]] — 11 字段 team_mode 配置
 - `_raw/github-code-yeongyu-oh-my-openagent.txt` — 完整 gitingest 抓取（526 文件 / 1.1M tokens）
 - [[synthesis/concepts-agent-team-cost-overhead × entities-oh-my-openagent|Agent Team 成本 × omo 编排器]] — synthesis
+- [[synthesis/entities-claude-code-agent-teams-feature × entities-oh-my-openagent|Agent Teams × Oh My OpenAgent]] — synthesis(协调基座 vs 策略层)

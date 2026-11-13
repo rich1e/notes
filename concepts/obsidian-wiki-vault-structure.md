@@ -134,3 +134,4 @@ updated: <ISO timestamp>
 - token 阈值机制:[[skills/wiki-token-threshold-mechanics]]
 - 框架 README:https://github.com/Ar9av/obsidian-wiki/blob/main/docs/architecture.md
 - 框架作者:[[entities/Ar9av]]
+- 结构 × 运行时的漂移:[[synthesis/concepts-obsidian-wiki-vault-structure × entities-obsidian-wiki-framework|vault 标准结构 × obsidian-wiki 框架]] — synthesis(契约与实现共享同一份 markdown)

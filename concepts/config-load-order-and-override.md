@@ -24,7 +24,7 @@ relationships:
   - target: "[[concepts/tmux-local-override-pattern]]"
     type: extends
   - target: "[[concepts/tmux-config-importance-override]]"
-    type: contradicts
+    type: related_to
 snapshots:
   - "[[_raw/_archived/2026-10-21-config-layering-gotchas|2026-10-21-config-layering-gotchas]]"
   - "[[_raw/_archived/2026-10-21-oh-my-tmux-status-line-integration|2026-10-21-oh-my-tmux-status-line-integration]]"
@@ -135,6 +135,7 @@ deliver() {
 - [[concepts/tmux-hook-semantics]] — 反例：hooks 的数组语义
 - [[skills/tpm-plugin-loading]] — TPM 如何加载插件（`*.tmux` 当可执行文件）
 - [[skills/obsidian-wiki-memory-surface-gotchas]] — 同类：看起来是权威信号的其实不是
+- [[synthesis/concepts-config-load-order-and-override × concepts-tmux-local-override-pattern|配置加载顺序 × tmux .local 覆写层]] — synthesis(四层覆盖语义：文件序 / bind 键槽 / hooks 数组 / 异步插件)
 
 ## Sources
 

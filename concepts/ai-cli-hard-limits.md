@@ -72,3 +72,4 @@ User → mmx CLI flag parsing → mmx SDK → MiniMax HTTP API → mmx SDK 解�
 
 - [[skills/mmx-cli-image-generation]] — mmx image generate 三个硬限制的具体案例
 - [[concepts/agentic-design]] — agent 工作流中"接外部 AI 能力"的抽象层
+- [[synthesis/concepts-mcp-server-protocol-quirks × concepts-ai-cli-hard-limits|MCP 作用域陷阱 × AI CLI 调用硬限制]] — synthesis(成功信号只覆盖控制平面)
