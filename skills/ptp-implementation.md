@@ -1,10 +1,10 @@
 ---
 title: PTP 轻量实现 — ptp-lite 要点
 category: skills
-tags: [ptp, c-language, implementation, networking]
+tags: [ptp, c-language, implementation, network-protocol]
 sources: ["https://github.com/Lularible/ptp-book"]
 created: 2026-07-03T09:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-13T04:27:55Z
 summary: "约 1000 行 C 实现的 ptp-lite，涵盖 PTP 报文编解码、主时钟发布和从时钟偏移计算的核心流程"
 base_confidence: 0.85
 lifecycle: reviewed

@@ -163,6 +163,10 @@ Pages can carry a `visibility/` tag to mark their intended reach. **This is enti
 
 See `wiki-query` and `wiki-export` skills for how the filter is applied.
 
+### Hub Tag Cohesion
+
+`_meta/taxonomy.md` defines a set of hub/umbrella tags. Low pairwise cohesion on those tags is expected: they are discovery facets, not topic clusters. Do not add pairwise links solely to raise their cohesion score. Cohesion checks apply to narrow domain tags and project/product anchor tags.
+
 ## Core Principles
 
 - **Compile, don't retrieve.** The wiki is pre-compiled knowledge. Update existing pages — don't append or duplicate.

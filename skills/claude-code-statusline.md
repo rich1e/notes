@@ -1,11 +1,11 @@
 ---
 title: "Claude Code Statusline 配置基础"
 category: skills
-tags: [claude-code, statusline, cli, configuration]
+tags: [claude-code, statusline, cli]
 sources:
   - "rich1e session (2026-08-24)"
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-13T04:27:55Z
 summary: Claude Code statusline 是 shell 脚本(默认 ~/.claude/statusline.sh),每次 turn 结束时 Claude Code 把 JSON 通过 stdin 喂给脚本,stdout 第一行作为 status bar 显示。常见模式:读 env 密钥(env-first),空了读 macOS keychain(keychain-fallback),把模型剩余额度/仓库分支/时间等渲染成单行。
 base_confidence: 0.6
 provenance:

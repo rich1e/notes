@@ -3,7 +3,6 @@ title: "Tmux `.local` 覆写层模式 — 主 conf 不可改,所有 customizatio
 category: concepts
 tags:
   - tmux
-  - configuration
   - upgrade-safety
   - gpakosz
   - design-pattern
@@ -11,7 +10,7 @@ sources:
   - https://github.com/gpakosz/.tmux
   - _raw/_archived/github-gpakosz-tmux.txt (gitingest export, gpakosz/.tmux master, 2026-08-03)
 created: 2026-08-03T16:05:00Z
-updated: 2026-08-03T16:05:00Z
+updated: 2026-11-13T04:27:55Z
 summary: gpakosz 设计:`.tmux.conf`(主)不可改,`.tmux.conf.local` 是用户唯一编辑入口;主 conf 通过 source + 探测变量存在性(`_is_disabled`/`_is_true`)合并用户偏好。`#!important` 解决冲突。模式:上游可升级 + 用户可定制 + 单向注入。
 tier: core
 lifecycle: reviewed

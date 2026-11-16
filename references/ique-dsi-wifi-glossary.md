@@ -1,10 +1,10 @@
 ---
 title: iQue DSi 网络术语表
 category: references
-tags: [nintendo, ique, networking, glossary]
+tags: [nintendo, ique, glossary]
 sources: ["buckets/books/DSiSoftware.pdf"]
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-13T04:27:55Z
 summary: iQue DSi 互联网连接相关的网络术语（SSID/WEP/WPA/WPS/AOSS等）的中文解释。
 base_confidence: 0.95
 lifecycle: reviewed

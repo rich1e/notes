@@ -5,11 +5,10 @@ tags:
   - nintendo
   - ique
   - nds
-  - networking
   - dsi
 sources: ["buckets/books/DSiSoftware.pdf"]
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-13T04:27:55Z
 summary: PictoChat 涂鸦聊天的启动、绘图工具操作、键盘输入模式及主机按键速查。
 base_confidence: 0.83
 lifecycle: reviewed

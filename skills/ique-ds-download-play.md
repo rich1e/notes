@@ -1,10 +1,10 @@
 ---
 title: iQue DS 下载游戏操作指南
 category: skills
-tags: [nintendo, ique, nds, networking]
+tags: [nintendo, ique, nds]
 sources: ["buckets/books/DSiSoftware.pdf"]
 created: 2026-07-01T00:00:00Z
-updated: 2026-07-01T00:00:00Z
+updated: 2026-11-13T04:27:55Z
 summary: 使用1张 DS 软件与多台 iQue DSi 主机无线对战或接收游戏体验版的 iQue DS 下载游戏操作步骤。
 base_confidence: 0.67
 lifecycle: draft

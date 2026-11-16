@@ -2,14 +2,13 @@
 title: Trek 环境变量配置参考
 category: references
 tags:
-  - configuration
   - docker
   - deployment
   - reference
 sources:
   - "_raw/trek.txt (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-13T04:27:55Z
 summary: Trek 通过环境变量配置，核心变量包括 ENCRYPTION_KEY、APP_URL（OIDC 必须）、SESSION_DURATION，MCP 相关变量控制速率和会话数量。
 tier: peripheral
 lifecycle: reviewed

@@ -1,10 +1,10 @@
 ---
 title: iQue DSi Wi-Fi 联网设置指南
 category: skills
-tags: [nintendo, ique, networking, nds]
+tags: [nintendo, ique, nds]
 sources: ["buckets/books/DSiSoftware.pdf"]
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-13T04:27:55Z
 summary: iQue DSi 四种 Wi-Fi 设置方法（AOSS/搜索接入点/USB Connector/手动）及高级 WPS 设置的完整步骤。
 base_confidence: 0.83
 lifecycle: reviewed

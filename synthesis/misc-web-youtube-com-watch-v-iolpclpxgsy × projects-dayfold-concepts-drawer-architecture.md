@@ -12,7 +12,7 @@ sources:
   - projects/dayfold/concepts/drawer-architecture.md
   - concepts/swiftui-scrollposition-paging-pattern.md
 created: "2026-10-30T00:00:00Z"
-updated: "2026-10-30T00:00:00Z"
+updated: "2026-11-13T04:27:55Z"
 summary: "两个独立实现共享同一隐藏模式：GeometryReader 提供归一化几何，视觉参数 = f(几何测量, 状态)。沿此外推可得 Onboarding 视差/动态渐变的构造路径；但 vault 无视差专页，连续滚动驱动的部分属未验证外推。"
 provenance:
   extracted: 0.2
@@ -22,6 +22,9 @@ base_confidence: 0.62
 lifecycle: draft
 lifecycle_changed: "2026-10-30"
 tier: supporting
+relationships:
+  - target: "[[projects/dayfold/dayfold]]"
+    type: related_to
 ---
 
 # Kavsoft Onboarding × dayfold 抽屉架构 —— 几何测量驱动的动态视觉
@@ -72,6 +75,7 @@ tier: supporting
 
 - [[misc/web-youtube-com-watch-v-iolpclpxgsy]] — 圆角比例缩放与每页 zoom 的来源实现
 - [[projects/dayfold/concepts/drawer-architecture]] — 几何比例 + 状态位移的来源实现
+- [[projects/dayfold/dayfold]] — Dayfold 项目总览与架构索引
 - [[concepts/swiftui-scrollposition-paging-pattern]] — 进度供给的分页状态机
 - [[synthesis/concepts-swiftui-scrollposition-paging-pattern × concepts-animation-easing-functions]] — 离散/连续与曲线质感的姊妹分析
 - [[concepts/swiftui-animatablemodifier-pattern]] — 连续插值与渲染性能告诫

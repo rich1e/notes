@@ -12,6 +12,12 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 - **No alias cycles** — if `A` lists `B` as an alias, `B` must never list `A`. Related-but-distinct concepts get their own canonical row instead (e.g. `memory` vs `arc`, `cli` vs `shell`).
 - **Aliases point at synonyms, not narrower terms** — mapping a specific thing onto a broader tag (a vendor name onto a category like `llm`) destroys the distinction that made the tag worth having. Prefer a distinct canonical, or accept the loss explicitly in the cleanup table below.
 
+## Cohesion Policy
+
+Hub / umbrella tags are discovery facets, not cohesion-bearing topic clusters. Their pairwise cohesion may legitimately stay below `0.15`; do not add links solely to satisfy that metric. Cohesion checks apply to narrow domain tags and project/product anchor tags.
+
+Hub tags: `github`, `open-source`, `programming`, `design-patterns`, `cli`, `debugging`, `workflow`, `ai-agents`, `performance`, `system-architecture`, `ios`, `mcp`, `security`, `llm`, `claude-code`, `swiftui`.
+
 ---
 
 ## Domain Tags
@@ -191,6 +197,7 @@ Canonical tag list for this vault. Max 5 tags per page (excluding `visibility/` 
 | `open-codesign` | — | open-codesign 设计 agent 簇 |
 | `darwin-skill` | — | Darwin Skill 优化器簇 |
 | `cordis` | — | Cordis agent 框架簇 |
+| `agent-teams` | — | Claude Code Agent Teams 功能簇 |
 | `throttlestop` | — | ThrottleStop 调优簇（与 `fivr` / `undervolt` 并列，不互相归并） |
 | `gpakosz` | — | gpakosz/.tmux 配置簇 |
 | `dayfold` | — | DayFold iOS 项目簇 |
@@ -259,6 +266,7 @@ These tags were found in the vault but need normalization:
 | `it` | — | Too generic, remove |
 | `develop` | `programming` | Use canonical |
 | `mobile` | `ios` | Use platform tag |
+| `configuration` | — | Remove; use the relevant domain tag or `settings` |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-11-13T04:19:52Z
+updated: 2026-11-13T06:11:13Z
 pages: 606
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-13] LINT issues_found=9 actionable_warnings=324 orphans=0 ...
-- [2026-11-13] DEDUP mode=audit pages_scanned=606 pairs_found=7 ...
-- [2026-11-13] DEDUP mode=merge pages_scanned=606 pairs_found=7 ...
+- [2026-11-13] CROSS_LINK pages_scanned=606 links_added=1 typed_relations_written=1 ...
+- [2026-11-13] TAG_NORMALIZE tags_normalized=14 pages_modified=15 new_tags_added=1 ...
+- [2026-11-13] LINT_RECHECK issues_found=5 pages=606 broken_links=0 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-Merged Trusted Shell Platform into sebastienrousseau/dotfiles as an alias with a redirect stub; fixed 7 frontmatter structural anomalies and revalidated lint.
+Processed all 20 low-cohesion tag clusters: anchored agent-teams and dayfold, scoped networking correctly, removed redundant configuration tag, documented 16 hub tags as cohesion-exempt.
 
 ## Flagged Contradictions
 

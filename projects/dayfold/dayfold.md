@@ -6,7 +6,7 @@ tags:
   - swiftui
   - core-data
   - cloudkit
-  - weatherkit
+  - dayfold
 sources: [projects/dayfold]
 summary: >-
   暖色风格的 iOS 个人日记 App，MVVM + SwiftUI + Core Data/CloudKit；抽屉式导航，自定义
@@ -21,7 +21,7 @@ lifecycle_changed: 2026-08-03
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
 created: 2026-06-29T00:00:00Z
-updated: 2026-09-09T03:30:00Z
+updated: 2026-11-13T04:27:55Z
 relationships:
   - target: "[[entities/google-stitch]]"
     type: uses

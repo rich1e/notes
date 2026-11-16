@@ -5,13 +5,12 @@ category: concepts
 tags:
   - obsidian-wiki
   - framework
-  - configuration
   - vault
   - routing
 sources:
   - conversation:2026-09-05
 created: 2026-09-05T01:30:00Z
-updated: 2026-09-05T01:30:00Z
+updated: 2026-11-13T04:27:55Z
 summary: >-
   obsidian-wiki 框架用 symlink + 全局 config 目录管理多个 vault profile,/wiki-switch 改持久默认、@name 单次路由、Config Resolution Protocol 是查找入口。理解这两套机制才能在多 vault 工作流里不踩坑。
 provenance:

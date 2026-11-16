@@ -5,13 +5,13 @@ tags:
   - claude-code
   - ai-agents
   - anthropic
-  - experimental
+  - agent-teams
   - entity
 summary: "Claude Code Agent Teams 是 Anthropic 的实验性多 agent 协作功能（v2.1.178+），需 env var CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 启用，4 组件架构 + 5 显示模式 + 9 已知限制。"
 sources:
   - "https://docs.claude.com/en/docs/claude-code/agent-teams"
 created: "2026-08-05T04:30:00Z"
-updated: "2026-08-05T04:30:00Z"
+updated: "2026-11-13T04:27:55Z"
 provenance:
   extracted: 0.92
   inferred: 0.06
