@@ -273,3 +273,5 @@ title: Wiki Log
 - [2026-11-17T05:45:26Z] CAPTURE type=skills page=skills/codex-full-access-permissions.md title="Codex 完全放权：danger-full-access 与无审批配置"
 - [2026-11-17T06:09:21Z] QUERY query="obsidian-wiki 的 /wiki-update 能否在 opencode 全局运行" result_pages=4 mode=normal escalated=false candidates_seen=15 candidates_used=4 dropped=11
 - [2026-11-17T06:25:03Z] CAPTURE type=concept page=concepts/opencode-skill-vs-command.md title="OpenCode 的 skill 与 slash command 是两层接口"
+- [2026-11-17T06:29:32Z] CAPTURE type=skills page=skills/opencode-auto-permissions.md title="OpenCode V2 自动批准：autoaccept 与 --dangerously-skip-permissions"
+- [2026-11-17T06:29:36Z] CAPTURE type=skills page=skills/opencode-tui-statusline.md title="OpenCode statusline：内建 footer 与 TUI 插件自定义"

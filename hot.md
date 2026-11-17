@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-17T06:25:04Z
-pages: 610
+updated: 2026-11-17T06:29:36Z
+pages: 612
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-17] CAPTURE type=skills page=skills/codex-full-access-permissions.md title=Codex 完全放权：danger-full-access 与无审批配置
-- [2026-11-17] QUERY query=obsidian-wiki 的 /wiki-update 能否在 opencode 全局运行 result_pages=4 mode=normal ...
 - [2026-11-17] CAPTURE type=concept page=concepts/opencode-skill-vs-command.md title=OpenCode 的 skill 与 slash command 是两层接口
+- [2026-11-17] CAPTURE type=skills page=skills/opencode-auto-permissions.md title=OpenCode V2 自动批准：autoaccept 与 --dangerously-skip-permissions
+- [2026-11-17] CAPTURE type=skills page=skills/opencode-tui-statusline.md title=OpenCode statusline：内建 footer 与 TUI 插件自定义
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-OpenCode 里 skill 与 command 是两套注册表：skill 装到 ~/.agents/skills/ 后跨项目可用，slash command 需另建 md；obsidian-wiki 只装 skill，所以 /wiki-update 在其他项目里不存在。
+OpenCode 没有 statusLine.command；内建 footer 只有 agent/模型/路径/上下文/版本，REASON/COMPACT/CACHE/THINK 需用 TUI 插件往 prompt.footer.status 插 slot。
 
 ## Flagged Contradictions
 

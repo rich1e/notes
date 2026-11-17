@@ -3,8 +3,8 @@ title: Todo Index
 category: _meta
 tags: [meta/todos]
 sources: [conversation]
-created: 2026-11-11
-updated: 2026-11-11
+created: 2026-11-17
+updated: 2026-11-17
 generated_by: obsidian-wiki memory todo
 ---
 
@@ -36,6 +36,7 @@ safe to edit by hand — the table round-trips. An open item untouched for
 | t23 | open | 在 3 个未参与推导的 MCP server / CLI 上省略可选参数各跑一次，检查「返回成功但产物不符」是否复现（0/3 → 该模式降级为个别工具缺陷） | synthesis/concepts-mcp-server-protocol-quirks × concepts-ai-cli-hard-limits.md | 2026-11-11 | 2026-11-11 |
 | t24 | open | 用同一个模糊任务分别跑 Agent Teams 与 omo ultrawork，比较人工介入次数与完成度，检验「停止条件是新的可靠性瓶颈」 | synthesis/entities-claude-code-agent-teams-feature × entities-oh-my-openagent.md | 2026-11-11 | 2026-11-11 |
 | t25 | open | 统计 _meta/todos.md 与 HANDOFF.md 的维护待办中「框架自述与行为不一致」的占比（<20% → 自举漂移结论降级为框架 bug 清单） | synthesis/concepts-obsidian-wiki-vault-structure × entities-obsidian-wiki-framework.md | 2026-11-11 | 2026-11-11 |
+| t26 | open | 把 statusline 插件收进 tmux-whistle 仓库（hooks/opencode/statusline + install.sh 软链），换机可直接装 | skills/opencode-tui-statusline | 2026-11-17 | 2026-11-17 |
 | t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
