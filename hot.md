@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-17T06:29:36Z
-pages: 612
+updated: 2026-11-17T09:51:03Z
+pages: 615
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-17] CAPTURE type=concept page=concepts/opencode-skill-vs-command.md title=OpenCode 的 skill 与 slash command 是两层接口
-- [2026-11-17] CAPTURE type=skills page=skills/opencode-auto-permissions.md title=OpenCode V2 自动批准：autoaccept 与 --dangerously-skip-permissions
 - [2026-11-17] CAPTURE type=skills page=skills/opencode-tui-statusline.md title=OpenCode statusline：内建 footer 与 TUI 插件自定义
+- [2026-11-17] CAPTURE type=concept page=concepts/codex-skill-invocation.md title=Codex 的 skill 不是 slash command：用 $name 或 /skills 调用
+- [2026-11-17] INGEST source=url:https://developer.apple.com/cn/app-store/asset-best-pra... pages_created=2 pages_updated=2 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-OpenCode 没有 statusLine.command；内建 footer 只有 agent/模型/路径/上下文/版本，REASON/COMPACT/CACHE/THINK 需用 TUI 插件往 prompt.footer.status 插 slot。
+App Store 素材资源应被视为下载前的产品叙事：图标、搜索结果、顶部横幅、App 内活动、截屏和 App 预览共同证明核心体验。官方要求真实 UI、全球本地化、4+ 视觉标准、安全区与静音可读，并限制价格、URL、平台标志和未获荣誉。
 
 ## Flagged Contradictions
 

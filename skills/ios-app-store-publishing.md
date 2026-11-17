@@ -2,19 +2,21 @@
 title: 发布到 App Store
 category: skills
 tags: [ios, app-store, xcode, security]
-sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
+sources:
+  - "buckets/books/iOS 17 App Development for Beginners.epub"
+  - "https://developer.apple.com/cn/app-store/asset-best-practices/"
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-11-17T09:49:54Z
 summary: iOS App 发布完整流程：Apple Developer 证书/Identifier/Profile 创建、Xcode Archive 打包、App Store Connect 配置、TestFlight 内测、版本更新与审核拒绝处理。
-base_confidence: 0.86
+base_confidence: 0.76
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: peripheral
 provenance:
-  extracted: 0.92
-  inferred: 0.08
-  ambiguous: 0.00
+  extracted: 0.90
+  inferred: 0.09
+  ambiguous: 0.01
 ---
 
 # 发布到 App Store
@@ -91,9 +93,18 @@ Archive 完成后，Xcode 自动打开 **Organizer**：
 - 名称（30字符）、副标题（30字符）
 - 关键词（100字符，影响搜索排名）
 - 描述（4000字符）
-- 截图：最多 10 张（5.5"、6.5" iPhone 必须）
+- 截图：最多 10 张；所需设备尺寸与方向以 App Store Connect 当前规格为准
 
 **隐私政策 URL**：必须提供。
+
+### 产品页素材资源
+
+- 产品页最多 **10 张截屏**、**3 个 App 预览**；搜索结果按屏幕方向最多显示 3 个。
+- 截屏与预览必须展示真实 UI 或游戏画面，以最强功能开场，并按用户实际使用顺序形成连贯故事。
+- App 图标、顶部横幅、搜索结果素材和 App 内活动应与产品页共享配色、字体与语气；App 内活动需同时准备 16:9 和 9:16 素材。
+- 素材必须符合 4+ 展示标准，并面向全球受众本地化；不要放价格、折扣、URL、版权符号、其他平台标志、无法核实的荣誉或 Apple 授予的荣誉。
+- 视频通常默认静音并自动循环，海报帧、首秒价值主张、静音可读性和无缝循环比复杂特效更重要。
+- 提交前使用 App Store Connect 产品页预览工具检查裁切与组合；已批准素材会进入素材库，也可通过 App Store Connect API 提交。
 
 ## TestFlight（内测）
 
@@ -132,7 +143,14 @@ Waiting for Review → In Review → Approved/Rejected
 
 ## 关联页面
 
+- [[misc/web-developer-apple-com-app-store-asset-guide]] — Apple 官方素材资源最佳做法与各展示位规则
+- [[concepts/app-store-asset-storytelling]] — 素材资源作为下载前产品叙事的通用模型
 - [[skills/xcode-ide-guide]] — Xcode 15 Archive 操作
 - [[entities/ios17-app-development-book]] — 来源书籍
 - [[skills/xcode-multiple-installation]] — 多 Xcode 共存的 `DEVELOPER_DIR` 切换机制
 - [[projects/dayfold/skills/ios-bundle-id-case-sensitivity]] — Bundle ID 与 Profile 不匹配的签名失败案例
+
+## Sources
+
+- 书籍：`buckets/books/iOS 17 App Development for Beginners.epub`
+- [App Store 素材资源最佳做法和资源 — Apple Developer](https://developer.apple.com/cn/app-store/asset-best-practices/)

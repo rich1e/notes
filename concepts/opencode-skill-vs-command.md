@@ -6,7 +6,7 @@ sources:
   - conversation:2026-11-17
   - https://opencode.ai/docs/commands
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-17T06:54:00Z
 summary: >-
   OpenCode 里 skill 由模型按 description 匹配加载（~/.agents/skills/ 用户级、<proj>/.agents/skills/ 项目级），slash command 由用户敲 / 触发（~/.config/opencode/commands/ 全局、<proj>/.opencode/commands/ 项目级）。两套注册表不互通，obsidian-wiki 只装 skill 不装 command。
 base_confidence: 0.85
@@ -72,3 +72,4 @@ opencode api get '/api/command?location[directory]=<绝对路径>'
 - [[concepts/skill-progressive-disclosure]] —— skill 为什么按需加载，以及 1536 字符 description 上限的由来
 - [[concepts/multi-vault-routing]] —— `wiki-update @personal` 这类 `@name` 路由，与命令层正交
 - [[entities/obsidian-wiki-framework]] —— 40 个 skill 的 symlink 布局与 12 个 agent 安装现状
+- [[concepts/codex-skill-invocation]] —— Codex 的同类分层：用 `$name` / `/skills`，普通 skill 不自动注册 `/name`

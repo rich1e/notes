@@ -24,6 +24,7 @@ generated_by: obsidian-wiki memory index
 - [[concepts/ai-research-direction-yao-qizhi]] — 姚期智 2026 WAIC 演讲核心论点：AI 受图灵机/物理定律边界约束（停机问题、密码学、量子密钥分发），但「Science for AI」（量子 + 数学 + 物理赋能 AI）将开启「量子 AI」新范式，与「AI for Science」并列成为下一个 5-10 年的两条主轴。 ( #ai-research #quantum-ai #science-for-ai #ai-for-science #concept)
 - [[concepts/ai-agent-sandbox]] — 为同时运行的多个 AI 编码 agent 各自分配一个隔离、可重用、可清理的 git worktree:detached HEAD 避免分支冲突,池复用保留依赖/构建缓存,durable lease 支持无人值守 long-running agent。 ( #ai-agents #sandbox #isolation #worktree #treehouse)
 - [[concepts/alienware-bios-undervolt-unlock]] — Dell 在 Alienware H/HX 平台默认把 UnderVolt Protection（setup 变量）锁住，使 ThrottleStop 看到 "Locked"。通过 Smokeless UMAF U 盘刷写可在 1.12.1 BIOS 显示该选项；1.13.0+ 选项消失，需 grubx64 改 setup var。 ( #alienware #bios #undervolt-protection #smokeless-umaf #m16-r1)
+- [[concepts/app-store-asset-storytelling]] — App Store 的图标、搜索结果、顶部横幅、截屏和 App 预览共同构成下载前的产品承诺：每个素材要独立可读，整体又必须围绕核心体验讲同一个故事。 ( #ios #app-store #ux #workflow #concept)
 - [[concepts/arc-memory-management]] — Swift ARC（自动引用计数）工作原理、强/弱/无主引用解决循环引用、内存冲突检测（独占访问规则）。 ( #swift #memory #ios)
 - [[concepts/asciidoc-markup]] — 比 Markdown 更结构化的文本标记语言，= 标题层级、表/脚注/交叉引用开箱即用、include 拆分、属性 + 条件内容支持多版本输出；适合大型技术文档与 docs-as-code。 ( #documentation #markdown)
 - [[concepts/auth-status-semantics]] — 一套 5 状态认证健康词汇表(configured / not_configured / stale / unverified / error),区分"凭证坏了"与"监控本身无法判断",避免给用户误报重新认证提示。 ( #authentication #health-checks #mcp #pattern)
@@ -46,6 +47,7 @@ generated_by: obsidian-wiki memory index
 - [[concepts/claude-mem-memory-architecture]] — claude-mem 把跨会话记忆拆成三段：hook 捕获工具调用 → 便宜模型压成 observation 存 SQLite+Chroma → 第二次会话起 SessionStart 自动注入相关记忆。3 层检索省 10× token。 ( #memory #claude-code #mcp #concept)
 - [[concepts/cli-loader-keyframe-model]] — 把 loader 抽象成 {speed, keyframes[]} 两个字段：渲染器只按间隔轮播字符串，数据与播放分离；78 个 loader 是同一模型的不同数据，速度集中在 80–120ms。 ( #cli #animation #design-patterns #concept)
 - [[concepts/codex-app-server-daemon-auth]] — codex 0.167 把模型调用放进常驻的托管 app-server daemon，provider 的 env_key 在 daemon 进程内解析；daemon 环境是启动快照，改 shell 配置后必须重启 daemon 才生效。 ( #zsh #shell #ai-agents #macos)
+- [[concepts/codex-skill-invocation]] — Codex 从用户级 ~/.agents/skills 和仓库 .agents/skills 发现 SKILL.md，显式调用用 $name 或 /skills；普通 skill 不会注册为 /name。技能过多时初始目录受 2% 上下文预算截断，可提高 skills.max_context_tokens。 ( #ai-agents #ai-coding #cli #skill #concept)
 - [[concepts/commit-gate-guardrails]] — 在 commit 前用确定性工具拦住"不该过的提交":drift hook(代码改了 spec 没改)+ decision gate(决策未经人审)+ 架构不变量 guardrail(新 import 违反 layer 规则),失败显式可追。 ( #ci-cd #ai-agents #commit-gate #safety #openlore)
 - [[concepts/cordis-plugin-framework]] — Cordis 插件框架的三件套：Service（ctx.<key> 共享服务）/ Typed Events（waterfall/serial/registry-subject 三种）/ Reversible Effects（注册时 dispose）。dsh 完全基于此实现「everything is a plugin」，agent loop 本身也是 plugin。 ( #cordis #plugin-framework #typescript #registry #concept)
 - [[concepts/cpu-undervolting]] — 通过降低 CPU 工作电压（Vcore）在保持频率的同时降低功耗与发热。原理 P=C×V²×f。Intel CPU 通过 FIVR/Offset Voltage 实现，AMD 通过 PBO Curve Optimizer。 ( #undervolting #fivr #intel #throttlestop #降压)
@@ -595,6 +597,7 @@ generated_by: obsidian-wiki memory index
 ## Misc
 
 - [[misc/web-adamchanadam-github-io-agent-handoff-kit]] — Adam Chan 的 npm 工具 @adamchanadam/agent-handoff-kit（v0.3.56）:一句 init 在项目文件夹铺好交接文件 + 分任务工作规则包,让本地 AI agent(Claude Code/Codex/Gemini CLI 等)跨会话「开工/收工」接力,高风险操作强制停手确认。 ( #ai-tools #ai-agents #claude-code #arc)
+- [[misc/web-developer-apple-com-app-store-asset-guide]] — Apple 官方指南：App Store 素材应聚焦核心体验、符合全球与 4+ 年龄分级，以图标、顶部横幅、搜索结果、App 内活动、截屏和 App 预览组成一致的预下载叙事。 ( #ios #app-store #ux #media #reference)
 - [[misc/web-ifanr-com-1686832]] — ACM Web Conference 2026 论文用 GDPR 数据访问权拿到 80 名真实用户的 2050 条 ChatGPT 记忆,发现 95.9% 由系统单方面写入、52% 含心理状态推断；研究还反向复刻了记忆提取器并造出「归因护盾」在发送前改写查询。 ( #ai-agents #llm #research #security #alignment)
 - [[misc/claude-code-agent-teams-ppt-content]] — 基于 20 份一手资料的 Claude Code Agent Teams 综合指南（5 幻灯片）：架构四柱（独立 context / Mailbox IPC / 文件锁 / Lead 调度）、配置方法（5 种显示模式）、实践场景（对抗式调试）、9 项限制、与 omo / BMad 三方案对比。 ( #claude-code #agent-teams #multi-agent #llm-tooling)
 - [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g]] — Claude Code 内置的 iTerm2 通知在 tmux 下失效(后台 pane 输出被缓冲、hook 输出不进终端);解法是 Stop/PermissionRequest hook 里 printf '\\a' > /dev/tty,配合 tmux 的 bell-action any + allow-passthrough 转发到终端。 ( #tmux #claude-code #shell #automation)

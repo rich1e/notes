@@ -24,7 +24,7 @@ lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: peripheral
 created: 2026-09-13T07:31:35Z
-updated: 2026-09-13T07:31:35Z
+updated: 2026-11-17T09:49:54Z
 ---
 
 # [[projects/dayfold/dayfold|Dayfold]] 应用图标资源布局
@@ -117,3 +117,4 @@ IconClassic3Preview.imageset/icon.png
 - [[projects/dayfold/dayfold|Dayfold]]
 - [[projects/dayfold/references/source-tree.md|source-tree]]
 - [[projects/dayfold/concepts/swiftui-context-propagation]] — fullScreenCover/sheet 内需重新注入 context
+- [[concepts/app-store-asset-storytelling]] — 从 Apple 官方素材指南提炼的图标、截屏与预览叙事模型

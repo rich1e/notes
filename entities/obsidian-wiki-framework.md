@@ -11,7 +11,7 @@ sources:
   - https://github.com/Ar9av/obsidian-wiki
   - _raw/_archived/github-Ar9av-obsidian-wiki.txt (gitingest export, Ar9av/obsidian-wiki main, 2026-08-04)
 created: 2026-08-04T11:35:00Z
-updated: 2026-11-09T07:47:40Z
+updated: 2026-11-17T06:54:00Z
 summary: GitHub 仓库 Ar9av/obsidian-wiki — 本 vault 使用的 SKILL-based Obsidian 知识库框架,40 个 markdown skill + Python CLI 包 + Chrome capture 扩展 + 可选的本地 QMD 语义检索,源自 Andrej Karpathy 的 LLM Wiki gist,支持多 agent(Claude Code / Codex / Cursor / Windsurf / Gemini / Hermes / OpenClaw / Pi / Copilot / Kiro)。
 tier: core
 lifecycle: verified
@@ -86,7 +86,8 @@ https://github.com/Ar9av/obsidian-wiki — set up my wiki
 本 vault `/Users/rich1e/workspace/code/notes` 的:
 
 - `CLAUDE.md` / `AGENTS.md` —— 与 Ar9av/obsidian-wiki 的 `CLAUDE.md` 等价(本 vault 的 `AGENTS.md` 已按 2026.11.3 内容增量合并,另有 `wiki-link-limit` 等本地路由)
-- `~/.claude/skills/*` —— 40 个 symlink 指向 `~/.local/pipx/venvs/obsidian-wiki/.../obsidian_wiki/_data/skills/`
+- `~/.claude/skills/*` 与 `~/.agents/skills/*` —— 40 个 symlink 指向 `~/.local/pipx/venvs/obsidian-wiki/.../obsidian_wiki/_data/skills/`
+  - Codex 的个人 skill 发现路径是 `~/.agents/skills`；调用 `wiki-update` 用 `$wiki-update` 或 `/skills`，不是 `/wiki-update`。详见 [[concepts/codex-skill-invocation]]
 - vault 内 `.skills/` 另存 **3 个本地定制 skill**(`github-ingest`、`wiki-link-limit`、`youtube-analyze`),不在 pipx bundle 里,升级不会被覆盖
 - `_meta/`, `_insights.md`, `_raw/` 等结构 —— 与框架文档完全一致
 

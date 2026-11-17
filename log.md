@@ -275,3 +275,5 @@ title: Wiki Log
 - [2026-11-17T06:25:03Z] CAPTURE type=concept page=concepts/opencode-skill-vs-command.md title="OpenCode 的 skill 与 slash command 是两层接口"
 - [2026-11-17T06:29:32Z] CAPTURE type=skills page=skills/opencode-auto-permissions.md title="OpenCode V2 自动批准：autoaccept 与 --dangerously-skip-permissions"
 - [2026-11-17T06:29:36Z] CAPTURE type=skills page=skills/opencode-tui-statusline.md title="OpenCode statusline：内建 footer 与 TUI 插件自定义"
+- [2026-11-17T06:54:48Z] CAPTURE type=concept page=concepts/codex-skill-invocation.md title="Codex 的 skill 不是 slash command：用 $name 或 /skills 调用"
+- [2026-11-17T09:51:02Z] INGEST source=url:https://developer.apple.com/cn/app-store/asset-best-practices/ pages_created=2 pages_updated=2 mode=append source_type=url project=null promotion_status=misc
