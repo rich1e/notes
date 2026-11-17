@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-13T06:11:13Z
-pages: 606
+updated: 2026-11-17T05:45:26Z
+pages: 609
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-13] CROSS_LINK pages_scanned=606 links_added=1 typed_relations_written=1 ...
-- [2026-11-13] TAG_NORMALIZE tags_normalized=14 pages_modified=15 new_tags_added=1 ...
-- [2026-11-13] LINT_RECHECK issues_found=5 pages=606 broken_links=0 ...
+- [2026-11-17] CAPTURE type=skills page=skills/tmux.md title=Tmux 快速参考
+- [2026-11-17] MAINTENANCE tmux_stale_sockets_removed=6 active_servers=1 default_sessions=9 ...
+- [2026-11-17] CAPTURE type=skills page=skills/codex-full-access-permissions.md title=Codex 完全放权：danger-full-access 与无审批配置
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-Processed all 20 low-cohesion tag clusters: anchored agent-teams and dayfold, scoped networking correctly, removed redundant configuration tag, documented 16 hub tags as cohesion-exempt.
+Codex 真正的完全放权等于 approval_policy=never 加 danger-full-access，而不是 Auto-review；优先用一次性参数或独立 profile，并放在 VM/容器等外部隔离边界中。
 
 ## Flagged Contradictions
 
