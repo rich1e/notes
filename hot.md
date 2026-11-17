@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-17T05:45:26Z
-pages: 609
+updated: 2026-11-17T06:25:04Z
+pages: 610
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-17] CAPTURE type=skills page=skills/tmux.md title=Tmux 快速参考
-- [2026-11-17] MAINTENANCE tmux_stale_sockets_removed=6 active_servers=1 default_sessions=9 ...
 - [2026-11-17] CAPTURE type=skills page=skills/codex-full-access-permissions.md title=Codex 完全放权：danger-full-access 与无审批配置
+- [2026-11-17] QUERY query=obsidian-wiki 的 /wiki-update 能否在 opencode 全局运行 result_pages=4 mode=normal ...
+- [2026-11-17] CAPTURE type=concept page=concepts/opencode-skill-vs-command.md title=OpenCode 的 skill 与 slash command 是两层接口
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-Codex 真正的完全放权等于 approval_policy=never 加 danger-full-access，而不是 Auto-review；优先用一次性参数或独立 profile，并放在 VM/容器等外部隔离边界中。
+OpenCode 里 skill 与 command 是两套注册表：skill 装到 ~/.agents/skills/ 后跨项目可用，slash command 需另建 md；obsidian-wiki 只装 skill，所以 /wiki-update 在其他项目里不存在。
 
 ## Flagged Contradictions
 
