@@ -201,6 +201,7 @@ Hub tags: `github`, `open-source`, `programming`, `design-patterns`, `cli`, `deb
 | `throttlestop` | — | ThrottleStop 调优簇（与 `fivr` / `undervolt` 并列，不互相归并） |
 | `gpakosz` | — | gpakosz/.tmux 配置簇 |
 | `dayfold` | — | DayFold iOS 项目簇 |
+| `t3-code` | `t3code` | T3 Code 编码 agent 控制平面簇 |
 
 ---
 

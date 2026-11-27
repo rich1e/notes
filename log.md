@@ -277,3 +277,5 @@ title: Wiki Log
 - [2026-11-17T06:29:36Z] CAPTURE type=skills page=skills/opencode-tui-statusline.md title="OpenCode statusline：内建 footer 与 TUI 插件自定义"
 - [2026-11-17T06:54:48Z] CAPTURE type=concept page=concepts/codex-skill-invocation.md title="Codex 的 skill 不是 slash command：用 $name 或 /skills 调用"
 - [2026-11-17T09:51:02Z] INGEST source=url:https://developer.apple.com/cn/app-store/asset-best-practices/ pages_created=2 pages_updated=2 mode=append source_type=url project=null promotion_status=misc
+- [2026-11-23T08:53:21Z] MAINTENANCE note="修复记忆面漂移：hot.md updated 刷新至 2026-11-23；index.md 内联 Last updated 由 2026-09-04 更正为 2026-11-23；确认 pages=615 为 memory scan_pages 口径（lint 的 621 含 index/hot/_insights 与 _readouts），manifest stats.total_pages 无需改"
+- [2026-11-23T09:43:50Z] WIKI_RESEARCH topic="T3 Code" rounds=3 sources_fetched=13 pages_created=18 backends_used=none

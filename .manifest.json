@@ -491,6 +491,41 @@
       "sources_fetched": 9,
       "topic": "Neovim 新手配置与使用（lazy.nvim）",
       "type": "research"
+    },
+    "T3 Code": {
+      "type": "research",
+      "topic": "T3 Code",
+      "researched_at": "2026-11-23T09:41:41Z",
+      "rounds_completed": 3,
+      "sources_fetched": 13,
+      "primary_source": "t3.codes 官网/下载页 + github.com/pingdotgg/t3code README 与 docs/user/*（install/remote-access/permission-modes/source-control/outside-agents/faq/keybindings/thread-sidebar/workflows）；另以本机 t3 v0.1.11 CLI --help 与 ~/.t3 目录作为一手核对",
+      "pages_created": [
+        "sources/t3-code-official-site.md",
+        "sources/t3-code-github-readme.md",
+        "sources/t3-code-docs-install.md",
+        "sources/t3-code-docs-remote-access.md",
+        "sources/t3-code-docs-permission-modes.md",
+        "sources/t3-code-docs-source-control.md",
+        "sources/t3-code-docs-outside-agents.md",
+        "sources/t3-code-docs-faq.md",
+        "concepts/t3-code-project-thread-worktree-model.md",
+        "concepts/t3-code-permission-modes.md",
+        "concepts/t3-code-worktree-pr-workflow.md",
+        "concepts/t3-code-remote-access-modes.md",
+        "concepts/t3-code-outside-agent-mcp-bridge.md",
+        "concepts/t3-code-composer-keybindings-and-sidebar.md",
+        "entities/t3-code.md",
+        "entities/t3-cli.md",
+        "entities/t3-connect.md",
+        "synthesis/Research: T3 Code.md"
+      ],
+      "pages_updated": [
+        "_meta/taxonomy.md",
+        "index.md",
+        "log.md",
+        "hot.md",
+        ".manifest.json"
+      ]
     }
   },
   "sources": {

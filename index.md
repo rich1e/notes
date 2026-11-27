@@ -5,7 +5,7 @@ generated_by: obsidian-wiki memory index
 
 # Wiki Index
 
-*This index is automatically maintained. Last **updated**: 2026-09-04T00:00:00Z*
+*This index is automatically maintained. Last **updated**: 2026-11-23T08:53:13Z*
 
 ## Concepts
 
@@ -134,6 +134,12 @@ generated_by: obsidian-wiki memory index
 - [[concepts/swiftui-rich-text-rendering-comparison]] — read-only 与 editable 富文本方案分两套栈:SwiftUI native (MarkdownUI / AttributedString) vs UIKit (UITextView + Down / MarkdownUI)。SwiftUI native 适合 read-only 显示,UIKit 适合编辑 + attachment。 ( #swiftui #markdown #nstextattachment #rich-text #cross-platform)
 - [[concepts/swiftui-framework]] — SwiftUI 声明式 UI 框架核心：View 协议、ViewBuilder tuple 组合、`some View` 不透明类型、布局容器、状态管理、修饰符链式调用。 ( #swiftui #ios #design-system #swift #app-architecture)
 - [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] — 编辑器下方工具栏跟随键盘上移的正确做法是把工具栏放进 ScrollView/容器的 safeAreaInset(edge: .bottom)；ZStack 浮层 + padding(.bottom, keyboardHeight) 只能平移工具栏，不能同步让 ScrollView 内容收缩，会出现『工具栏漂浮在中间 + 内容覆盖』。 ( #swiftui #keyboard #safeareainset #ux #ios)
+- [[concepts/t3-code-composer-keybindings-and-sidebar]] — 每日操作面：composer 的五个选择器（模型/主机/effort/权限/workspace）各有一个 mod+shift 快捷键， 侧边栏用 Pinned/Active/Settled/Snoozed 管理线程，Cmd+K 跨环境搜索。 ( #t3-code #cli #workflow)
+- [[concepts/t3-code-worktree-pr-workflow]] — 每条 thread 可选独立 worktree，一个 turn 的 diff 只算该 turn 的改动，commit/push/PR 一键完成； stacked PR 支持整栈合并与自底向上 rebase，合并权限被限制在「最后读过的 commit」。 ( #t3-code #github #workflow #ai-agents)
+- [[concepts/t3-code-remote-access-modes]] — T3 Connect、LAN、Tailscale、SSH 转发四选一：暴露面与信任模型各不同，配对码是唯一门锁， scope 决定 token 能做什么，改权限必须重新配对。 ( #t3-code #ai-agents #security)
+- [[concepts/t3-code-outside-agent-mcp-bridge]] — T3 环境本身暴露一个 MCP server，外部 Claude Code / Codex / ChatGPT 可按「只读 → 受监督 → 完全访问」 接入；但一批线程内工具（subagent、secret、浏览器、devices）对外部调用不可用。 ( #t3-code #mcp #ai-agents)
+- [[concepts/t3-code-permission-modes]] — Supervised / Auto-accept edits / Auto / Full access 四档权限只作用于单条 thread，初始默认是 Full access； 各 provider 支持不全时会降级，管理员可用 policy 收紧。 ( #t3-code #security #ai-agents)
+- [[concepts/t3-code-project-thread-worktree-model]] — T3 Code 的三层组织：project 是工作区根、thread 是会话与运行单位、worktree 是 thread 的隔离工作副本； 一个 server 支撑多客户端，模型可在 thread 内切换。 ( #t3-code #ai-agents #cli #workflow)
 - [[concepts/test-time-compute]] — 2024 末–2025 关键转向：让模型在推理时"多想一会"（CoT 展开、verifier 引导搜索）而非一次吐完；用可验证奖励（RLVR）训练，无须人类反馈。代表：DeepSeek-R1、OpenAI o1/o3。 ( #llm #reasoning #alignment)
 - [[concepts/throttlestop-fivr-undervolting]] — ThrottleStop 通过 MSR 0x150 写入负向 Offset Voltage 到 Intel FIVR 的 CPU Core/Cache 通道，从而实现 CPU 降压。配合 Speed Shift EPP、BD PROCHOT 等开关控制 throttling 行为。 ( #throttlestop #fivr #msr-0x150 #undervolt #intel)
 - [[concepts/throttlestop-options]] — ThrottleStop 主窗口按按钮划分的功能速查：FIVR（电压） / TPL（功率上限） / Speed Shift（响应曲线） / BD PROCHOT（双向热信号） / C States（休眠）/ Benchmark（压力测试）。每个按钮具体影响与建议配置。 ( #throttlestop #fivr #speed-shift #bd-prochot #undervolt)
@@ -254,6 +260,9 @@ generated_by: obsidian-wiki memory index
 - [[entities/smokeless-umaf]] — UEFI 模式下运行的 BIOS setup var 编辑器，常用于解锁 OEM 隐藏选项（如 Alienware HX 的 UnderVolt Protection）。基于 AMD 平台 Project UMAF 框架，Intel 平台通过临时镜像形式可用。 ( #smokeless-umaf #bios #uefi #alienware #undervolt-protection)
 - [[entities/sqlite]] — 全球部署量最大的数据库引擎，公有领域，嵌入式，进程内函数调用而非网络 daemon。2000 年首发，支持承诺至 2050 年，内置 FTS5 全文检索、JSON、递归 CTE，可通过扩展支持向量检索。 ( #persistence #database #embedded-database #open-source)
 - [[entities/swift-markdown]] — Apple/Swift.org 官方开源 Markdown 解析库:Swift package,基于 GitHub cmark-gfm,提供不可变/persistent copy-on-write markup tree + visitor pattern。被 MarkdownView / RichText / DocC 等项目采用。 ( #apple #swift #markdown #cmark #entity)
+- [[entities/t3-cli]] — t3 命令行是全套能力入口：起 server、开项目、排 thread、配对、后台服务、远程、诊断； 数据目录 ~/.t3，运行时状态在 userdata/ 下。 ( #t3-code #cli #ai-agents)
+- [[entities/t3-code]] — MIT 开源的 coding agent 控制平面：本机跑 Claude Code / Codex / OpenCode 等 agent，经一个 server 用桌面、网页或手机统一控制；不自售 token，免费但依赖已有 agent 订阅。 ( #t3-code #ai-agents #open-source #cli)
+- [[entities/t3-connect]] — T3 Code 的云中转访问服务：用账号把本机环境发布到任意网络，免端口转发；免费 3 台机器， 流量经 Cloudflare 但 relay 不代理会话内容。 ( #t3-code #ai-agents #security)
 - [[entities/textual]] — gonzalezreal MarkdownUI 继任者:SwiftUI text rendering engine 而非纯 Markdown lib。基于 SwiftUI Text 原生 pipeline + Foundation AttributedString parser,**iOS 18+ / macOS 15+**,平台门槛高于 MarkdownUI。两个新 View:InlineText(行内) + StructuredText(块)。 ( #swiftui #text-rendering #markdown #gonzalezreal #entity)
 - [[entities/throttlestop]] — Kevin "UncleWebb" Glynn 开发的 Windows 笔记本 CPU 调参工具（2009 起 / 当前 v9.7 / freeware）。通过 MSR 0x150 写 FIVR Offset Voltage 实现降压，配套 FIVR / TPL / Speed Shift / BD PROCHOT 等开关控制 thermal throttling。是 Intel XTU 受限情况下的事实标准替代品。 ( #throttlestop #intel #unclewebb #fivr #windows)
 - [[entities/tmux-notify]] — rickstaa/tmux-notify —— TPM 可装的 tmux 插件,poll pane 渲染内容尾部是否匹配 shell 提示符后缀来判断进程结束,并经 OS / Telegram / Pushover / 自定义命令四种渠道通知。 ( #tmux #cli #shell #automation)
@@ -496,6 +505,7 @@ generated_by: obsidian-wiki memory index
 - [[synthesis/Research: OpenLore]] — OpenLore 把"代码考古学"做到极致:静态分析驱动的知识图谱 + 确定性 fact layer + hot path 0 LLM + 编辑时架构 guardrail + commit gate。3 条独立但勾连的设计线 + 4 条可复用原则,与 vault 已有 agent-os / claude-mem / treehouse 形成连贯基础设施图。 ( #synthesis #openlore #ai-agents #mcp #commit-gate)
 - [[synthesis/Research: SwiftUI Custom Animation Toolbar in iOS 26]] — 3 轮研究综合：iOS 26 SwiftUI 自定义动画工具栏，5 个核心子主题（AnimatableModifier / ToolbarItemPlacement / matchedTransitionSource / Liquid Glass 动画 / 性能 Profile）。 ( #swiftui #ios-26 #toolbar #animation #research)
 - [[synthesis/Research: SwiftUI 图文混排]] — 3-round research on SwiftUI inline image+text rendering:唯一可编辑方案是 UIViewRepresentable + UITextView,iOS 15+ bounds 行为变更,NSTextAttachment 内存陷阱(4032×3024 PNG = 48MB),read-only 与 editable 的鸿沟。 ( #swiftui #uikit #nstextattachment #uitextview #research)
+- [[synthesis/Research: T3 Code]] — T3 Code 使用指南综合：MIT 开源 agent 控制平面，本机跑 Claude Code/Codex 等、多端统一控制， 四档权限 + worktree/PR 工作流 + 四种远程访问 + MCP 外部接入；含官网与仓库的差异和版本注意事项。 ( #t3-code #ai-agents #cli #workflow #research)
 - [[synthesis/Research: treehouse]] — 从 treehouse 的 12 个版本迭代看到一条清晰的演化主线:让 git worktree 池化 + 长期 lease + safe destroy + crash-safe state,每条线都先有"被现实撞出来的痛"再演进。可复用到任何"小型本地 runtime 状态"的工程上。 ( #synthesis #treehouse #ai-agents #worktree #cli-design)
 - [[synthesis/Research: claude-mem 长期记忆]] — claude-mem 研究综合：hook 驱动的 capture→compress→inject 记忆流水线，本地 SQLite+Chroma， 第二次会话起自动注入，3 层检索省 10× token，本地免费/上云付费。 ( #memory #claude-code #mcp #research)
 - [[synthesis/Research: 学习AI大模型]] — 3 轮研究综合：LLM 学习不是单一直线而是「工程师 vs 研究员」双轨 + 四阶段路径；三套顶级资源（Karpathy 视频 / Raschka 书 / CS336 课程）形成完整坐标系；2025 关键转向是 Test-Time Compute 与 RLVR。 ( #llm #education #research #career)
@@ -646,5 +656,13 @@ generated_by: obsidian-wiki memory index
 - [[sources/nvim-treesitter-readme]] — main 分支是一次不兼容重写，要求 Neovim 0.12+、tree-sitter-cli 0.26.1+（非 npm 安装）、tar/curl 与 C 编译器；master 分支已锁定仅供 Nvim 0.11 兼容，且该插件不支持惰性加载。 ( #neovim #treesitter #syntax #source)
 - [[sources/sebastian-raschka-llms-from-scratch-book]] — Raschka 的「Build a Large Language Model (From Scratch)」Manning 书与同名 GitHub 仓库（≈9k+ stars），从零用 PyTorch 实现 GPT 全流程：数据→注意力→模型→预训练→指令微调。 ( #llm #book #education)
 - [[sources/stanford-cs336-spring2025]] — Stanford CS336（Hashimoto & Liang 主讲，Spring 2025）从零实现一个 LLM：数据、架构、训练系统、对齐全栈覆盖；含 5 次作业（Basics/Systems/Scaling/Data/Alignment）。 ( #llm #education #research)
+- [[sources/t3-code-github-readme]] — pingdotgg/t3code 的 README：agent 支持矩阵（11 类）、跨平台安装命令、远程访问与文档目录， 是比官网更新的一手来源。 ( #t3-code #ai-agents #open-source #github)
+- [[sources/t3-code-docs-faq]] — 官方 FAQ：T3 Code 是 agent 外壳而非模型来源、与终端跑 agent 的差异、数据与遥测边界、 账号与定价、以及 5 条已知限制。 ( #t3-code #ai-agents #security)
+- [[sources/t3-code-docs-outside-agents]] — T3 Code 自身暴露一个远程 MCP server（环境地址 + /mcp），Claude Code / Codex / ChatGPT 等外部 agent 可按能力分级接入：只读、受监督或完全访问，并受 thread 级权限约束。 ( #t3-code #mcp #ai-agents)
+- [[sources/t3-code-docs-install]] — 官方安装文档：跨平台安装与首次运行步骤、10 个 provider 的登录命令、CLI 命令清单与前提条件； 核心原则是「agent 装在哪台机器，就在哪台机器的 server 上登录」。 ( #t3-code #ai-agents #cli)
+- [[sources/t3-code-docs-permission-modes]] — 四种权限模式（Supervised / Auto-accept edits / Auto / Full access）的作用域、设置入口、 初始默认是 Full access，以及各 provider 无法完整支持时的降级行为。 ( #t3-code #ai-agents #security)
+- [[sources/t3-code-docs-source-control]] — worktree 与分支的组织方式、单 turn diff 的口径、commit/push/PR 按钮与生成规则、stacked PR 的 merge/rebase，以及各代码托管平台所需的 CLI。 ( #t3-code #ai-agents #github #workflow)
+- [[sources/t3-code-docs-remote-access]] — 四种远程访问模式（T3 Connect / LAN / Tailscale / SSH 转发）的暴露面与前提、配对与 scope 规则、 headless 服务器做法；核心约束是 host 必须常开可连。 ( #t3-code #ai-agents #security)
+- [[sources/t3-code-official-site]] — T3 Code 官网与下载页：MIT 开源的「coding agents 控制平面」，不自售 token、复用已有 agent 订阅， 支持桌面 / 网页 / 手机三端与跨平台安装方式。 ( #t3-code #ai-agents #open-source #cli)
 - [[sources/awesome-design-md-repo]] — VoltAgent 团队维护的 DESIGN.md 精选集，含 74 个真实站点（Claude / Vercel / Notion / Linear / Stripe 等）的 design analysis，遵循 Google Labs 官方 DESIGN.md 规范。 ( #design-system #ai-coding #stitch #voltagent #source)
 - [[sources/li-hongyi-genai-2025]] — 台大李宏毅 2025 春《生成式AI导论》13 讲中文课，零 ML 背景友好：ML/DL 基础 → 各模态生成模型 → 指令微调 → Agent → 测试时计算 → AI 安全对齐。 ( #llm #education #course)

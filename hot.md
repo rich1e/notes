@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-17T09:51:03Z
-pages: 615
+updated: 2026-11-23T09:43:51Z
+pages: 633
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-17] CAPTURE type=skills page=skills/opencode-tui-statusline.md title=OpenCode statusline：内建 footer 与 TUI 插件自定义
-- [2026-11-17] CAPTURE type=concept page=concepts/codex-skill-invocation.md title=Codex 的 skill 不是 slash command：用 $name 或 /skills 调用
 - [2026-11-17] INGEST source=url:https://developer.apple.com/cn/app-store/asset-best-pra... pages_created=2 pages_updated=2 ...
+- [2026-11-23] MAINTENANCE note=修复记忆面漂移：hot.md updated 刷新至 2026-11-23；index.md 内联 Last upda...
+- [2026-11-23] WIKI_RESEARCH topic=T3 Code rounds=3 sources_fetched=13 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-App Store 素材资源应被视为下载前的产品叙事：图标、搜索结果、顶部横幅、App 内活动、截屏和 App 预览共同证明核心体验。官方要求真实 UI、全球本地化、4+ 视觉标准、安全区与静音可读，并限制价格、URL、平台标志和未获荣誉。
+T3 Code 是 MIT 开源的 coding agent 控制平面：agent 跑在自己机器上，用桌面/网页/手机统一控制，靠四档权限 + worktree/PR + 四种远程访问把「终端多开」变成「一个控制台」；初始默认 Full access，务必先改成 Supervised。
 
 ## Flagged Contradictions
 
