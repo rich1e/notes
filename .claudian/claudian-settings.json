@@ -84,7 +84,6 @@
     "pi": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
@@ -97,7 +96,6 @@
     "grok": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
@@ -123,7 +121,6 @@
       "wslDistroOverridesByHost": {}
     },
     "antigravity": {
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
@@ -151,6 +148,7 @@
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {},
   "enableAutoScroll": true,
+  "enableFlavorTexts": true,
   "deferMathRenderingDuringStreaming": true,
   "pluginRenderedFenceLanguages": [],
   "expandFileEditsByDefault": false,
@@ -160,6 +158,7 @@
   "enableDualPane": true,
   "dualPaneSide": "right",
   "restoreTabsOnStartup": true,
+  "allowPluginAPIActions": false,
   "skillsSynced": false,
   "sessionManagerOrganization": "list",
   "sessionManagerSort": "last-updated",
