@@ -11,7 +11,7 @@ sources:
 created: 2026-11-12T08:56:06Z
 updated: 2026-11-12T08:56:06Z
 summary: "initCliLoader 的签名、默认值、校验规则与返回值；导出结构（命名 loader + cliLoaders 聚合 + initLoader）；错误行为是 console.error 后返回 undefined。"
-tier: supporting
+tier: core
 lifecycle: draft
 lifecycle_changed: "2026-11-12"
 base_confidence: 0.8
@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[skills/cli-loaders-usage]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-cbmongithub-cli-loaders.md|github-cbmongithub-cli-loaders.md]]"
 ---
 
 # cli-loaders API 速查
@@ -107,5 +109,5 @@ index = (index + 1) % keyframes.length;
 
 ## Sources
 
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/cbmongithub/cli-loaders

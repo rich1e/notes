@@ -11,7 +11,7 @@ sources:
 created: 2026-11-12T09:01:01Z
 updated: 2026-11-12T09:01:01Z
 summary: "Rattle trait、Rattler / TickedRattler 的方法集、rattle! 宏的四种形式、Size 与 std/no_std 特性开关；含空帧、间隔下限与方向反转的边界行为。"
-tier: supporting
+tier: core
 lifecycle: draft
 lifecycle_changed: "2026-11-12"
 base_confidence: 0.85
@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[skills/rattles-usage]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # rattles API 速查
@@ -114,5 +116,5 @@ pub struct Size { pub width: usize, pub height: usize }
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（2026-11-12）
 - https://github.com/vyfor/rattles

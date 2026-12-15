@@ -21,8 +21,7 @@ base_confidence: 0.82
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
-tier: supporting
-
+tier: core
 ---
 # Agent Team 的 Token 成本权衡
 
@@ -134,3 +133,4 @@ YouTube 教程 [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] 提到 "$1.15 / 4 �
 - anthropic-claude-code-agent-teams-docs — 官方一手
 - [[synthesis/concepts-agent-team-cost-overhead × entities-oh-my-openagent|Agent Team 成本 × omo 编排器]] — synthesis
 - [[synthesis/concepts-agent-team-cost-overhead × entities-claude-code-agent-teams-feature|Agent Teams 成本曲线 × Agent Teams 特性]] — synthesis(线性扩展与功能门控的权衡)
+- [[synthesis/concepts-agent-team-cost-overhead × concepts-ai-tool-specialization|Agent Team 成本 × AI 工具专业化]] — synthesis：专业化只在交接成本低于上下文节省时降本

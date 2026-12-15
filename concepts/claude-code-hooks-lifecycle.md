@@ -21,7 +21,7 @@ provenance:
 base_confidence: 0.72
 lifecycle: reviewed
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.72"
-tier: supporting
+tier: core
 lifecycle_changed: "2026-07-29"
 ---
 
@@ -64,3 +64,4 @@ Claude Code 的 hook 系统允许插件在会话生命周期的特定节点执�
 - [[misc/web-software-dc-com-blog-4-claude-code-tmux-how-i-g|Claude Code × tmux 通知 — hook + bell 转发]] — 事件驱动的替代路线(仅限有 hook 的工具);Stop / PermissionRequest 可直接驱动终端通知
 
 - [[synthesis/Research: claude-mem 长期记忆]] — 综合页:6 个 hook 装在 claude-mem 上的具体效果
+- [[synthesis/concepts-claude-code-hooks-lifecycle × concepts-deterministic-agent-memory|Hook 捕获 × 确定性 Agent 记忆]] — synthesis：hook 是采样器，不是事务日志

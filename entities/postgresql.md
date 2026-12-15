@@ -42,7 +42,7 @@ relationships:
 |---|---|
 | 诞生年份 | **1996**（前身 POSTGRES 1986 年由 UC Berkeley 开始）|
 | 开源协议 | PostgreSQL License（类 BSD，极宽松）|
-| 最新稳定版 | PostgreSQL 17（截至 2026）|
+| 最新稳定版 | PostgreSQL 17（截至 2026-08，页面写作时；使用前请核对 postgresql.org）|
 | 安装方式 | apt/brew/PostgresApp/Docker/云托管（RDS/CloudSQL/Timescale）|
 
 ## 原生能力

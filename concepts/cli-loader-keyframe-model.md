@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[concepts/terminal-carriage-return-animation]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-cbmongithub-cli-loaders.md|github-cbmongithub-cli-loaders.md]]"
 ---
 
 # CLI loader 的 keyframe 模型
@@ -88,5 +90,5 @@ v3.0.0 的改动点之一是「常量时间访问对象 + tree shaking」[[entit
 
 ## Sources
 
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/cbmongithub/cli-loaders

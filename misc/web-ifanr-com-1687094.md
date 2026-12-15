@@ -4,7 +4,6 @@ category: misc
 tags:
   - claude-code
   - ai-agents
-  - media
   - algorithm
   - open-source
 sources:

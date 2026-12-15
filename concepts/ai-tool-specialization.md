@@ -7,7 +7,7 @@ sources:
   - "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 created: "2026-07-28T00:00:00Z"
 updated: 2026-10-27T00:00:00Z
-tier: supporting
+tier: core
 lifecycle: draft
 lifecycle_changed: "2026-07-28"
 base_confidence: 0.40
@@ -110,6 +110,9 @@ MCP 是专业化分工的**协议基础**——它让"窄而专"的 agent 能以
 
 - [[synthesis/concepts-ai-tool-specialization × entities-bmad-method]] — synthesis
 - [[synthesis/concepts-ai-tool-specialization × entities-bmad-named-agent|范式哲学 × 5 命名 Agent 派发]] — synthesis
+- [[synthesis/concepts-ai-tool-specialization × concepts-deterministic-agent-memory|AI 工具专业化 × 确定性 Agent 记忆]] — synthesis：窄调用 + 可回放证据
+- [[synthesis/concepts-agent-team-cost-overhead × concepts-ai-tool-specialization|Agent Team 成本 × AI 工具专业化]] — synthesis：分工的 U 形成本
+- [[synthesis/ai-tool-specialization × bmad-delivery-loop × claude-code-three-modes|专业化的三个轴：领域 × 阶段 × 会话拓扑]] — synthesis：三条正交拆分轴
 
 ## Sources
 

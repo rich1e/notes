@@ -3,7 +3,6 @@ title: AI 组件库运行时 — acme-core-goods-ai 的 controller 结构
 category: concepts
 tags:
   - koa
-  - api-design
   - system-architecture
   - design-system
   - ai-coding

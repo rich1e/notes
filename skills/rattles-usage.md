@@ -25,6 +25,8 @@ relationships:
     type: related_to
   - target: "[[skills/ratatui-spinner-integration]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # 在 Rust 项目里使用 rattles
@@ -122,5 +124,5 @@ let mut r = presets::dots().into_ticked(); r.tick(); r.current_frame(); // 手�
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（2026-11-12）
 - https://github.com/vyfor/rattles

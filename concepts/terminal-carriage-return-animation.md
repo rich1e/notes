@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[concepts/appearance-based-process-completion-detection]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-cbmongithub-cli-loaders.md|github-cbmongithub-cli-loaders.md]]"
 ---
 
 # 终端里用回车符做动画
@@ -71,5 +73,5 @@ loader 解决的是「让用户知道还在跑」，不解决「什么时候跑�
 
 ## Sources
 
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/cbmongithub/cli-loaders

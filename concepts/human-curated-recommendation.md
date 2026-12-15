@@ -3,7 +3,6 @@ title: 人类推荐信号替代平台指标 — 个人策展层的分发逻辑
 category: concepts
 tags:
   - algorithm
-  - media
   - ai-agents
   - productivity
   - ux

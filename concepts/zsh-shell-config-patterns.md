@@ -6,9 +6,9 @@ tags:
   - topic/shell-config
   - topic/macos
   - topic/homebrew
-summary: "Zsh 个人 dotfile 配置的实战优化模式：HOMEBREW_PREFIX 缓存、setopt 兼容性、chezmoi 密钥集成、inshellisense wrapper 末尾规则"
+summary: "Zsh 个人 dotfile 配置的实战优化模式：HOMEBREW_PREFIX 缓存、setopt 兼容性、启动文件加载矩阵、密钥按需读 Keychain，以及源/部署副本漂移的教训。"
 created: 2026-08-23T18:20:00Z
-updated: 2026-11-13T02:39:00Z
+updated: 2026-12-07T05:49:13Z
 base_confidence: 0.8
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -16,13 +16,18 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 tier: supporting
 sources:
   - "agent:claude-session zsh-extend session (2026-08-23)"
+  - "rich1e session (2026-12-07)"
+  - "projects/zsh-config"
 provenance:
-  extracted: 0.85
-  inferred: 0.15
+  extracted: 0.84
+  inferred: 0.14
+  ambiguous: 0.02
 relationships:
   - target: "[[concepts/chezmoi-templating]]"
     type: related_to
   - target: "[[concepts/dotfile-manager]]"
+    type: related_to
+  - target: "[[projects/zsh-config/zsh-config]]"
     type: related_to
 ---
 
@@ -66,19 +71,22 @@ setopt PIPE_FAIL
 # 改用 ${VAR:-} 显式默认值作为防御
 ```
 
-## chezmoi 密钥模板 vs 函数族
+## 密钥：按需读取，不做 export
 
-chezmoi 用 `{{ keyring "service" "user" }}` 模板语法在 apply 时渲染密钥。如果同时存在 `getBase64Key()` 函数 + export 模板，两套机制并存，密钥访问路径不唯一。
+早期尝试过 `{{ keyring ... }}` 模板导出，但 `extend.zsh` 不带 `.tmpl` 后缀，模板从未渲染——环境里拿到的是字面占位符（假 token），比没有更糟（见 [[concepts/unrendered-chezmoi-template-env-leak]]）。现行策略：
 
-**模式**：保留 chezmoi 模板，删除未使用的函数族：
+- **源码中零密钥**：`extend.zsh` 在 git 中分发，不写任何 `export *_TOKEN=...`。
+- **按需函数**：`github_token` / `openai_api_key` / `stitch_api_key` / `minimax_api_key` 调用时才从 macOS Keychain 读取。
+- **外部工具的例外**：需要环境变量的工具，优先用 provider 自带的命令取 token（如 codex 的 `[model_providers.<id>.auth]`，见 [[concepts/codex-app-server-daemon-auth]]），而不是全局 export。
+- 若确实要环境变量形式，只能把源文件改名为 `.tmpl` 启用渲染，代价是真实密钥明文落到部署目标。
 
-```bash
-# chezmoi 模板在 apply 时渲染
-export GITHUB_TOKEN="{{ keyring "github-token" "user" }}"
-export OPENAI_API_KEY="{{ keyring "openai-api-key" "user" }}"
-```
+## 源/部署漂移：别手改已部署副本
 
-参见 [[concepts/chezmoi-templating]]。
+`~/.config/zsh/extend.zsh` 是 chezmoi 的**部署副本**，不是真源。手工把真 token 写进部署副本看似能立刻生效，但下一次 `chezmoi apply` 会以源文件为准把它覆盖掉。
+
+2026-12-07 的真实案例：源文件里是占位值 `OPENAI_API_KEY="2222222"`，部署副本里却是真 token；照 README 执行 `chezmoi apply` 会把真 token 覆盖成占位值，交互式与非交互 shell 的凭据行为随即分叉。修复方式是把 token 移入 Keychain、删除两端的所有 export，再用**单文件 target** apply，让源与部署副本收敛。
+
+规则：密钥只进 Keychain / secret manager；源文件保持无密钥；部署副本永不手工注入 secret。参见 [[concepts/chezmoi-workflow]] 与 [[projects/zsh-config/zsh-config]]。
 
 ## alias vs 函数优先级
 
@@ -149,7 +157,7 @@ zsh 按「是否登录」「是否交互」组合加载文件，`/etc` 下的同
 - macOS 的 `/etc/zprofile` 会跑 `path_helper` 重排 PATH，所以 Homebrew 的 `brew shellenv` 通常放在 `.zprofile` 以压过它的顺序。
 - GUI（launchd）启动的应用既不读 `.zprofile` 也不读 `.zshrc`，这类场景要用 `launchctl setenv`。
 
-非交互上下文读取环境变量的真实需求，见 [[concepts/codex-app-server-daemon-auth]]。
+非交互上下文读取环境变量的真实需求见 [[concepts/codex-app-server-daemon-auth]]；codex 0.172+ 已改用 provider `auth` 命令从 Keychain 取 token，不再需要把凭据放进 `.zshenv`。
 
 ## 相关
 
@@ -158,4 +166,5 @@ zsh 按「是否登录」「是否交互」组合加载文件，`/etc` 下的同
 - [[concepts/codex-app-server-daemon-auth]] — 托管 daemon 为何只能在非交互上下文拿到凭据
 - [[concepts/inshellisense-reload-compat]] — inshellisense reload 兼容细节
 - [[skills/safe-rm-wrapper-design]] — trash wrapper 的临时文件污染问题
-- [[entities/chezmoi]] — dotfile 管理器本体（待建）
+- [[projects/zsh-config/zsh-config]] — 本项目（zsh-config）的完整布局与部署约束
+- [[entities/chezmoi]] — dotfile 管理器本体

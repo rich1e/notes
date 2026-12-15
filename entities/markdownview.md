@@ -225,6 +225,7 @@ LiYanan 是 SwiftUI 富文本领域最重要的实战作者。MarkdownView + Ric
 - [[entities/swift-markdown]] — Apple 解析后端
 - [[entities/markdownui]] — 同类 read-only markdown 库(对比)
 - [[entities/textual]] — iOS 18+ 的更前沿方案
+- [[entities/previewmd]] — 另一路线：原生 macOS 外壳 + 内置 WebKit 离线渲染器
 - [[synthesis/Research: SwiftUI 图文混排]] — vault 既有研究综述
 - <https://github.com/LiYanan2004/RichText> — 同作者独立 lib
 

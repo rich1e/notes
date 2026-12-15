@@ -10,19 +10,23 @@ sources:
   - "https://www.shuzhiduo.com/A/kvJ3V17Xzg/"
   - "https://github.com/twpayne/chezmoi/discussions/2424"
   - "rich1e session (2026-08-24)"
+  - "rich1e session (2026-12-07)"
+  - "projects/zsh-config"
 created: 2026-07-25T02:27:13Z
-updated: 2026-08-24T00:00:00Z
+updated: 2026-12-07T05:49:13Z
 summary: chezmoi 工作流围绕 add/edit/diff/apply 四个动词；跨机同步可用 update，亦可用 czpush/czpull/czapply 三段式别名明确推送、拉取与部署边界。apply 是唯一渲染桥梁 —— 漏跑会让模板字符串原样进入 env，详见 [[concepts/unrendered-chezmoi-template-env-leak]]。
 provenance:
-  extracted: 0.85
+  extracted: 0.86
   inferred: 0.12
-  ambiguous: 0.03
+  ambiguous: 0.02
 base_confidence: 0.70
 lifecycle: draft
 lifecycle_changed: 2026-07-25
 tier: core
 relationships:
   - target: "[[entities/chezmoi]]"
+    type: related_to
+  - target: "[[projects/zsh-config/zsh-config]]"
     type: related_to
 ---
 
@@ -110,6 +114,14 @@ args = ["--wait", "--diff", "{{ .Destination }}", "{{ .Target }}"]
 下游消费者（statusline / API 客户端 / CLI 工具）的 env-first 路径会读到字面 `{{ keyring ... }}` 当密钥。HTTP 200 + `base_resp.status_code: 1004` 让 curl 看不见问题，状态面板常静默显示 `unavailable`。详见 [[concepts/unrendered-chezmoi-template-env-leak]] 和修复 pattern [[skills/statusline-template-injection-defense]]。
 
 **节奏补丁**：diff 通过后立刻 `czapply`，**不要**把 diff 当成"apply 已经自动跑了"。在 [[skills/chezmoi-vscode-integration]] 的 VSCode diff 工作流里这是高频陷阱（diff 看一眼觉得 OK → 关 VSCode → 没 apply → 重开 shell 时仍是旧模板）。
+
+## 手工修改已部署目标 = 制造源/目标漂移
+
+`chezmoi apply` 以源文件为准。直接改 `~/` 下的部署副本（例如为了临时换一个 API key）会形成“源里是占位值、目标里是真值”的漂移；下一次 apply 会把目标覆盖回源，凭据可能突然失效，且新旧状态在不同 shell 里表现不一致。
+
+2026-12-07 的 zsh-config 案例：`~/.local/share/chezmoi/dot_config/zsh/extend.zsh` 第 68 行是 `OPENAI_API_KEY="2222222"`，而部署副本 `~/.config/zsh/extend.zsh` 第 68 行是真 token；按文档执行 `chezmoi apply` 就会把真 token 覆盖成假值。正确处理是把密钥移到 Keychain，删除源和部署副本中的 export，再 apply。详见 [[projects/zsh-config/zsh-config]]。
+
+规则：secret 只进 Keychain / secret manager；源文件永远不含密钥；若不得已手工改了部署副本，立刻把改动回填到源并 apply，不要让漂移过夜。
 
 ## 相关链接
 

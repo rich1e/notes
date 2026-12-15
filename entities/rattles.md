@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[entities/cli-loaders]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # rattles（vyfor）
@@ -100,5 +102,5 @@ src/
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（20 文件 / 约 16k tokens，2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（20 文件 / 约 16k tokens，2026-11-12；存档快照）
 - https://github.com/vyfor/rattles

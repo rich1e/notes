@@ -159,6 +159,7 @@ Textual 直接验证了"iOS 18+ SwiftUI-native"路线 — 比 MarkdownUI 更向�
 - [[concepts/swiftui-rich-text-rendering-comparison]] — 全方案对比
 - [[references/swift-markdown-ui-package]] — MarkdownUI 仓库参考
 - [[references/swift-markdown-package]] — Apple 官方解析后端
+- [[entities/previewmd]] — 另一路线：原生 macOS 外壳 + 内置 WebKit 离线渲染器
 - <https://github.com/gonzalezreal/textual> — GitHub 仓库
 
 ## Verification

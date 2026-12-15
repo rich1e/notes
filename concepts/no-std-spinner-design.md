@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[references/rattles-api]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # no_std 环境下的 spinner 设计
@@ -78,5 +80,5 @@ README 给出三条路 [[entities/rattles]]：
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（2026-11-12）
 - https://github.com/vyfor/rattles

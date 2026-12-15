@@ -93,3 +93,10 @@ container.loadPersistentStores { storeDescription, error in
   看到新数据。这是 CloudKit container 的预期行为，不是 bug。
 - `NSPersistentCloudKitContainerOptions` 用 nil 清空，比"不创建带 options 的 description"
   改动更小，避免回退路径要重写整个 `lazy` 容器初始化逻辑。
+
+## 相关
+
+- [[projects/dayfold/dayfold]] — 所属项目总览
+- [[skills/ios-data-persistence]] — Core Data / CloudKit 持久化背景
+- [[concepts/swiftui-framework]] — `@FetchRequest` 与 `@Published` 驱动的列表刷新
+- [[projects/dayfold/concepts/fetchrequest-vs-observedobject]] — 同一项目内的取数方式对照

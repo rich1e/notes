@@ -49,7 +49,7 @@ The legacy `notebooklm-mcp-server`:
 - Has no multi-account support
 - Has no setup wizard — you hand-edit `~/.claude.json` paths
 
-[[entities/gemini-notebook-mcp-cli]] v0.9.7 ships all of this and is the de facto standard. The migration path is in [[skills/gemini-notebook-mcp-cli-setup#migrating-from-legacy-notebooklm-mcp-server]].
+[[entities/gemini-notebook-mcp-cli]] v0.9.7 ships all of this and is the de facto standard. The migration path is in [[skills/gemini-notebook-mcp-cli-setup]].
 
 ---
 

@@ -96,3 +96,4 @@ T3: read TaskList  → task X is pending  → claim X  ← RACE
 - anthropic-claude-code-agent-teams-docs — 官方一手
 - csdn-agent-teams-multi-process — IPC 工程视角
 - [[synthesis/concepts-agent-team-race-condition-task-claim × concepts-deterministic-agent-memory|任务竞态保护 × 确定性 Agent 记忆]] — synthesis(同一哲学在动态调度上的延伸)
+- [[synthesis/concepts-agent-team-mailbox-protocol × concepts-agent-team-race-condition-task-claim|Agent Teams 的两种协调原语：消息传递 × 互斥锁]] — synthesis：安全偏向 vs 活性偏向

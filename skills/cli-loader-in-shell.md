@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[skills/tmux]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-cbmongithub-cli-loaders.md|github-cbmongithub-cli-loaders.md]]"
 ---
 
 # 在 shell 里实现 loader
@@ -82,5 +84,5 @@ start_loader $!
 
 ## Sources
 
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/cbmongithub/cli-loaders

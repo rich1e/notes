@@ -14,7 +14,7 @@ sources:
 created: 2026-08-03T12:15:00Z
 updated: 2026-08-23T09:05:00Z
 summary: 用确定性算法(图分析 / BM25 / grep / git diff / 签名比对)而非 embedding 检索,给 agent 提供"事实层"记忆:同问题同答案、stale 显式标注、引用可点回源码。
-tier: supporting
+tier: core
 lifecycle: reviewed
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.82"
 lifecycle_changed: 2026-08-03
@@ -149,3 +149,6 @@ not-found 不给相似替代
 - [[synthesis/concepts-deterministic-agent-memory × entities-openlore|确定性 Agent 记忆 × OpenLore]] — synthesis(哲学 vs 参考实现的成熟路径)
 - [[synthesis/concepts-agent-team-race-condition-task-claim × concepts-deterministic-agent-memory|任务竞态保护 × 确定性 Agent 记忆]] — synthesis(同一哲学在动态调度上的延伸)
 - [[synthesis/concepts-deterministic-agent-memory × concepts-claude-mem-memory-architecture|确定性 agent 记忆 × claude-mem 记忆架构]] — synthesis(可重放引用 vs 可压缩叙述，两种真相假设)
+- [[synthesis/concepts-ai-tool-specialization × concepts-deterministic-agent-memory|AI 工具专业化 × 确定性 Agent 记忆]] — synthesis(窄调用 + 可回放证据)
+- [[synthesis/concepts-claude-code-hooks-lifecycle × concepts-deterministic-agent-memory|Hook 捕获 × 确定性 Agent 记忆]] — synthesis(采样器 vs 重放器)
+- [[synthesis/concepts-claude-code-agent-teams × concepts-deterministic-agent-memory|Agent Teams × 确定性 Agent 记忆]] — synthesis(协调状态 vs 知识状态)

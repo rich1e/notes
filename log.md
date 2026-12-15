@@ -279,3 +279,26 @@ title: Wiki Log
 - [2026-11-17T09:51:02Z] INGEST source=url:https://developer.apple.com/cn/app-store/asset-best-practices/ pages_created=2 pages_updated=2 mode=append source_type=url project=null promotion_status=misc
 - [2026-11-23T08:53:21Z] MAINTENANCE note="修复记忆面漂移：hot.md updated 刷新至 2026-11-23；index.md 内联 Last updated 由 2026-09-04 更正为 2026-11-23；确认 pages=615 为 memory scan_pages 口径（lint 的 621 含 index/hot/_insights 与 _readouts），manifest stats.total_pages 无需改"
 - [2026-11-23T09:43:50Z] WIKI_RESEARCH topic="T3 Code" rounds=3 sources_fetched=13 pages_created=18 backends_used=none
+- [2026-12-02T07:21:40Z] INGEST source=repo:github.com/mattt/swift-rrule pages_created=3 pages_updated=0 mode=append
+- [2026-12-02T09:16:01Z] INGEST_URL source=https://yardlet.app/blog/what-agent-apps-add.html pages_created=2 pages_updated=2 mode=misc promotion_status=misc
+- [2026-12-02T09:22:49Z] INGEST source=repo:github.com/erayendes/app-store-connect-mcp pages_created=3 pages_updated=1 mode=append
+- [2026-12-02T09:24:43Z] INGEST_URL source=https://nilcoalescing.com/blog/DistinctivePatternsForCategoricalDataInSwiftCharts/ pages_created=2 pages_updated=0 mode=misc promotion_status=misc
+- [2026-12-02T09:27:41Z] INGEST_URL source=https://nshipster.com/cron-and-calendar-recurrencerule pages_created=1 pages_updated=2 mode=misc promotion_status=misc
+- [2026-12-02T09:33:28Z] MAINTENANCE note="Raw mode: 归档两个已 promote 但遗留的 gitingest 草稿（cli-loaders / rattles）到 _raw/_archived，记录 snapshots 于主实体页，17 个相关页的 Sources 改指存档快照，manifest 键迁移到 archived 路径；无内容变更、无新页"
+- [2026-12-02T09:35:11Z] MAINTENANCE note="修正上一行：两个归档快照由 .txt 归一为 .md（gitingest 输出本身是 markdown），同步更新 17 页 Sources/snapshots 与 manifest key；lint 恢复 broken_links=0 / snapshot_mismatch=0"
+- [2026-12-02T09:39:56Z] WIKI_SYNTHESIZE pages_scanned=649 synthesis_created=5 candidates_skipped=10
+- [2026-12-02T09:43:51Z] LINT issues_found=411 orphans=0 broken_links=0 stale=402 verified_stale=6 contradictions=2 prov_issues=0 missing_summary=0 fragmented_clusters=5 visibility_issues=0 promotion_candidates=0 synthesis_gaps=5 relationship_issues=0 oversized=0 broken_heading_anchors=1 duplicate_stems=2 trust_unreviewed=645 trust_review_stale=1
+- [2026-12-02T09:47:28Z] CROSS_LINK pages_scanned=16 links_added=0 typed_relations_written=0 pages_modified=0 orphans_remaining=0 misc_affinity_updated=0 promotion_candidates=0
+- [2026-12-02T09:48:43Z] TAG_NORMALIZE tags_removed=5 pages_modified=5 new_tags_added=0 clusters_pruned=2
+- [2026-12-02T09:55:10Z] WIKI_SYNTHESIZE pages_scanned=650 synthesis_created=1 candidates_skipped=3
+- [2026-12-02T10:03:39Z] WIKI_SYNTHESIZE pages_scanned=650 synthesis_created=1 candidates_skipped=2
+- [2026-12-02T10:10:26Z] STATUS_INSIGHTS anchors=10 bridges=5 cohesion_checked=70 surprising=5 questions=6 delta="first snapshot; no baseline" tier_suggestions=55
+- [2026-12-02T10:19:02Z] CROSS_LINK pages_scanned=1 links_added=4 typed_relations_written=0 pages_modified=1 orphans_remaining=0 misc_affinity_updated=0 promotion_candidates=0
+- [2026-12-02T10:26:18Z] MAINTENANCE note="QMD cleanup: removed 476 orphaned embedding chunks + 1 inactive doc; FTS compacted, DB vacuumed; index verified (notes-wiki 651, notes-papers 96)"
+- [2026-12-02T10:27:15Z] MAINTENANCE note="Tier promotion: top 10 high-in-degree pages supporting→core per _insights.md; repaired a frontmatter newline join introduced during the batch edit; lint clean"
+- [2026-12-02T10:42:22Z] INGEST source=repo:github.com/ashtree74/PreviewMD pages_created=4 pages_updated=2 mode=append
+- [2026-12-02T10:44:36Z] QUERY query=PreviewMD中如何实现obsidian双链？ result_pages=2 mode=normal escalated=false candidates_seen=8 candidates_used=2 dropped=6
+- [2026-12-02T10:46:51Z] QUERY query=PreviewMD中是否支持编辑图片尺寸和对齐方向？ result_pages=2 mode=normal escalated=false candidates_seen=3 candidates_used=2 dropped=1
+- [2026-12-03T06:45:33Z] INGEST source=repo:github.com/img2threejs/img2threejs pages_created=4 pages_updated=1 mode=append
+- [2026-12-03T06:49:18Z] INGEST source=repo:github.com/wbx1-Ltd/LunarCore-Swift pages_created=4 pages_updated=1 mode=append
+- [2026-12-07T05:50:44Z] WIKI_UPDATE project=zsh-config pages_created=1 pages_updated=3 source_repo=github.com/rich1e/dotfiles

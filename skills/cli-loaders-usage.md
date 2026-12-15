@@ -25,6 +25,8 @@ relationships:
     type: related_to
   - target: "[[concepts/terminal-carriage-return-animation]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-cbmongithub-cli-loaders.md|github-cbmongithub-cli-loaders.md]]"
 ---
 
 # 在项目里使用 cli-loaders
@@ -104,5 +106,5 @@ useEffect(() => {
 
 ## Sources
 
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/cbmongithub/cli-loaders

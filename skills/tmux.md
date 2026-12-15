@@ -15,7 +15,7 @@ sources:
   - conversation:2026-11-17
 created: 2026-06-29
 updated: 2026-11-17T02:14:28Z
-tier: supporting
+tier: core
 lifecycle: draft
 lifecycle_changed: "2026-06-29"
 base_confidence: 0.83

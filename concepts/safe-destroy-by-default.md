@@ -6,7 +6,6 @@ tags:
   - safety
   - destructive-ops
   - treehouse
-  - api-design
 sources:
   - https://github.com/kunchenguid/treehouse
   - _raw/_archived/github-kunchenguid-treehouse.txt (gitingest export, kunchenguid/treehouse, 2026-08-03)

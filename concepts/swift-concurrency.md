@@ -177,3 +177,4 @@ for await value in publisher.values {
 - [[skills/ios-networking]] — URLSession async/await 网络请求
 - [[projects/dayfold/dayfold]] — dayfold 使用 async/await 加载数据
 - [[entities/ios17-app-development-book]] — 来源书籍
+- [[synthesis/swift-concurrency × swiftui-framework|Swift 并发 × SwiftUI]] — synthesis：状态包装器即并发边界

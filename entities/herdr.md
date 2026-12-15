@@ -10,13 +10,14 @@ summary: 鼠标优先、Agent 状态感知的终端复用器，后台服务器�
 sources:
   - https://herdr.dev/agent-guide.md
   - https://raw.githubusercontent.com/herdrdev/herdr/master/skills/herdr/SKILL.md
+  - https://yardlet.app/blog/what-agent-apps-add.html
 created: 2026-08-24T10:40:00Z
-updated: 2026-08-24T10:40:00Z
+updated: 2026-12-02T09:14:35Z
 tier: supporting
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
-base_confidence: 0.75
+base_confidence: 0.86
 provenance:
   extracted: 0.90
   inferred: 0.10
@@ -59,6 +60,14 @@ curl -fsSL https://herdr.dev/install.sh | sh
 6. 完全停止：`herdr server stop`
 
 > **重要**：若 `HERDR_ENV=1` 已设置，说明已在 Herdr pane 内，跳过第 1 步，不支持嵌套启动。
+
+## Herdr app 与状态检测
+
+除 TUI 外，Herdr 项目还提供一个 GUI 的 **Herdr app**（2026-11-13 时为 0.1.15）。它与本页描述的 TUI 是不同前端，但状态检测同源：
+
+- 仅依赖 agent 主动上报的 **OSC 7501**（Program Status Protocol），不猜屏幕文本、不识别 agent 品牌；未上报状态的程序一律显示为无状态。Claude Code 需 2.1.295+。
+- 不写 agent 配置、不加 system prompt；空闲内存约 77 MiB。
+- TUI 另有可选集成，会加一个 `SessionStart` hook，并提供卸载命令。
 
 ## 与 tmux 的关系
 
@@ -121,6 +130,8 @@ test "${HERDR_ENV:-}" = 1  # 验证是否在 Herdr 环境中
 
 ## Related
 
+- [[concepts/agent-app-state-discovery]] — 四种 agent 状态发现机制
+- [[misc/web-yardlet-app-blog-what-agent-apps-add]] — 九款 agent 桌面应用对照
 - [[skills/zellij-terminal-multiplexer]] — 同类现代化终端复用器（Rust，tmux 友好替代）
 - [[entities/gpakosz-tmux]] — tmux 生态成熟配置方案
 - [[skills/tmux-agent-teams-pane-workflow]] — Claude Code Agent Teams tmux 模式实战

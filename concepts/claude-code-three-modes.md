@@ -99,3 +99,4 @@ relationships:
 - [[entities/claude-code]] — 主体工具
 - [[entities/claude-code-agent-teams-feature]] — Agent Teams 功能实体
 - [[synthesis/concepts-claude-code-three-modes × entities-claude-code-agent-teams-feature|三种工作模式 × Agent Teams 功能]] — synthesis(模式选择实为 2 轴 15 种配置;Agent Teams 的 9 项限制同源于「没有自己的 session 层」)
+- [[synthesis/ai-tool-specialization × bmad-delivery-loop × claude-code-three-modes|专业化的三个轴：领域 × 阶段 × 会话拓扑]] — synthesis：会话拓扑作为第三条拆分轴

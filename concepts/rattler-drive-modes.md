@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[skills/ratatui-spinner-integration]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # rattler 的四种驱动方式
@@ -75,5 +77,5 @@ relationships:
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（2026-11-12）
 - https://github.com/vyfor/rattles

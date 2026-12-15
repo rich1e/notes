@@ -26,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[concepts/cli-loader-preset-vs-framework]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-cbmongithub-cli-loaders.md|github-cbmongithub-cli-loaders.md]]"
 ---
 
 # cli-loaders（cbmongithub）
@@ -81,5 +83,5 @@ README 的 Special Thanks 明确写着：部分 loader 的 JSON 来自 `cli-spin
 
 ## Sources
 
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（58 文件 / 约 149k tokens，2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（58 文件 / 约 149k tokens，2026-11-12；存档快照）
 - https://github.com/cbmongithub/cli-loaders

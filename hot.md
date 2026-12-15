@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-11-23T09:43:51Z
-pages: 633
+updated: 2026-12-08T02:30:06Z
+pages: 664
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-11-17] INGEST source=url:https://developer.apple.com/cn/app-store/asset-best-pra... pages_created=2 pages_updated=2 ...
-- [2026-11-23] MAINTENANCE note=修复记忆面漂移：hot.md updated 刷新至 2026-11-23；index.md 内联 Last upda...
-- [2026-11-23] WIKI_RESEARCH topic=T3 Code rounds=3 sources_fetched=13 ...
+- [2026-12-03] INGEST source=repo:github.com/img2threejs/img2threejs pages_created=4 pages_updated=1 ...
+- [2026-12-03] INGEST source=repo:github.com/wbx1-Ltd/LunarCore-Swift pages_created=4 pages_updated=1 ...
+- [2026-12-07] WIKI_UPDATE project=zsh-config pages_created=1 pages_updated=3 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-T3 Code 是 MIT 开源的 coding agent 控制平面：agent 跑在自己机器上，用桌面/网页/手机统一控制，靠四档权限 + worktree/PR + 四种远程访问把「终端多开」变成「一个控制台」；初始默认 Full access，务必先改成 Supervised。
+农历不是查表常量，而是天文时刻 + GB/T 33661 规则的产物：合朔定初一、冬至月为十一月、无中气置闰、大小月由朔间隔决定；干支年看立春、生肖看春节。LunarCore 用 Meeus 算法离线生成 804B 农历表 + 9.6KB 节气表，表外算法兜底，并暴露了 SPEC 与实现关于节气是否存表的漂移。此前结论仍成立：图像重建脚本强制+模型判断、原生外壳+Web 渲染器、专业化三轴、MCP 按工作切 profile、T3 Code 先改 Supervised。新增：codex 0.172+ 的自定义 provider 可用 [model_providers.<id>.auth] 命令在请求时取凭据（如 macOS Keychain），无需 env_key，托管 daemon 与 GUI 启动同样生效；env_key 本身是自由命名的变量，多 provider 应各用不同变量名或 auth。chezmoi 场景下，手改已部署目标会制造源/目标漂移，下一次 apply 会把真实凭据覆盖回源码里的占位值——密钥只应存 Keychain，源文件保持无密钥。
 
 ## Flagged Contradictions
 

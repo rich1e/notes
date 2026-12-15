@@ -5,8 +5,9 @@ tags: [ios, app-store, xcode, security]
 sources:
   - "buckets/books/iOS 17 App Development for Beginners.epub"
   - "https://developer.apple.com/cn/app-store/asset-best-practices/"
+  - "repo:github.com/erayendes/app-store-connect-mcp"
 created: 2026-07-01T00:00:00Z
-updated: 2026-11-17T09:49:54Z
+updated: 2026-12-02T09:21:46Z
 summary: iOS App 发布完整流程：Apple Developer 证书/Identifier/Profile 创建、Xcode Archive 打包、App Store Connect 配置、TestFlight 内测、版本更新与审核拒绝处理。
 base_confidence: 0.76
 lifecycle: reviewed
@@ -141,8 +142,20 @@ Waiting for Review → In Review → Approved/Rejected
 3. 在 Xcode 中更新 `CFBundleShortVersionString`（版本号）和 `CFBundleVersion`（构建号）
 4. Archive → 上传 → 在 App Store Connect 选择新 Build → 提交审核
 
+## 自动化：通过 MCP 操作 App Store Connect
+
+手工流程之外，可以把 App Store Connect 交给 AI 客户端操作。[[entities/heimdall-asc-mcp]] 是一个 MIT 开源的 MCP server（`@erayendes/asc-mcp`），把 1040 个 API 操作切成 14 个 profile（790 个工具），支持只读、dry-run 与写前确认；订阅/价格、送审、TestFlight、Xcode Cloud、证书等都有对应的 profile。
+
+几点与手工流程的差异：
+
+- **权限按 key role 收窄**：日常发布工作通常 App Manager 足够；Developer 只够上传 build 与 TestFlight；Admin 只在用户管理、证书/描述文件、以及某类分析报告的首次请求时需要。
+- **价格与送审是一次调用**：`pricing__equalize_price` 以一个基准价推导约 175 个国家；`release__submit` / `preflight__check_version` 把“版本 + build + 文案 + 截图”的检查合成一步。
+- **API 会静默出错**：地区码、403/409 的双重含义、首个 IAP 必须随版本送审等陷阱，集中记在 [[references/app-store-connect-api-pitfalls]]，无论用不用 MCP 都值得先读。
+
 ## 关联页面
 
+- [[entities/heimdall-asc-mcp]] — App Store Connect 的 MCP 自动化入口
+- [[references/app-store-connect-api-pitfalls]] — API 隐性陷阱清单
 - [[misc/web-developer-apple-com-app-store-asset-guide]] — Apple 官方素材资源最佳做法与各展示位规则
 - [[concepts/app-store-asset-storytelling]] — 素材资源作为下载前产品叙事的通用模型
 - [[skills/xcode-ide-guide]] — Xcode 15 Archive 操作

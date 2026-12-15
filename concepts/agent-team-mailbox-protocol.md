@@ -21,8 +21,7 @@ base_confidence: 0.78
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
-tier: supporting
-
+tier: core
 ---
 # Agent Team Mailbox 协议
 
@@ -102,3 +101,4 @@ tier: supporting
 - [[concepts/worktree-durable-lease]] — 同 vault 文件系统 IPC 哲学
 - anthropic-claude-code-agent-teams-docs — 官方一手
 - [[synthesis/concepts-agent-team-mailbox-protocol × entities-bmad-named-agent|Agent Team 邮箱协议 × BMad 命名 Agent 派发]] — synthesis
+- [[synthesis/concepts-agent-team-mailbox-protocol × concepts-agent-team-race-condition-task-claim|Agent Teams 的两种协调原语：消息传递 × 互斥锁]] — synthesis：活性 vs 安全的失败偏向

@@ -28,6 +28,8 @@ relationships:
     type: related_to
   - target: "[[references/rattles-api]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # spinner 的帧模型：从字符串到多行矩阵
@@ -72,7 +74,7 @@ relationships:
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（2026-11-12）
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/vyfor/rattles
 - https://github.com/cbmongithub/cli-loaders

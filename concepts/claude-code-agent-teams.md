@@ -21,7 +21,7 @@ base_confidence: 0.80
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
-tier: supporting
+tier: core
 relationships:
   - target: "[[concepts/agent-team-race-condition-task-claim]]"
     type: related_to
@@ -182,3 +182,4 @@ project/
 - [[concepts/deterministic-agent-memory]] — race lock 是其"动态调度"延伸
 - [[concepts/ai-tool-specialization]] — 按模型分级调度是 AI 工具栈专业化的成本工程体现
 - [[entities/claude-code]] — 主体工具
+- [[synthesis/concepts-claude-code-agent-teams × concepts-deterministic-agent-memory|Agent Teams × 确定性 Agent 记忆]] — synthesis：协调状态与知识状态的缺口

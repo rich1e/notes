@@ -29,7 +29,7 @@
       "topic": "外星人笔记本 ThrottleStop 降压降温"
     }
   ],
-  "last_updated": "2026-11-17T09:49:54Z",
+  "last_updated": "2026-12-07T05:49:13Z",
   "notes": {
     "last_updated_bump_2026-10-22": "last_updated 手工推进到本次 ingest 之后。此字段没有任何代码写入(cache-update / memory sync 均不碰它),而 daily-update.sh 的「有新源了吗」探测器恰恰以它为基准 —— 字段不推进就会把已摄入的源误报成 stale。本仓库里 daily-update.sh 的路径解析是相对当前工作目录的,而 launchd 任务的 CWD 是 /,所以 manifest 从未被真正读过,探测器一直报「up to date」。2026-10-22 同时把全局 config 的 OBSIDIAN_VAULT_PATH 从 '.' 改成绝对路径,探测器这才真正开始工作;两者必须一起修,否则会从「永远说没变化」变成「永远说有 10 个变化」。下一次 cache-update 后仍需手工推进本字段。",
     "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
@@ -192,6 +192,18 @@
         "projects/xk-ai-talk-desk-ui/skills/phonebar-call-flow.md"
       ],
       "source_cwd": "/Users/rich1e/workspace/xk-dev_1.0.0"
+    },
+    "zsh-config": {
+      "source_repo": "github.com/rich1e/dotfiles",
+      "source_cwd_hint": "~/store/pkg/zsh-config",
+      "last_synced": "2026-12-07T05:49:13Z",
+      "last_commit_synced": "8337723eb4c45f47756b761c50cfce9be9a76f9b",
+      "pages_in_vault": [
+        "projects/zsh-config/zsh-config.md",
+        "concepts/zsh-shell-config-patterns.md",
+        "concepts/codex-app-server-daemon-auth.md",
+        "concepts/chezmoi-workflow.md"
+      ]
     }
   },
   "research": {
@@ -2372,33 +2384,136 @@
       "source_url": "https://www.ifanr.com/1686832",
       "stub": false
     },
-    "_raw/github-cbmongithub-cli-loaders.txt": {
-      "content_hash": "6664790bf688442fda564cac1e8ef46a6b8e71be58062a5805b558a4821f0d68",
-      "last_ingested": "2026-11-12T08:57:36.981426+00:00",
+    "repo:github.com/mattt/swift-rrule": {
+      "content_hash": "c464c32cd00ccae3617b3c37a0f43d73c4d041addb076033450fdb815aa40089",
+      "last_ingested": "2026-12-02T07:21:35.380785+00:00",
       "pages_produced": [
-        "entities/cli-loaders",
-        "references/cli-loaders-api",
-        "concepts/cli-loader-keyframe-model",
-        "concepts/terminal-carriage-return-animation",
-        "concepts/loader-naming-taxonomy",
-        "skills/cli-loaders-usage",
-        "skills/cli-loader-in-shell",
-        "concepts/cli-loader-preset-vs-framework"
+        "entities/swift-rrule.md",
+        "concepts/icalendar-recurrence-rules.md",
+        "references/swift-rrule-internals.md"
       ]
     },
-    "_raw/github-vyfor-rattles.txt": {
-      "content_hash": "ebc391d785033c38143179f60d768b9b06929e4556c595ba17946890a65e1a0a",
-      "last_ingested": "2026-11-12T09:03:26.079719+00:00",
+    "https://yardlet.app/blog/what-agent-apps-add.html": {
+      "content_hash": "sha256:e030c0586503b752d8085ba46d93959340c03e9404ffe6baecd6bd399a8f24a5",
+      "ingested_at": "2026-12-02T09:14:35Z",
+      "last_ingested": "2026-12-02T09:14:35Z",
+      "pages_created": [
+        "misc/web-yardlet-app-blog-what-agent-apps-add.md",
+        "concepts/agent-app-state-discovery.md"
+      ],
+      "pages_updated": [
+        "entities/t3-code.md",
+        "entities/herdr.md"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://yardlet.app/blog/what-agent-apps-add.html",
+      "stub": false
+    },
+    "repo:github.com/erayendes/app-store-connect-mcp": {
+      "content_hash": "01adbc81a8963d02fd33cbc804ad98f3aacff7cd74046586f047fd67cd99a375",
+      "last_ingested": "2026-12-02T09:22:41.005950+00:00",
       "pages_produced": [
-        "entities/rattles",
-        "references/rattles-api",
-        "concepts/rattler-drive-modes",
-        "concepts/spinner-frame-model",
-        "concepts/spinner-preset-taxonomy",
-        "concepts/no-std-spinner-design",
-        "skills/rattles-usage",
-        "skills/ratatui-spinner-integration",
-        "concepts/spinner-library-design-space"
+        "entities/heimdall-asc-mcp.md",
+        "references/app-store-connect-api-pitfalls.md",
+        "concepts/mcp-tool-profile-scoping.md",
+        "skills/ios-app-store-publishing.md"
+      ]
+    },
+    "https://nilcoalescing.com/blog/DistinctivePatternsForCategoricalDataInSwiftCharts/": {
+      "content_hash": "sha256:dd68d0329151e634530548dde3365aeea0af1ae051f35ac4c833bc556299ec70",
+      "ingested_at": "2026-12-02T09:24:06Z",
+      "last_ingested": "2026-12-02T09:24:06Z",
+      "pages_created": [
+        "misc/web-nilcoalescing-com-blog-distinctive-categorical.md",
+        "concepts/accessibility-aware-shapestyle.md"
+      ],
+      "pages_updated": [],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://nilcoalescing.com/blog/DistinctivePatternsForCategoricalDataInSwiftCharts/",
+      "stub": false
+    },
+    "https://nshipster.com/cron-and-calendar-recurrencerule": {
+      "content_hash": "sha256:48b466588e41686a1fbea86c3a351b5af53c7abf4e281305af16495adec24af8",
+      "ingested_at": "2026-12-02T09:27:38Z",
+      "last_ingested": "2026-12-02T09:27:38Z",
+      "pages_created": [
+        "misc/web-nshipster-com-cron-calendar-recurrencerule.md"
+      ],
+      "pages_updated": [
+        "entities/swift-rrule.md",
+        "concepts/icalendar-recurrence-rules.md"
+      ],
+      "project": null,
+      "promotion_status": "misc",
+      "source_type": "url",
+      "source_url": "https://nshipster.com/cron-and-calendar-recurrencerule",
+      "stub": false
+    },
+    "_raw/_archived/github-cbmongithub-cli-loaders.md": {
+      "content_hash": "6664790bf688442fda564cac1e8ef46a6b8e71be58062a5805b558a4821f0d68",
+      "last_ingested": "2026-12-02T09:34:31.224166+00:00",
+      "pages_produced": [
+        "entities/cli-loaders.md",
+        "references/cli-loaders-api.md",
+        "concepts/cli-loader-keyframe-model.md",
+        "concepts/terminal-carriage-return-animation.md",
+        "concepts/loader-naming-taxonomy.md",
+        "skills/cli-loaders-usage.md",
+        "skills/cli-loader-in-shell.md",
+        "concepts/cli-loader-preset-vs-framework.md"
+      ]
+    },
+    "_raw/_archived/github-vyfor-rattles.md": {
+      "content_hash": "ebc391d785033c38143179f60d768b9b06929e4556c595ba17946890a65e1a0a",
+      "last_ingested": "2026-12-02T09:34:31.341469+00:00",
+      "pages_produced": [
+        "entities/rattles.md",
+        "references/rattles-api.md",
+        "concepts/rattler-drive-modes.md",
+        "concepts/spinner-frame-model.md",
+        "concepts/spinner-preset-taxonomy.md",
+        "concepts/no-std-spinner-design.md",
+        "skills/rattles-usage.md",
+        "skills/ratatui-spinner-integration.md",
+        "concepts/spinner-library-design-space.md"
+      ]
+    },
+    "repo:github.com/ashtree74/PreviewMD": {
+      "content_hash": "3a1aea0ab852a1994e6c0764dea6fb7c15657a21017d353a9da46aed3b5a13fd",
+      "last_ingested": "2026-12-02T10:42:16.926379+00:00",
+      "pages_produced": [
+        "entities/previewmd.md",
+        "references/previewmd-architecture.md",
+        "concepts/native-shell-bundled-renderer.md",
+        "skills/swift-text-editor-performance.md",
+        "entities/textual.md",
+        "entities/markdownview.md"
+      ]
+    },
+    "repo:github.com/img2threejs/img2threejs": {
+      "content_hash": "11d120a57b7a3b1b6191323c7fccc332bb1df9eac47d161d1b3e28f7eb551e2d",
+      "last_ingested": "2026-12-03T06:45:27.435075+00:00",
+      "pages_produced": [
+        "entities/img2threejs.md",
+        "concepts/image-to-threejs-reconstruction-pipeline.md",
+        "references/img2threejs-forge-architecture.md",
+        "skills/img2threejs-usage.md",
+        "concepts/no-llm-hot-path.md"
+      ]
+    },
+    "repo:github.com/wbx1-Ltd/LunarCore-Swift": {
+      "content_hash": "392cc45f2acc497b121c070551855d1701ecc0967fa47da99f62cfb825d17c57",
+      "last_ingested": "2026-12-03T06:49:11.451999+00:00",
+      "pages_produced": [
+        "entities/lunarcore-swift.md",
+        "concepts/chinese-lunar-calendar-rules.md",
+        "references/lunarcore-swift-astronomical-engine.md",
+        "skills/swift-lunar-calendar-usage.md",
+        "concepts/icalendar-recurrence-rules.md"
       ]
     }
   },
@@ -2406,7 +2521,7 @@
     "last_full_rebuild": null,
     "total_pages": 615,
     "total_projects": 9,
-    "total_sources_ingested": 133
+    "total_sources_ingested": 141
   },
   "version": "1.0"
 }

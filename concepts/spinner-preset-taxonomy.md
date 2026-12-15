@@ -27,6 +27,8 @@ relationships:
     type: related_to
   - target: "[[entities/cli-loaders]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/github-vyfor-rattles.md|github-vyfor-rattles.md]]"
 ---
 
 # spinner 预设的两种分类法
@@ -71,7 +73,7 @@ cli-loaders 的 78 个里 dots 17、togglers 14、emojis 9、squares 9，分布�
 
 ## Sources
 
-- `_raw/github-vyfor-rattles.txt` — gitingest 抓取（2026-11-12）
-- `_raw/github-cbmongithub-cli-loaders.txt` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-vyfor-rattles.md` — gitingest 抓取（2026-11-12）
+- `_raw/_archived/github-cbmongithub-cli-loaders.md` — gitingest 抓取（2026-11-12）
 - https://github.com/vyfor/rattles
 - https://github.com/cbmongithub/cli-loaders
