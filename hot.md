@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-12-17T03:28:14Z
-pages: 676
+updated: 2026-12-17T05:43:48Z
+pages: 684
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-07] WIKI_UPDATE project=zsh-config pages_created=1 pages_updated=3 ...
 - [2026-12-17] INGEST source=repo:github.com/yetone/magpie pages_created=10 pages_updated=2 ...
 - [2026-12-17] UPDATE source=repo:github.com/yetone/magpie pages_created=1 pages_updated=1 ...
+- [2026-12-17] INGEST source=url:https://mp.weixin.qq.com/s/kCbn1DSPbhX5ak-2ojAgog pages_created=8 pages_updated=1 ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-农历不是查表常量，而是天文时刻 + GB/T 33661 规则的产物：合朔定初一、冬至月为十一月、无中气置闰、大小月由朔间隔决定；干支年看立春、生肖看春节。LunarCore 用 Meeus 算法离线生成 804B 农历表 + 9.6KB 节气表，表外算法兜底，并暴露了 SPEC 与实现关于节气是否存表的漂移。此前结论仍成立：图像重建脚本强制+模型判断、原生外壳+Web 渲染器、专业化三轴、MCP 按工作切 profile、T3 Code 先改 Supervised。新增：codex 0.172+ 的自定义 provider 可用 [model_providers.<id>.auth] 命令在请求时取凭据（如 macOS Keychain），无需 env_key，托管 daemon 与 GUI 启动同样生效；env_key 本身是自由命名的变量，多 provider 应各用不同变量名或 auth。chezmoi 场景下，手改已部署目标会制造源/目标漂移，下一次 apply 会把真实凭据覆盖回源码里的占位值——密钥只应存 Keychain，源文件保持无密钥。 magpie 把「订阅」与「agent」解绑：网关可驱动真实的 claude 二进制并用 MCP 桥工具，因而订阅能作为 provider 供给所有 agent；路由的关键约束不是均衡而是会话粘性（缓存还值钱时不能换账号），smart 策略优先花掉最快 reset 的配额。网关中间件采用 fail-open，整形类钩子可以，安全拦截类不可依赖。
+农历不是查表常量，而是天文时刻 + GB/T 33661 规则的产物：合朔定初一、冬至月为十一月、无中气置闰、大小月由朔间隔决定；干支年看立春、生肖看春节。LunarCore 用 Meeus 算法离线生成 804B 农历表 + 9.6KB 节气表，表外算法兜底，并暴露了 SPEC 与实现关于节气是否存表的漂移。此前结论仍成立：图像重建脚本强制+模型判断、原生外壳+Web 渲染器、专业化三轴、MCP 按工作切 profile、T3 Code 先改 Supervised。新增：codex 0.172+ 的自定义 provider 可用 [model_providers.<id>.auth] 命令在请求时取凭据（如 macOS Keychain），无需 env_key，托管 daemon 与 GUI 启动同样生效；env_key 本身是自由命名的变量，多 provider 应各用不同变量名或 auth。chezmoi 场景下，手改已部署目标会制造源/目标漂移，下一次 apply 会把真实凭据覆盖回源码里的占位值——密钥只应存 Keychain，源文件保持无密钥。 magpie 把「订阅」与「agent」解绑：网关可驱动真实的 claude 二进制并用 MCP 桥工具，因而订阅能作为 provider 供给所有 agent；路由的关键约束不是均衡而是会话粘性（缓存还值钱时不能换账号），smart 策略优先花掉最快 reset 的配额。网关中间件采用 fail-open，整形类钩子可以，安全拦截类不可依赖。 magpie 的速度来自环境约束而非模型能力：约束分四层（消除/防呆/不变量/软提示），每层都在用能力换确定性；错题本按「次数 ∧ 跨日期 ≥3」晋升为测试（三振晋升），本质是把 Agent 行为熵转移成环境规则熵；双环里慢环必须有独立目标与独立行动者，否则退化为快环副作用。只进不退的积累机制都缺回收环——这是约束库与记忆库共同的未解问题。
 
 ## Flagged Contradictions
 

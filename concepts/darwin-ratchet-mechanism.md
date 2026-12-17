@@ -6,7 +6,7 @@ tags: [darwin-skill, ratchet, optimization, hill-climbing, dim5]
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T14:00:00Z
-updated: 2026-08-31T14:00:00Z
+updated: 2026-12-17T05:42:19Z
 summary: >-
   Darwin-skill 的棘轮机制:只保留改进版本,自动回滚退步;HL-4 触顶信号(连续 2 轮 Δ<2)作为见好就收的自动 break 条件,防止为凑分增冗余。
 provenance:
@@ -81,6 +81,7 @@ if last_delta < 2.0 and this_delta < 2.0:
 
 ## Related
 - [[concepts/kimi-delta-attention]]
+- [[concepts/three-strikes-promotion-rule]] — 另一个「只进不退」的棘轮：晋升对象是约束而非产物
 
 - [[skills/darwin-skill-evaluation-rubric]] — 评分依据
 - [[synthesis/darwin-skill-brew-weekly-blog-optimization]] — HL-4 实战记录

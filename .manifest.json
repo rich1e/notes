@@ -2532,6 +2532,21 @@
         "skills/magpie-usage.md",
         "synthesis/entities-magpie × concepts-ai-tool-specialization.md"
       ]
+    },
+    "_raw/_archived/wechat-2026-12-08-magpie-170-versions.md": {
+      "content_hash": "20fee8dca2d4f0a776fddf7f70ce3d190ab86a3119134926f0810fa0d9def639",
+      "last_ingested": "2026-12-17T05:43:37.936945+00:00",
+      "pages_produced": [
+        "references/magpie-agent-engineering.md",
+        "concepts/agent-environment-engineering.md",
+        "concepts/agent-constraint-layers.md",
+        "concepts/three-strikes-promotion-rule.md",
+        "concepts/dual-loop-agent-delivery.md",
+        "concepts/anti-fake-green-verification.md",
+        "skills/agent-engineering-guardrails.md",
+        "synthesis/concepts-agent-environment-engineering × concepts-agent-operating-system.md",
+        "entities/magpie.md"
+      ]
     }
   },
   "stats": {

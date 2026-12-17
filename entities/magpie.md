@@ -17,7 +17,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: core
 created: 2026-12-17T03:12:37Z
-updated: 2026-12-17T03:27:35Z
+updated: 2026-12-17T05:42:19Z
 relationships:
   - target: "[[concepts/llm-subscription-pooling]]"
     type: implements
@@ -30,6 +30,10 @@ relationships:
   - target: "[[references/magpie-code-architecture]]"
     type: related_to
   - target: "[[skills/magpie-usage]]"
+    type: related_to
+  - target: "[[references/magpie-agent-engineering]]"
+    type: related_to
+  - target: "[[concepts/agent-environment-engineering]]"
     type: related_to
 snapshots:
   - "[[_raw/_archived/github-yetone-magpie|github-yetone-magpie]]"
@@ -82,6 +86,16 @@ Go 单体，`internal/` 下 9,554 个 `.go` 文件、159 个包。**按体积和
 
 `docs/subsystems/` 下有 24 篇架构文档，每篇固定四段式（职责与真相来源 / 运行时路径 / 约束与失败行为 / 验证），这个写作范式本身值得单独记：[[concepts/subsystem-doc-four-sections]]。
 
+## Agent 工程实践（比产品本身更值得学）
+
+magpie 出名的另一个原因是它的**开发体系**：曾一天合并 220 个 commit、发 170 多个版本。逆向观察（[[references/magpie-agent-engineering]]）显示这套速度来自环境约束而非模型能力：
+
+- **约束系统**：零信任入口（关闭外部 PR，只收 Issue 并先扫补丁）、[[concepts/anti-fake-green-verification|反假绿验收]]、并发压测与真机 E2E、AST 架构守卫、把审美压成 Playwright 几何断言
+- **自参考反馈**：夜间独立 Agent 复盘「当天发布、当天返工」的提交，按 [[concepts/three-strikes-promotion-rule|三振晋升]] 从 `LESSONS.md` 升进 `docs/code-standards.md` 并写成测试
+- **AGENTS.md 是路由表**，按任务加载单份子系统契约——这正是 [[concepts/subsystem-doc-four-sections]] 的物理形态
+
+作者把这类实践归为 [[concepts/agent-environment-engineering]]（业务侧的第三层），并指出 magpie 只做了约束的单向升维，缺降级与回收。
+
 ## 不适用场景
 
 README 自己划的线：**如果你只用一两个 agent、只买一家厂商的 plan，且够用，你不需要 magpie。** 它的价值随「agent 数 × provider 数 × 账号数」超线性增长^[inferred]。
@@ -96,6 +110,8 @@ README 自己划的线：**如果你只用一两个 agent、只买一家厂商�
 - [[concepts/ai-tool-specialization]] — 池化统一接线，与「工具专业化」之间的张力
 - [[skills/claude-code-token-optimization]] — 跨账号路由时 prompt cache 的经济学
 - [[synthesis/entities-magpie × concepts-ai-tool-specialization]] — 三层控制平面
+- [[references/magpie-agent-engineering]] — 它的开发体系（一天 170 版怎么来的）
+- [[skills/agent-engineering-guardrails]] — 把这套护栏搬到自己的仓库
 
 ## Sources
 
