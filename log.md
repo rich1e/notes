@@ -305,3 +305,5 @@ title: Wiki Log
 - [2026-12-17T03:14:59Z] INGEST source=repo:github.com/yetone/magpie pages_created=10 pages_updated=2 mode=append
 - [2026-12-17T03:28:14Z] UPDATE source=repo:github.com/yetone/magpie pages_created=1 pages_updated=1 mode=append
 - [2026-12-17T05:43:48Z] INGEST source=url:https://mp.weixin.qq.com/s/kCbn1DSPbhX5ak-2ojAgog pages_created=8 pages_updated=1 mode=append
+- [2026-12-17T05:51:15Z] QUERY query=magpie的Agent工程做了哪些工作/具备哪些能力/值得学习什么（要求基于实际代码或文档） result_pages=8 mode=normal escalated=true candidates_seen=8 candidates_used=4 dropped=4
+- [2026-12-17T05:57:28Z] CAPTURE type=concept page=concepts/completeness-guard.md title="完整性守卫（Completeness Guard）"

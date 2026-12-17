@@ -16,7 +16,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: supporting
 created: 2026-12-17T05:42:19Z
-updated: 2026-12-17T05:42:19Z
+updated: 2026-12-17T05:57:09Z
 relationships:
   - target: "[[concepts/agent-constraint-layers]]"
     type: derived_from
@@ -81,6 +81,7 @@ Agent 被要求「写测试」时，最优的局部策略是**写出能过的测
 ## Related
 
 - [[concepts/agent-constraint-layers]] — 所属层
+- [[concepts/completeness-guard]] — 互补的另一半：防「全绿但漏了一半」
 - [[skills/claude-code-token-optimization]] — 测试成本与上下文成本的权衡
 - [[references/magpie-agent-engineering]] — 原始做法
 

@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-12-17T05:43:48Z
-pages: 684
+updated: 2026-12-17T05:57:30Z
+pages: 685
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-17] INGEST source=repo:github.com/yetone/magpie pages_created=10 pages_updated=2 ...
-- [2026-12-17] UPDATE source=repo:github.com/yetone/magpie pages_created=1 pages_updated=1 ...
 - [2026-12-17] INGEST source=url:https://mp.weixin.qq.com/s/kCbn1DSPbhX5ak-2ojAgog pages_created=8 pages_updated=1 ...
+- [2026-12-17] QUERY query=magpie的Agent工程做了哪些工作/具备哪些能力/值得学习什么（要求基于实际代码或文档） result_pages=8 mode=normal ...
+- [2026-12-17] CAPTURE type=concept page=concepts/completeness-guard.md title=完整性守卫（Completeness Guard）
 
 ## Active Threads
 

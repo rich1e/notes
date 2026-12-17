@@ -16,7 +16,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: supporting
 created: 2026-12-17T05:42:19Z
-updated: 2026-12-17T05:42:19Z
+updated: 2026-12-17T05:57:09Z
 relationships:
   - target: "[[concepts/agent-environment-engineering]]"
     type: derived_from
@@ -80,6 +80,7 @@ magpie 的事故记录里有一条很典型的失败：前端核心脚本设了�
 ## Related
 
 - [[concepts/agent-environment-engineering]] — 上位框架
+- [[concepts/completeness-guard]] — 第 3 层的具体形态：断言枚举完整
 - [[concepts/anti-fake-green-verification]] — 第 2 层的具体实现
 - [[concepts/capability-seam]] — 结构层面的「让替换不需要改调用方」
 - [[references/magpie-agent-engineering]] — 四层的真实样本

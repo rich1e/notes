@@ -17,7 +17,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: supporting
 created: 2026-12-17T05:42:19Z
-updated: 2026-12-17T05:42:19Z
+updated: 2026-12-17T05:57:09Z
 relationships:
   - target: "[[entities/magpie]]"
     type: related_to
@@ -86,6 +86,7 @@ Agent 启动后通过 `AGENTS.md` **路由表**定位任务所属模块，只按
 ## Related
 
 - [[entities/magpie]] — 被观察的仓库
+- [[concepts/completeness-guard]] — 三处穷举式守卫（路由 / 设置 / agent）
 - [[concepts/subsystem-doc-four-sections]] — 子系统契约的物理形态
 - [[references/magpie-code-architecture]] — 代码层面的守卫（lazyre / lean 测试）
 - [[concepts/darwin-ratchet-mechanism]] — 另一个「只进不退」的棘轮，可对照

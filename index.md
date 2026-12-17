@@ -184,6 +184,7 @@ generated_by: obsidian-wiki memory index
 - [[concepts/appearance-based-process-completion-detection]] — tmux 不知道 pane 里进程何时结束,只能从可观测的渲染文本反推。tmux-notify 用「末两行是否匹配 shell 提示符后缀」实现,零插桩但纯启发式 —— 这个权衡有一整套可预期的失败模式。 ( #tmux #shell #automation)
 - [[concepts/multi-vault-routing]] — obsidian-wiki 框架用 symlink + 全局 config 目录管理多个 vault profile,/wiki-switch 改持久默认、@name 单次路由、Config Resolution Protocol 是查找入口。理解这两套机制才能在多 vault 工作流里不踩坑。 ( #obsidian-wiki #framework #vault #routing)
 - [[concepts/subsystem-doc-four-sections]] — magpie 的 docs/subsystems 每篇固定四段：职责与真相来源、运行时路径、约束与失败行为、验证。每条断言都挂 issue 号或用户来源，把「为什么这么写」变成可回溯的一等公民。 ( #ai-coding #ai-agents #concept)
+- [[concepts/completeness-guard]] — 断言「枚举的完整性」而非「行为的正确性」：新增条目必须要么接上实现、要么进例外表并写理由，两边都占或都不占都算失败。它抓的是遗漏——普通测试抓不到的那一类。 ( #ai-agents #ai-coding #testing #concept)
 - [[concepts/workflow-automation-platform]] — 用可视化拖拽 + 预制集成节点把跨应用任务流编排为 DAG 的低代码平台，主流代表：Zapier（云 SaaS 老大）、Make（视觉最强）、n8n（开源+自托管+代码注入）。 ( #workflow-automation #workflow #n8n #zapier #make)
 - [[concepts/weak-rng-key-generation]] — 私钥安全不取决于密码算法强度，而取决于生成私钥所用随机源的熵；用 MT19937 等弱 PRNG（仅 2^32 种子空间）生成的密钥可被暴力枚举。 ( #cryptography #security #prng #key-generation #bitcoin)
 - [[concepts/attribution-shield]] — 在查询发送到模型之前，先预测它会触发哪条敏感记忆，给出预警并把第一人称自我披露改写成一般性问题，从而在不损失回答质量的前提下削弱记忆系统对用户的归因。 ( #ai-agents #llm #prompt-engineering #security)
