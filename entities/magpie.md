@@ -17,7 +17,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: core
 created: 2026-12-17T03:12:37Z
-updated: 2026-12-17T05:42:19Z
+updated: 2026-12-17T07:29:27Z
 relationships:
   - target: "[[concepts/llm-subscription-pooling]]"
     type: implements
@@ -107,6 +107,7 @@ README 自己划的线：**如果你只用一两个 agent、只买一家厂商�
 ## Related
 
 - [[concepts/llm-subscription-pooling]] — 它凭什么能把订阅借给别的 agent
+- [[references/magpie-docs-system]] — 它的 docs/ 怎么分工（6 份流程文档 + 19 份子系统参考）
 - [[concepts/ai-tool-specialization]] — 池化统一接线，与「工具专业化」之间的张力
 - [[skills/claude-code-token-optimization]] — 跨账号路由时 prompt cache 的经济学
 - [[synthesis/entities-magpie × concepts-ai-tool-specialization]] — 三层控制平面

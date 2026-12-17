@@ -2547,6 +2547,13 @@
         "synthesis/concepts-agent-environment-engineering × concepts-agent-operating-system.md",
         "entities/magpie.md"
       ]
+    },
+    "_raw/_archived/magpie-docs-inventory-2026-12-17.md": {
+      "content_hash": "fa78934257b912c61c83576909dfe8fe34f4e3dc3b72fd10f596c7b5ed406a63",
+      "last_ingested": "2026-12-17T07:29:49.555313+00:00",
+      "pages_produced": [
+        "references/magpie-docs-system.md"
+      ]
     }
   },
   "stats": {

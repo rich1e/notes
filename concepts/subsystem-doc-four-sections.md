@@ -16,7 +16,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: supporting
 created: 2026-12-17T03:12:37Z
-updated: 2026-12-17T03:12:37Z
+updated: 2026-12-17T07:29:27Z
 relationships:
   - target: "[[entities/magpie]]"
     type: derived_from
@@ -69,6 +69,7 @@ snapshots:
 ## Related
 
 - [[entities/magpie]] — 该范式的主要样本
+- [[references/magpie-docs-system]] — 这套范式所在的 26 文件体系：两层入口与互链结构
 - [[concepts/ai-tool-specialization]] — 文档与测试绑定的做法
 - [[concepts/bmad-delivery-loop]] — 另一种「交付流程化」的组织思路
 
