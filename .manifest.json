@@ -2515,6 +2515,23 @@
         "skills/swift-lunar-calendar-usage.md",
         "concepts/icalendar-recurrence-rules.md"
       ]
+    },
+    "_raw/_archived/github-yetone-magpie.md": {
+      "content_hash": "29d834b1e73edf58ef3c57b72e42d0cd94957b73c0343cf7c7e65205f896f35f",
+      "last_ingested": "2026-12-17T03:28:07.942863+00:00",
+      "pages_produced": [
+        "entities/magpie.md",
+        "concepts/llm-subscription-pooling.md",
+        "concepts/llm-gateway-routing-modes.md",
+        "concepts/llm-gateway-middleware-hooks.md",
+        "concepts/privacy-masking-local-redaction.md",
+        "concepts/agent-identity-attribution.md",
+        "concepts/subsystem-doc-four-sections.md",
+        "references/magpie-cli.md",
+        "references/magpie-code-architecture.md",
+        "skills/magpie-usage.md",
+        "synthesis/entities-magpie × concepts-ai-tool-specialization.md"
+      ]
     }
   },
   "stats": {

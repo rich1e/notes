@@ -11,7 +11,7 @@ sources:
   - https://joydig.com/notebooklm-mcp-server-claude-code/
   - https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a
 created: 2026-07-26
-updated: 2026-08-23T09:05:00Z
+updated: 2026-12-17T03:12:37Z
 tier: core
 lifecycle: draft
 lifecycle_changed: "2026-07-26"
@@ -172,6 +172,8 @@ claude mcp add -s user notebooklm-mcp -- /home/$USER/.local/bin/notebooklm-mcp
 
 ## Related
 - [[synthesis/concepts-mcp-server-protocol-quirks × entities-google-stitch]]
+- [[concepts/agent-identity-attribution]] — 同构问题：客户端声明（User-Agent）不可信，事实要从副作用痕迹读
+- [[entities/magpie]] — MCP router：给每个 agent 只写一条 hub 条目，避免重复注入
 - [[concepts/mcp-multi-tool-installer]] — `nlm setup add <client>` 多工具分发模式
 - [[skills/claude-code-mcp-auth-patterns]] — 实战：MCP 鉴权与 scope 配置
 - [[synthesis/concepts-mcp-server-protocol-quirks × entities-gemini-notebook-mcp-cli|MCP 协议怪癖 × gemini-notebook-mcp-cli 实现]] — synthesis

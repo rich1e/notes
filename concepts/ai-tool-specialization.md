@@ -6,7 +6,7 @@ summary: "让每个 AI 工具承担自己擅长的窄任务（Stitch = 视觉、
 sources:
   - "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 created: "2026-07-28T00:00:00Z"
-updated: 2026-10-27T00:00:00Z
+updated: 2026-12-17T03:12:37Z
 tier: core
 lifecycle: draft
 lifecycle_changed: "2026-07-28"
@@ -113,6 +113,7 @@ MCP 是专业化分工的**协议基础**——它让"窄而专"的 agent 能以
 - [[synthesis/concepts-ai-tool-specialization × concepts-deterministic-agent-memory|AI 工具专业化 × 确定性 Agent 记忆]] — synthesis：窄调用 + 可回放证据
 - [[synthesis/concepts-agent-team-cost-overhead × concepts-ai-tool-specialization|Agent Team 成本 × AI 工具专业化]] — synthesis：分工的 U 形成本
 - [[synthesis/ai-tool-specialization × bmad-delivery-loop × claude-code-three-modes|专业化的三个轴：领域 × 阶段 × 会话拓扑]] — synthesis：三条正交拆分轴
+- [[synthesis/entities-magpie × concepts-ai-tool-specialization|统一接线 vs 工具专业化]] — synthesis：magpie 统一的是接线面（模型路由 / 工具路由 / 知识注入），不是能力面
 
 ## Sources
 
