@@ -178,6 +178,47 @@ See `wiki-query` and `wiki-export` skills for how the filter is applied.
 - **Write memory through the CLI.** `index.md`, `log.md`, `hot.md`, `_meta/profile.md`, and `_meta/todos.md` are maintained by `obsidian-wiki memory`, which locks and writes atomically. Call `obsidian-wiki memory sync --verb <VERB> --field k=v` after a write operation instead of editing those files by hand — hand edits in a parallel run drop whichever write lands second. The one exception is `## Key Takeaways` in `hot.md`, which is yours: pass it with `memory hot --takeaways`.
 - **Refresh the semantic index at the end of every ingest.** Run `qmd update && qmd embed` after the pages are written. `update` alone only stages the files: an indexed-but-unembedded page matches BM25 keywords but is invisible to vector search, so `wiki-query` silently loses it. Two disjoint collections: `notes-wiki` (compiled pages) and `notes-papers` (`_raw/` + `Clippings/` raw sources). Never cite a `notes-papers` hit as compiled knowledge — cite it as a raw source, separately.
 
+## Gotchas（实测记录）
+
+这几条都是踩过坑后从框架源码或实测确认的，不是推测。按「现象 → 根因 → 正确做法」记。
+
+### 1. 大仓库取源码：不要全量 clone
+
+- **现象**：`git clone --depth 1 https://github.com/<大仓>` 在 96MB 处挂住，`.git/objects/pack/tmp_pack_*` 一直不落地，`shallow.lock` 残留，`rev-parse HEAD` 报 `Needed a single revision`。
+- **根因**：浅克隆仍然要拉该提交的**完整工作树**（含 `site/` 下 660 个 webp、184 个 png 等二进制资产）；卡住的是 checkout 与 blob 传输，不是历史。
+- **正确做法**：只要最新代码 → 稀疏 + blob 过滤，实测 3.2MB、秒级完成。
+
+  ```bash
+  git clone --depth 1 --filter=blob:none --sparse <url> src
+  git -C src sparse-checkout set internal plugins build   # 只取需要的目录
+  ```
+
+- 诊断用 `GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=30` 让网络停滞尽快失败，而不是无限等。
+
+### 2. `[[_raw/...]]` 只有 `_raw/_archived/` 才是合法链接
+
+- **现象**：页面里写 `[[_raw/github-xxx|github-xxx]]`（快照在 `_raw/` 顶层），`obsidian-wiki lint` 报 `broken_links`；把文件挪进 `_raw/_archived/` 后立刻归零。
+- **根因**（源码确认，非经验）：两套解析路径。
+  - 通用链接走 `PageIndex`，而页面集合来自 `vault.py:19` 的 `SKIP_DIRS`（含 `_raw`）→ `iter_md` 永不返回 `_raw/` 下任何文件 → 该目标永远解析不到 → 判为断链（`lint.py:348`、`lint.py:430-434`）。
+  - 特例只有一条：`provenance.py:180` `archive_wikilink_relpath()` 认 **`_raw/_archived/**`**（要求 `len(parts)>=3 且 parts[0]=="_raw" 且 parts[1]=="_archived"`），改用 `(vault/rel).is_file()` 直查文件系统（`lint.py:341-347`）。
+- **推论**：`.md` 后缀可有可无（`archive_wikilink_relpath` 会补），**决定成败的只有 `_raw/_archived/` 这个前缀**。快照放 `_raw/` 顶层 = 必然断链。
+- **正确做法**：`snapshots:` 与正文 Sources 段统一写 `[[_raw/_archived/<stem>|<stem>]]`；manifest 的 key 用归档后的路径。
+
+### 3. `obsidian-wiki ast-extract` 拿不到真调用图（2026.11.9）
+
+- **现象**：对 magpie（9,554 个 `.go`）跑 `ast-extract`，`stats.files_processed` 只有 **2000**；`edges` 里只有 `imports` / `defines` / `inherits`，**没有任何 `calls` 边**；`god_nodes` 前十里全是 `import::testing`、`import::strings` 这类标准库节点。
+- **根因**（源码确认）：
+  - `ast_extractor.py:393` `extract_directory(root, *, max_files: int = 2000)`，`ast_extractor.py:400` 到上限即 `break`，CLI 无参数可调。采样还是遍历序，**恰好漏掉体积最大的 `gateway`/`agent`/`gui`/`library`/`sessions`**。
+  - `LangSpec` 只声明 `class_pat` / `func_pat` / `import_pats`（少数语言有 `inherit_pat`），**没有调用关系模式** → 该工具在任何语言上都产不出 `calls`。
+  - `god_nodes` 按总度数排，import 节点度数最高 → 架构枢纽被顶掉。
+- **替代做法**（确定性、无 LLM）：
+  1. 稀疏浅克隆取全量源码（见第 1 条）；
+  2. 包级 import 图：正则解析 `import (...)` 块，只留模块前缀 → fan-in / fan-out；
+  3. 跨包调用图：先收集每个包导出的 `func`，再在 import 它的包里数 `pkg.Func(` → 得到调用边；
+  4. 嵌入图：解析 `type X struct { ... }` 里的裸类型行（Go 的「继承」）。
+
+  局限：`pkg.Func(` 匹配不区分同名方法与接口分派，得到的是**上界近似**。
+
 ## Architecture Reference
 
 For the full pattern (three-layer architecture, page templates, project org), read `.skills/llm-wiki/SKILL.md`.
