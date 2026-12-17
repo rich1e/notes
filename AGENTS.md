@@ -219,6 +219,24 @@ See `wiki-query` and `wiki-export` skills for how the filter is applied.
 
   局限：`pkg.Func(` 匹配不区分同名方法与接口分派，得到的是**上界近似**。
 
+### 4. 等待型后台任务：不要起独立的 `until` 循环
+
+- **现象**：为等一个慢操作（clone / 编译 / 服务就绪）起了 `until <condition>; do sleep 3; done`，后来主任务被杀、目标目录被换掉或删掉，循环**永不退出**，静默空转（实测跑了 2 小时 48 分才被 `ps` 发现）。
+- **根因**：等待条件与产出者的生命周期**脱钩**。`until` 只轮询状态，不感知「生产者已经死了」——生产者被杀后，状态永远达不到，循环就从「等待」变成「永久空转」。换路径重跑时尤其容易中招：等待者盯着旧路径，新任务跑在另一个路径。
+- **正确做法**：
+  - **把等待和主任务写进同一次调用**：`git clone … && echo ready`，让 shell 自己串行，不产生第二个进程。
+  - 必须后台等待时（例如轮询端口、日志行），用结束条件明确的循环，并**在停主任务时一并停掉等待者**——`TaskStop` 返回成功不等于等待者也退了。
+  - 终止后**复查**，别只信返回值：
+
+    ```bash
+    ps -p <pid>                  # 单个进程是否真的没了
+    pgrep -fl "<目标路径>"        # 还有没有盯着这条路径的壳
+    ```
+
+  - 排查可疑常驻进程的归属：`ps -o ppid= -p <pid>` 反查父进程。
+
+- **一般规则**：起后台任务后，清场按「**谁在等谁**」来做，而不是按「我停了哪一个」来做。
+
 ## Architecture Reference
 
 For the full pattern (three-layer architecture, page templates, project org), read `.skills/llm-wiki/SKILL.md`.
