@@ -10,7 +10,7 @@ summary: 用 SQLite 的 BEGIN IMMEDIATE 锁 + RETURNING 子句实现单机消息
 sources:
   - "https://joecode.com/2026-08-19-sqlite3/"
 created: 2026-08-26T00:00:00Z
-updated: 2026-08-26T00:00:00Z
+updated: 2026-12-17T11:27:20Z
 tier: supporting
 lifecycle: draft
 lifecycle_changed: "2026-08-26"
@@ -103,7 +103,7 @@ COMMIT;
 -- 成功
 UPDATE jobs SET status = 'done', updated_at = datetime('now') WHERE id = ?;
 
--- 失败（带退避重试）
+-- 失败（放回 pending，下一轮即可再认领；示例没有 scheduled_at 延迟列，要退避得自己加）
 UPDATE jobs
 SET status     = CASE WHEN attempts < max_attempts THEN 'pending' ELSE 'failed' END,
     error_msg  = ?,

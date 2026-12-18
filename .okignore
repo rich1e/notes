@@ -39,3 +39,7 @@ HANDOFF.md
 # bash 的 [[ -z "$x" ]] 也会被当成链接),这类"悬空"是流水账的固有属性,
 # 不该靠改历史记录来消除。框架的 graph 分析本来就排除 log,这里对齐。
 log.md
+
+# _readouts/ 是 wiki-narrate 生成的叙事产物:owner AGENTS.md 与 wiki-lint skill 都写明
+# 「不是知识页」,index 与 memory scan 也不收录它,只有 lint 额外计入并报缺 frontmatter。
+_readouts

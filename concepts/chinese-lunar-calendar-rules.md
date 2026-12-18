@@ -5,24 +5,27 @@ tags: [swift, programming, concept]
 aliases: [Chinese lunar calendar rules, 农历规则, 无中气置闰]
 sources:
   - "repo:github.com/wbx1-Ltd/LunarCore-Swift"
+  - "_raw/_archived/Dayfold 全球节日日历技术方案.md"
 summary: >-
   农历不是简单查表：朔日、24 节气、冬至所在月为十一月、无中气置闰、大小月都由 UTC+8 下的天文时刻决定；干支的年/月/日/生肖还各有不同的边界。
 valid_from: 2026-12-03
 provenance:
-  extracted: 0.86
-  inferred: 0.12
+  extracted: 0.84
+  inferred: 0.14
   ambiguous: 0.02
 base_confidence: 0.54
 lifecycle: draft
 lifecycle_changed: 2026-12-03
 tier: supporting
 created: 2026-12-03T06:48:15Z
-updated: 2026-12-03T06:48:15Z
+updated: 2026-12-17T11:14:05Z
 relationships:
   - target: "[[entities/lunarcore-swift]]"
     type: derived_from
   - target: "[[references/lunarcore-swift-astronomical-engine]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/Dayfold 全球节日日历技术方案|Dayfold 全球节日日历技术方案]]"
 ---
 
 # 中国农历编算规则（GB/T 33661-2017）
@@ -124,7 +127,10 @@ relationships:
 - [[skills/swift-lunar-calendar-usage]] — API 用法
 - [[concepts/icalendar-recurrence-rules]] — 格里高利历的循环规则，对照“规则系统如何定义日期”
 - [[concepts/swift-fundamentals]] — Swift 值类型与 `Sendable`
+- [[projects/dayfold/references/dayfold-global-holiday-calendar]] — Dayfold 节日方案把春节 / 端午 / 中秋等农历节日列为 Phase 4，需要独立 `LunarCalendarCalculator`
+- [[concepts/holiday-date-rule-engine]] — 节日规则引擎的四类规则，农历是待扩展的规则类型
 
 ## Sources
 
 - <https://github.com/wbx1-Ltd/LunarCore-Swift> — SPEC.md §3、§8、§12（2026-12-03 克隆读取）
+- [[_raw/_archived/Dayfold 全球节日日历技术方案.md]] — 节日方案对农历节日的需求描述（2026-12-17 摄入）

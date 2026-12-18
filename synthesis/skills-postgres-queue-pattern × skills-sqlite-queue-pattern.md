@@ -14,11 +14,11 @@ sources:
   - "[[entities/postgresql]]"
   - "[[entities/sqlite]]"
 created: 2026-08-27T08:30:00Z
-updated: 2026-08-27T08:30:00Z
+updated: 2026-12-17T11:27:20Z
 summary: "同一个队列模式在两种规模下的落地：SQLite BEGIN IMMEDIATE（进程内，<5K msg/s）vs PostgreSQL SKIP LOCKED（多消费者网络，~10K msg/s）。部署规模而非功能差异决定选型。"
 provenance:
-  extracted: 0.30
-  inferred: 0.60
+  extracted: 0.35
+  inferred: 0.55
   ambiguous: 0.10
 base_confidence: 0.78
 lifecycle: reviewed
@@ -40,7 +40,7 @@ relationships:
 - 都依赖**数据库行锁/事务写锁**实现互斥消费
 - 都提供**至少一次投递**语义（需要幂等消费者）
 - 都有**心跳清理**机制处理 crashed worker
-- 都支持**优先级调度**和**指数退避重试**
+- 都支持**优先级调度**；但重试退避并不对称——PostgreSQL 示例用 `scheduled_at = NOW() + (INTERVAL '1 minute' * attempts)` 做**线性**退避，SQLite 示例只把任务放回 `pending`、没有延迟列（等于立即重试）
 
 选型的核心判断不是功能，而是**部署约束**：单进程还是多机多进程？
 

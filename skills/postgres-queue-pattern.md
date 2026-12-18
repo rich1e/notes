@@ -11,14 +11,14 @@ sources:
   - "https://www.raphaelbauer.com/posts/postgresql-everything/"
   - "https://www.crunchydata.com/blog/message-queuing-using-native-postgresql"
 created: 2026-08-26T00:00:00Z
-updated: 2026-08-26T00:00:00Z
+updated: 2026-12-17T11:22:59Z
 tier: core
 lifecycle: verified
 lifecycle_changed: "2026-08-28"
 base_confidence: 0.85
 provenance:
-  extracted: 0.80
-  inferred: 0.17
+  extracted: 0.78
+  inferred: 0.19
   ambiguous: 0.03
 relationships:
   - target: "[[entities/postgresql]]"
@@ -26,6 +26,8 @@ relationships:
   - target: "[[concepts/database-as-platform]]"
     type: derived_from
   - target: "[[skills/sqlite-queue-pattern]]"
+    type: related_to
+  - target: "[[synthesis/concepts-database-as-platform × concepts-no-llm-hot-path]]"
     type: related_to
 ---
 
@@ -107,7 +109,7 @@ SET status = CASE
     error_msg = $2,
     scheduled_at = CASE
                      WHEN attempts < max_attempts
-                     THEN NOW() + (INTERVAL '1 minute' * attempts)  -- 指数退避
+                     THEN NOW() + (INTERVAL '1 minute' * attempts)  -- 线性退避（间隔随 attempts 线性增长）
                      ELSE scheduled_at
                    END,
     updated_at = NOW()
@@ -148,6 +150,8 @@ FOR UPDATE SKIP LOCKED;
 -- 更新游标
 UPDATE subscriptions SET last_id = $last_id WHERE subscriber_id = $1;
 ```
+
+> ⚠️ 上面的 `FOR UPDATE SKIP LOCKED` 与"每个订阅者都收到同一条消息"互相矛盾：被另一个订阅者锁住的行会被**跳过**而不是等待，于是该订阅者会漏掉这批消息。扇出场景应改用不带 `SKIP LOCKED` 的普通 `SELECT`（只读不需要行锁），或为每个订阅者建独立投递表。^[inferred]
 
 ## 投递语义
 
@@ -201,4 +205,5 @@ WHERE status = 'processing'
 - [[concepts/database-as-platform]]
 - [[concepts/postgres-extensions-ecosystem]]
 - [[references/postgresql-for-everything]]
+- [[synthesis/concepts-database-as-platform × concepts-no-llm-hot-path]] — synthesis: 本页被列为 database-as-platform 的典型落地（消息队列）
 - [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]] — synthesis: 同一队列模式在两种规模下的落地

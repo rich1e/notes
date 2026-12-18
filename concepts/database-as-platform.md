@@ -12,7 +12,7 @@ sources:
   - "https://amazingcto.com/posts/postgres-for-everything/"
   - "https://joecode.com/2026-08-19-sqlite3/"
 created: 2026-08-26T00:00:00Z
-updated: 2026-08-26T12:00:00Z
+updated: 2026-12-17T11:25:28Z
 tier: core
 lifecycle: verified
 lifecycle_changed: "2026-08-28"
@@ -28,6 +28,10 @@ relationships:
     type: extends
   - target: "[[concepts/postgres-extensions-ecosystem]]"
     type: uses
+  - target: "[[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]]"
+    type: related_to
+  - target: "[[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]]"
+    type: related_to
 ---
 
 # 数据库即平台 — Database as Platform
@@ -103,6 +107,8 @@ SQLite（嵌入式，进程内，单文件）
 
 每一步迁移都需要"真实的、已经发生的"性能或功能瓶颈作为触发条件，而非预防性判断。
 
+队列场景把这条阶梯落到了具体机制上（SQLite `BEGIN IMMEDIATE` → PostgreSQL `SKIP LOCKED` → PGMQ / Kafka），见 [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]]。同一哲学在 agent session log 场景的延伸（单个 `.db` 文件即完整会话历史）见 [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]]。
+
 ## 反模式
 
 - **预防性复杂化**：在还没写第一行业务代码时就决定"肯定需要 Kafka 和 Elasticsearch"
@@ -139,3 +145,5 @@ SQLite（嵌入式，进程内，单文件）
 - [[references/sqlite-for-everything]]
 - [[synthesis/concepts-database-as-platform × concepts-no-llm-hot-path]] — synthesis: 两种「以简驭复」原则的同构性
 - [[synthesis/entities-sqlite × entities-postgresql]] — synthesis: 同一哲学的进程内端与网络端
+- [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]] — synthesis: 队列场景的选型阶梯与两库落地
+- [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]] — synthesis: 该哲学在 agent session log 存储上的延伸

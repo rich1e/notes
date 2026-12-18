@@ -17,7 +17,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: core
 created: 2026-12-17T03:12:37Z
-updated: 2026-12-17T07:29:27Z
+updated: 2026-12-17T11:27:20Z
 relationships:
   - target: "[[concepts/llm-subscription-pooling]]"
     type: implements
@@ -37,6 +37,7 @@ relationships:
     type: related_to
 snapshots:
   - "[[_raw/_archived/github-yetone-magpie|github-yetone-magpie]]"
+  - "[[_raw/_archived/wechat-2026-12-08-magpie-170-versions|wechat-2026-12-08-magpie-170-versions]]"
 ---
 
 # magpie
@@ -84,7 +85,7 @@ Go 单体，`internal/` 下 9,554 个 `.go` 文件、159 个包。**按体积和
 
 内置插件以 Go 包形式挂在 `plugins/`：`budget`、`gateway`、`groups`、`middleware`、`otel`、`redact`、`rotation`、`routing`、`search`、`sessions`、`tools`、`usage`、`warmups`。`plugins/all` 只被 `main.go` 引入，所以核心代码和测试可以在完全不带插件的情况下跑。
 
-`docs/subsystems/` 下有 24 篇架构文档，每篇固定四段式（职责与真相来源 / 运行时路径 / 约束与失败行为 / 验证），这个写作范式本身值得单独记：[[concepts/subsystem-doc-four-sections]]。
+`docs/subsystems/` 下有 19 篇架构文档（另有 1 份索引 `README.md`），每篇固定四段式（职责与真相来源 / 运行时路径 / 约束与失败行为 / 验证），这个写作范式本身值得单独记：[[concepts/subsystem-doc-four-sections]]。
 
 ## Agent 工程实践（比产品本身更值得学）
 

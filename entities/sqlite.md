@@ -11,7 +11,7 @@ sources:
   - "https://joecode.com/2026-08-19-sqlite3/"
   - "https://sqlite.org/fts5.html"
 created: 2026-08-26T00:00:00Z
-updated: 2026-08-26T00:00:00Z
+updated: 2026-12-17T11:25:28Z
 tier: core
 lifecycle: verified
 lifecycle_changed: "2026-08-28"
@@ -30,6 +30,10 @@ relationships:
   - target: "[[skills/sqlite-queue-pattern]]"
     type: related_to
   - target: "[[concepts/sqlite-as-file-format]]"
+    type: related_to
+  - target: "[[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]]"
+    type: related_to
+  - target: "[[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]]"
     type: related_to
 ---
 
@@ -109,6 +113,8 @@ SQLite
 - 需要多数据中心的分布式写入协调
 - 数据量超出单机 SSD 的合理范围（通常是数百 GB 到 TB 级）
 
+队列场景的升级阶梯（`BEGIN IMMEDIATE` → `SKIP LOCKED` → PGMQ / Kafka）与两库吞吐对照见 [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]]；SQLite 作为 agent session log 载体的论证见 [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]]。
+
 ## 为什么 SQLite 能做到这些
 
 **核心原因**：SQLite 消除了"系统边界"。你的数据不需要跨越进程、网络、序列化协议才能被处理。
@@ -126,3 +132,5 @@ SQLite
 - [[skills/sqlite-queue-pattern]]
 - [[concepts/sqlite-as-file-format]]
 - [[synthesis/entities-sqlite × entities-postgresql]] — synthesis: 同一哲学的进程内端与网络端
+- [[synthesis/skills-postgres-queue-pattern × skills-sqlite-queue-pattern]] — synthesis: SQLite 队列与 PostgreSQL 队列的同构与选型
+- [[synthesis/concepts-sqlite-as-file-format × concepts-durable-session-log]] — synthesis: SQLite 作为 append-only session log 载体

@@ -207,6 +207,8 @@ generated_by: obsidian-wiki memory index
 - [[concepts/agent-app-state-discovery]] — 同时跑多个编码 agent 的桌面应用如何知道 agent 在 working/waiting/done：全局 hooks、进程级包装、终端 OSC 7501、agent 自有协议四条路线，以及各自的「残留半径」与保真度取舍。 ( #ai-agents #claude-code #mcp #cli)
 - [[concepts/programming-pattern-categories]] — battle-tested-patterns 提出的"代码级"模式分类法：数据结构/并发/系统/内存/行为，按运行时职责切分，与 GoF 设计模式互补而非替代。 ( #design-patterns #programming-patterns #taxonomy #concepts)
 - [[concepts/llm-gateway-middleware-hooks]] — 网关把每个请求的三段（入站改写、流式事件、整包答复）开放成 JS 钩子，且采用 fail-open：钩子抛错或超时就当没挂过，请求原样放行。这套模型足以复刻 New API 的 channel 能力而无需改核心。 ( #llm #ai-agents #ai-integration #concept)
+- [[concepts/holiday-date-timezone-safety]] — 节日日期应以年月日作为逻辑标识而不是 Unix 时间戳：西方节日用 Gregorian 计算，展示用用户所在地区的 Calendar 与 TimeZone，避免跨时区转换造成日期偏移。 ( #programming #swift #ios #app-architecture)
+- [[concepts/holiday-date-rule-engine]] — 离线节日日历的日期计算模型：固定日期、每月第 N 个星期几、复活节、相对偏移四类规则，用带类型标识的 Codable 结构而非关联值枚举，便于 JSON 编码与扩展农历 / 伊斯兰历。 ( #design-patterns #programming #swift #extensibility)
 - [[concepts/accessibility-aware-shapestyle]] — SwiftUI 的 ShapeStyle 可以在 resolve(in:) 里读取 EnvironmentValues，从而让「颜色 + 图案」这类无障碍替代方案随 Differentiate Without Color 自动切换，而调用方无需分支。 ( #swiftui #ios #ux #concept)
 - [[concepts/design-system-as-ai-context]] — 把设计系统（颜色 token、字号、布局规则）编码为 agent 可读的 DESIGN.md，作为 AI 编码 agent 的硬约束输入，避免 agent 在设计决策上反复猜测耗 token。 ( #ux #ai-context #design-tokens #concept #llm)
 - [[concepts/config-load-order-and-override]] — 配置覆盖由执行顺序决定，不是由优先级标记决定。gpakosz 的 #!important 是提前 source 的 pass、TPM 插件是 run -b 后台加载、oh-my-tmux 主题重算在 .local 之后、starship 在 oh-my-zsh 之后 —— 四个实例，同一法则。 ( #tmux #shell #debugging)
@@ -469,6 +471,7 @@ generated_by: obsidian-wiki memory index
 - [[references/kimi-k3-video-analysis-reportify]] — 哈佛老徐对 Kimi K3 的深度分析（12分钟，2026-07-20）。涵盖官方技术原文、Artificial Analysis 综合排名、Anthropic Fable-5 禁令背景、国产芯片路径图、K3 的四大全球影响。 ( #chinese-ai #geopolitics #semiconductor)
 - [[references/mechanical-watch-mechanics]] — 机械表七大核心部件：主发条→发条盒→轮系→擒纵机构→摆轮→拨针轮→表盘，能量流动路径与各部件作用。 ( #personal #book)
 - [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]] — 火山引擎架构老林 SwiftUI 教程：用 ZStack + offset(y: -keyboardFrame.height) 实现键盘跟随工具栏的完整代码；vault 既有概念 [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] 已识别为反模式，本页保留以做对照。 ( #swiftui #ios #keyboard #volcengine #tutorial)
+- [[references/holiday-data-open-source-projects]] — date-holidays、python-holidays、Nager.Date、Workalendar、holiday-calculator 五个开源项目在节日规则与法定节假日数据上的分工；许可证、数据来源与商业使用限制均未核查。 ( #open-source #github #programming)
 
 ## Synthesis
 
@@ -599,6 +602,7 @@ generated_by: obsidian-wiki memory index
 - [[projects/dayfold/skills/dayone-photo-library-picker]] — 自研 Photos 框架深色多选选择器：PHCachingImageManager 组级视口预热、 .opportunistic 二次回调、≤2048px 选择器内统一降采样回传，配合照片 EXIF 时间/坐标锚点采纳与代际校验反向地理编码。 ( #ios #swiftui #photos #performance #app-architecture)
 - [[projects/dayfold/dayfold]] — 暖色风格的 iOS 个人日记 App，MVVM + SwiftUI + Core Data/CloudKit；抽屉式导航，自定义 暖色主题与多视图浏览（时间轴/相册/地图/日历/照片墙）。 ( #ios #swiftui #core-data #cloudkit #dayfold)
 - [[projects/dayfold/references/stitch-design-system]] — Dayfold 项目的 Google Stitch 设计系统资产索引：DESIGN.md、设计系统 ID、生成屏幕记录及本地文件布局。 ( #dayfold #stitch #ux #ios #ui-design)
+- [[projects/dayfold/references/dayfold-global-holiday-calendar]] — Dayfold 离线全球节日日历的方案设计：Swift 规则引擎 + JSON 节日数据 + Foundation Calendar，四类日期规则、七国首期覆盖、四阶段落地；目前仍是计划，尚未实现。 ( #dayfold #ios #swift #swiftui #app-architecture)
 - [[projects/dayfold/references/app-icon-resources-layout]] — Dayfold 5 个图标的资源分布：1 主 + 4 alternate（IconPixel / IconClassic1-3）； 每个 alternate 由 .appiconset + *Preview.imageset + Info.plist CFBundleAlternateIcons 三处共同注册， 切换通过 UIApplication.setAlternateIconName 触发。 ( #ios #swift #swiftui #app-icon)
 - [[projects/dayfold/concepts/architecture-overview]] — 抽屉式根容器 + MVVM + 共享 CoreDataStack 单例：App 注入 viewContext， View 全部通过 @Environment 取 context，ViewModel 用 @StateObject 持有并保存。 ( #ios #swiftui #core-data #app-architecture)
 - [[projects/dayfold/references/source-tree]] — dayfold/dayfold/ 下的模块划分：Models / Services / ViewModels / Views (Entry / Timeline / Map / Tags / Common) / Extensions，App 入口 dayfoldApp.swift。 ( #ios #swift #swiftui #codebase-structure)
@@ -718,7 +722,3 @@ generated_by: obsidian-wiki memory index
 - [[sources/t3-code-official-site]] — T3 Code 官网与下载页：MIT 开源的「coding agents 控制平面」，不自售 token、复用已有 agent 订阅， 支持桌面 / 网页 / 手机三端与跨平台安装方式。 ( #t3-code #ai-agents #open-source #cli)
 - [[sources/awesome-design-md-repo]] — VoltAgent 团队维护的 DESIGN.md 精选集，含 74 个真实站点（Claude / Vercel / Notion / Linear / Stripe 等）的 design analysis，遵循 Google Labs 官方 DESIGN.md 规范。 ( #design-system #ai-coding #stitch #voltagent #source)
 - [[sources/li-hongyi-genai-2025]] — 台大李宏毅 2025 春《生成式AI导论》13 讲中文课，零 ML 背景友好：ML/DL 基础 → 各模态生成模型 → 指令微调 → Agent → 测试时计算 → AI 安全对齐。 ( #llm #education #course)
-
-## Uncategorized
-
-- [[Untitled]] — 1234

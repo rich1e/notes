@@ -10,7 +10,7 @@ sources:
   - "https://www.raphaelbauer.com/posts/postgresql-everything/"
   - "https://www.postgresql.org/"
 created: 2026-08-26T00:00:00Z
-updated: 2026-08-26T00:00:00Z
+updated: 2026-12-17T11:22:59Z
 tier: core
 lifecycle: verified
 lifecycle_changed: "2026-08-28"
@@ -30,6 +30,10 @@ relationships:
     type: related_to
   - target: "[[references/postgresql-for-everything]]"
     type: related_to
+  - target: "[[concepts/programming-pattern-categories]]"
+    type: related_to
+  - target: "[[entities/battle-tested-patterns]]"
+    type: related_to
 ---
 
 # PostgreSQL — 开源关系数据库的首选默认项
@@ -48,7 +52,7 @@ relationships:
 ## 原生能力
 
 ### 结构化数据（SQL 核心）
-- ACID 事务、多版本并发控制（MVCC）
+- ACID 事务、多版本并发控制（MVCC）——实现层面的分类与跨实现对比见 [[concepts/programming-pattern-categories]]（该页把 PostgreSQL 的 MVCC 当作「并发」与「系统」两类的交叉例，并与 etcd 的实现对照）
 - 复杂查询：窗口函数、CTE、递归查询
 - 分区表、并行查询
 
@@ -137,4 +141,6 @@ SELECT * FROM topics WHERE path <@ 'Science.Computer';
 - [[concepts/postgres-extensions-ecosystem]]
 - [[skills/postgres-queue-pattern]]
 - [[references/postgresql-for-everything]]
+- [[entities/battle-tested-patterns]] — PostgreSQL 是其提炼代码级模式的生产源码库之一
+- [[concepts/programming-pattern-categories]] — MVCC / WAL 等实现模式的分类视角
 - [[synthesis/entities-sqlite × entities-postgresql]] — synthesis: 同一哲学的进程内端与网络端

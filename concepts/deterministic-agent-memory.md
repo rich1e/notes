@@ -12,7 +12,7 @@ sources:
   - https://github.com/clay-good/OpenLore
   - _raw/_archived/github-clay-good-OpenLore.txt (gitingest export, clay-good/OpenLore, 2026-08-03)
 created: 2026-08-03T12:15:00Z
-updated: 2026-08-23T09:05:00Z
+updated: 2026-12-17T11:23:29Z
 summary: 用确定性算法(图分析 / BM25 / grep / git diff / 签名比对)而非 embedding 检索,给 agent 提供"事实层"记忆:同问题同答案、stale 显式标注、引用可点回源码。
 tier: core
 lifecycle: reviewed
@@ -20,8 +20,8 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 lifecycle_changed: 2026-08-03
 base_confidence: 0.82
 provenance:
-  extracted: 0.92
-  inferred: 0.08
+  extracted: 0.87
+  inferred: 0.13
   ambiguous: 0
 relationships:
   - target: "[[entities/openlore]]"
@@ -33,6 +33,18 @@ relationships:
   - target: "[[concepts/claude-mem-memory-architecture]]"
     type: related_to
   - target: "[[concepts/agent-operating-system]]"
+    type: related_to
+  - target: "[[references/magpie-code-architecture]]"
+    type: related_to
+  - target: "[[concepts/completeness-guard]]"
+    type: related_to
+  - target: "[[concepts/anti-fake-green-verification]]"
+    type: related_to
+  - target: "[[concepts/agent-constraint-layers]]"
+    type: related_to
+  - target: "[[references/magpie-docs-system]]"
+    type: related_to
+  - target: "[[concepts/ai-tool-specialization]]"
     type: related_to
 
 ---
@@ -63,6 +75,8 @@ agent 拿到一个事实 / 一个推荐 / 一个判定时,**能立刻回放到�
 
 详见 [[concepts/static-analysis-knowledge-graph]]。每条边可追到源码,可重放。
 
+> **2026-12 复核:"每条边可追到源码"取决于抽取器**。在 magpie(9,554 个 `.go` / 159 包)上实测,vault 自带的 `obsidian-wiki ast-extract` **不产出 `calls` 边**(`LangSpec` 没有调用关系模式)、有 2,000 文件硬上限(采样恰好漏掉体积最大的 `gateway`/`agent`/`gui`/`library`/`sessions`),`god_nodes` 还被标准库 import 节点占满——图骨架不会自动给你调用关系。可用的替代是自建确定性抽取:包级 import 图 + `pkg.Func(` 计数 + 匿名嵌入解析,代价是调用图只是**上界近似**(不区分同名方法与接口分派)。详见 [[references/magpie-code-architecture]]。^[inferred]
+
 ### 2. **BM25 + 签名比对作 fallback**
 
 无 embedding 服务时 `search_code` / `orient` / `suggest_insertion_points` 自动降级到 BM25 关键词检索 + 签名级比对。语义弱但**确定**。
@@ -77,6 +91,11 @@ not-found 不给相似替代
 ```
 
 `locate_symbol_span` 工具的返回格式——这是 agent "**精确编辑已知符号**"的安全契约。
+
+2026-12 又多了两个同族样本,都不在记忆层而在外围检查层^[inferred]。
+
+- [[concepts/completeness-guard]] —— 双向一致性检查必须自带**规模下界断言**(`len(routes) < 200` 即 fail):抽取器一旦失效得到空清单,空集与任何集合都不冲突,守卫会**静默通过**。这与 stale 显式标注是同一条纪律——不让"没验"看起来像"验过了"^[inferred]。
+- [[concepts/anti-fake-green-verification]] —— 修 bug 的变更要回退修复代码,确认新测试在旧代码上**明确 FAIL**;只看到绿等于没验。这与 `verify_claim` 拒绝返回"看起来对"是同一个动作^[inferred]。
 
 ## "事实层"接哪几类问题
 
@@ -112,6 +131,11 @@ not-found 不给相似替代
 
 详见 [[concepts/claude-mem-memory-architecture]] 与 [[concepts/agent-operating-system]]。
 
+2026-12 的两条补充(都晚于本页上一版):
+
+- **文档侧的 freshness 纪律**:[[references/magpie-docs-system]] 记录 magpie 的 `docs/` 靠"单一真相 + 链接而非复制 + 与 PR 同生共死"防散文静默过期,并写明 *"A documentation update alone does not prove the implementation."*;能自动查的只有"源码链接是否仍解析"一条。这是把 fresh/stale verdict 的思路用在散文层,而不是给散文配 embedding^[inferred]。
+- **多 agent 交接是确定性衰减点**:[[concepts/ai-tool-specialization]] 把任务拆给窄 agent 后,若交接只传自然语言摘要,下一个 agent 拿到的是"X 可能是 dead code"而不是"X 在 commit abc 的调用图里没有 caller",确定性层的收益在交接处被抵消。正确形态是**传引用与判定,不传转述**(论证见 [[synthesis/concepts-ai-tool-specialization × concepts-deterministic-agent-memory|AI 工具专业化 × 确定性 Agent 记忆]])^[inferred]。
+
 ## 实现这个模式的清单
 
 ```text
@@ -125,6 +149,8 @@ not-found 不给相似替代
 [ ] 增量 watch 模式设 stale 边界(超过预算显式标 stale,不静默)
 [ ] "Honesty contract":亏损挨着赢一起发,benchmark 全公开
 ```
+
+这套清单能全部写成机器可判的条目,是因为它落在 [[concepts/agent-constraint-layers]] 的第 2/3 层(强制函数 / 不变量);第 4 层软提示(`AGENTS.md` 散文)做不到"同 query 同答案",只能改变分布^[inferred]。
 
 ## 谁该用确定性 fact layer
 
@@ -142,6 +168,12 @@ not-found 不给相似替代
 - [[concepts/commit-gate-guardrails]] —— 落地到 CI
 - [[concepts/claude-mem-memory-architecture]] —— 互补的经验记忆层
 - [[concepts/agent-operating-system]] —— 上层五层 memory 框架
+- [[references/magpie-code-architecture]] —— 第二实现:自建确定性抽取的实测与工具硬限制
+- [[concepts/completeness-guard]] —— 显式失败家族:先证明枚举非空,再拿它比对
+- [[concepts/anti-fake-green-verification]] —— 显式失败家族:回退修复确证 FAIL
+- [[references/magpie-docs-system]] —— 文档侧的 freshness 纪律(与 PR 同生共死)
+- [[concepts/ai-tool-specialization]] —— 交接处只传引用,不传转述
+- [[concepts/agent-constraint-layers]] —— 为什么这份清单能全部机器可判
 
 ## Related
 

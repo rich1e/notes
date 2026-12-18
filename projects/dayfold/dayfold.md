@@ -7,26 +7,30 @@ tags:
   - core-data
   - cloudkit
   - dayfold
-sources: [projects/dayfold]
+sources:
+  - projects/dayfold
+  - "_raw/_archived/Dayfold 全球节日日历技术方案.md"
 summary: >-
   暖色风格的 iOS 个人日记 App，MVVM + SwiftUI + Core Data/CloudKit；抽屉式导航，自定义
   暖色主题与多视图浏览（时间轴/相册/地图/日历/照片墙）。
 provenance:
   extracted: 0.55
-  inferred: 0.40
-  ambiguous: 0.05
+  inferred: 0.42
+  ambiguous: 0.03
 base_confidence: 0.78
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 tier: core
 created: 2026-06-29T00:00:00Z
-updated: 2026-11-13T04:27:55Z
+updated: 2026-12-17T11:14:05Z
 relationships:
   - target: "[[entities/google-stitch]]"
     type: uses
   - target: "[[concepts/emotion-wave-visualization]]"
     type: uses
+snapshots:
+  - "[[_raw/_archived/Dayfold 全球节日日历技术方案|Dayfold 全球节日日历技术方案]]"
 ---
 
 
@@ -94,3 +98,14 @@ Stitch Design System Asset ID：`assets/4b1bee32e3894e98a837dda03816a473`
 
 - [[projects/dayfold/references/source-tree]] — 当前源码目录布局与各模块职责。
 - [[projects/dayfold/references/app-icon-resources-layout]] — 5 个图标(1 主 + 4 alternate)的三处资源分布与 Info.plist 命名约束。
+
+## 规划中的节日日历（未实现）
+
+- [[projects/dayfold/references/dayfold-global-holiday-calendar]] — 离线全球节日日历方案：Swift 规则引擎 + JSON 节日数据 + Foundation Calendar，首期覆盖 CN / US / GB / DE / FR / CA / AU，四阶段落地。
+- [[concepts/holiday-date-rule-engine]] — 固定日期 / NthWeekday / 复活节 / 相对偏移四类规则与可扩展历法。
+- [[concepts/holiday-date-timezone-safety]] — 节日日期用年月日逻辑标识而非时间戳，避免跨时区偏移。
+- [[references/holiday-data-open-source-projects]] — 五个开源节日数据/规则项目参考，许可证未核查。
+
+## Sources
+
+- [[_raw/_archived/Dayfold 全球节日日历技术方案.md]] — 节日日历方案草稿（2026-12-17 摄入）

@@ -6,18 +6,19 @@ aliases: [RFC 5545, RRULE, iCalendar recurrence, 循环规则]
 sources:
   - "repo:github.com/mattt/swift-rrule"
   - "https://nshipster.com/cron-and-calendar-recurrencerule"
+  - "_raw/_archived/Dayfold 全球节日日历技术方案.md"
 summary: >-
   RFC 5545 定义的 RRULE 语法与展开语义：FREQ 与 BY* 部件如何筛选/展开日期、DTSTART 如何补全信息、WKST 与周编号、夏令时边界，以及 400 年周期作为终止判据；附 cron 表达力对照。
 provenance:
-  extracted: 0.85
-  inferred: 0.13
+  extracted: 0.83
+  inferred: 0.15
   ambiguous: 0.02
 base_confidence: 0.66
 lifecycle: draft
 lifecycle_changed: 2026-12-02
 tier: supporting
 created: 2026-12-02T07:20:20Z
-updated: 2026-12-02T09:27:38Z
+updated: 2026-12-17T11:14:05Z
 relationships:
   - target: "[[entities/swift-rrule]]"
     type: related_to
@@ -25,6 +26,8 @@ relationships:
     type: related_to
   - target: "[[misc/web-nshipster-com-cron-calendar-recurrencerule]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/Dayfold 全球节日日历技术方案|Dayfold 全球节日日历技术方案]]"
 ---
 
 # iCalendar 循环规则（RFC 5545 RRULE）
@@ -134,8 +137,10 @@ Apple 自己的美国假日日历也不尝试：感恩节写成 RRULE，复活�
 - [[entities/swift-rrule]] — 按本语义实现的 Swift 库
 - [[references/swift-rrule-internals]] — 上述语义如何落到解析器与展开引擎
 - [[concepts/swift-fundamentals]] — Swift 值类型与枚举建模
+- [[concepts/holiday-date-rule-engine]] — 节日引擎的四类规则；其中「每月第 N 个星期几」等价于 `FREQ=YEARLY;BYMONTH=…;BYDAY=…` 的受限子集 ^[inferred]
 
 ## Sources
 
 - <https://github.com/mattt/swift-rrule> — README 与 DocC 中引述的 RFC 5545 条款（2026-12-02 克隆读取）
 - <https://nshipster.com/cron-and-calendar-recurrencerule> — cron 对照、感恩节历史与 computus 论证（2026-11-23）
+- [[_raw/_archived/Dayfold 全球节日日历技术方案.md]] — 节日引擎的 `NthWeekdayRule` 建模（2026-12-17 摄入）
