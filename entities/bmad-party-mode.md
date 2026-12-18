@@ -10,7 +10,7 @@ tags:
 sources:
   - "https://github.com/bmad-code-org/bmad-method"
 created: "2026-08-05T07:00:00Z"
-updated: "2026-08-05T07:00:00Z"
+updated: "2026-12-18T02:12:02Z"
 summary: "BMad Party Mode 把 5 个命名 agent 召进同一对话房间对话，4 种运行模式（session/auto/subagent/agent-team），可自建 cast + 持久化自定义 party。"
 provenance:
   extracted: 0.88
@@ -115,3 +115,4 @@ Party Mode 在 v6.10 加了一个 **anti-consensus club** 内置 persona 组（W
 - [[concepts/claude-code-agent-teams]] — 底层 agent teams 模式
 - [[skills/bmad-customize-skill]] — 定制 party 默认
 - [[synthesis/concepts-bmad-delivery-loop × entities-bmad-party-mode|4 阶段时序主轴 × Party 决策并发]] — synthesis
+- [[synthesis/concepts-agent-operating-system × entities-bmad-party-mode]] — synthesis：checkpoint 单写者协议无处存被否决方案

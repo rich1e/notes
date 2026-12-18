@@ -9,7 +9,7 @@ tags:
 sources:
   - "https://github.com/cbmongithub/cli-loaders"
 created: 2026-11-12T08:56:06Z
-updated: 2026-11-12T09:03:26Z
+updated: 2026-12-18T02:12:02Z
 summary: "TypeScript 终端 loader 集合：78 个 loader / 10 类，导出 {speed,keyframes} 数据与 initCliLoader；v3.0.0 用常量时间查表 + tree shaking，MIT，配套 cliloaders.com。"
 tier: supporting
 lifecycle: draft
@@ -80,6 +80,7 @@ README 的 Special Thanks 明确写着：部分 loader 的 JSON 来自 `cli-spin
 - [[skills/cli-loaders-usage]] — 在项目里使用
 - [[entities/rattles]] — 同源的 Rust 实现：把时钟与输出都交给调用方
 - [[concepts/spinner-library-design-space]] — 两个库的设计空间对照
+- [[synthesis/entities-cli-loaders × concepts-terminal-carriage-return-animation]] — synthesis：素材库 API 表达不了回车符动画的三条隐含假设
 
 ## Sources
 

@@ -9,7 +9,7 @@ tags:
 sources:
   - "repo:rickstaa/tmux-notify"
 created: 2026-10-21T00:00:00Z
-updated: 2026-10-21T00:00:00Z
+updated: 2026-12-18T02:12:02Z
 summary: "rickstaa/tmux-notify —— TPM 可装的 tmux 插件,poll pane 渲染内容尾部是否匹配 shell 提示符后缀来判断进程结束,并经 OS / Telegram / Pushover / 自定义命令四种渠道通知。"
 tier: supporting
 lifecycle: draft
@@ -129,6 +129,7 @@ if echo "$output" | tail -n2 | grep -e $prompt_suffixes &> /dev/null; then
 - [[entities/gpakosz-tmux]] — 本地用的 tmux 配置仓库
 - [[skills/tmux-gpakos-config]] — gpakosz 下的插件配置(含 TPM 声明的注意事项)
 - [[concepts/tmux-local-override-pattern]] — `.local` 覆写层,插件声明该写哪
+- [[synthesis/concepts-appearance-based-process-completion-detection × entities-tmux-notify]] — synthesis：两层失败在用户侧收敛成同一个「没通知」
 
 ## Sources
 

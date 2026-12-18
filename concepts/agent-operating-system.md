@@ -6,7 +6,7 @@ sources:
   - "_raw/agent-operating-system.txt"
 source_url: "_raw/agent-operating-system.txt"
 created: "2026-07-31"
-updated: 2026-12-17T05:42:19Z
+updated: 2026-12-18T02:12:02Z
 summary: "AOS 是支持多会话连续 AI 工作流的 agent 架构框架：五层 memory 分工(Handoff / Auto / claude-mem / ADR / Knowledge Base)+ compact checkpoint 模板 + 事件驱动更新策略。"
 provenance:
   extracted: 0.85
@@ -178,3 +178,4 @@ uses:
 - [[synthesis/concepts-bmad-delivery-loop × concepts-agent-operating-system]] — synthesis：BMad 4 阶段工作流节奏 vs AOS 5 层跨会话 memory 架构
 - [[synthesis/concepts-agent-environment-engineering × concepts-agent-operating-system]] — synthesis：约束连续 vs 记忆连续，同构的外置持久层
 - [[concepts/agent-environment-engineering]] — 业务侧的约束工程（与记忆侧对偶）
+- [[synthesis/concepts-agent-operating-system × entities-bmad-party-mode]] — synthesis：单写者 checkpoint 模板 vs 多写者分歧

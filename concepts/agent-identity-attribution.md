@@ -16,7 +16,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: supporting
 created: 2026-12-17T03:12:37Z
-updated: 2026-12-17T03:12:37Z
+updated: 2026-12-18T02:12:02Z
 relationships:
   - target: "[[entities/magpie]]"
     type: derived_from
@@ -78,6 +78,7 @@ magpie 的 `agentOf` 按固定顺序退化：
 - [[entities/magpie]] — 宿主
 - [[concepts/mcp-server-protocol-quirks]] — 同构的「声明不可信」问题
 - [[concepts/llm-gateway-routing-modes]] — 归因是路由与计费的输入
+- [[synthesis/concepts-agent-identity-attribution × entities-magpie]] — synthesis：判定链可靠性 = 接入摩擦
 
 ## Sources
 

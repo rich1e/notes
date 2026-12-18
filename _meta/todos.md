@@ -3,8 +3,8 @@ title: Todo Index
 category: _meta
 tags: [meta/todos]
 sources: [conversation]
-created: 2026-12-02
-updated: 2026-12-02
+created: 2026-12-18
+updated: 2026-12-18
 generated_by: obsidian-wiki memory todo
 ---
 
@@ -42,6 +42,24 @@ safe to edit by hand — the table round-trips. An open item untouched for
 | t29 | open | 相同任务集上，3 个专业 agent 与 3 个通用 agent 的总 token、返工次数与最终质量对照，验证专业化 U 形成本模型 | synthesis/concepts-agent-team-cost-overhead × concepts-ai-tool-specialization.md | 2026-12-02 | 2026-12-02 |
 | t30 | open | Agent Teams 在 /resume 后是否读取 shared MD / mailbox？残留 file lock 是否会阻塞下一次团队？ | synthesis/concepts-claude-code-agent-teams × concepts-deterministic-agent-memory.md | 2026-12-02 | 2026-12-02 |
 | t31 | open | SwiftUI body 的 MainActor 保证在不同 SDK 版本是否一致？Observation 下跨 actor 的 @Observable 类型应如何标注隔离？ | synthesis/swift-concurrency × swiftui-framework.md | 2026-12-02 | 2026-12-02 |
+| t32 | open | 若宽度补齐落在数据层，cli-loaders v3.0.0 的「常量时间查表 + tree shaking」纯数据承诺还成立吗？ | synthesis/entities-cli-loaders × concepts-terminal-carriage-return-animation.md | 2026-12-18 | 2026-12-18 |
+| t33 | open | 播放器若加清行序列，在非 TTY / pipe 下会写出什么？「输出是 TTY」正是这条改动的边界。 | synthesis/entities-cli-loaders × concepts-terminal-carriage-return-animation.md | 2026-12-18 | 2026-12-18 |
+| t34 | open | 「谁握着输出通道」之外有没有更可操作的判据，例如「声明值是否被渲染路径读取」？rattles 的 Size 目前只对 ratatui 布局起作用。 | synthesis/entities-cli-loaders × concepts-terminal-carriage-return-animation.md | 2026-12-18 | 2026-12-18 |
+| t35 | open | cli-loaders 网站副本与包数据之间是否存在生成脚本？仓库里没看到。 | synthesis/entities-cli-loaders × concepts-terminal-carriage-return-animation.md | 2026-12-18 | 2026-12-18 |
+| t36 | open | 归因兜底级（给 agent 一条带 id 的路径）实际命中率有多高？若绝大多数 agent 停在 UA 级，默认档的风险是常态而非例外。 | synthesis/concepts-agent-identity-attribution × entities-magpie.md | 2026-12-18 | 2026-12-18 |
+| t37 | open | magpie 的 UA 别名表由谁维护、随生态漂移的速率是多少？一天 170 版的节奏下别名表跟不上的窗口有多长？ | synthesis/concepts-agent-identity-attribution × entities-magpie.md | 2026-12-18 | 2026-12-18 |
+| t38 | open | magpie 的会话粒度身份靠什么实现？若粘性键也来自 UA / token，归因错位会直接打穿会话粘性。 | synthesis/concepts-agent-identity-attribution × entities-magpie.md | 2026-12-18 | 2026-12-18 |
+| t39 | open | magpie quota 的账号侧剩余与 Usage 的 agent 侧记账之间是否有现成对账视图？没有则带外校验只能靠人工。 | synthesis/concepts-agent-identity-attribution × entities-magpie.md | 2026-12-18 | 2026-12-18 |
+| t40 | open | tmux 的 bell-action 默认值是什么？tmux-notify 的 bell 由 split-window 在当前窗口产生，若默认只转发非当前窗口的 bell，其「无 dbus 通道」在默认配置下到不了外层终端——只能实测。 | synthesis/concepts-appearance-based-process-completion-detection × entities-tmux-notify.md | 2026-12-18 | 2026-12-18 |
+| t41 | open | 容器场景下 @tnotify-telegram-* 是否比挂载 dbus socket 更省事？网络通道不依赖会话总线但要求出网，且同样静默。 | synthesis/concepts-appearance-based-process-completion-detection × entities-tmux-notify.md | 2026-12-18 | 2026-12-18 |
+| t42 | open | 外观式假阴性能否从插件外部观测？例如 arm 时另起 watcher 记录 pane 快照与插件命中记录对账——但外观路线的前提常常正是拿不到 PID。 | synthesis/concepts-appearance-based-process-completion-detection × entities-tmux-notify.md | 2026-12-18 | 2026-12-18 |
+| t43 | open | AOS checkpoint 模板是否该加第 8 段（如 Rejected Alternatives）？还是让 ADR 层独立于 checkpoint 存储、由 party 结束时单独落盘？ | synthesis/concepts-agent-operating-system × entities-bmad-party-mode.md | 2026-12-18 | 2026-12-18 |
+| t44 | open | agent-team 模式下 N 个 context window 的 Auto Memory 该如何汇入同一个 Handoff？先合流再压缩是否已重新收敛？ | synthesis/concepts-agent-operating-system × entities-bmad-party-mode.md | 2026-12-18 | 2026-12-18 |
+| t45 | open | 降级到 session 时，是否应在 checkpoint 里显式记录「本场 party 是单模型 voicing」？没有标记则后续 session 无法判断「5 个声音」的可信度。 | synthesis/concepts-agent-operating-system × entities-bmad-party-mode.md | 2026-12-18 | 2026-12-18 |
+| t46 | open | anti-consensus club（Wildcard / Level / Killjoy / Splinter）在 AOS 五层里算哪一类信息——Knowledge Base 层的规范，还是 ADR 层的决策风格？ | synthesis/concepts-agent-operating-system × entities-bmad-party-mode.md | 2026-12-18 | 2026-12-18 |
+| t47 | open | magpie 19 篇子系统文档里有多少篇的「真相来源」指向单一字段 / 单一文件？若普遍指向多处，第一段是否已退化成目录？ | synthesis/entities-magpie × concepts-subsystem-doc-four-sections.md | 2026-12-18 | 2026-12-18 |
+| t48 | open | 子系统文档体积（gateway-routing.md 1234 KB）与该子系统运行时路径长度是否相关？能否用「文档字节数 / 涉及包数」当契约复杂度代理指标？ | synthesis/entities-magpie × concepts-subsystem-doc-four-sections.md | 2026-12-18 | 2026-12-18 |
+| t49 | open | 慢环只做单向升维（软约束 → 硬约束），缺降级与回收：硬约束被降级时验证段是否要同步删掉对应测试名？目前无流程规定。 | synthesis/entities-magpie × concepts-subsystem-doc-four-sections.md | 2026-12-18 | 2026-12-18 |
 | t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |

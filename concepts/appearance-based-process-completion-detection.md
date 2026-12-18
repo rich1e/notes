@@ -8,7 +8,7 @@ tags:
 sources:
   - "repo:rickstaa/tmux-notify"
 created: 2026-10-21T00:00:00Z
-updated: 2026-10-21T00:00:00Z
+updated: 2026-12-18T02:12:02Z
 summary: "tmux 不知道 pane 里进程何时结束,只能从可观测的渲染文本反推。tmux-notify 用「末两行是否匹配 shell 提示符后缀」实现,零插桩但纯启发式 —— 这个权衡有一整套可预期的失败模式。"
 tier: supporting
 lifecycle: draft
@@ -166,6 +166,7 @@ README 对此的评价是"A naive approach"。这个自我评价是准确的 ^[e
 - [[concepts/deterministic-agent-memory]] — 显式状态优于运行时推断
 - [[concepts/agent-operating-system]] — 文件作为可观测状态的载体
 - [[skills/tmux]] — tmux 快捷键与插件速查
-- [[concepts/tmux-agent-teams-pane-workflow]] — 同一簇的 agent 场景用法
+- [[skills/tmux-agent-teams-pane-workflow]] — 同一簇的 agent 场景用法
 - [[skills/cli-loader-in-shell]] — 互补：loader 只显示「还在跑」，不负责检测结束
 - [[concepts/terminal-carriage-return-animation]] — 同一条终端行的两种用途：覆盖动画 vs 结果反推
+- [[synthesis/concepts-appearance-based-process-completion-detection × entities-tmux-notify]] — synthesis：检测层与投递层串联的静默失败

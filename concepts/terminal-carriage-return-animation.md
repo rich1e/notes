@@ -9,7 +9,7 @@ tags:
 sources:
   - "https://github.com/cbmongithub/cli-loaders"
 created: 2026-11-12T08:56:06Z
-updated: 2026-11-12T08:56:06Z
+updated: 2026-12-18T02:12:02Z
 summary: "用 \\r 回到行首 + process.stdout.write 覆盖同一行，配合 setInterval 轮播帧；不换行、不重绘屏幕，代价是宽度残留、日志穿插与清理责任。"
 tier: supporting
 lifecycle: draft
@@ -70,6 +70,7 @@ loader 解决的是「让用户知道还在跑」，不解决「什么时候跑�
 - [[concepts/cli-loader-preset-vs-framework]] — 与全屏 TUI / spinner 框架的分工
 - [[concepts/appearance-based-process-completion-detection]] — 另一层：如何知道进程结束
 - [[skills/cli-loader-in-shell]] — shell 里的同类实现
+- [[synthesis/entities-cli-loaders × concepts-terminal-carriage-return-animation]] — synthesis：渲染机制反推「预设库 vs 框架」
 
 ## Sources
 

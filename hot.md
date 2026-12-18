@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-12-17T11:27:49Z
-pages: 689
+updated: 2026-12-18T02:13:30Z
+pages: 694
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-17] LINT_FIX snapshot_applied=1 page=entities/magpie.md snapshot_mismatch=0
 - [2026-12-17] INGEST source=_raw/_archived/Dayfold 全球节日日历技术方案.md pages_created=4 pages_updated=3 ...
 - [2026-12-17] MAINTENANCE action=refresh_stale_core pages_updated=8 stale_core_total=279 ...
+- [2026-12-18] WIKI_SYNTHESIZE pages_scanned=689 synthesis_created=5 candidates_skipped=10
 
 ## Active Threads
 
@@ -28,6 +28,8 @@ generated_by: obsidian-wiki memory hot
 ## Key Takeaways
 
 农历不是查表常量，而是天文时刻 + GB/T 33661 规则的产物：合朔定初一、冬至月为十一月、无中气置闰、大小月由朔间隔决定；干支年看立春、生肖看春节。LunarCore 用 Meeus 算法离线生成 804B 农历表 + 9.6KB 节气表，表外算法兜底，并暴露了 SPEC 与实现关于节气是否存表的漂移。此前结论仍成立：图像重建脚本强制+模型判断、原生外壳+Web 渲染器、专业化三轴、MCP 按工作切 profile、T3 Code 先改 Supervised。新增：codex 0.172+ 的自定义 provider 可用 [model_providers.<id>.auth] 命令在请求时取凭据（如 macOS Keychain），无需 env_key，托管 daemon 与 GUI 启动同样生效；env_key 本身是自由命名的变量，多 provider 应各用不同变量名或 auth。chezmoi 场景下，手改已部署目标会制造源/目标漂移，下一次 apply 会把真实凭据覆盖回源码里的占位值——密钥只应存 Keychain，源文件保持无密钥。 magpie 把「订阅」与「agent」解绑：网关可驱动真实的 claude 二进制并用 MCP 桥工具，因而订阅能作为 provider 供给所有 agent；路由的关键约束不是均衡而是会话粘性（缓存还值钱时不能换账号），smart 策略优先花掉最快 reset 的配额。网关中间件采用 fail-open，整形类钩子可以，安全拦截类不可依赖。 magpie 的速度来自环境约束而非模型能力：约束分四层（消除/防呆/不变量/软提示），每层都在用能力换确定性；错题本按「次数 ∧ 跨日期 ≥3」晋升为测试（三振晋升），本质是把 Agent 行为熵转移成环境规则熵；双环里慢环必须有独立目标与独立行动者，否则退化为快环副作用。只进不退的积累机制都缺回收环——这是约束库与记忆库共同的未解问题。 （readout）magpie Agent 工程的八条可取之处已梳理为 briefing：错题本格式、三振晋升、反假绿、完整性守卫最可搬，引用 10 页，存 _readouts/magpie-agent-engineering-lessons.md。 magpie 的 docs/ 按读者分两层而非按代码结构：根目录 6 份流程文档面向不同角色，subsystems/ 19 份加上 1 份索引按子系统切。真正枢纽是 provider-plugins.md（12 次被引）而不是最长的 gateway-routing.md（5,993 行/1.26MB）——出链多者是读者，入链多者才是契约。流程类文档的入口挂在 AGENTS.md 而非 docs 内部，所以「docs 内部零入链」不等于孤儿。 Dayfold 节日日历方案已摄入但尚未实现：离线 Swift 规则引擎 + JSON 节日数据，四类规则（固定日期 / 每月第 N 个星期几 / 复活节 / 相对偏移），首期七国、四阶段落地；农历节日需独立 LunarCalendarCalculator（Phase 4），五个开源数据源的许可证未核查。
+
+本轮合成 5 页跨切页：cli-loaders × 回车符动画（素材库 API 表达不了渲染机制的三条隐含假设）、Agent 身份归因 × magpie（判定链可靠性 = 接入摩擦）、外观式完成检测 × tmux-notify（检测层与投递层串联的静默失败）、AOS × BMad Party Mode（单写者 checkpoint 无处存被否决方案）、magpie × 子系统文档四段式（四段式是静态依赖图的补集，第四段是三振晋升落点）。
 
 ## Flagged Contradictions
 

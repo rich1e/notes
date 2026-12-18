@@ -17,7 +17,7 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 tier: core
 created: 2026-12-17T03:12:37Z
-updated: 2026-12-17T11:27:20Z
+updated: 2026-12-18T02:12:02Z
 relationships:
   - target: "[[concepts/llm-subscription-pooling]]"
     type: implements
@@ -114,6 +114,8 @@ README 自己划的线：**如果你只用一两个 agent、只买一家厂商�
 - [[synthesis/entities-magpie × concepts-ai-tool-specialization]] — 三层控制平面
 - [[references/magpie-agent-engineering]] — 它的开发体系（一天 170 版怎么来的）
 - [[skills/agent-engineering-guardrails]] — 把这套护栏搬到自己的仓库
+- [[synthesis/concepts-agent-identity-attribution × entities-magpie]] — synthesis：零侵入接线与可信归因是同一根滑杆的两端
+- [[synthesis/entities-magpie × concepts-subsystem-doc-four-sections]] — synthesis：四段式是静态依赖图的补集
 
 ## Sources
 
