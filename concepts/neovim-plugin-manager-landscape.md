@@ -11,7 +11,7 @@ sources:
   - "sources/neovim-0-12-runtime-docs"
   - "sources/kickstart-nvim-readme"
 created: "2026-11-09T09:08:52Z"
-updated: "2026-11-09T09:08:52Z"
+updated: "2026-12-21T07:51:47Z"
 summary: 2026 年 Neovim 新手的三个实际选项：内置实验性的 vim.pack、生态默认的 lazy.nvim、开箱即用的发行版（LazyVim）；三者互斥且不能混用，选择取决于想要控制权还是想要成品。
 valid_from: 2026-11-09
 provenance:
@@ -26,6 +26,8 @@ relationships:
   - target: "[[entities/lazy-nvim]]"
     type: related_to
   - target: "[[concepts/neovim-config-layout]]"
+    type: related_to
+  - target: "[[synthesis/Research: Neovim 新手配置与使用]]"
     type: related_to
 ---
 
@@ -82,3 +84,4 @@ relationships:
 - [[entities/lazy-nvim]] — 第三方路线的核心工具
 - [[concepts/neovim-config-layout]] — 选定之后目录怎么摆
 - [[sources/neovim-0-12-runtime-docs]] — vim.pack 的官方定义
+- [[synthesis/Research: Neovim 新手配置与使用]] — 两轮研究的合成：插件管理器三选一 / leader 顺序 / treesitter 现状

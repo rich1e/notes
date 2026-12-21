@@ -8,7 +8,7 @@ sources:
   - "https://github.com/sebastienrousseau/dotfiles.github.io"
   - "https://dotfiles.io"
 created: 2026-07-27T06:20:00Z
-updated: 2026-11-13T04:18:09Z
+updated: 2026-12-21T07:51:47Z
 summary: "Sebastien Rousseau 的跨平台 shell 分发版 Trusted Shell Platform，基于 chezmoi 管理，集成 Zsh/Neovim/tmux，提供 53 条 dot CLI 命令和 1250+ 别名。"
 provenance:
   extracted: 0.89
@@ -24,6 +24,8 @@ relationships:
     type: uses
   - target: "[[concepts/dotfile-manager]]"
     type: implements
+  - target: "[[entities/trusted-shell-platform]]"
+    type: related_to
 ---
 
 # sebastienrousseau/dotfiles — Trusted Shell Platform
@@ -109,6 +111,8 @@ Trusted Shell Platform
 1,250+ shell 别名，覆盖 48 个分类。详见 [[concepts/shell-alias-taxonomy]]。
 
 类别包括：AI、Docker、Git、Kubernetes、Terraform、tmux、Python、Rust、Go、macOS 等。
+
+- 旧品牌页 [[entities/trusted-shell-platform]] 已合并到本页（重定向存根）。
 
 ## 支持平台
 

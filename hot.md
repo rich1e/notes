@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-18T02:13:30Z
+updated: 2026-12-21T07:52:58Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-17] INGEST source=_raw/_archived/Dayfold 全球节日日历技术方案.md pages_created=4 pages_updated=3 ...
 - [2026-12-17] MAINTENANCE action=refresh_stale_core pages_updated=8 stale_core_total=279 ...
 - [2026-12-18] WIKI_SYNTHESIZE pages_scanned=689 synthesis_created=5 candidates_skipped=10
+- [2026-12-21] CROSS_LINK pages_scanned=694 links_added=18 typed_relations_written=12 ...
 
 ## Active Threads
 

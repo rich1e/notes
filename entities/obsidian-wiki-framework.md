@@ -11,7 +11,7 @@ sources:
   - https://github.com/Ar9av/obsidian-wiki
   - _raw/_archived/github-Ar9av-obsidian-wiki.txt (gitingest export, Ar9av/obsidian-wiki main, 2026-08-04)
 created: 2026-08-04T11:35:00Z
-updated: 2026-11-17T06:54:00Z
+updated: 2026-12-21T07:51:47Z
 summary: GitHub 仓库 Ar9av/obsidian-wiki — 本 vault 使用的 SKILL-based Obsidian 知识库框架,40 个 markdown skill + Python CLI 包 + Chrome capture 扩展 + 可选的本地 QMD 语义检索,源自 Andrej Karpathy 的 LLM Wiki gist,支持多 agent(Claude Code / Codex / Cursor / Windsurf / Gemini / Hermes / OpenClaw / Pi / Copilot / Kiro)。
 tier: core
 lifecycle: verified
@@ -29,6 +29,8 @@ relationships:
   - target: "[[concepts/wiki-framework-self-reference]]"
     type: related_to
   - target: "[[concepts/multi-vault-routing]]"
+    type: related_to
+  - target: "[[synthesis/cross-link-2026-08-23]]"
     type: related_to
 
 ---
@@ -116,3 +118,4 @@ Ingest 这个仓库时,**应避免重复 distill** 框架自带内容(已存在�
 - 结构 × 运行时的漂移:[[synthesis/concepts-obsidian-wiki-vault-structure × entities-obsidian-wiki-framework|vault 标准结构 × obsidian-wiki 框架]] — synthesis(自举系统的契约漂移)
 - 架构图集:[[references/obsidian-wiki-architecture-diagrams]] — 目录 / 数据流 / memory surface / 多 agent 四张 Mermaid
 - 横向对比:[[synthesis/obsidian-wiki × ai-knowledge-tools]] — 与 Logseq / Notion AI / Obsidian AI 插件的差异
+- cross-linker 运行报告:[[synthesis/cross-link-2026-08-23]] — 在 #throttlestop 簇补 25 处链接(12 页)

@@ -10,7 +10,7 @@ sources:
   - "sources/lazy-nvim-readme"
   - "sources/kickstart-nvim-readme"
 created: "2026-11-09T09:08:52Z"
-updated: "2026-11-09T09:08:52Z"
+updated: "2026-12-21T07:51:47Z"
 summary: 一套可维护的 lazy.nvim 配置长什么样：init.lua 只做引导，插件声明拆到 lua/plugins/*.lua，leader 必须在 lazy.setup 之前设置；配置在 stdpath('config')，插件在 stdpath('data')。
 valid_from: 2026-11-09
 provenance:
@@ -25,6 +25,8 @@ relationships:
   - target: "[[entities/lazy-nvim]]"
     type: related_to
   - target: "[[concepts/neovim-plugin-manager-landscape]]"
+    type: related_to
+  - target: "[[synthesis/Research: Neovim 新手配置与使用]]"
     type: related_to
 
 ---
@@ -142,3 +144,4 @@ require("lazy").setup({
 - [[entities/lazy-nvim]]
 - [[concepts/neovim-plugin-manager-landscape]]
 - [[sources/kickstart-nvim-readme]] — 单文件版本，先把这套结构拆掉再理解
+- [[synthesis/Research: Neovim 新手配置与使用]] — 两轮研究的合成：起步路径与决策点

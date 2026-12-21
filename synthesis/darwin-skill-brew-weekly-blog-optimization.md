@@ -6,7 +6,7 @@ tags: [darwin-skill, skill-optimization, homebrew, brew-weekly-blog, runtime-neu
 sources:
   - conversation:2026-08-31
 created: 2026-08-31T13:30:00Z
-updated: 2026-08-31T13:30:00Z
+updated: 2026-12-21T07:51:47Z
 summary: >-
   用 darwin-skill 评估并优化 brew-weekly-blog 的完整实战记录:基线 78.0 → 86.5 (+8.5),两轮 keep 0 回滚,三段式 fallback 表+发布前 CHECKPOINT 是主要杠杆,Runtime 红线修复是隐性 gate 项。
 provenance:
@@ -85,6 +85,8 @@ darwin-skill 强制 Runtime 适配性审查(`grep -nE "(在 Claude Code|Claude C
 + ```
 + /brew-weekly-blog
 + ```
+
+```
 
 **伴生修复**:文件结构描述要从 `assets/brew-weekly-template.md` 改成实际路径(项目根目录)。这个错误本身在反例黑名单 dim9 #7 里,但仅在 README 才出现。
 

@@ -10,7 +10,7 @@ sources:
   - "sources/neovim-0-12-runtime-docs"
   - "sources/nvim-treesitter-readme"
 created: "2026-11-09T09:08:52Z"
-updated: "2026-11-09T09:08:52Z"
+updated: "2026-12-21T07:51:47Z"
 summary: LSP 在 Neovim 里是三件独立的事——内置客户端负责协议、nvim-lspconfig 提供各语言服务器配置、mason 负责装二进制；tree-sitter 提供语法高亮与结构化编辑，但 main 分支是重写版且不支持惰性加载。
 valid_from: 2026-11-09
 provenance:
@@ -25,6 +25,8 @@ relationships:
   - target: "[[entities/mason-nvim]]"
     type: related_to
   - target: "[[concepts/neovim-config-layout]]"
+    type: related_to
+  - target: "[[synthesis/Research: Neovim 新手配置与使用]]"
     type: related_to
 
 ---
@@ -103,3 +105,4 @@ tree-sitter 不提供 LSP 功能，它提供**语法树**：更准的高亮、�
 - [[concepts/neovim-config-layout]]
 - [[sources/nvim-treesitter-readme]]
 - [[sources/neovim-0-12-runtime-docs]]
+- [[synthesis/Research: Neovim 新手配置与使用]] — 两轮研究的合成：treesitter main 分支重写的现状判断

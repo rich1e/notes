@@ -5,7 +5,7 @@ tags: [wiki-lint, maintenance, health-check, consolidation, vault-audit]
 sources:
   - ".claude/skills/wiki-lint/SKILL.md (官方 skill 定义)"
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-21T07:51:47Z
 summary: wiki-lint 技能读取 vault 结构与 frontmatter 完整性，产出健康审计报告。--consolidate 模式在 dry-run 确认后自动修复 frontmatter 闭合、枚举值、生命周期提升、可见性标签等问题。
 base_confidence: 0.7
 provenance:
@@ -15,6 +15,21 @@ provenance:
 lifecycle: draft
 lifecycle_changed: 2026-08-24
 tier: supporting
+relationships:
+  - target: "[[synthesis/consolidation-2026-07-07]]"
+    type: related_to
+  - target: "[[synthesis/consolidation-2026-07-23]]"
+    type: related_to
+  - target: "[[synthesis/consolidation-2026-07-30]]"
+    type: related_to
+  - target: "[[synthesis/consolidation-2026-08-04]]"
+    type: related_to
+  - target: "[[synthesis/consolidation-2026-08-12]]"
+    type: related_to
+  - target: "[[synthesis/consolidation-2026-08-23]]"
+    type: related_to
+  - target: "[[synthesis/consolidation-2026-09-03]]"
+    type: related_to
 ---
 
 # /wiki-lint 技能概览
@@ -52,3 +67,10 @@ tier: supporting
 
 - `/wiki-lint` 的 SKILL.md 在 `.claude/skills/wiki-lint/`
 - [[synthesis/consolidation-2026-08-24]] — 最近的 --consolidate 运行报告
+- [[synthesis/consolidation-2026-07-07]] — --consolidate 运行报告（2026-07-07）
+- [[synthesis/consolidation-2026-07-23]] — --consolidate 运行报告（2026-07-23）
+- [[synthesis/consolidation-2026-07-30]] — --consolidate 运行报告（2026-07-30）
+- [[synthesis/consolidation-2026-08-04]] — --consolidate 运行报告（2026-08-04）
+- [[synthesis/consolidation-2026-08-12]] — --consolidate 运行报告（2026-08-12）
+- [[synthesis/consolidation-2026-08-23]] — --consolidate 运行报告（2026-08-23）
+- [[synthesis/consolidation-2026-09-03]] — --consolidate 运行报告（2026-09-03）
