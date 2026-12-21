@@ -29,7 +29,7 @@
       "topic": "外星人笔记本 ThrottleStop 降压降温"
     }
   ],
-  "last_updated": "2026-12-17T11:18:18Z",
+  "last_updated": "2026-12-21T07:58:04Z",
   "notes": {
     "last_updated_bump_2026-10-22": "last_updated 手工推进到本次 ingest 之后。此字段没有任何代码写入(cache-update / memory sync 均不碰它),而 daily-update.sh 的「有新源了吗」探测器恰恰以它为基准 —— 字段不推进就会把已摄入的源误报成 stale。本仓库里 daily-update.sh 的路径解析是相对当前工作目录的,而 launchd 任务的 CWD 是 /,所以 manifest 从未被真正读过,探测器一直报「up to date」。2026-10-22 同时把全局 config 的 OBSIDIAN_VAULT_PATH 从 '.' 改成绝对路径,探测器这才真正开始工作;两者必须一起修,否则会从「永远说没变化」变成「永远说有 10 个变化」。下一次 cache-update 后仍需手工推进本字段。",
     "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
@@ -541,7 +541,7 @@
     }
   },
   "sources": {
-    "/Users/rich1e/Downloads/iOS 26 — SwiftUI Toolbar Transitions — Morphing in Toolbar - Freedium.mhtml": {
+    "~/Downloads/iOS 26 — SwiftUI Toolbar Transitions — Morphing in Toolbar - Freedium.mhtml": {
       "content_hash": "sha256:339840c112cfbd495feeee00ff7737798e65eb747f3503ec8a89272c16ddb8bc",
       "last_ingested": "2026-09-06T15:15:00Z",
       "pages_produced": [
@@ -550,7 +550,7 @@
       "project": null,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南.md": {
+    "Clippings/6個必調設定搞定 Claude Code Terminal Configuration 完整指南.md": {
       "content_hash": "sha256:5b20360ef72732444708033334d9da85f55148e9cba2f773fcd0abe8a232c9ff",
       "ingested_at": "2026-06-29T09:30:00Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -563,7 +563,7 @@
       "size_bytes": 41105,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/AltTab Pro.md": {
+    "Clippings/AltTab Pro.md": {
       "content_hash": "429bbd89de1ee6dce14720f90f5c508358990ecb2de4b897b2c7423d503aadb7",
       "ingested_at": "2026-07-07T13:50:00Z",
       "last_ingested": "2026-07-07T08:48:44.406283+00:00",
@@ -583,14 +583,14 @@
       "size_bytes": 3429,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Chezmoi 部署与拉取教程.md": {
+    "Clippings/Chezmoi 部署与拉取教程.md": {
       "content_hash": "f64df38f28a284a4bd51d2d1da47e3c45b3ddc3fed64384c5e88009fe663e4d1",
       "last_ingested": "2026-07-25T02:57:44.861274+00:00",
       "pages_produced": [
         "concepts/chezmoi-workflow"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Claude Code 省 Token 指南：慎用 1M 上下文，不开新会话或者总是开新会话都不对.md": {
+    "Clippings/Claude Code 省 Token 指南：慎用 1M 上下文，不开新会话或者总是开新会话都不对.md": {
       "content_hash": "sha256:bdcd82ad58a22efd239ca7fb5b2eb7520616887bfb8f0aa842dde7815052a764",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
@@ -598,14 +598,14 @@
         "concepts/prompt-caching"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Claude Code 配置管理完全指南 - 作用域、权限与企业部署.md": {
+    "Clippings/Claude Code 配置管理完全指南 - 作用域、权限与企业部署.md": {
       "content_hash": "sha256:acc7e03c02eed9043f14f7cdc2d2b2c033262f06e4b54e5ab57bf0ddc9f850a0",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "skills/claude-code-settings"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/DeepSeeK 突然发布 DSpark，让 AI 的回答不再「挤牙膏」.md": {
+    "Clippings/DeepSeeK 突然发布 DSpark，让 AI 的回答不再「挤牙膏」.md": {
       "content_hash": "sha256:f6a26262911e42395e94ec8db711fbc34a80569dcb64099ffa55fe876bb14cf6",
       "ingested_at": "2026-07-02T09:18:27Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -618,7 +618,7 @@
       "size_bytes": 14387,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Feather 签名工具.md": {
+    "Clippings/Feather 签名工具.md": {
       "content_hash": "sha256:31f5a7789dfc2548eccdcfa6f43175862cb29912e361489c9907e40d5063accf",
       "ingest_status": "modified",
       "last_ingested": "2026-08-13T01:43:16Z",
@@ -628,21 +628,21 @@
       ],
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/From the circle to epicycles.md": {
+    "Clippings/From the circle to epicycles.md": {
       "content_hash": "d1605ffa4d71382f78c3bc86329de1912016aab9f77554906f1865c32f1e6406",
       "last_ingested": "2026-07-25T02:58:25.354310+00:00",
       "pages_produced": [
         "concepts/fourier-series"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/ManicEMU iOS 3DS 模拟器教程.md": {
+    "Clippings/ManicEMU iOS 3DS 模拟器教程.md": {
       "content_hash": "sha256:28d163110747d2ed36955960a19ac860f5e8bbf9c9c7c646ea93a739fe25f129",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "skills/ios-emulator-setup"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Markdown's Big Brother Say Hello to AsciiDoc.md": {
+    "Clippings/Markdown's Big Brother Say Hello to AsciiDoc.md": {
       "content_hash": "2ff2347a3d55749069cb98a2200d52a3290aa53ea5b764c67a2bb9050211de6d",
       "ingested_at": "2026-07-07T13:50:00Z",
       "last_ingested": "2026-07-07T08:48:44.471628+00:00",
@@ -658,7 +658,7 @@
       "size_bytes": 9901,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Mechanical Watch – Bartosz Ciechanowski.md": {
+    "Clippings/Mechanical Watch – Bartosz Ciechanowski.md": {
       "content_hash": "sha256:791f600a277a265f3ea1a779ed30c04c2f5c4834e02016ab0de243dda910b8db",
       "ingested_at": "2026-07-02T09:18:27Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -671,7 +671,7 @@
       "size_bytes": 42153,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/MeloNX iOS Switch 模拟器教程.md": {
+    "Clippings/MeloNX iOS Switch 模拟器教程.md": {
       "content_hash": "sha256:5891d9fc6523927b7a2cb4ad3fa7686a14bec0c32b89b2408fe7fcad9bd65ad0",
       "ingested_at": "2026-07-02T09:18:27Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -684,14 +684,14 @@
       "size_bytes": 10183,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/NEOGEO.md": {
+    "Clippings/NEOGEO.md": {
       "content_hash": "sha256:c8e621ef1e53ce662a552b849325a152ba418c0509119492dde277d8ae7a7f8a",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "entities/neogeo-mame"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/NotebookLM 知识库接入 Claude：MCP 协议的握手与陷阱.md": {
+    "Clippings/NotebookLM 知识库接入 Claude：MCP 协议的握手与陷阱.md": {
       "content_hash": "79c3de3a1057d28de85578f67c5701163fb81a245f00b4691689f6131aaebcda",
       "last_ingested": "2026-07-28T18:30:00.000000+00:00",
       "pages_produced": [
@@ -699,14 +699,14 @@
         "concepts/mcp-server-protocol-quirks"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/QSLSの站.md": {
+    "Clippings/QSLSの站.md": {
       "content_hash": "bccda5bea78816a57bb24256e7a666776d92dd84a48c8ee8a3953ce26f184160",
       "last_ingested": "2026-07-25T02:58:55.207042+00:00",
       "pages_produced": [
         "references/chezmoi-patterns-recipes"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Radically simpler & faster window switcher for Mac.md": {
+    "Clippings/Radically simpler & faster window switcher for Mac.md": {
       "content_hash": "568837fb03decc26ab32da8a2ad562a2b7f3cbd56cfd5e8dc6d8d34f2bf84db1",
       "ingested_at": "2026-07-07T13:50:00Z",
       "last_ingested": "2026-07-07T08:48:44.534835+00:00",
@@ -726,7 +726,7 @@
       "size_bytes": 2805,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/SwiftUI实现底部工具栏随键盘弹出平滑变形动画的正确方案咨询.md": {
+    "Clippings/SwiftUI实现底部工具栏随键盘弹出平滑变形动画的正确方案咨询.md": {
       "content_hash": "sha256:dd07aa91a077782e494456a5ba7c00babd6fbc0737fcfdea7eebb32f0fdc3556",
       "last_ingested": "2026-09-06T15:00:00Z",
       "pages_produced": [
@@ -735,7 +735,7 @@
       "project": null,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Tmux 快捷键 & 速查表 & 简明教程.md": {
+    "Clippings/Tmux 快捷键 & 速查表 & 简明教程.md": {
       "content_hash": "sha256:0f86b756012f031d0d23e9f9c8ddb9e4332bf985e8ad6bb200009ecd2bc7a966",
       "ingested_at": "2026-06-29T09:30:00Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -748,7 +748,7 @@
       "size_bytes": 7968,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Uneasy about easing functions.md": {
+    "Clippings/Uneasy about easing functions.md": {
       "content_hash": "295dca68d8b3f50fcce7854fa78692a81d1384d85f61affe97b35e398f06cd28",
       "ingested_at": "2026-07-07T13:50:00Z",
       "last_ingested": "2026-07-07T08:48:44.597712+00:00",
@@ -764,7 +764,7 @@
       "size_bytes": 12851,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Witch.md": {
+    "Clippings/Witch.md": {
       "content_hash": "cd7629d1cc383999a5570faae6133c9ee4108603730297ac14368b5b0bbc58af",
       "ingested_at": "2026-07-07T13:50:00Z",
       "last_ingested": "2026-07-07T08:48:44.663385+00:00",
@@ -784,14 +784,14 @@
       "size_bytes": 3315,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具.md": {
+    "Clippings/Zellij 详细教程：一个比 tmux 更友好、强大的终端复用工具.md": {
       "content_hash": "5f6ecc976095600e735d575fcf4600e591842681585c0b43cd60f6e6a5fa57d5",
       "last_ingested": "2026-07-26T00:26:52.614326+00:00",
       "pages_produced": [
         "skills/zellij-terminal-multiplexer"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/a better Cmd+Tab window switcher for macOS.md": {
+    "Clippings/a better Cmd+Tab window switcher for macOS.md": {
       "content_hash": "084d089a59df47140bed770887dd900d97f7301eb1f11c7ed480989f632976e4",
       "ingested_at": "2026-07-07T13:50:00Z",
       "last_ingested": "2026-07-07T08:48:44.340946+00:00",
@@ -811,42 +811,42 @@
       "size_bytes": 4311,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/chezmoi 使用教程.md": {
+    "Clippings/chezmoi 使用教程.md": {
       "content_hash": "94107df369d26c64fd9ad636f14346913b3e5630412af9c3ea1fcf4f54dab371",
       "last_ingested": "2026-07-25T02:59:03.971442+00:00",
       "pages_produced": [
         "references/chezmoi-patterns-recipes"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/chezmoi 配置文件管理与密钥安全实践.md": {
+    "Clippings/chezmoi 配置文件管理与密钥安全实践.md": {
       "content_hash": "9e1866ca222ed4b06c6b004dd6693099b706b65a9e281f5c7608b3421280c084",
       "last_ingested": "2026-07-25T02:59:13.623291+00:00",
       "pages_produced": [
         "references/chezmoi-bitwarden-keychain"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/chezmoi：你的 dotfiles 管理神器.md": {
+    "Clippings/chezmoi：你的 dotfiles 管理神器.md": {
       "content_hash": "94a40d7a9f84810b6a66f64d1106b2a938f52b47ddc447b4478f79eebf42416b",
       "last_ingested": "2026-07-25T02:59:23.528858+00:00",
       "pages_produced": [
         "references/chezmoi-patterns-recipes"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/chezmoi：用一份 dotfiles 打通 macOS、Linux、Windows 三個作業系統.md": {
+    "Clippings/chezmoi：用一份 dotfiles 打通 macOS、Linux、Windows 三個作業系統.md": {
       "content_hash": "ed9d01f087c41c1c2bb2bc23747f891edf129d9187f417c99d5c9fe3d0ec021b",
       "last_ingested": "2026-07-25T02:59:35.744221+00:00",
       "pages_produced": [
         "references/chezmoi-patterns-recipes"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/iOS 证书、侧载、JIT、SideStore 和 LiveContainer 扫盲.md": {
+    "Clippings/iOS 证书、侧载、JIT、SideStore 和 LiveContainer 扫盲.md": {
       "content_hash": "sha256:48fa7a9b7186a1c83181b45cc3735856449b9378b05cf9b60e48b64aa71e66b9",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "skills/ios-sideloading-fundamentals"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/nds折腾.md": {
+    "Clippings/nds折腾.md": {
       "content_hash": "sha256:0ff358a01bf1389d52ed177daa3c3f8b2e4780b9bda49ecb10abeed9624166d6",
       "ingest_status": "modified",
       "last_ingested": "2026-08-13T01:43:16Z",
@@ -855,7 +855,7 @@
       ],
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/tmux完全指南：让多个Claude Code Agent同时工作的终端基础.md": {
+    "Clippings/tmux完全指南：让多个Claude Code Agent同时工作的终端基础.md": {
       "content_hash": "sha256:d8d9367e2ed41a7fdfc01fbfd101e29e9106948b7d247a60b7d88bb03076f0bd",
       "ingest_status": "modified",
       "last_ingested": "2026-08-13T01:43:16Z",
@@ -865,14 +865,14 @@
       ],
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/一条命令复刻我的 macOS 开发环境：chezmoi + nix-darwin 实战 1.md": {
+    "Clippings/一条命令复刻我的 macOS 开发环境：chezmoi + nix-darwin 实战 1.md": {
       "content_hash": "de56cc6b65ae33590152b87746bdb9179da34f4efab5cfc5b8dd2ab14b99823d",
       "last_ingested": "2026-07-25T03:00:10.832945+00:00",
       "pages_produced": [
         "references/chezmoi-nix-darwin-integration"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/使用 chezmoi & vscode, 管理你的 dotfiles.md": {
+    "Clippings/使用 chezmoi & vscode, 管理你的 dotfiles.md": {
       "content_hash": "630e1cd46168fb33842c1b446e1c6710fceefac0b00d81490d312b93163c98be",
       "last_ingested": "2026-07-26T00:27:00.581509+00:00",
       "pages_produced": [
@@ -880,21 +880,21 @@
         "concepts/chezmoi-workflow"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/前端常见面试-存储缓存篇.md": {
+    "Clippings/前端常见面试-存储缓存篇.md": {
       "content_hash": "sha256:787d35b30868a248fdbc9bfa0054704c2d682e79b226d210530cfe97c034db21",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "concepts/frontend-storage-cache"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/多台机器 dotfiles 难同步？chezmoi 模板加密、一条命令还原  X-CMD 一键安装.md": {
+    "Clippings/多台机器 dotfiles 难同步？chezmoi 模板加密、一条命令还原  X-CMD 一键安装.md": {
       "content_hash": "568be7ffd29dc4a6cc67d08347504fa42271fb6132e80ab99ed1f540edfcd3e6",
       "last_ingested": "2026-07-25T03:00:35.915719+00:00",
       "pages_produced": [
         "references/chezmoi-patterns-recipes"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/如何使用 5000 块组装一台顶配 Mac Studio.md": {
+    "Clippings/如何使用 5000 块组装一台顶配 Mac Studio.md": {
       "content_hash": "sha256:262c8ac176178f9001adb00d1c4cef0a66a0256980da05bf17372e7529e2e8bd",
       "ingested_at": "2026-07-02T09:18:27Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -907,14 +907,14 @@
       "size_bytes": 36420,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/如何在终端中优雅地听歌.md": {
+    "Clippings/如何在终端中优雅地听歌.md": {
       "content_hash": "sha256:4b99d539502b8f96bc2619a260f9abeb7251185cd9a9ad435b86b90824d538be",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "skills/terminal-music"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/姚期智万字长文演讲！解析“ AI 研究的下一个层次”.md": {
+    "Clippings/姚期智万字长文演讲！解析“ AI 研究的下一个层次”.md": {
       "content_hash": "sha256:c2404da4d10c0161bc8ee1be91bcb38462716e0660096ed0580f891c5776a53f",
       "ingest_status": "modified",
       "last_ingested": "2026-08-13T01:43:16Z",
@@ -925,7 +925,7 @@
       ],
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/序章-起承转结.md": {
+    "Clippings/序章-起承转结.md": {
       "content_hash": "sha256:9c53610a26c4a615db605caa2476218045aefcd97e3fd88cc694b811541d52ec",
       "ingest_status": "modified",
       "last_ingested": "2026-08-13T01:43:16Z",
@@ -934,7 +934,7 @@
       ],
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/开源 Claude Code 自动记忆管理插件 Claude-Mem 完整上手攻略.md": {
+    "Clippings/开源 Claude Code 自动记忆管理插件 Claude-Mem 完整上手攻略.md": {
       "content_hash": "7343a3a1f8ce8e2c5acf588976fbc6de35aa40ac0045fe77ced2bbf9e68541a3",
       "last_ingested": "2026-07-31T15:45:55.266643+00:00",
       "pages_created": [],
@@ -951,14 +951,14 @@
       "project": null,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/弄懂javascript的执行机制事件轮询微任务和宏任务定时器 - javascript学习重点归集 - 周陆军的个人网站.md": {
+    "Clippings/弄懂javascript的执行机制事件轮询微任务和宏任务定时器 - javascript学习重点归集 - 周陆军的个人网站.md": {
       "content_hash": "sha256:a558c84cf54e6af716b2a6040916dc48e7acc1edd42f83316a9877e81de3c635",
       "last_ingested": "2026-07-25T03:01:00.000000+00:00",
       "pages_produced": [
         "concepts/javascript-event-loop"
       ]
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/归档 用 Chezmoi 管理配置文件.md": {
+    "Clippings/归档 用 Chezmoi 管理配置文件.md": {
       "content_hash": "sha256:aa2c601aac1384f1dfccfa273c3d6496ecdb06d995467647a795764041878e5b",
       "ingested_at": "2026-07-25T08:30:00Z",
       "last_ingested": "2026-07-25T02:54:45.226916+00:00",
@@ -981,7 +981,7 @@
       "size_bytes": 9483,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/浅谈 R4iSDHC 用户体验.md": {
+    "Clippings/浅谈 R4iSDHC 用户体验.md": {
       "content_hash": "sha256:efb4fa80666e97c32ea38052438ca8714ddfbfc042a5963b51e655871f5b15eb",
       "ingest_status": "modified",
       "ingested_at": "2026-07-25T08:30:00Z",
@@ -998,7 +998,7 @@
       "size_bytes": 2494,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/浏览器层面优化前端性能(1)Chrom组件与进程线程模型分析 - webkit - 周陆军的个人网站.md": {
+    "Clippings/浏览器层面优化前端性能(1)Chrom组件与进程线程模型分析 - webkit - 周陆军的个人网站.md": {
       "content_hash": "sha256:056c4778a5247b8c88a7c4fa5c063d6cb401b1f543547f280240587eded2c638",
       "ingested_at": "2026-07-25T08:30:00Z",
       "last_ingested": "2026-07-25T02:55:07.374311+00:00",
@@ -1014,7 +1014,7 @@
       "size_bytes": 36464,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/电波的电玩记忆-NDS世代 – 电波万事屋.md": {
+    "Clippings/电波的电玩记忆-NDS世代 – 电波万事屋.md": {
       "content_hash": "sha256:19e0a77e3b326b1c9c86ea5c808415dcc0fea8a604987b62258410ced55619b9",
       "ingest_status": "modified",
       "ingested_at": "2026-07-25T08:30:00Z",
@@ -1031,7 +1031,7 @@
       "size_bytes": 4988,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/移动端倒计时不准：手机锁屏熄屏APP后台运行屏幕卡顿 - html5 - 周陆军的个人网站.md": {
+    "Clippings/移动端倒计时不准：手机锁屏熄屏APP后台运行屏幕卡顿 - html5 - 周陆军的个人网站.md": {
       "content_hash": "sha256:435573006e5cdde74b092b5792eb1a3c8c80c11b1c645d67accacc43885ca892",
       "ingested_at": "2026-07-25T08:30:00Z",
       "last_ingested": "2026-07-25T02:55:23.425438+00:00",
@@ -1047,7 +1047,7 @@
       "size_bytes": 8532,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/第1章-マルスの旅立ち.md": {
+    "Clippings/第1章-マルスの旅立ち.md": {
       "content_hash": "sha256:7b2dc7945646c089b8edaf458068ce4171c31a949d75439bc21ce3d79de35df0",
       "ingested_at": "2026-07-02T09:18:27Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -1060,7 +1060,7 @@
       "size_bytes": 1759,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬.md": {
+    "Clippings/自己DIY组装一台MacBook Pro2019需要多少钱，有高性价比吗 – 群晖、NAS、PVE、飞牛、二手品牌机、垃圾佬.md": {
       "content_hash": "sha256:c0d932a0a388945ad78180006c263d759261b653633399cb78200c662792a193",
       "ingested_at": "2026-07-02T09:18:27Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -1073,7 +1073,7 @@
       "size_bytes": 7109,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/buckets/books/DSiSoftware.pdf": {
+    "buckets/books/DSiSoftware.pdf": {
       "content_hash": "sha256:295a54a542e4f6de46a0a76aeb4e52e9da9e7f0d18ad2368319d44676dcf5814",
       "ingested_at": "2026-07-01T00:00:00Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -1097,7 +1097,7 @@
       "size_bytes": 4718592,
       "source_type": "document"
     },
-    "/Users/rich1e/workspace/code/notes/buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub": {
+    "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub": {
       "content_hash": "sha256:1baf43141ac11b846882a9c14ce9414ec72f599bbd29e8a075d7ae4bb745e81e",
       "ingested_at": "2026-07-01T00:00:00Z",
       "last_ingested": "2026-07-26T03:00:00Z",
@@ -1140,7 +1140,7 @@
       "size_bytes": 12456,
       "source_type": "user_draft"
     },
-    "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html": {
+    "url:https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html": {
       "ingested_at": "2026-07-31T00:00:00Z",
       "last_ingested": "2026-07-31T00:00:00Z",
       "pages_created": [
@@ -1155,7 +1155,7 @@
       "source_url": "https://adamchanadam.github.io/agent-handoff-kit/agent-handoff-kit-guide.html",
       "stub": false
     },
-    "https://brainz.fun/blog/2026/06/01/mei-guo-zheng-fu-shi-ru-he-mei-shou-da-liang-bi-te-bi-de/": {
+    "url:https://brainz.fun/blog/2026/06/01/mei-guo-zheng-fu-shi-ru-he-mei-shou-da-liang-bi-te-bi-de/": {
       "content_hash": "sha256:brainz-fun-bitcoin-seizure-20260601",
       "last_ingested": "2026-07-30T06:12:00Z",
       "pages_produced": [
@@ -1172,7 +1172,7 @@
       "promotion_status": "misc",
       "source_type": "url"
     },
-    "https://developer.apple.com/documentation/swiftui/animatablemodifier": {
+    "url:https://developer.apple.com/documentation/swiftui/animatablemodifier": {
       "content_hash": "apple-docs",
       "last_ingested": "2026-09-06T16:00:00Z",
       "pages_produced": [
@@ -1181,7 +1181,7 @@
       "project": null,
       "source_type": "web"
     },
-    "https://fatbobman.com/zh/posts/a-deep-dive-into-swiftui-rich-text-layout/": {
+    "url:https://fatbobman.com/zh/posts/a-deep-dive-into-swiftui-rich-text-layout/": {
       "content_hash": "sha256:f14ab444156687bbde3bf90bacfb87cf7b49c3f8efb5f0b95db56518c00983fb",
       "last_ingested": "2026-09-03T04:10:00Z",
       "pages_produced": [
@@ -1190,7 +1190,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://fatbobman.com/zh/posts/mixing_text_and_graphics_with_text_in_swiftui/": {
+    "url:https://fatbobman.com/zh/posts/mixing_text_and_graphics_with_text_in_swiftui/": {
       "content_hash": "sha256:9ad1d458ec2a994bbe26d982240cd87f89235348143ff0b28f6d126205c4461d",
       "last_ingested": "2026-09-03T03:50:00Z",
       "pages_produced": [
@@ -1199,7 +1199,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://gbatemp.net/threads/dstwo-not-making-proper-contact-with-my-ds-lite.634036/": {
+    "url:https://gbatemp.net/threads/dstwo-not-making-proper-contact-with-my-ds-lite.634036/": {
       "ingested_at": "2026-08-12T03:50:00Z",
       "last_ingested": "2026-08-12T03:50:00Z",
       "pages_created": [
@@ -1221,7 +1221,7 @@
       "source_url": "https://gbatemp.net/threads/dstwo-not-making-proper-contact-with-my-ds-lite.634036/",
       "stub": false
     },
-    "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/": {
+    "url:https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/": {
       "content_hash": "sha256:0be77a8a0a961f8674d3832c7eb5d7a59f563db4067722c0d3bdc4cf621ed1e1",
       "ingested_at": "2026-08-12T12:50:00Z",
       "last_ingested": "2026-08-12T12:55:00Z",
@@ -1245,7 +1245,7 @@
       "source_url": "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/",
       "stub": false
     },
-    "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/": {
+    "url:https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/": {
       "ingested_at": "2026-08-12T03:55:00Z",
       "last_ingested": "2026-08-12T03:55:00Z",
       "pages_created": [
@@ -1267,7 +1267,7 @@
       "source_url": "https://gbatemp.net/threads/neods-a-guide-to-using-one-of-the-greatest-ds-emulators.291225/",
       "stub": false
     },
-    "https://github.com/Ar9av/obsidian-wiki": {
+    "url:https://github.com/Ar9av/obsidian-wiki": {
       "content_hash": "sha256:704d824b1e7e04cc7d3ac78d684f83509fbbe2d9b63b35fe7fd4f23d52fe94b4",
       "ingested_at": "2026-08-04T11:35:00Z",
       "last_ingested": "2026-08-04T11:35:00Z",
@@ -1282,7 +1282,7 @@
       "size_bytes": 1544351,
       "source_type": "github_repo"
     },
-    "https://github.com/DaniilL12321/customToolbar_iOS26": {
+    "url:https://github.com/DaniilL12321/customToolbar_iOS26": {
       "content_hash": "gitingest",
       "github_branch": "main",
       "github_repo": "DaniilL12321/customToolbar_iOS26",
@@ -1297,7 +1297,7 @@
       "size_bytes": 10908,
       "source_type": "github_repo"
     },
-    "https://github.com/LiYanan2004/MarkdownView": {
+    "url:https://github.com/LiYanan2004/MarkdownView": {
       "content_hash": "sha256:9d78d0a474e7c5c3818e7e1f0162788f4bdc144ab501a5d17e5749d7ee585f92",
       "last_ingested": "2026-09-03T05:10:00Z",
       "pages_produced": [
@@ -1307,7 +1307,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://github.com/LiveContainer/LiveContainer/issues/1456": {
+    "url:https://github.com/LiveContainer/LiveContainer/issues/1456": {
       "ingested_at": "2026-07-26T03:00:00Z",
       "last_ingested": "2026-07-26T03:00:00Z",
       "pages_created": [
@@ -1323,7 +1323,7 @@
       "source_url": "https://github.com/LiveContainer/LiveContainer/issues/1456",
       "stub": false
     },
-    "https://github.com/Lularible/ptp-book": {
+    "url:https://github.com/Lularible/ptp-book": {
       "content_hash": "gitingest",
       "github_branch": "main",
       "github_repo": "Lularible/ptp-book",
@@ -1349,7 +1349,7 @@
       "size_bytes": 479810,
       "source_type": "github_repo"
     },
-    "https://github.com/Totoro-jam/battle-tested-patterns": {
+    "url:https://github.com/Totoro-jam/battle-tested-patterns": {
       "content_hash": "sha256:490209e0d35602ae38da76ec8d15c39aded163fa43c2a73c6b8603b1ee9832ba",
       "github_branch": "main",
       "github_repo": "Totoro-jam/battle-tested-patterns",
@@ -1367,7 +1367,7 @@
       "size_bytes": 4117403,
       "source_type": "github_repo"
     },
-    "https://github.com/awdr74100/figwright": {
+    "url:https://github.com/awdr74100/figwright": {
       "content_hash": "sha256:8f5e0b590eefde2458b86e89bbac42e6e59451cb006f1ac692c82ffd50aa7f97",
       "fetch_note": "Public repo gitingest --depth=1 with unset GITHUB_TOKEN; 576 files / 2.4MB / digest 62K lines / AST 1161 nodes / 1342 edges.",
       "fetch_strategy": "gitingest",
@@ -1400,7 +1400,7 @@
       "source_url": "https://github.com/awdr74100/figwright",
       "stub": false
     },
-    "https://github.com/clay-good/OpenLore": {
+    "url:https://github.com/clay-good/OpenLore": {
       "content_hash": "gitingest",
       "github_branch": "main",
       "github_repo": "clay-good/OpenLore",
@@ -1425,7 +1425,7 @@
       "size_bytes": 13379028,
       "source_type": "github_repo"
     },
-    "https://github.com/danielmiessler/Fabric": {
+    "url:https://github.com/danielmiessler/Fabric": {
       "content_hash": "gitingest",
       "github_branch": "main",
       "github_repo": "danielmiessler/Fabric",
@@ -1443,7 +1443,7 @@
       "size_bytes": 5055168,
       "source_type": "github_repo"
     },
-    "https://github.com/deepseek-ai/deepseek-harness": {
+    "url:https://github.com/deepseek-ai/deepseek-harness": {
       "content_hash": "sha256-url:890a56b0d2aff0c91c90bfee3adfd87e27a25d9e9e9f50e04c210ad01604188a",
       "ingested_at": "2026-08-14T01:32:25Z",
       "last_ingested": "2026-08-14T01:32:25Z",
@@ -1466,7 +1466,7 @@
       "source_url": "https://github.com/deepseek-ai/deepseek-harness",
       "stub": false
     },
-    "https://github.com/gonzalezreal/swift-markdown-ui": {
+    "url:https://github.com/gonzalezreal/swift-markdown-ui": {
       "content_hash": "sha256:04d9e4d8045a6310349928a2f8d2e6c6fe1c41e0c952a800e312800fac9624f9",
       "last_ingested": "2026-09-03T04:50:00Z",
       "pages_produced": [
@@ -1476,7 +1476,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://github.com/gonzalezreal/textual": {
+    "url:https://github.com/gonzalezreal/textual": {
       "content_hash": "sha256:496aeba323398df389b43149d07945189ddafa226e8dd186832a40a0c5082615",
       "last_ingested": "2026-09-03T05:00:00Z",
       "pages_produced": [
@@ -1486,7 +1486,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://github.com/gpakosz/.tmux": {
+    "url:https://github.com/gpakosz/.tmux": {
       "content_hash": "sha256:42f733fba2bebf85b9a98deba7d1d27275ecae3bb9c4bf0143688d82ccce61db",
       "ingested_at": "2026-08-03T16:10:00Z",
       "last_ingested": "2026-08-03T16:10:00Z",
@@ -1505,7 +1505,7 @@
       "size_bytes": 151884,
       "source_type": "github_repo"
     },
-    "https://github.com/gsdios/SDAutoLayout": {
+    "url:https://github.com/gsdios/SDAutoLayout": {
       "content_hash": "sha256:aa016ead69d071e4ed8f12a3f64e05a0c24ae42fa520baf76ab9a091c8f2200c",
       "ingested_at": "2026-09-09T03:50:00Z",
       "pages_created": [
@@ -1518,7 +1518,7 @@
       "source_url": "https://github.com/gsdios/SDAutoLayout",
       "stub": false
     },
-    "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server": {
+    "url:https://github.com/imthenachoman/How-To-Secure-A-Linux-Server": {
       "content_hash": "sha256-url:a7ea7305d1625eba76c1d7c569379c855d6275d409d61d40d7d8da8eed45e643",
       "ingested_at": "2026-08-13T10:22:03Z",
       "last_ingested": "2026-08-13T10:22:03Z",
@@ -1539,7 +1539,7 @@
       "source_url": "https://github.com/imthenachoman/How-To-Secure-A-Linux-Server",
       "stub": false
     },
-    "https://github.com/kunchenguid/treehouse": {
+    "url:https://github.com/kunchenguid/treehouse": {
       "content_hash": "gitingest",
       "github_branch": "main",
       "github_repo": "kunchenguid/treehouse",
@@ -1565,7 +1565,7 @@
       "size_bytes": 476423,
       "source_type": "github_repo"
     },
-    "https://github.com/rztime/RZColorfulSwift": {
+    "url:https://github.com/rztime/RZColorfulSwift": {
       "content_hash": "sha256:273231945b54753cf7e788c90c0cca92c8c62932ea4b4675b4805985e6203593",
       "last_ingested": "2026-09-03T05:20:00Z",
       "pages_produced": [
@@ -1575,7 +1575,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://github.com/sebastienrousseau/dotfiles.github.io": {
+    "url:https://github.com/sebastienrousseau/dotfiles.github.io": {
       "content_hash": "sha256:f13cf6b5cfde10175b020ff1c722074edaabcb7bcff5fe235b8fbc676ea0084a",
       "github_branch": "main",
       "github_repo": "sebastienrousseau/dotfiles.github.io",
@@ -1600,7 +1600,7 @@
       "size_bytes": 4784625,
       "source_type": "github_repo"
     },
-    "https://github.com/swiftlang/swift-markdown": {
+    "url:https://github.com/swiftlang/swift-markdown": {
       "content_hash": "sha256:bb354f5ee26f97a80bea96da70628d71c97b25e01e4e845afe4f5b1d0b6cf6e2",
       "last_ingested": "2026-09-03T04:30:00Z",
       "pages_produced": [
@@ -1611,7 +1611,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://kashw1n.com/blog/nodejs-2025/": {
+    "url:https://kashw1n.com/blog/nodejs-2025/": {
       "content_hash": "sha256-url:01b028c379ea5c48ed87aa83d9b6d9158e870e290cb201fd6fecbb1fd9759905",
       "ingested_at": "2026-08-13T09:39:13Z",
       "last_ingested": "2026-08-13T09:39:13Z",
@@ -1625,7 +1625,7 @@
       "source_url": "https://kashw1n.com/blog/nodejs-2025/",
       "stub": false
     },
-    "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a": {
+    "url:https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a": {
       "ingested_at": "2026-07-28T00:00:00Z",
       "last_ingested": "2026-07-28T00:00:00Z",
       "pages_created": [
@@ -1646,7 +1646,7 @@
       "source_url": "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a",
       "stub": false
     },
-    "https://serialcoder.dev/?p=18226": {
+    "url:https://serialcoder.dev/?p=18226": {
       "content_hash": "web-url",
       "last_ingested": "2026-09-06T16:00:00Z",
       "pages_produced": [
@@ -1655,7 +1655,7 @@
       "project": null,
       "source_type": "web"
     },
-    "https://wiki.gbatemp.net/wiki/DSTwo_Plugin": {
+    "url:https://wiki.gbatemp.net/wiki/DSTwo_Plugin": {
       "content_hash": "sha256:f4104811ee22949c741c5ad4f2704a4a7b71252edac07e5a4b5ba9cbffcb3de6",
       "ingested_at": "2026-08-12T13:10:00Z",
       "last_ingested": "2026-08-12T13:15:00Z",
@@ -1679,7 +1679,7 @@
       "source_url": "https://wiki.gbatemp.net/wiki/DSTwo_Plugin",
       "stub": false
     },
-    "https://www.douyin.com/video/7664590818786692402": {
+    "url:https://www.douyin.com/video/7664590818786692402": {
       "last_ingested": "2026-07-23T10:00:00Z",
       "pages_produced": [
         "references/kimi-k3-video-analysis-reportify.md"
@@ -1693,7 +1693,7 @@
       "source_type": "video",
       "type": "video"
     },
-    "https://www.gamebrew.org/wiki/NeoDS": {
+    "url:https://www.gamebrew.org/wiki/NeoDS": {
       "content_hash": "sha256:28d00b5f9716b0634b67fa71246e4bd801150ce976ea23caf8a0fea31c3e1e54",
       "ingested_at": "2026-08-12T13:20:00Z",
       "last_ingested": "2026-08-12T13:20:00Z",
@@ -1717,7 +1717,7 @@
       "source_url": "https://www.gamebrew.org/wiki/NeoDS",
       "stub": false
     },
-    "https://www.kimi.com/blog/kimi-k3": {
+    "url:https://www.kimi.com/blog/kimi-k3": {
       "content_hash": "sha256:kimi-blog-kimi-k3-official",
       "last_ingested": "2026-07-23T12:00:00Z",
       "pages_produced": [
@@ -1732,7 +1732,7 @@
       "project": null,
       "source_type": "url"
     },
-    "https://www.ruanyifeng.com/blog/2020/08/rsync.html": {
+    "url:https://www.ruanyifeng.com/blog/2020/08/rsync.html": {
       "content_hash": "sha256:71f9c2b4c00e4e802f357eca3f4c4ca9330902c3aa4250f2ee1a565d219ddefe",
       "fetch_note": "Live site returned 403 to curl, defuddle parse succeeded (17KB cleaned HTML body).",
       "fetch_strategy": "defuddle",
@@ -1754,7 +1754,7 @@
       "source_url": "https://www.ruanyifeng.com/blog/2020/08/rsync.html",
       "stub": false
     },
-    "https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/": {
+    "url:https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/": {
       "content_hash": "sha256-url:28a6eac0b8d81741919352062b4a09f41e3439a4dfa21465eb43d4909cc94231",
       "ingested_at": "2026-08-13T01:54:02Z",
       "last_ingested": "2026-08-13T01:54:02Z",
@@ -1768,7 +1768,7 @@
       "source_url": "https://www.xda-developers.com/the-last-generation-of-fully-upgradeable-pcs-is-being-built-right-now/",
       "stub": false
     },
-    "https://www.youtube.com/watch?v=8_JZehVSRAI": {
+    "url:https://www.youtube.com/watch?v=8_JZehVSRAI": {
       "last_ingested": "2026-07-23T09:00:00Z",
       "pages_produced": [
         "references/kimi-k3-video-review-lingdu.md"
@@ -1781,7 +1781,7 @@
       "source_type": "video",
       "type": "video"
     },
-    "https://www.youtube.com/watch?v=W30FV6QBTok": {
+    "url:https://www.youtube.com/watch?v=W30FV6QBTok": {
       "content_hash": "sha256:n/a-video-url",
       "last_ingested": "2026-09-06T14:35:00Z",
       "pages_produced": [
@@ -1790,7 +1790,7 @@
       "project": null,
       "source_type": "video"
     },
-    "https://www.youtube.com/watch?v=7BP9iWiKx8Q": {
+    "url:https://www.youtube.com/watch?v=7BP9iWiKx8Q": {
       "content_hash": "sha256-url:347c0e3712e8982c8c6f937143d42bb7569bd10f8362c65272229ddad7ba58a7",
       "content_hash_basis": "cleaned en-orig auto-caption transcript",
       "ingested_at": "2026-11-17T01:56:08Z",
@@ -1817,7 +1817,7 @@
       "fetch_method": "yt-dlp info-json + en-orig auto captions; author tmux.conf cross-check",
       "stub": false
     },
-    "https://www.youtube.com/watch?v=cSkoaCCmq0w": {
+    "url:https://www.youtube.com/watch?v=cSkoaCCmq0w": {
       "ingested_at": "2026-08-05T03:30:00Z",
       "last_ingested": "2026-08-05T03:30:00Z",
       "pages_created": [
@@ -1836,7 +1836,7 @@
       "source_url": "https://www.youtube.com/watch?v=cSkoaCCmq0w",
       "stub": false
     },
-    "https://www.youtube.com/watch?v=kCjDulwChRQ": {
+    "url:https://www.youtube.com/watch?v=kCjDulwChRQ": {
       "content_hash": "sha256:231141cd21cbb52b36cfa8278a015dd3c6a869f1689b33839592fa1de4cbed86",
       "deleted": true,
       "ingested_at": "2026-07-10T14:30:00Z",
@@ -1856,7 +1856,7 @@
       "size_bytes": 1712,
       "source_type": "document"
     },
-    "https://zhuanlan.zhihu.com/p/2013213227740325799": {
+    "url:https://zhuanlan.zhihu.com/p/2013213227740325799": {
       "ingested_at": "2026-07-31T00:00:00Z",
       "last_ingested": "2026-07-31T00:00:00Z",
       "pages_created": [
@@ -1898,7 +1898,7 @@
         "skills/obsidian-wiki-memory-surface-gotchas.md"
       ]
     },
-    "https://github.com/rickstaa/tmux-notify": {
+    "url:https://github.com/rickstaa/tmux-notify": {
       "ingested_at": "2026-10-21T02:10:45Z",
       "size_bytes": 35011,
       "modified_at": "2026-10-21T02:10:45Z",
@@ -2201,8 +2201,8 @@
       ]
     },
     "_raw/_archived/github-bmad-code-org-bmad-method.md": {
-      "content_hash": "e9576407155b8233e47a601ead20efa87eb8a817d3d78b9a29d2ae4dd7b847f0",
-      "last_ingested": "2026-10-23T09:51:36.396896+00:00",
+      "content_hash": "9de663873b5dacd146174606e5e348cb54d3138061a76614079ea506f34cba9f",
+      "last_ingested": "2026-12-21T07:57:50.259727+00:00",
       "pages_produced": [
         "concepts/bmad-advanced-elicitation.md",
         "concepts/bmad-build-workflow.md",
@@ -2245,8 +2245,8 @@
       ]
     },
     "_raw/_archived/github-code-yeongyu-oh-my-openagent.md": {
-      "content_hash": "a2e135e2e0c8832f7467063ed75f9adba1ca1d74a5c3957c09ea7ff69345f2f7",
-      "last_ingested": "2026-10-23T09:51:36.490378+00:00",
+      "content_hash": "e4e0b844e07bdb4c18471700fa8f1374e7b8cf801a521b3a106ce950c4b715b9",
+      "last_ingested": "2026-12-21T07:57:50.363505+00:00",
       "pages_produced": [
         "concepts/omo-agent-category-routing.md",
         "concepts/omo-discipline-agents.md",
@@ -2291,8 +2291,8 @@
       ]
     },
     "_raw/_archived/trek.md": {
-      "content_hash": "1e6b6da041569cfa79fc89c1ab04b5288f3de16d103714ba69124766e3f9a1cc",
-      "last_ingested": "2026-10-23T09:51:36.584030+00:00",
+      "content_hash": "35c5dfd5cb053a89979928ad0552e91c21a0c07944f220161b6de520f80f1496",
+      "last_ingested": "2026-12-21T07:57:50.506803+00:00",
       "pages_produced": [
         "projects/trek/concepts/addon-system.md",
         "projects/trek/concepts/architecture-overview.md",
@@ -2352,7 +2352,7 @@
         "concepts/swiftui-scrollposition-paging-pattern.md"
       ]
     },
-    "https://www.ifanr.com/1687094": {
+    "url:https://www.ifanr.com/1687094": {
       "ingested_at": "2026-11-09T07:56:28Z",
       "last_ingested": "2026-11-09T07:56:28Z",
       "pages_created": [
@@ -2369,7 +2369,7 @@
       "source_url": "https://www.ifanr.com/1687094",
       "stub": false
     },
-    "https://www.ifanr.com/1686832": {
+    "url:https://www.ifanr.com/1686832": {
       "ingested_at": "2026-11-09T08:55:52Z",
       "last_ingested": "2026-11-09T08:55:52Z",
       "pages_created": [
@@ -2393,7 +2393,7 @@
         "references/swift-rrule-internals.md"
       ]
     },
-    "https://yardlet.app/blog/what-agent-apps-add.html": {
+    "url:https://yardlet.app/blog/what-agent-apps-add.html": {
       "content_hash": "sha256:e030c0586503b752d8085ba46d93959340c03e9404ffe6baecd6bd399a8f24a5",
       "ingested_at": "2026-12-02T09:14:35Z",
       "last_ingested": "2026-12-02T09:14:35Z",
@@ -2421,7 +2421,7 @@
         "skills/ios-app-store-publishing.md"
       ]
     },
-    "https://nilcoalescing.com/blog/DistinctivePatternsForCategoricalDataInSwiftCharts/": {
+    "url:https://nilcoalescing.com/blog/DistinctivePatternsForCategoricalDataInSwiftCharts/": {
       "content_hash": "sha256:dd68d0329151e634530548dde3365aeea0af1ae051f35ac4c833bc556299ec70",
       "ingested_at": "2026-12-02T09:24:06Z",
       "last_ingested": "2026-12-02T09:24:06Z",
@@ -2436,7 +2436,7 @@
       "source_url": "https://nilcoalescing.com/blog/DistinctivePatternsForCategoricalDataInSwiftCharts/",
       "stub": false
     },
-    "https://nshipster.com/cron-and-calendar-recurrencerule": {
+    "url:https://nshipster.com/cron-and-calendar-recurrencerule": {
       "content_hash": "sha256:48b466588e41686a1fbea86c3a351b5af53c7abf4e281305af16495adec24af8",
       "ingested_at": "2026-12-02T09:27:38Z",
       "last_ingested": "2026-12-02T09:27:38Z",
@@ -2583,13 +2583,121 @@
       "project": "dayfold",
       "raw_archived_to": "_raw/_archived/Dayfold 全球节日日历技术方案.md",
       "source_type": "document"
+    },
+    "_raw/_archived/2026-08-23-codesign-artifact-vite-scaffold.md": {
+      "content_hash": "e1e932fdf74d0dab65c6497254539bf2c1cc2c4165d498379483adbd0bfff111",
+      "last_ingested": "2026-12-21T07:57:47.234693+00:00"
+    },
+    "_raw/_archived/2026-08-23-codesign-session-jsonl-recovery.md": {
+      "content_hash": "f6036a9944347b10e3f3a94ee4b31a49f7a70e001a171b01bd9e9df751fa4221",
+      "last_ingested": "2026-12-21T07:57:47.337443+00:00"
+    },
+    "_raw/_archived/2026-08-23-inshellisense-reload-isterm-guard.md": {
+      "content_hash": "310f876d468d3610f8f401f54c7a88ae13a43879b01c22eef3e489fe2ea1fa67",
+      "last_ingested": "2026-12-21T07:57:47.435895+00:00"
+    },
+    "_raw/_archived/2026-08-23-screen-08-photo-wall.md": {
+      "content_hash": "641072f42bc1936bd52b9042c46116a4764e6b0ef4e5821c6e96ab76a9f43c69",
+      "last_ingested": "2026-12-21T07:57:47.534325+00:00"
+    },
+    "_raw/_archived/2026-08-23-trash-wrapper-temp-file-pollution.md": {
+      "content_hash": "bbc47e62c6fe6a5be85d0f6db4530102a84d62f2f2e009679ba9a5bde0684f01",
+      "last_ingested": "2026-12-21T07:57:47.631513+00:00"
+    },
+    "_raw/_archived/2026-08-23-zsh-config-optimization-patterns.md": {
+      "content_hash": "0faa293b84cea58f2abe6528d6efad47fe6a493c9e883fe19dbd8c106250f9bb",
+      "last_ingested": "2026-12-21T07:57:47.725773+00:00"
+    },
+    "_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection.md": {
+      "content_hash": "635763acadfb7f0fbec6da50cf1e0726f7b29f9d66f90299e775e883a11f3c4c",
+      "last_ingested": "2026-12-21T07:57:47.824287+00:00"
+    },
+    "_raw/_archived/2026-09-06-kavsoft-toolbar-video-frames.md": {
+      "content_hash": "4fc3bd9ce750c676304b170aea0d0cfc4f1f00569891da01518025ab2923307f",
+      "last_ingested": "2026-12-21T07:57:47.939967+00:00"
+    },
+    "_raw/_archived/github-Ar9av-obsidian-wiki.txt": {
+      "content_hash": "704d824b1e7e04cc7d3ac78d684f83509fbbe2d9b63b35fe7fd4f23d52fe94b4",
+      "last_ingested": "2026-12-21T07:57:48.043886+00:00"
+    },
+    "_raw/_archived/github-DaniilL12321-customToolbar_iOS26.txt": {
+      "content_hash": "5034b5d2862a793859f12e8bfcd6a6d13c51019c1d61499cfe220be5e736e085",
+      "last_ingested": "2026-12-21T07:57:48.146567+00:00"
+    },
+    "_raw/_archived/github-Lularible-ptp-book.md": {
+      "content_hash": "f0e06a673fc8fa8f220f01ab6df73798175747c0136a1d65476de66de1244f51",
+      "last_ingested": "2026-12-21T07:57:48.276080+00:00"
+    },
+    "_raw/_archived/github-Totoro-jam-battle-tested-patterns.md": {
+      "content_hash": "47f4be7d162b1f8c0d7784f949bfa190ef335f18537e980e700d3b2b7fed0433",
+      "last_ingested": "2026-12-21T07:57:48.371814+00:00"
+    },
+    "_raw/_archived/github-Totoro-jam-battle-tested-patterns.md.gz": {
+      "content_hash": "80a643c979953e76411efd3b9240aee80e89f153d91b89b209862aa5936451cf",
+      "last_ingested": "2026-12-21T07:57:48.467910+00:00"
+    },
+    "_raw/_archived/github-bmad-code-org-bmad-method.md.gz": {
+      "content_hash": "5d25d72c57ce5df32a88a030074ed49f86203b281f8754bb431deefdbf322251",
+      "last_ingested": "2026-12-21T07:57:48.576879+00:00"
+    },
+    "_raw/_archived/github-clay-good-OpenLore.txt": {
+      "content_hash": "9a011716f319569ed3b8fd92e317320ee5f7c63def24b811aa642d9812e1c2e7",
+      "last_ingested": "2026-12-21T07:57:48.676309+00:00"
+    },
+    "_raw/_archived/github-code-yeongyu-oh-my-openagent.md.gz": {
+      "content_hash": "b99e0502cecae174faa854edda009de3df77b4608ad2cfccfb72a6650c364348",
+      "last_ingested": "2026-12-21T07:57:48.787914+00:00"
+    },
+    "_raw/_archived/github-danielmiessler-Fabric.md": {
+      "content_hash": "be748814b724640c8bb26fe8c048cabe0ac3189aa12c768271d468a5c53c6bc7",
+      "last_ingested": "2026-12-21T07:57:48.885320+00:00"
+    },
+    "_raw/_archived/github-danielmiessler-Fabric.md.gz": {
+      "content_hash": "e357a2f34665239d0ab101ac52dd60bae67f17466b8b0f63ed6b0736e62e5cc3",
+      "last_ingested": "2026-12-21T07:57:48.985635+00:00"
+    },
+    "_raw/_archived/github-gpakosz-tmux.txt": {
+      "content_hash": "42f733fba2bebf85b9a98deba7d1d27275ecae3bb9c4bf0143688d82ccce61db",
+      "last_ingested": "2026-12-21T07:57:49.092182+00:00"
+    },
+    "_raw/_archived/github-kunchenguid-treehouse.txt": {
+      "content_hash": "7360fa0c6e09a5f8eeb6a4957ae3200db390d3c52aa760ed759fc522b620d87f",
+      "last_ingested": "2026-12-21T07:57:49.225034+00:00"
+    },
+    "_raw/_archived/github-rickstaa-tmux-notify.txt": {
+      "content_hash": "cb03ce5a04e58cf73065a84a82b288f86cd1d0980cfa8c424703c968200d7f79",
+      "last_ingested": "2026-12-21T07:57:49.323077+00:00"
+    },
+    "_raw/_archived/github-sebastienrousseau-dotfiles.github.io.txt": {
+      "content_hash": "f13cf6b5cfde10175b020ff1c722074edaabcb7bcff5fe235b8fbc676ea0084a",
+      "last_ingested": "2026-12-21T07:57:49.418028+00:00"
+    },
+    "_raw/_archived/trek.md.gz": {
+      "content_hash": "9a502d594f3f7549baad21ecb675a9d0722a616524ab72af9b66da11513d1065",
+      "last_ingested": "2026-12-21T07:57:49.518470+00:00"
+    },
+    "_raw/_archived/web-gamebrew-org-wiki-neods-20260812.md": {
+      "content_hash": "6ec43d30527b7b92e371f5c98b44f55805f364638783ebd5fbc0d4fc99d06cce",
+      "last_ingested": "2026-12-21T07:57:49.613465+00:00"
+    },
+    "_raw/_archived/web-gbatemp-net-threads-612585-neods-bios-menu-20260812.md": {
+      "content_hash": "478df12d41d136712f5d4f828ede53a77b53f20e0978c15af82e6407acf7a645",
+      "last_ingested": "2026-12-21T07:57:49.772997+00:00"
+    },
+    "_raw/_archived/web-wiki-gbatemp-net-wiki-dstwo-plugin-20260812.md": {
+      "content_hash": "fabe7b16d75a7b25c1b70731dc4e713a7dfd2f7a5181adba49e62f4a57173034",
+      "last_ingested": "2026-12-21T07:57:49.965705+00:00"
+    },
+    "_raw/_archived/youtube-20260710-143000.md": {
+      "content_hash": "231141cd21cbb52b36cfa8278a015dd3c6a869f1689b33839592fa1de4cbed86",
+      "last_ingested": "2026-12-21T07:57:50.119049+00:00"
     }
   },
   "stats": {
     "last_full_rebuild": null,
-    "total_pages": 689,
-    "total_projects": 9,
-    "total_sources_ingested": 145
+    "total_pages": 694,
+    "total_projects": 8,
+    "total_sources_ingested": 172
   },
   "version": "1.0"
 }
