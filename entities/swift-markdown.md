@@ -12,8 +12,8 @@ sources:
   - https://swiftlang.github.io/swift-markdown/documentation/markdown/
 source_url: https://github.com/swiftlang/swift-markdown
 created: 2026-09-03T04:30:00Z
-updated: 2026-09-03T04:30:00Z
-summary: Apple/Swift.org 官方开源 Markdown 解析库:Swift package,基于 GitHub cmark-gfm,提供不可变/persistent copy-on-write markup tree + visitor pattern。被 MarkdownView / RichText / DocC 等项目采用。
+updated: 2026-12-21T09:29:26Z
+summary: Apple/Swift.org 官方开源 Markdown 解析库:Swift package,基于 GitHub cmark-gfm,提供不可变/persistent copy-on-write markup tree + visitor pattern。被 MarkdownView / RichText / DocC 等项目采用。最新 release 0.9.0(2026-09-21)。
 provenance:
   extracted: 0.90
   inferred: 0.08
@@ -40,6 +40,8 @@ relationships:
 - License: Apache 2.0
 - License Years: 2021-2023
 - swift-tools-version: 6.2
+- 最新 release: **0.9.0**(2026-09-21)——修 table 格式化越界崩溃、aside tag 含 en-dash 时的崩溃,并把依赖更新到 Swift 6.4
+- swiftLanguageModes: `[.v5]`(manifest 显式锁 v5 语言模式)
 - 总 Swift 代码: ~9000 行 (70 swift 文件)
 
 ## What It Is
@@ -57,27 +59,46 @@ Swift `Markdown` 是 **Apple 官方**的 Swift package,用于**解析、构建�
 ```swift
 // Base protocol
 public protocol Markup {
-    var children: MarkupChildren { get }
-    func accept<V: MarkupVisitor>(_ visitor: V) -> V.Result
+    func accept<V: MarkupVisitor>(_ visitor: inout V) -> V.Result
+    var _data: _MarkupData { get set }   // 实现细节,勿直接用
 }
+// children / childCount / child(at:) / range / root / parent / indexInParent
+// 都是 protocol extension 提供的,不是 protocol requirement
 
 // Document
 public struct Document: Markup, BasicBlockContainer {
-    public init(parsing source: String, options: ParseOptions = .default)
-    public init(parsing url: URL, options: ParseOptions = .default)
+    public init(parsing string: String, source: URL? = nil, options: ParseOptions = [])
+    public init(parsing file: URL, options: ParseOptions = []) throws
+    public init(_ children: some Sequence<BlockMarkup>, inheritSourceRange: Bool = false)
 }
 
 // Collections
 public struct MarkupChildren: Sequence { ... }
-public struct TypedChildIndexPath: RandomAccessCollection, ... { ... }
+public typealias ChildIndexPath = [Int]
+public struct TypedChildIndexPath: RandomAccessCollection, ExpressibleByArrayLiteral, Sendable { ... }
+public struct ReversedMarkupChildren: Sequence { ... }
 
 // Visitor
-public protocol MarkupVisitor { ... }
+public protocol MarkupVisitor<Result> { associatedtype Result; ... }
 
 // Directives
 public struct DirectiveArgument: Equatable, Sendable
-public protocol BlockDirective: BlockMarkup { ... }
+public struct BlockDirective: BlockContainer { ... }   // struct,不是 protocol
 ```
+
+### ParseOptions(OptionSet,没有 `.default`)
+
+```swift
+public struct ParseOptions: OptionSet, Sendable {
+    public static let parseBlockDirectives    // 1 << 0  启用 block directive 语法
+    public static let parseSymbolLinks        // 1 << 1  双反引号 inline code 解析 symbol link
+    public static let disableSmartOpts        // 1 << 2  关掉直引号→弯引号、---→em dash、--→en dash
+    public static let parseMinimalDoxygen     // 1 << 3  需同时开 parseBlockDirectives
+    public static let disableSourcePosOpts    // 1 << 4  不写 data-sourcepos 属性
+}
+```
+
+默认值是**空集 `[]`**——block directive 必须显式 `options: .parseBlockDirectives` 才走 `BlockDirectiveParser`,否则走 `MarkupParser.parseString`。
 
 ### Basic Usage
 
@@ -107,9 +128,11 @@ Sources/Markdown/
 ├── Interpretive Nodes/          — Aside, AsideAutoTitle 等
 ├── Parser/                     — cmark-gfm 集成
 ├── Visitor/                    — MarkupVisitor protocol
+├── Walker/                     — MarkupWalker + Walkers/{HTMLFormatter, MarkupFormatter, MarkupTreeDumper}
 ├── Rewriter/                   — MarkupRewriter(改写树)
 ├── Structural Restrictions/     — protocol 约束(协议层 DSL)
-└── Infrastructure/             — SourceLocation, Replacement
+├── Infrastructure/             — SourceLocation, Replacement
+└── Utility/                    — AtomicCounter, Character/Collection/String extensions
 ```
 
 ### 关键设计决策
@@ -118,6 +141,17 @@ Sources/Markdown/
 2. **Protocol-Oriented Programming**: Structural Restrictions 大量使用 protocol 表达节点类型约束(`BasicBlockContainer`、`InlineContainer` 等),非 class hierarchy。
 3. **Visitor Pattern**: 替代 tree walking,适合序列化、修改、重写场景。
 4. **cmark-gfm 集成**: 解析器委托给 C 库(SwiftPM 包装),保持 spec 一致性。
+
+`Walker/` 是 Visitor 的现成实现集合:`MarkupFormatter`(48KB,`format(options:)` 的实现)、`HTMLFormatter`、`MarkupTreeDumper`(`debugDescription()` 的实现)。自己写 visitor 之前先看这三个。
+
+### 依赖
+
+```swift
+.package(url: "https://github.com/swiftlang/swift-cmark.git", branch: "gfm")
+.package(url: "https://github.com/apple/swift-docc-plugin", from: "1.1.0")   // swift(>=5.6)
+```
+
+设 `SWIFTCI_USE_LOCAL_DEPS` 环境变量时改用本地 `../cmark`(Swift.org CI 用)。
 
 ## Adoption
 
@@ -150,8 +184,9 @@ Sources/Markdown/
 
 ## Verification
 
-- Repo cloned at /tmp/swift-markdown-clone (depth=1, 78 swift files, 9004 LOC)
-- Public API verified by grep `^public` in Source files
+- 2026-12-21 复核:codeload tarball HEAD → `Sources/` 70 个 `.swift` / 9006 LOC(全仓 137 个 `.swift` / 17614 LOC,含 Tests)
+- `Document` / `Markup` / `MarkupChildren` / `ChildIndexPath` / `ParseOptions` / `BlockDirective` 逐文件核对 public 声明
+- `Package.swift` 确认 swift-tools-version 6.2 + `swiftLanguageModes: [.v5]` + swift-cmark(gfm branch)
+- Release 0.9.0(2026-09-21)来自 GitHub Releases API
 - Repository: github.com/swiftlang/swift-markdown (Apple/Swift.org)
 - License: Apache 2.0
-- README quoted verbatim

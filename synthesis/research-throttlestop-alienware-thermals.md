@@ -16,7 +16,7 @@ sources:
   - https://www.techpowerup.com/forums/threads/how-to-unlock-alienware-m16-r1-undervolt-for-throttlestop.319229/
   - https://wiki.archlinux.org/index.php/User:0xMrRobot/Alienware_m16_R1
 created: 2026-08-23
-updated: 2026-08-23T08:45:00Z
+updated: 2026-12-21T09:32:45Z
 summary: 对 Dell Alienware 笔记本 Intel H/HX 平台利用 ThrottleStop 降压降温的 3 轮研究综合。覆盖原理（FIVR / MSR 0x150 / P=C×V²×f）、Alienware BIOS 解锁路径（Smokeless UMAF / UnderVolt Protection）、mV Boost 关键技巧、安全边界、温度降幅预期（8-15°C @ 全核负载）。
 provenance:
   extracted: 0.7
@@ -44,6 +44,9 @@ Dell Alienware 笔记本 Intel H/HX 平台出厂默认电压偏保守，长时�
 - **推荐起点：-100 mV（Core + Cache 同步）+ mV Boost +100 mV @ 800**：i9-13980HX 好体质可推到 -150 mV；起步不必激进 ^[extracted from [[techpowerup-m16-r1-undervolt-thread]]]
 - **典型温度降幅**：8-15°C @ 全核负载（m16 R1 / m15 R7 一致范围）^[extracted from [[techpowerup-m16-r1-undervolt-thread]]]
 - **AWCC TCC Offset 与 ThrottleStop 降压正交**：TCC 控制硬上限（默认 100°C），降压控制平均；两者叠加温度更稳 ^[inferred from [[dell-kb-alienware-high-cpu-temp]]]
+- **工具版本现状（2026-12-21 复核）**：稳定版 **9.7**（ReadMe 2024-12-24 构建 / TPU 2024-12-26 上架），最新 beta **9.7.3**（ReadMe 2025-03-29 / TPU 2025-04-03）；**9.7.3 之后没有更新版本**。v9.7 为 unlocked 10 代及更新 HX/K 加入 FIVR **core+cache V/F 曲线调校**，v9.7.2 加 **Arrow Lake beta**，v9.7.3 为 **12 代及以上加 per-core 调整**；v9.7 还把 TPL / Speed Shift Min Max / PROCHOT offset 改成 per-profile，并让 **BD PROCHOT 禁用时自动锁定** ^[extracted from 官方 zip `ReadMe.txt`]
+- **下载页迁移**：`https://www.techpowerup.com/throttlestop/` 现 **404**，现址 `https://www.techpowerup.com/download/techpowerup-throttlestop/` ^[extracted]
+- **驱动面安全（2025 新增）**：`ThrottleStop.sys` 存在 **CVE-2025-7771**（CVSS v4 8.7 HIGH，两个 IOCTL 经 `MmMapIoSpace` 任意读写物理内存 → ring-0 提权）。Kaspersky 2025-08-06 披露巴西事件中它被当作 BYOVD AV killer，配 MedusaLocker 变种投放；该 AV killer 至少自 2024-10 起在野。**9.7 / 9.7.3 的 zip 内不含任何 `.sys`**，驱动加密内嵌在 exe 里运行时安装 ^[extracted]
 
 ## Core Concepts
 
@@ -60,21 +63,26 @@ Dell Alienware 笔记本 Intel H/HX 平台出厂默认电压偏保守，长时�
 
 ## Contradictions & Open Questions
 
-- **"12 代 K 系列被锁 vs Alienware HX 仍然能降压"**：未矛盾，但需要边界条件。Intel 收回对 12 代 K/KF SKU 的 FIVR offset 支持，但 HX 平台（包括非-K）的 MSR 0x150 在 BIOS 层面默认 enable prot bit，需要 OEM setup var 才能 enable ^[inferred]
+- **"12 代 K 系列被锁 vs Alienware HX 仍然能降压"**：未矛盾，但需要边界条件。Intel 收回对 12 代 K/KF SKU 的 FIVR offset 支持，但 HX 平台（包括非-K）的 MSR 0x150 在 BIOS 层面默认 enable prot bit，需要 OEM setup var 才能 enable ^[inferred]。**2026-12 补充**：工具侧另开了一条路 —— ThrottleStop v9.7 起给 unlocked 10 代及更新 HX/K 提供 V/F 曲线调校、v9.7.3 给 12 代及以上提供 per-core 调整，所以「12 代被锁」不能一概而论 ^[extracted]
 - **m16 R1 1.13.0+ BIOS**：UnderVolt Protection 选项从菜单消失，社区报告 grubx64 + setup_var 可恢复，但操作文档化不完整 ^[ambiguous — 仅为社区传言，未在权威 guide 中确认]
 - **稳定化温度降幅数据**：只有 m16 R1 / m15 R7 社区报告的 8-15°C 范围，无单点权威基准（如 AnandTech 风格的完整 before/after 表）^[ambiguous — 期望有权威 review 但未找到]
+- **mV Boost @ 800 MHz 无法复核**：出处 TechPowerUp 论坛 319229 线程在 2026-12-21 复核时被 bot check 拦截，Wayback 无快照；该技巧本轮**未能重新验证**，仍按社区经验保留 ^[ambiguous]
+- **CVE-2025-7771 是否已修**：Kaspersky 2025-08 称「厂商正在准备补丁」；截至 2026-12 TechPowerUp 仍无 9.7.3 之后的新版本，官方 ReadMe 也未提该 CVE —— 修复是否已随版本发布**无法确认** ^[ambiguous]
 
 ## Sources Consulted
 
 - [[ultrabookreview-throttlestop-guide-2026]] — ThrottleStop 全选项教科书级指南（2026 更新）
 - [[techpowerup-m16-r1-undervolt-thread]] — m16 R1 专属解锁+稳定化方案，"mV Boost @ 800" 来源
 - [[dell-kb-alienware-high-cpu-temp]] — Dell 官方对 Alienware CPU 高温的立场（100°C 是 TCC 不是故障）
-- [[dell-kb-alienware-high-cpu-temp]] 注：另一篇 sln308057 是 AWCC undervolt 灰色问题，**fetch 失败未验证**
+- [[dell-kb-alienware-high-cpu-temp]] 注：另一篇 sln308057 是 AWCC undervolt 灰色问题，**fetch 失败未验证**（2026-12-21 复核仍 403，Wayback 无快照）
 - [[ultrabookreview-throttlestop-guide-2026]] — 2026 版的可选项、风险与 OEM 特性
+- TechPowerUp 官方下载页 + 官方 zip 内 `ReadMe.txt`（2026-12-21 实测下载 v9.7 / v9.7.3 / v8.70.6）— 版本、日期、SHA256、包内容与变更日志的**一手来源**
+- notebooktalk「M16R1/M18R1 Smokeless UMAF Bios Options」（2024-05-15）— UnderVolt Protection「仅 1.12.1 及更早可用」的**一手佐证**
+- NVD CVE-2025-7771 + Kaspersky K-TechPowerUp-2025-001 advisory + Securelist「Driver of destruction」（2025-08-06）— 驱动漏洞与在野利用
 
 ## 进一步研究方向
 
-- 跨 SKU 验证：M18 R1 / X17 R2 是否同样适用 mV Boost 模板
+- 跨 SKU 验证：**M18 R1 已有 notebooktalk 的 Smokeless UMAF 选项清单**（含 `P-core Voltage Offset` / `Ring Voltage Offset` / `GT Voltage Offset` 与 UnderVolt Protection 的 1.12.1 限制），但「是否同样适用 mV Boost 模板」仍无一手数据；X17 R2 仍空白
 - 温度降幅的正式基准（HWiNFO + Log 数小时 CPU Package Temp 曲线对比）
 - 非 Intel 路径：AMD R9 6900HX / 7040H 系列走 Ryzen Controller / Curve Optimizer 是否收益相同
 

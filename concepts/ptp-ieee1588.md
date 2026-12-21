@@ -4,7 +4,7 @@ category: concepts
 tags: [ptp, ieee-1588, network-protocol, time-sync]
 sources: ["https://github.com/Lularible/ptp-book"]
 created: 2026-07-03T09:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-21T09:22:36Z
 summary: "IEEE 1588 精确时间协议，通过四时间戳测量网络延迟，实现纳秒级分布式时钟同步"
 base_confidence: 0.9
 lifecycle: reviewed
@@ -103,13 +103,15 @@ PTP 用四个时间戳消除**单程网络延迟**的影响：
 
 ## 典型应用场景
 
-| 场景 | 精度需求 | PTP Profile |
+| 场景 | 精度需求 | 对应 Profile / 标准 |
 |------|---------|-------------|
-| 5G 基站 | ±1.5μs（相位） | ITU-T G.8275.1 |
-| 电力系统 | ±1μs | IEC 61850 / C37.238 |
-| 工业自动化 | ±1μs | IEC 61158（PROFINET） |
-| 金融交易 | 100ns 时间戳 | FINRA CAT |
-| 科学实验 | 亚纳秒 | [[entities/white-rabbit|White Rabbit]] |
+| 5G 基站 | ±1.5μs（相位）；高精度定位场景收紧到 ±130ns | ITU-T G.8275.1（L2，必须 SyncE）/ G.8275.2（L3，跨运营商） |
+| 电力系统 | 微秒级（工程上收紧到 ±1μs） | IEEE C37.118（PMU 总矢量误差 1% ≈ 31μs 对时要求）/ IEC 61850-9-2 采样值对齐；LinuxPTP 侧 `power_profile.h` 提供 802.1AS / C37.238 开关 |
+| 工业自动化 | 微秒级 | IEEE 802.1AS 或 IEC 62439-3 |
+| 金融交易 | **监管底线是 100μs，不是 100ns**：MiFID II RTS 25 把高频交易时间戳与 UTC 的偏差上限写成 100 微秒（0.0001 秒） | 无强制 PTP Profile。SEC Rule 613/CAT 与 FINRA Rule 4590 只规定"时钟同步精度有硬性要求"，不指定 Profile；交易所内部普遍自做到微秒乃至纳秒级 |
+| 科学实验 | 亚纳秒 | 高精度默认 Profile 或 [[entities/white-rabbit|White Rabbit]] |
+
+书中 2.18 给的 Profile 选型精度对照表：`±100ns` → 高精度 Profile + 硬件支持；`±1μs` → IEEE 802.1AS 或 ITU-T G.8275.1；`±10μs` → 默认 Profile + 硬件时间戳；`±1ms` → 默认 Profile + 软件时间戳可接受。
 
 ## 与 NTP 的对比
 

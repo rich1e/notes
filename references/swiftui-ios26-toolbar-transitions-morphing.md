@@ -11,8 +11,8 @@ sources:
   - "https://hasanalidev.medium.com/ios-26-swiftui-toolbar-transitions-morphing-in-toolbar-0bd69fd803bf"
 source_url: "https://hasanalidev.medium.com/ios-26-swiftui-toolbar-transitions-morphing-in-toolbar-0bd69fd803bf"
 created: "2026-09-06T15:15:00Z"
-updated: "2026-09-06T15:15:00Z"
-summary: "iOS 26 SwiftUI 引入 4 个 native Toolbar APIs 实现屏幕间工具栏变形（DefaultToolbarItem / ToolbarSpacer / toolbar(id:) / view-attached .toolbar）；模仿 Apple Mail / Notes / Safari 的工具栏随导航变形效果。"
+updated: "2026-12-21T09:29:26Z"
+summary: "iOS 26 SwiftUI 的 DefaultToolbarItem / ToolbarSpacer 让工具栏随导航变形；toolbar(id:) 其实是 iOS 14+ 的老 API（提供跨屏稳定 ID + 用户自定义入口），不是 iOS 26 新增。"
 affinity:
   ios: 1.0
   swiftui: 1.0
@@ -52,6 +52,17 @@ Apple Mail（搜索栏 → 操作按钮）、Safari、App Store、Photos 早已�
 
 ## 4 个核心 APIs
 
+### 平台可用性（2026-12-21 核对 Apple 文档）
+
+| API | 声明 | 可用平台 |
+|---|---|---|
+| `DefaultToolbarItem` | `nonisolated struct DefaultToolbarItem` | iOS / iPadOS / Mac Catalyst / macOS / tvOS / visionOS / watchOS **26.0+** |
+| `ToolbarSpacer` | `nonisolated struct ToolbarSpacer` | iOS / iPadOS / Mac Catalyst / macOS **26.0+**（**tvOS / watchOS / visionOS 无**） |
+| `toolbar(id:content:)` | `func toolbar<Content>(id: String, @ContentBuilder content: () -> Content) -> some View where Content: CustomizableToolbarContent` | iOS / iPadOS / Mac Catalyst / tvOS **14.0+**、macOS **11.0+**、watchOS **7.0+**、visionOS **1.0+** |
+| `ToolbarDefaultItemKind` | `struct ToolbarDefaultItemKind` | iOS / iPadOS / Mac Catalyst / tvOS **17.0+**、macOS **14.0+**、watchOS **10.0+**、visionOS **1.0+** |
+
+**纠正**：只有 `DefaultToolbarItem` 与 `ToolbarSpacer` 是 iOS 26 新增。`toolbar(id:content:)` 是 iOS 14 / macOS 11 就有的老 API —— 它在这套 morph 方案里的作用是「给按钮一个跨屏稳定 ID」，不是新能力。
+
 ### 1. `DefaultToolbarItem(kind: .search, placement: .bottomBar)`
 
 把**系统组件**（如搜索框）直接嵌入工具栏，让搜索栏成为工具栏的自然成员，而非顶部独立的导航区域。
@@ -70,18 +81,31 @@ Apple Mail（搜索栏 → 操作按钮）、Safari、App Store、Photos 早已�
 }
 ```
 
+**签名**：`nonisolated init(kind: ToolbarDefaultItemKind, placement: ToolbarItemPlacement = .automatic)`。`placement` 默认 `.automatic`；`kind` 的类型是 **`ToolbarDefaultItemKind`**（独立 struct，不是 `DefaultToolbarItem.Kind` 嵌套类型）。
+
 **关键问题解决**：之前 `searchable(text:)` 把搜索框放在导航顶部，与 `.bottomBar` 工具栏分离，无法达到 Apple Notes 那种"工具栏 + 搜索合二为一"的统一感。
+
+**两种额外用法**（Apple 文档原文）：
+
+- **重定位默认项**：系统已把某个 `kind` 放在默认位置时，再用 `DefaultToolbarItem` 声明同一个 `kind` 会**隐式替换**那个默认实例 —— 可借此把 `.search` 挪到底部栏其他 item 之间。
+- **指定 compact 下的搜索列**：在 `NavigationSplitView` 里，把 `DefaultToolbarItem(kind: .search)` 放在应该显示搜索框的那一列；仅当 `search` modifier 挂在 `NavigationSplitView` 上时生效。
+
+**`kind` 与 `placement` 的组合在部分平台有效、部分无效** —— Apple 明确写了 "Combinations of `kind` and `placement` may be valid on some platforms, but not on others."
 
 ### 2. `ToolbarSpacer(.fixed | .flexible, placement: .bottomBar)`
 
 **视觉分隔同 placement 的工具栏项**。
 
-| Spacer 类型 | 用途 |
+**签名**：`nonisolated init(_ sizing: SpacerSizing = .flexible, placement: ToolbarItemPlacement = .automatic)`。`sizing` 的类型是独立的 `SpacerSizing` struct（iOS 26.0+），两个 type property：`.fixed` 与 `.flexible`。**默认是 `.flexible`**。
+
+| `SpacerSizing` | 用途 |
 |------------|------|
 | `.fixed` | 固定间距，把按钮"推开"避免视觉粘连 |
-| `.flexible` | 弹性填充，把右侧按钮推到屏幕最右 |
+| `.flexible` | 弹性填充，把右侧按钮推到屏幕最右（**默认值**） |
 
 **iOS 26 尤为重要**：Liquid Glass 设计语言让按钮形态更立体（`.buttonStyle(.glass)`），没有 spacer 按钮会显得"物理粘在一起"，造成错误 UX。
+
+**平台限制**：`ToolbarSpacer` 只有 iOS / iPadOS / Mac Catalyst / macOS —— tvOS、watchOS、visionOS 上不可用。
 
 ### 3. `toolbar(id: "STABLE_ID")` —— 让指定按钮"稳定不跳"
 
@@ -107,9 +131,26 @@ Apple Mail（搜索栏 → 操作按钮）、Safari、App Store、Photos 早已�
 }
 ```
 
-**Apple 官方描述**：`toolbar(id:)` "Populates the toolbar or navigation bar with the specified items, allowing for user customization."
+**Apple 官方描述**：`toolbar(id:content:)` "Populates the toolbar or navigation bar with the specified items, allowing for user customization."
 
-`toolbar(id:)` 同时是**用户可自定义性**的入口——用户能在系统设置中重排/隐藏这种已声明 ID 的工具栏项。
+**约束**：`Content` 必须 conform `CustomizableToolbarContent`。
+
+#### 用户自定义的真实边界（纠正原文「在系统设置中重排/隐藏」）
+
+Apple 文档的准确说法：
+
+- 可自定义工具栏在 **macOS 与 iOS 都会显示**，但**只有 iPadOS 16.0 及以上**的 app 才支持用户自定义
+- iPadOS 上**只有 `ToolbarItem` 支持自定义**；其他 item 走正常 placement 规则，用户改不了
+- **不在「系统设置」里改**：macOS 上要往 scene 加 `ToolbarCommands`（`commands(content:)`）启用菜单项，或在工具栏上 **Control-click** 打开 customization editor
+
+配套两个控制类型（iOS 16.0+ / macOS 13.0+）：
+
+| 类型 | 取值 |
+|---|---|
+| `ToolbarCustomizationBehavior` | `.default` / `.disabled` / `.reorderable` |
+| `ToolbarCustomizationOptions` | `.alwaysAvailable` |
+
+另有 `toolbarItemHidden(_:)` 可隐藏单个已声明 ID 的工具栏项。
 
 ### 4. `.toolbar` 挂在 NavigationStack 内的 root view 上（而非 NavigationStack 自身）
 
@@ -221,13 +262,13 @@ struct MailDetailView: View {
 ## 与 Apple 设计语言一致性
 
 - **Liquid Glass 按钮**（`.buttonStyle(.glass)`）+ **ToolbarSpacer** 是 iOS 26 视觉一致性的关键组合
-- 4 个 API 都来自 iOS 26 / WWDC 2025 SwiftUI 更新
+- 只有 `DefaultToolbarItem` 与 `ToolbarSpacer` 来自 iOS 26 / WWDC 2025；`toolbar(id:content:)` 是 iOS 14 / macOS 11 的老 API
 - 与 Kavsoft 教程中的 `.buttonStyle(.glass)` + `.buttonBorderShape(.circle)` 是同一设计语言
 
 ## Open Questions
 
-1. `toolbar(id:)` 是否支持用户自定义的所有 extent（重排 / 隐藏 / 替换）？Apple 文档描述模糊。^[ambiguous]
-2. `DefaultToolbarItem` 仅支持 `.search`？还是有 `.share`、`.camera` 等其他系统 kind？需 Apple 文档核对。^[ambiguous]
+1. ~~`toolbar(id:)` 是否支持用户自定义的所有 extent？~~ **已解决（2026-12-21 核对）**：`ToolbarCustomizationBehavior` 给出 `.default` / `.disabled` / `.reorderable` 三档；`ToolbarCustomizationOptions.alwaysAvailable` 控制可用性；`toolbarItemHidden(_:)` 可隐藏。iPadOS 上仅 `ToolbarItem` 可自定义，且需 iPadOS 16.0+
+2. ~~`DefaultToolbarItem` 仅支持 `.search`？~~ **已解决（2026-12-21 核对）**：`ToolbarDefaultItemKind` 有三个成员 —— type property `.search`、`.title`，以及 `static let sidebarToggle`（`NavigationSplitView` 默认加的侧栏开关）。没有 `.share` / `.camera`
 3. morph 动画的具体曲线是什么？是否可调？^[ambiguous]
 
 ## 相关页面

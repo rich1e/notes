@@ -7,10 +7,11 @@ summary: "把设计系统（颜色 token、字号、布局规则）编码为 age
 sources:
   - "https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a"
 created: "2026-07-28T00:00:00Z"
-updated: 2026-08-23T09:05:00Z
+updated: 2026-12-21T09:33:09Z
 tier: core
-lifecycle: draft
-lifecycle_changed: "2026-07-28"
+lifecycle: reviewed
+lifecycle_changed: "2026-12-21"
+lifecycle_reason: "refreshed against upstream https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a on 2026-12-21"
 base_confidence: 0.42
 provenance:
   extracted: 0.55
@@ -75,13 +76,17 @@ Claude：再改一轮……
 | 视觉一致性 | 跨会话漂移 | 跨会话保持一致 |
 | 设计师 / 工程师协作 | 凭记忆口口相传 | 文件即契约 |
 
-Sachin Sharma 的经验值：用 Google Stitch + DESIGN.md 后，"design → code" 的衔接从大约 4-5 个会话烧光上下文，下降到单会话一次到位。
+Sachin Sharma 的原文口径（2026-04-08 发表于 DevSecOps & AI）：**接入 Stitch 之前**他「大概烧了四五个会话的上下文在 UI 迭代上」；单个下午反复 15 轮之后「大部分上下文窗口都耗在 padding 值上」。原文给出的**结果指标是时间而不是会话数**：「从第一个 Stitch 提示到跑通一个接好线的 React dashboard，总共不到两小时」，且这两小时**包含**两条鉴权路径都试、几次走错路和一次 `.env` 改名。
+
+原文还有两条实操前提值得记住：两条路径都要求 **Node.js 18 或更高**（`node --version` 确认，作者在这上面白花了 15 分钟）；Stitch 仍属实验性，**API 目前免费但可能收费**。
 
 ## 实操路径
 
 ### 1. 工具自动产出（如 Google Stitch）
 
-Stitch 把生成的设计系统直接导出为 `DESIGN.md`，放在项目根目录，agent 下次启动自动读到。
+Stitch 本身会产出一份 `DESIGN.md`（"a portable design system file that captures your color tokens, typography scales, and layout rules"）。落到项目根目录这一步**是 Claude Code 经 MCP 做的**——原文的交接提示词就是："Use the Stitch MCP to fetch the dashboard screen. **Extract the design system into a DESIGN.md file in my project root.** Then scaffold the React components using Tailwind CSS, matching the design tokens exactly."
+
+原文对这份文件的定位：「它跟着项目走。以后每个 Claude Code 会话都会读它并套用同一套规则，不用你再解释一遍。」
 
 ### 2. 手工维护（不用 AI 设计工具时）
 

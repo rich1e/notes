@@ -166,7 +166,7 @@ npx @_davideast/stitch-mcp serve -p YOUR_PROJECT_ID   # 本地 dev server 预览
 - [[concepts/mcp-server-protocol-quirks]] — `-s user` / `--global` 作用域陷阱
 - [[entities/google-stitch]] — 本文示例服务
 - [[entities/claude-code]] — 注册 MCP 的 agent 端
-- [[skills/notebooklm-mcp-setup]] — 另一种 MCP（NotebookLM）的完整流程
+- [[skills/gemini-notebook-mcp-cli-setup]] — 另一种 MCP（NotebookLM）的完整流程
 - [[concepts/design-md-format-spec]] — Stitch 落地的 DESIGN.md 文件格式
 - [[entities/google-labs-code-design]] — 官方 lint CLI（`npx @google/design.md lint DESIGN.md`）
 - [[entities/awesome-design-md]] — 74 个真实站点 DESIGN.md 精选集，可直接复用到项目根

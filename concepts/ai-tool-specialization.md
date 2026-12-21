@@ -66,7 +66,7 @@ Sachin Sharma 在 Stitch + Claude Code 文末点出：
 判断标准：**当前任务流是否依赖"人把 A 的输出复制到 B 的输入"**？如果是，就要找一条协议或 MCP server 把这一步自动化。
 
 - 设计稿 → 代码：Stitch MCP
-- 笔记本问答 → Claude：NotebookLM MCP（见 [[skills/notebooklm-mcp-setup]]）
+- 笔记本问答 → Claude：NotebookLM MCP（见 [[skills/gemini-notebook-mcp-cli-setup]]）
 - 文档查询 → Claude：Stitch MCP、NotebookLM MCP
 
 ### 3. 上下文是否能复用

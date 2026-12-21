@@ -10,7 +10,7 @@ summary: 一套 5 状态认证健康词汇表(configured / not_configured / stal
 sources:
   - https://github.com/jacob-bd/gemini-notebook-mcp-cli/blob/main/docs/AUTHENTICATION.md
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-21T09:22:36Z
 tier: supporting
 lifecycle: reviewed
 lifecycle_changed: "2026-08-06"
@@ -57,26 +57,53 @@ relationships:
 
 ## 探测结构
 
-`AuthHealthChecker` 是**多探测器**式的——它不会只信任单一信号:
+`AuthHealthChecker` 是**多探测器**式的——它不会只信任单一信号。v0.21.0 的实现分四个阶段(`services/auth.py`):
 
-1. **首页抓取探测** — GET `https://notebook.google.com/`,检查响应中是否包含会话有效的标记(而不是被重定向到 `accounts.google.com`)
-2. **API 回退探测** — 尝试一次轻量的认证 RPC(例如笔记本列表),检查是否返回 401/403
-3. **磁盘校验** — 验证 `auth.json` 是否存在、可读,并包含预期字段(cookies、CSRF、session ID、email)
-4. **上次验证时间戳** — 拒绝超过 7 天启发式阈值的 profile
+**阶段 1 — 解析 profile + 磁盘加载**
 
-每个探测器的失效模式各不相同。把它们合并为单一状态需要一定的推理:
+- `manager.profile_exists()` 为假 → `not_configured`(不产生任何 probe)
+- `manager.load_profile()` 抛异常 → `stale`,并记一条 `probe="load"` 的失败记录
+- 加载成功但 cookie 为空 → `not_configured`
 
-- 全绿 → `configured`
-- 探测器 4 过期 + 探测器 1 通过 → `configured`(启发式覆盖;实时检查比 7 天的时钟更权威)
-- 探测器 1 被重定向到登录页 → `stale`(cookie 确认失效)
-- 探测器 1 超时 + 探测器 2/3 正常 → `unverified`(网络问题,凭证大概率没问题)
-- 任一探测器抛出异常 → `error`
+磁盘上的凭证在 File mode 是 `profiles/<name>/cookies.json`,在 Protected mode 是 `credentials.enc`(AES-256-GCM,密钥在 OS keystore);根目录的 `auth.json` 只是默认 profile 的向后兼容镜像。
 
-## 缓存:30 秒 TTL,带 mtime 绕过机制
+**阶段 2 — 探测器 1:首页抓取(总是执行)**
 
-`server_info` 工具的结果会被缓存 30 秒(checker 的 `CACHE_TTL`)。每次后续调用时,checker 都会检查磁盘上是否有认证文件被重写过(通过 mtime 检测);如果有,就绕过缓存。这意味着外部执行的 `nlm login` 会在下一次 `server_info` 调用时立刻反映出来,不必等 TTL 到期。
+GET NotebookLM 首页,判定顺序:
+
+1. 最终 URL 含 `accounts.google.com` → `expired`
+2. HTTP 状态码非 200 → `http_<code>`
+3. **页面源码里抽不出 CSRF token → 也判 `expired`**(这一条是 v0.15.3 之后的关键防误报:HTTP 200 + 匿名 `NID` cookie 不等于已登录)
+4. 抛异常 → `network_error: <ExceptionType>`
+
+**阶段 3 — 探测器 2:轻量 API 调用(有条件执行)**
+
+只在探测器 1 返回 `expired` / `http_401` / `http_403` 时才跑,创建 `NotebookLMClient` 并 `list_notebooks()`。存在意义是**防误报**:API 端点常常接受首页拒绝的同一批 cookie(首页缺的只是请求头)。
+
+- `httpx.TimeoutException` / `httpx.RequestError` → 记为 `network_error:` 前缀(transport 层失败)
+- 其他任何异常 → 按凭证问题处理
+
+**阶段 4 — 汇总判定(`_determine_verdict`)**
+
+| probe 结果 | 判定 |
+|---|---|
+| 没有任何 probe | `not_configured` |
+| 全部 probe 都是 `network_error:` | `unverified` |
+| 有 auth 失败且**没有** transport 错误 | `stale` |
+| auth 失败与 transport 错误混合 | `unverified`(auth 拒绝可能只是网络故障的副作用,不要拦住用户重试) |
+| 兜底(probe 没有 error 串) | `stale` |
+
+**`error` 不由 `_determine_verdict` 产生**——它来自 MCP 层 `mcp/tools/server.py` 的 `_check_auth_status()`,当 `check()` 本身抛异常时兜底返回 `"error"`。
+
+**关于 7 天启发式**:`server_info` 的 docstring 与 `docs/AUTHENTICATION.md` 仍把"上次成功验证超过 7 天"列为 `stale` 的成因之一,但 v0.21.0 的 `_determine_verdict` 只看 probe 结果,`token_age_hours` 仅作为诊断字段随 `AuthHealthReport` 上报,**不参与判定**。
+
+## 缓存:30 秒 TTL,带 auth-state 绕过机制
+
+`server_info` 工具的结果会被缓存 30 秒(checker 的 `CACHE_TTL = 30.0`)。每次后续调用时,checker 都会用 `get_active_auth_state()` 与上次缓存时的状态比对;只要不一致(磁盘上的认证文件被重写),就绕过缓存。这意味着外部执行的 `nlm login` 会在下一次 `server_info` 调用时立刻反映出来,不必等 TTL 到期。
 
 `nlm login --check` 始终是实时的(不缓存),方便用户确认重新认证是否成功。
+
+整个进程共用一个 checker 单例,所以 CLI 与 MCP 共享同一份 30 秒缓存。
 
 ## 对 AI agent 的启示
 

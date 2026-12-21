@@ -4,7 +4,7 @@ category: entities
 tags: [ptp, linux, open-source, tool]
 sources: ["https://github.com/Lularible/ptp-book"]
 created: 2026-07-03T09:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-21T09:22:36Z
 summary: "Linux 平台的工业级 PTP 实现，包含 ptp4l（协议）、phc2sys（时钟同步）和 pmc（管理）工具"
 base_confidence: 0.88
 lifecycle: reviewed
@@ -29,6 +29,8 @@ relationships:
 # LinuxPTP
 
 LinuxPTP 是 Linux 平台上最成熟的开源 [[concepts/ptp-ieee1588|PTP]] 实现，Richard Cochran 主导开发，广泛用于 5G 基站、电信设备、工业自动化。
+
+> **源码口径**：本书第三章基于 **v4.4**（commit `0188667`）逐文件实测行数；项目主页 <https://linuxptp.org/>，内核要求 Linux 3.0+。全书 148 个 `.c`/`.h` 文件合计 38,528 行（`.c` 71 个 / 31,090 行，`.h` 77 个 / 7,438 行）。
 
 ## 核心组件
 
@@ -72,22 +74,31 @@ pmc -u -b 0 'GET TIME_PROPERTIES_DATA_SET'
 # 查询端口状态
 pmc -u -b 0 'GET PORT_DATA_SET'
 
-# 设置 UTC 偏移
-pmc -u -b 0 'SET GRANDMASTER_SETTINGS_NP utcOffset 37'
+# 设置 Grandmaster 参数（字段名是 currentUtcOffset，不是 utcOffset）
+pmc -u 'SET GRANDMASTER_SETTINGS_NP clockClass 248 clockAccuracy 0xfe offsetScaledLogVariance 0xffff currentUtcOffset 37 leap61 0 leap59 0 currentUtcOffsetValid 1 ptpTimescale 1 timeTraceable 1 frequencyTraceable 1 timeSource 0xa0'
+
+# 订阅事件
+pmc -u 'SET SUBSCRIBE_EVENTS_NP duration 60 NOTIFY_PORT_STATE on NOTIFY_TIME_SYNC on'
 ```
 
 ## 关键源码模块
 
-| 文件 | 功能 |
-|------|------|
-| `bmc.c` | BMCA 算法实现（约 150 行，六属性比较） |
-| `port.c` | 端口状态机（约 2000 行，驾驭 9 种状态） |
-| `servo.c` | PI 伺服控制器（让时钟频率追上主时钟） |
-| `clock.c` | 数据集管理和核心协调 |
-| `phc.c` | PHC 操作（通过 PHC_SETTIME/ADJTIME ioctl）|
-| `transport.c` | 传输层抽象（UDP/L2 多播/单播）|
-| `tlv.c` | TLV 处理（扩展信息解析/序列化）|
-| `raw.c` | L2 原始以太帧传输 |
+行数为 v4.4 实测 `wc -l`：
+
+| 文件 | 行数 | 功能 |
+|------|------|------|
+| `port.c` | 3816 | 端口状态机 + 报文收发 + 延迟测量（**全库最大文件**）|
+| `clock.c` | 2323 | 时钟单例、四大数据集、伺服调度、主循环 `clock_poll` |
+| `tlv.c` | 1291 | TLV 编解码 + 管理 ID 二级分派 |
+| `raw.c` | 526 | L2 原始以太网 + BPF 报文过滤 |
+| `pi.c` | 231 | **PI 伺服控制器本体**（默认伺服）|
+| `clockadj.c` | 238 | 实际执行 `adjtimex` 调整 |
+| `servo.c` | 179 | 伺服工厂 + 阈值判定等公共逻辑（**不是** PI 控制器本身）|
+| `bmc.c` | 175 | `portid_cmp` / `dscmp` / `dscmp2` / `bmc_state_decision` |
+| `phc.c` | 139 | PHC 的 ioctl 封装（`PHC_SETTIME` / `ADJTIME`）|
+| `transport.c` | 133 | 传输工厂 + 包装函数 |
+
+其他伺服实现：`linreg.c`（352，最小二乘线性回归）、`ntpshm.c`（168）、`refclock_sock.c`（163）、`nullf.c`（82，只观测不调整）。`tsproc.c`（242）负责 t1/t2/t3/t4 → offset / delay。
 
 ## PI 伺服控制器
 
@@ -102,23 +113,53 @@ freq_adj = Kp × offset_error + Ki × ∫offset_error dt
 # 调用 adjtimex(2) 调整本地时钟频率
 ```
 
-默认参数：Kp=0.7, Ki=0.3（可在配置文件中调整）。
+**Kp / Ki 默认是自适应的，不是固定 0.7 / 0.3。** `config.c:331-338` 的八项默认值：
+
+```ini
+[global]
+pi_proportional_const     0.0
+pi_proportional_scale     0.0
+pi_proportional_exponent -0.3
+pi_proportional_norm_max  0.7
+pi_integral_const         0.0
+pi_integral_scale         0.0
+pi_integral_exponent      0.4
+pi_integral_norm_max      0.3
+```
+
+- **默认（自适应）**：`const` 与 `scale` 都是 `0.0`，Kp / Ki 随 Sync 间隔变化——间隔越长 Kp 越小（`×interval^-0.3`）、Ki 越大（`×interval^0.4`），并分别被 `norm_max` 0.7 / 0.3 封顶。`0.7` / `0.3` 只是 `pi.c:28-29` 在**硬件时间戳**下的回落常量（软件时间戳是 `pi.c:30-31` 的 `0.1` / `0.001`）。
+- **固定模式**：两个 `const` 都非 0 才进入（`pi.c:210`）。此时 `kp_scale` / `ki_scale` 取 `pi.c:214-215` 的 `0.7` / `0.3`，两个 exponent 强制为 `0.0`，两个 `norm_max` 强制为 `1.0` / `2.0`。
+
+```ini
+# 固定 Kp / Ki（两个 const 必须成对给）
+pi_proportional_const 0.7
+pi_integral_const     0.3
+
+# 或保留自适应，只调 scale（必须成对给，pi.c:220）
+pi_proportional_scale 0.7
+pi_integral_scale     0.3
+```
+
+> 旧配置键 `clockServoPKP` / `clockServoI` 在 v4.4 的 `config.c` 里已不存在，改用上面的 `pi_proportional_*` / `pi_integral_*`。
 
 ## 硬件时间戳支持
 
-通过 `SO_TIMESTAMPING` socket 选项启用，支持三种级别：
+通过 `SO_TIMESTAMPING` socket 选项启用（`sk.c`，650 行）。书中只分两级，配置项 `time_stamping` 则有五个合法值：
 
 | 级别 | 精度 | 说明 |
 |------|------|------|
-| 软件时间戳 | 100μs~1ms | 操作系统层，不建议用于 PTP |
-| 驱动时间戳 | 10μs | 驱动程序层 |
-| 硬件时间戳 | <10ns | 网卡 MAC 层，PTP 推荐使用 |
+| 软件时间戳 | 微秒级 | 在内核协议栈打时间戳，延迟受调度/中断影响，不建议用于 PTP |
+| 硬件时间戳 | 纳秒级 | 在网卡时间戳单元（MAC 或 PHY）打时间戳，最接近物理传输 |
+
+`time_stamping` 合法值（`config.c:225-232`）：`hardware` / `software` / `legacy` / `onestep` / `p2p1step`。
 
 检查网卡是否支持硬件时间戳：
 
 ```bash
 ethtool -T eth0
-# 查找 hardware-transmit hardware-receive hardware-raw-clock
+# 查找 hardware-transmit / hardware-receive / hardware-raw-clock
+# PTP Hardware Clock: 0  →  /dev/ptp0；为 -1 表示不支持硬件时间戳
+# 单步时钟支持：ethtool -T eth0 | grep onestep
 ```
 
 ## 典型配置示例
@@ -126,13 +167,15 @@ ethtool -T eth0
 ```ini
 # /etc/ptp4l.conf（从时钟配置）
 [global]
-slaveOnly 1
+clientOnly 1                  # slaveOnly 是已废弃的旧名（config.c:787-788）
 logMinDelayReqInterval -4    # 每秒 16 次 Delay_Req
 logSyncInterval -4           # 每秒 16 次 Sync
-clockServoPKP 0.7            # 伺服控制器 Kp
-clockServoI   0.3            # 伺服控制器 Ki
+pi_proportional_const 0.7    # 伺服控制器 Kp（固定模式）
+pi_integral_const     0.3    # 伺服控制器 Ki（固定模式）
 tx_timestamp_timeout 10
 time_stamping hardware
 
 [eth0]
 ```
+
+其他 v4.4 常用默认值：`clock_type OC`（配多个 `-i` 会自动升级为 BC）、`delay_mechanism E2E`、`network_transport UDPv4`、`priority1` / `priority2` 均 `128`、`logAnnounceInterval 1`、`announceReceiptTimeout 3`、`twoStepFlag 1`、`domainNumber 0`。

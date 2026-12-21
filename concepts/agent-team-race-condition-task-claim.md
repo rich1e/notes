@@ -7,19 +7,19 @@ tags:
   - concurrency
   - file-locking
   - concept
-summary: "Claude Code Agent Teams 的 task claim 用文件系统锁（file locking）防止多个 teammate 同时认领同一任务的 race condition；这是 vault deterministic-agent-memory 哲学的『动态调度』延伸。"
+summary: "Claude Code Agent Teams 的 task claim 用文件系统锁（file locking）防止多个 teammate 同时认领同一任务的 race condition；依赖自动 unblock、阻塞任务不可自领；这是 vault deterministic-agent-memory 哲学的『动态调度』延伸。"
 sources:
   - "https://docs.claude.com/en/docs/claude-code/agent-teams"
 created: "2026-08-05T04:30:00Z"
-updated: "2026-08-05T04:30:00Z"
+updated: "2026-12-21T09:19:17Z"
 provenance:
   extracted: 0.88
   inferred: 0.10
   ambiguous: 0.02
 base_confidence: 0.75
 lifecycle: reviewed
-lifecycle_changed: "2026-10-20"
-lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
+lifecycle_changed: "2026-12-21"
+lifecycle_reason: "refreshed against upstream agent-teams on 2026-12-21"
 tier: supporting
 relationships:
   - target: "[[concepts/deterministic-agent-memory]]"
@@ -50,6 +50,14 @@ relationships:
 - pending 任务若有未完成依赖 → **不能被 claim**
 - 某任务完成时，依赖它的任务**自动 unblock**
 
+**2026-12-21 官方补充**：
+
+- **阻塞任务只挡自领，不挡指派** —— "Teammates don't self-claim a blocked task, but you or the lead can still assign it." 任务在 task list 里显示为 blocked，直到依赖完成
+- **依赖自动管理** —— "Claude Code manages task dependencies automatically: when a teammate completes a task that other tasks depend on, it unblocks the dependent tasks **without any action from you**."
+- **没有 Task 工具的 agent 不走 task list** —— "Agents without the Task tools coordinate through messages instead of the shared task list." 共享 task list 只对**有 Task 工具的** session 生效
+- **task list 落盘** —— `~/.claude/tasks/{team-name}/` 在会话结束后**仍留在磁盘**（team config 目录则会在 lead 正常退出时删除）；保留时长由 `cleanupPeriodDays` 控制
+- **subagent definition 决定有没有 Task 工具** —— in-process teammate 会拿到 `TaskCreate` / `TaskGet` / `TaskList` / `TaskUpdate`（前提是会话有 Task 工具）；定义里的 `disallowedTools` 移除不了这几个和 `SendMessage`
+
 ## 为什么需要 file lock
 
 3 个 teammate 同时完成手头任务 → 3 个都去看 TaskList → 3 个都"想认领 task X"——如果不加锁：
@@ -64,9 +72,19 @@ T3: read TaskList  → task X is pending  → claim X  ← RACE
 
 ## 失败的常见模式（官方 Troubleshooting）
 
-- **Task status can lag** — teammates 有时不标 completed → 依赖任务卡住
-- **Orphaned tmux sessions** — teammates tmux session 残留未清
-- **Lead shuts down before work is done** — lead 误判"团队完工"
+- **Task status can lag**（Limitations）— teammates 有时不标 completed → 依赖任务卡住。官方给的对策：**确认活真的做完了**，然后手动改任务状态，或让 lead 去催那个 teammate
+- **Lead shuts down before work is done**（Troubleshooting）— lead 误判"团队完工"，告诉它继续
+- **Orphaned tmux sessions**（Troubleshooting）— teammate 在 tmux 里跑、lead 会话已结束。清理流程：
+  - 在 tmux **里**起的 lead → 直接在自己窗口关掉 teammate pane
+  - 在 tmux **外**起的 lead → pane 在**另一个 tmux server** 上名为 `claude-swarm` 的 session 里，用 `tmux -L` 访问：
+
+    ```bash
+    ls "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)/"          # 找 claude-swarm-<lead-pid> socket
+    ps -p <lead-pid>                                   # 只输出表头 = lead 已退出；有进程就跳过这个 socket
+    tmux -L claude-swarm-<lead-pid> kill-session -t claude-swarm
+    ```
+
+    报 `no server running` 说明 session 已经没了
 
 ## File lock 在 vault 已有概念里的位置
 

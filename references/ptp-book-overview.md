@@ -4,7 +4,7 @@ category: references
 tags: [ptp, ieee-1588, network-protocol, time-sync, automotive]
 sources: ["https://github.com/Lularible/ptp-book"]
 created: 2026-07-03T09:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-21T09:22:36Z
 summary: "Lularible 的开源 PTP 技术书，41节从时间本质到 LinuxPTP 源码再到手写 ptp-lite 实现"
 base_confidence: 0.9
 lifecycle: reviewed
@@ -25,6 +25,13 @@ relationships:
 # PTP技术书 — 从思想实验到协议实现
 
 一本从思想实验到源码、从理论到动手实现的开源 PTP 技术书，CC BY-NC-ND 4.0 授权，ptp-lite 源码 MIT 授权。
+
+## 获取方式
+
+- **在线阅读**（mdBook 站）：<https://web-l.github.io/lularible-books/ptp-book/index.html>，由 [@web-l](https://github.com/web-l) 构建并维护本系列全部书籍的在线站
+- **中文正文**：`chapters/`（41 节）
+- **英文版**：`en/chapters/`（41 节，与中文一一对应），入口 `en/README.md`
+- **本地阅读**：推荐 VS Code + Markdown Preview Enhanced，或 Typora / Obsidian
 
 ## 全书结构
 
@@ -50,7 +57,7 @@ relationships:
 
 ### 核心机制
 
-- **[[concepts/ptp-clock-types|四种角色]]**：Grandmaster (GM)、边界时钟 (BC)、透明时钟 (TC)、普通时钟 (OC)
+- **[[concepts/ptp-clock-types|时钟角色]]**：书中 2.1 把 **普通时钟 (OC) / 边界时钟 (BC) / 透明时钟 (TC)** 列为三种时钟类型（分别对应乐手 / 分区指挥 / 舞台监督）；Grandmaster (GM) 是第一章引入的"最高主时钟"角色，不是第四种时钟类型
 - **[[concepts/ptp-bmca|BMCA 选举]]**：基于 priority1/clockClass/clockAccuracy/offsetScaledLogVariance 的分布式最佳主时钟选举
 - **[[concepts/ptp-delay-measurement|延迟测量]]**：E2E（端到端）与 P2P（点到点）两种机制的四时间戳数学
 - **[[concepts/ptp-port-state-machine|端口状态机]]**：9 种状态（INITIALIZING/FAULTY/DISABLED/LISTENING/PRE_MASTER/MASTER/PASSIVE/UNCALIBRATED/SLAVE）
@@ -102,11 +109,11 @@ sudo ./ptp_slave eth0    # 终端 B
 
 ## 系列背景
 
-本书是"汽车电子七部曲"系列之一，已发布的其他书籍：
+本书是"汽车电子七部曲"系列之一，**另外六部均已发布**：
 
 - **from-sand-to-ruts** — 从图灵机到 CAN 总线全景入门
 - **hsm-book** — 车载硬件安全模块（HSM）技术链路
 - **storage-book** — 存储技术演进与文件系统实现
 - **uds-book** — ISO 14229 UDS 协议规范与 AUTOSAR DCM 源码
-
-还在打磨中：功能安全、软件工程两本。
+- **safety-book-iso26262** — 功能安全技术书，以免疫系统为叙事线索，兼顾 ISO 26262 标准分析、源码拆解与动手实现
+- **swe-book** — 汽车嵌入式软件工程，用建筑学隐喻讲工程化（架构原则 + 质量基础设施），附可运行的 CI 流水线教学项目 `eng-lite`

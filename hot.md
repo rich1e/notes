@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-21T09:09:25Z
+updated: 2026-12-21T09:42:55Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-21] MANIFEST_FIX keys_rekeyed=49 urls_prefixed=48 archived_backfilled=27 ...
 - [2026-12-21] QUERY query=magpie 的项目管理方式和文档管理结构：docs 目录如何组织、索引如何维护、开发任务如何跟踪 result_pages=8 mode=normal ...
 - [2026-12-21] MAINTENANCE action=refresh_stale_core_batch1 pages_updated=4 stale_core_total=187 ...
+- [2026-12-21] MAINTENANCE action=refresh_stale_core_batch2 pages_updated=39 files_modified=40 ...
 
 ## Active Threads
 

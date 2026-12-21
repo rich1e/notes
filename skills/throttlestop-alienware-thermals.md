@@ -24,10 +24,11 @@ sources:
   - https://notebooktalk.net/topic/2310-m16r1m18r1-smokeless-umaf-bios-options
   - https://www.techpowerup.com/forums/threads/how-to-unlock-alienware-m16-r1-undervolt-for-throttlestop.319229/
 created: 2026-08-23
-updated: 2026-08-23T08:45:00Z
+updated: 2026-12-21T09:32:03Z
 base_confidence: 0.7
-lifecycle: draft
-lifecycle_changed: 2026-08-23
+lifecycle: reviewed
+lifecycle_changed: "2026-12-21"
+lifecycle_reason: "refreshed against upstream https://www.techpowerup.com/download/techpowerup-throttlestop/ and https://ultrabookreview.com/31385-the-throttlestop-guide on 2026-12-21"
 provenance:
   extracted: 0.6
   inferred: 0.3
@@ -50,9 +51,9 @@ Dell Alienware 笔记本（M15 R6/R7、M16 R1、X15、X17 等 Intel H/HX 平台�
 
 ### 0. 前置条件
 
-- ThrottleStop 9.x（从 TechPowerUp 下载）
+- ThrottleStop **9.7**（稳定版）或 **9.7.3**（最新 beta，含 12 代及以上 per-core 调整）。官方下载页：`https://www.techpowerup.com/download/techpowerup-throttlestop/` —— 旧的 `https://www.techpowerup.com/throttlestop/` 已 **404**
 - 管理员权限运行
-- 关闭 VBS（Memory Integrity），否则 MSR 0x150 写入会被静默屏蔽，右侧电压表显示 0.000V
+- 关闭 VBS（Memory Integrity），否则 MSR 0x150 写入会被静默屏蔽，右侧电压表显示 0.000V —— 官方 zip 内 `ReadMe.txt` 的 Windows 11 兼容性段落同样要求关闭 VBS，并建议 Speed Shift 场景下用「高性能」电源计划
 - 卸载 Intel XTU（避免 register 冲突）。若之前用过 XTU，必须先恢复默认再卸载
 
 ### 1. 解锁 BIOS UnderVolt Protection（关键）
@@ -70,6 +71,8 @@ Alienware H/HX 默认在 **Intel Advanced Menu → OverClocking Performance Menu
 
 **注意**：1.13.0 及之后 BIOS 直接隐藏此选项，需用 grubx64 改 setup 变量，或停留在 1.12.1。
 
+2026-12-21 复核 notebooktalk 的「M16R1/M18R1 Smokeless UMAF Bios Options」帖（2024-05-15）：路径与结论一致 —— `Overclocking Performance Menu > UnderVolt Protection`，建议 `Disabled`，备注「**仅 1.12.1 及更早可用**，之后该选项从菜单消失；仍可从此处降压，在 Windows 里这里设的值就是 ThrottleStop 能读到的上限，之后大概只能靠 grubx64 改」。同帖还列出 `P-core Voltage Offset [P Core]`（-50 一般安全）、`Ring Voltage Offset [P Cache]`、`GT Voltage Offset [Intel GPU Core]` 三条可直接在 BIOS 层设的 offset。
+
 ### 2. FIVR 配置
 
 打开 ThrottleStop → **FIVR** 按钮：
@@ -83,11 +86,17 @@ Alienware H/HX 默认在 **Intel Advanced Menu → OverClocking Performance Menu
 | E-Cache offset | 0（unclewebb 建议） |
 | **mV Boost @ 800 MHz** | **+100 mV**（关键技巧：避免 idle 饿死） |
 | iGPU / System Agent | 0 |
-| Speed Shift EPP | AC 0 / Battery 128 |
+| Speed Shift EPP | **取值范围 0-255**（不是 0-128）：0 = 偏好最高频率，255 = 偏好最低基频。UltrabookReview 2026 版建议插电 profile 用 **0-32**（另一处写「64 或更低」），电池 profile 用 **128-256** |
 
 **"mV Boost @ 800 MHz = +100 mV" 是 m16 R1 社区验证的稳定秘诀**：纯 -100 mV 会拉低 idle/低频电压，导致从休眠恢复黑屏、低负载崩溃；+100 mV 在 800 MHz 处补回电压，turbo 高频区仍享受全幅降压。
 
 **点击 Apply → "Save voltages immediately"**。关掉 ThrottleStop 再打开检查电压是否真的写入（验证持久性）。
+
+**9.7 之后的额外旋钮**（官方 `ReadMe.txt`）：
+
+- v9.7 起，**unlocked 10 代及更新 HX / K 系列**的 FIVR 窗口提供 **core 与 cache 的 V/F 曲线调校** —— 可以按频率点整形，不必只靠「整条曲线减一个标量 offset」。
+- v9.7.3 起，**12 代及以上**支持 **per-core 调整**（日志也分开记 P / E core）。
+- v9.7 起 turbo power limit / Speed Shift Min Max / PROCHOT offset 改为 **per-profile**。
 
 ### 3. 稳定性验证
 
@@ -102,7 +111,7 @@ Alienware H/HX 默认在 **Intel Advanced Menu → OverClocking Performance Menu
 
 确认稳定后：
 
-- 勾选 main 窗口 **"Turn On"**
+- ~~勾选 main 窗口 "Turn On"~~ —— **这一步现在没用了**。UltrabookReview 2026 版指南写明：「开发者最近承认这个按钮多年前确实有用，现在基本什么都不做了；只要 ThrottleStop 在运行，就当它在管你的 CPU」。2023 年的 maketecheasier 教程仍写「点 Turn On」，那是旧口径
 - 把 ThrottleStop.exe 写入 Task Scheduler（"At log on" + 最高权限）确保每次开机生效
 - save profile 到 ThrottleStop.ini
 
@@ -130,7 +139,9 @@ Alienware H/HX 默认在 **Intel Advanced Menu → OverClocking Performance Menu
   - 蓝屏 / 死机 → 退回 5-10 mV
   - 黑屏唤醒 → 抬高 mV Boost
   - WHEA Logger 19 → 退回 10-15 mV
-- **不推荐禁用 BD PROCHOT**：Dell 笔记本 dGPU 过热会拉 CPU 一起降频，关掉 BD PROCHOT 后 CPU 可能顶到 100°C+ 持续运行
+- **不推荐禁用 BD PROCHOT**：Dell 笔记本 dGPU 过热会拉 CPU 一起降频，关掉 BD PROCHOT 后 CPU 可能顶到 100°C+ 持续运行。**v9.7 起该选项一旦禁用就会被自动锁定**（官方 ReadMe：「BD PROCHOT is now automatically locked when it is disabled」），想改回来需要重新走一遍 UI
+- **驱动面安全（2025 新增）**：ThrottleStop 自带驱动 `ThrottleStop.sys` 存在 **CVE-2025-7771**（CVSS v4 8.7 HIGH，两个 IOCTL 可经 `MmMapIoSpace` 任意读写物理内存 → ring-0 提权）。Kaspersky 2025-08 披露巴西 MedusaLocker 事件用 BYOVD 手法拿它当 AV killer。**9.7 / 9.7.3 的 zip 里不含任何 `.sys` 文件**，驱动以加密二进制内嵌在 `ThrottleStop.exe`、运行时安装。详见 [[entities/throttlestop]]
+- **无法复核的源**：`dell.com/support/article/en-us/sln308057`（AWCC undervolt 灰显）与 `dell.com/support/kbdoc/en-us/000131532` 在 2026-12-21 复核时均返回 403（Akamai 拦截），Wayback 也无快照 —— 页面中引用这两条的内容**本轮未能验证**。`techpowerup.com/forums/.../319229`（mV Boost @ 800 MHz 的出处）同样被 bot check 拦截，该技巧本轮**无法复核**，仍按社区经验保留
 
 ## 外星人特有的优化点（不仅是降压）
 

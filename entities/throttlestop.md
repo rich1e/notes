@@ -16,9 +16,9 @@ relationships:
     type: related_to
   - target: "[[concepts/throttlestop-fivr-undervolting]]"
     type: related_to
-summary: Kevin "UncleWebb" Glynn 开发的 Windows 笔记本 CPU 调参工具（2009 起 / 当前 v9.7 / freeware）。通过 MSR 0x150 写 FIVR Offset Voltage 实现降压，配套 FIVR / TPL / Speed Shift / BD PROCHOT 等开关控制 thermal throttling。是 Intel XTU 受限情况下的事实标准替代品。
+summary: Kevin "UncleWebb" Glynn 开发的 Windows 笔记本 CPU 调参工具（2009 起 / 稳定版 9.7，最新 beta 9.7.3 / freeware）。通过 MSR 0x150 写 FIVR Offset Voltage 实现降压，配套 FIVR / TPL / Speed Shift / BD PROCHOT 等开关控制 thermal throttling。是 Intel XTU 受限情况下的事实标准替代品。
 sources:
-  - https://www.techpowerup.com/throttlestop/
+  - https://www.techpowerup.com/download/techpowerup-throttlestop/
   - https://www.techpowerup.com/forums/threads/throttlestop-official-thread.255311/
   - https://ultrabookreview.com/31385-the-throttlestop-guide
   - https://maketecheasier.com/reduce-cpu-temperature-undervolting/
@@ -26,7 +26,7 @@ sources:
   - https://www.bleepingcomputer.com/news/security/avast-norton-and-other-avs-are-removing-the-winring0-driver/
   - https://m.kaspersky.co.uk/about/press-releases/kaspersky-uncovers-throttlestop-flaw-in-brazil-ransomware-attack
 created: 2026-08-23
-updated: 2026-08-23T08:45:00Z
+updated: 2026-12-21T09:29:34Z
 base_confidence: 0.8
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -43,13 +43,29 @@ provenance:
 
 - **作者**：Kevin Glynn（论坛化名 UncleWebb）
 - **首发**：2009 年 ^[extracted]（lo4d 列 "Initial Release" 为 2009 年）
-- **当前稳定版**：9.7（2024-12-28 发布）^[extracted]
+- **当前稳定版**：**9.7**（ReadMe 标注 2024-12-24 构建，TechPowerUp 上架 2024-12-26）^[extracted]
+- **最新 beta**：**9.7.3**（ReadMe 标注 2025-03-29 构建，TechPowerUp 上架 2025-04-03）；中间版本 9.7.1（2024-12-29）、9.7.2（2025-01-03）。**截至 2026-12-12 的 TechPowerUp 下载页快照，9.7.3 之后没有更新版本** ^[extracted]
 - **类型**：Freeware（免费） / 闭源 / 便携式 ZIP
-- **体积**：约 1.71 MB（v9.7 zip）
-- **SHA256**（v9.7 zip）：d83d3edbd037a926d9319c6f4db62f84657a39d47bd4fae5fa26f692790e800d ^[extracted]
+- **体积**：v9.7 zip 1,790,707 B（≈1.71 MiB）；v9.7.3 zip 1,797,702 B（≈1.71 MiB）^[extracted]
+- **SHA256**（v9.7 zip）：`d83d3edbd037a926d9319c6f4db62f84657a39d47bd4fae5fa26f692790e800d` —— 2026-12-21 实测下载与 TechPowerUp 公布值一致 ^[extracted]
+- **SHA256**（v9.7.3 zip）：`7b5e1a650a845cdab200bd6a7766d8f56ae458f633a6f2f3df5a9ec72847098a` ^[extracted]
 - **平台**：Windows 11 / 10 / 8 / 7，32+64 位
-- **CPU 支持**：Intel Core 2 → 14 代 Arrow Lake；部分 ARM/AMD 不支持
-- **分发**：TechPowerUp（官方）；Notebookcheck / UltrabookReview 是公告转载；lo4d 是镜像分发（SHA256 公开）
+- **CPU 支持**：Intel Core 2 → 14 代 Arrow Lake（**Arrow Lake 为 9.7.2 起加入的 beta 支持**，不是稳定特性）；部分 ARM/AMD 不支持
+- **分发**：TechPowerUp（官方）。**下载页地址已变**：`https://www.techpowerup.com/throttlestop/` 现返回 **404**，现址为 `https://www.techpowerup.com/download/techpowerup-throttlestop/`。Notebookcheck / UltrabookReview 是公告转载；lo4d 是镜像分发（SHA256 公开）
+- **zip 内容**（v9.7 / v9.7.3 实测）：只有 `ThrottleStop.exe`（约 4 MB）、`logo.png`、`ReadMe.txt` 和 4 个 `.url` 书签。**包里没有任何 `.sys` 驱动文件**——驱动以加密二进制内嵌在 exe 里，运行时解密安装 ^[extracted]
+
+## 官方 ReadMe 版本变更（v9.7 → v9.7.3）
+
+直接摘自官方 zip 内 `ReadMe.txt`：
+
+| 版本 | 构建日期 | 变更 |
+|---|---|---|
+| 9.7.3 | 2025-03-29 | 12 代及以上 CPU 增加 **per-core 调整**；日志文件分别记录 P core / E core；TPL 窗口跟随当前 profile 打开 |
+| 9.7.2 | 2025-01-03 | 修复 PROCHOT Offset Lock 状态的保存；**加入 Arrow Lake beta 支持** |
+| 9.7.1 | 2024-12-29 | 从 Lock MMIO 功能里移除 max multiplier 代码 |
+| 9.7 | 2024-12-24 | turbo power limit / Speed Shift Min Max / PROCHOT offset 改为 **per-profile**；**FIVR 窗口为 unlocked 10 代及更新 HX / K 系列加入 core 与 cache 的 V/F 曲线调校**；修复 Win11 通知区图标；电源计划选择项 8 → 12；**BD PROCHOT 被禁用时自动锁定**；更换 DDR 内存速度监控方式；新增 Safe Start 开关 |
+
+ReadMe 另附 Windows 11 兼容性说明：使用 Speed Shift 设置时要用「高性能」电源计划；**必须关闭 Windows 11 VBS（core isolation / memory integrity）**，否则 ThrottleStop 拿不到 FIVR 电压控制寄存器的直接访问权。
 
 ## 主要功能
 
@@ -94,14 +110,17 @@ provenance:
 ### 安全与审计
 
 - **完全闭源**：无 SBoM / 第三方审计
-- **CVE-2025-7771**：ThrottleStop.sys 在 2025 年被 Kaspersky 报告的漏洞；MedusaLocker 勒索软件团伙在巴西攻击中利用此漏洞作 LOLBin / driver ^[extracted][来自 kaspersky.co.uk 公告]
-- **WinRing0.sys AV 误报**：Avast / Norton / Kaspersky / Windows Defender 等曾把 ThrottleStop 配套的 WinRing0 驱动标记为风险；属启发式误报（驱动有 IOCTL 写 MSR 权限）
+- **CVE-2025-7771**（Kaspersky 披露，NVD 收录）：`ThrottleStop.sys` 是合法驱动，但暴露**两个 IOCTL 接口**，可通过 `MmMapIoSpace` 任意读写物理内存 → 恶意用户态程序能打补丁运行中的 Windows 内核并以 ring-0 调用任意内核函数（本地提权、关闭安全软件、绕过内核级防护）。^[extracted]
+  - 受影响版本：**`ThrottleStop.sys` 3.0.0.0 及可能的其他版本**；CVSS v4 **8.7 / HIGH**（`AV:L/AC:H/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`）；修复建议 "Apply updates per vendor instructions" ^[extracted]
+  - 在野利用：Kaspersky 2025-08-06 披露的巴西事件中，攻击者用 **BYOVD（Bring Your Own Vulnerable Driver）** 手法把 `ThrottleStop.sys` 当 **AV killer**，杀掉 Avast / BitDefender / CrowdStrike / ESET / Kaspersky / McAfee / Microsoft Defender 的进程后投放 **MedusaLocker 变种**（`Trojan-Ransom.Win32.PaidMeme.*`）；该 AV killer 至少自 **2024-10** 起在野流通 ^[extracted]
+  - 补丁状态：Kaspersky 原文（2025-08）称「据我们了解，厂商正在准备补丁」；**截至 2026-12 的 TechPowerUp 下载页，仍无 9.7.3 之后的新版本**，官方 zip 的 ReadMe 也未提及该 CVE —— 修复是否已随版本发布**无法确认** ^[ambiguous]
+- **WinRing0.sys AV 误报（仅限 8.x 及更早）**：Avast / Norton / Kaspersky / Windows Defender 等曾把 WinRing0 驱动标记为风险；属启发式误报（驱动有 IOCTL 写 MSR 权限）。**实测 v8.70.6（2019-01）zip 确实附带 `WinRing0.sys` / `WinRing0x64.sys` / `WinRing0.dll` / `WinRing0x64.dll`；v9.7 / v9.7.3 的 zip 里已经没有任何 WinRing0 文件**，驱动改为加密内嵌在 `ThrottleStop.exe` 中运行时安装（即 CVE-2025-7771 所指的 `ThrottleStop.sys`）^[extracted]
 - **Admin 权限强制**：必须以管理员身份运行；ini 文件可被改 → 写入设置时需注意文件完整性
 
 ### 已知约束
 
-- **9.7 在 14500HX 上选项灰显**（社区报告）^[ambiguous]
-- **12 代 K/KF 后部分 SKU 被 Intel 收回 offset 支持**：不在 TS 修复范围
+- **9.7 在 14500HX 上选项灰显**（社区报告）^[ambiguous] —— 2026-12-21 复核时 TechPowerUp 官方线程被 bot check 拦截，**无法确认是否已在 9.7.2 / 9.7.3 修复**
+- **12 代 K/KF 的 offset 支持**：Intel 侧对部分 SKU 收回了 MSR 0x150 写入，但官方 ReadMe 明确 v9.7 起为 **unlocked 10 代及更新 HX / K 系列**提供 FIVR **core + cache V/F 曲线调校**，v9.7.3 起为 **12 代及以上**加入 **per-core 调整** —— 12 代 K/KF 不是一律锁死，unlocked SKU 走 V/F 曲线路径 ^[extracted]
 - **多 profile 同时运行会冲突**：只应启用一个 profile 的 Voltages
 
 ## 替代品对比
@@ -117,7 +136,7 @@ provenance:
 
 ## 安装与配置流程（精简）
 
-1. 下载 `ThrottleStop_9.7.zip`（TechPowerUp / lo4d 等渠道，注意 SHA256 比对）
+1. 从 `https://www.techpowerup.com/download/techpowerup-throttlestop/` 下载 `ThrottleStop_9.7.zip`（稳定版）或 `ThrottleStop_9.7.3.zip`（最新 beta）；lo4d 等镜像注意 SHA256 比对
 2. 解压到非系统盘文件夹
 3. 右键 `ThrottleStop.exe` → **以管理员身份运行**
 4. 默认 profile 是 "Gaming"，可改名 / 新建 `Battery` `Office` 等

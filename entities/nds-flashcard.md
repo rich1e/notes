@@ -9,13 +9,13 @@ tags:
 summary: Nintendo DS/NDSL 烧录卡使用指南：R4iSDHC 内核下载、TF 卡格式化、ROM 管理及多媒体功能。
 sources:
   - https://www.cnblogs.com/mcxw/p/16347794.html
-  - https://segmentfault.com/a/1190000021857936
   - https://jixun.uk/posts/2016/r4isdhc-simple-review/
 created: 2026-06-29
-updated: 2026-08-12T13:15:00Z
+updated: 2026-12-21T09:34:13Z
 tier: supporting
-lifecycle: draft
-lifecycle_changed: "2026-06-29"
+lifecycle: reviewed
+lifecycle_changed: "2026-12-21"
+lifecycle_reason: "refreshed against upstream https://www.cnblogs.com/mcxw/p/16347794.html and https://jixun.uk/posts/2016/r4isdhc-simple-review/ on 2026-12-21"
 base_confidence: 0.50
 provenance:
   extracted: 0.80
@@ -108,9 +108,9 @@ relationships:
 
 **TF 卡选品**：除烧录卡外，TF 卡本身也很重要。尽量选大品牌（推荐 Sandisk，多年使用未坏过），NDS 游戏 16G 足够。
 
-## R4iSDHC 常见 FAQ（13 条）
+## R4iSDHC 常见 FAQ（官方 12 条 + 1 条玩家经验）
 
-来源：cnblogs/mcxw 整理自官方资料
+来源：cnblogs/mcxw（2022-06-06）转载的官方 FAQ 原文，**原文只编号到 12**。下面第 13 条不是官方 FAQ，而是从同一篇文章的「版本对比」段提炼的玩家经验。
 
 ### 1. TF 卡碎片问题
 
@@ -174,7 +174,7 @@ SD/TF 卡上没安装 R4i 内核。到 [www.r4isdhc.com](http://www.r4isdhc.com)
 
 确认使用 [www.r4isdhc.com](http://www.r4isdhc.com) 官方内核（仅适用于 R4i-SDHC 与 R4-SDHC 烧录卡）；其它卡型不支持。
 
-### 13. 卡带真伪判断
+### 13. 卡带真伪判断（非官方 FAQ，源自同文「版本对比」段）
 
 - 真 hk 卡（2017/2018 前生产）背面网址以 `.hk` 结尾，内核最优
 - 2017/2018 之后**所有新卡基本都是假卡**
@@ -215,6 +215,12 @@ R4iSDHC 的 RTS 功能菜单画着四个存档位，实际上**只能 A、B 两�
 > "想要即时存档和超强的 Rom 兼容性，还是用 DsTwo 吧，别想省钱。"
 
 R4iSDHC 内核与 DSTwo 相比像是"抄来抄去抄出四不像"——还不如拿 Wood 内核 + 单独维护兼容性补丁。
+
+## 来源核对记录（2026-12-21）
+
+- `https://www.cnblogs.com/mcxw/p/16347794.html`（2022-06-06）— 已复核。内核下载、TF 卡格式化、按键表、moonmemo 播放器、版本对比、官方 FAQ 12 条、Formatter 3.1 的百度网盘链接 `https://pan.baidu.com/s/1dDrFim9` 均与原文一致。
+- `https://jixun.uk/posts/2016/r4isdhc-simple-review/`（2016-12-06）— 已复核。三入口菜单、文件浏览器只递归一层、`X`/`B` 切换 per-ROM 设定、《游戏王 GX：灵魂召唤者》汉化兼容、无法模拟 NDS 主机语言、首次启动约半分钟、RTS 四槽实际只 A/B 可用、`R4i.sav` 的 `23 23` → `AB` hex hack、最终推荐 DSTWO —— 全部与原文一致。
+- ~~`https://segmentfault.com/a/1190000021857936`~~ — **误引，已从 `sources` 移除**。该 URL 实际是「前端常见面试-存储/缓存篇」（cookie / localStorage / HTTP 缓存），与 NDS 烧录卡无关；vault 内正确引用它的是 [[concepts/frontend-storage-cache]]。
 
 ## 相关页面
 

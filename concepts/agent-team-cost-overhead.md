@@ -11,16 +11,19 @@ tags:
 summary: "Claude Code Agent Teams token cost 随 teammate 数线性扩展（每个 teammate 独立 context window）；官方推荐 3-5 teammates + 5-6 tasks per teammate；与 subagent 的 summarized-back 模型对比。"
 sources:
   - "https://docs.claude.com/en/docs/claude-code/agent-teams"
+  - "https://code.claude.com/docs/en/settings-reference.md#teammatedefaultmodel"
+  - "https://code.claude.com/docs/en/env-vars.md"
+  - "https://platform.claude.com/docs/en/about-claude/pricing.md"
 created: "2026-08-05T04:30:00Z"
-updated: 2026-08-23T09:05:00Z
+updated: "2026-12-21T09:19:17Z"
 provenance:
   extracted: 0.92
   inferred: 0.06
   ambiguous: 0.02
 base_confidence: 0.82
 lifecycle: reviewed
-lifecycle_changed: "2026-10-20"
-lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
+lifecycle_changed: "2026-12-21"
+lifecycle_reason: "refreshed against upstream agent-teams + settings-reference + pricing on 2026-12-21"
 tier: core
 ---
 # Agent Team 的 Token 成本权衡
@@ -47,6 +50,8 @@ tier: core
 - Subagents 的子 agent **压缩汇报**——主 context 只增加 1 条总结
 - Agent Teams 的 teammates **不向 lead 汇报中间过程**——他们自己有自己的 context 自己花
 
+官方 Compare with subagents 表的 Token cost 行：Subagents **Lower: results summarized back to main context**；Agent teams **Higher: each teammate is a separate Claude instance**。
+
 ## 官方推荐规模
 
 ### 团队大小
@@ -55,7 +60,9 @@ tier: core
 |---|---|
 | **3-5 teammates** | **多数工作流最佳** |
 | 6+ | 协调成本上升，需明确任务边界 |
-| 15+ | **不建议**（协调爆炸） |
+| 更多 | 收益递减 —— 官方只说「没有硬上限，但有实际约束」，**没有给「15+ 不建议」这种硬线** |
+
+官方给的三条约束：**token 成本线性扩展** / **协调开销随人数上升**（更多通信、任务协调、冲突）/ **收益递减**（超过某点后加人不等比提速）。原话：`Start with 3-5 teammates for most workflows.` + `Three focused teammates often outperform five scattered ones.`
 
 ### 任务粒度
 
@@ -82,18 +89,64 @@ tier: core
 
 ## 模型选择的 token 影响
 
-按 anthropic-claude-code-agent-teams-docs，teammates 默认**不**继承 lead 的 `/model` 选择：
+### `teammateDefaultModel` 已在 v2.1.234 移除
 
-- **Default teammate model** in `/config` — 改默认 teammate 模型
-- **`Default (leader's model)`** — 让 teammate 跟 lead
-- spawn 时显式指定：`Use Sonnet for each teammate`
+**2026-12-21 核实**：旧资料里的「`/config` → Default teammate model」**已经不存在**。`teammateDefaultModel` 与它的 `/config` 行在 **v2.1.234** 一起被移除，settings.json 里残留的值被直接忽略；v2.1.233 及更早才有效。
+
+### 现在的 teammate 模型解析顺序（官方）
+
+Claude Code 按**第一个适用**的来源决定 teammate 模型：
+
+1. **spawn prompt 里为该 teammate 点名的模型**（`Use Sonnet for each teammate`）
+2. **subagent definition 的 `model`**（`inherit` = 跟 lead）
+3. **`CLAUDE_CODE_SUBAGENT_MODEL`**（设成 `inherit` 以外的任何值时）
+4. **lead 当前模型**
+
+叠加规则：
+
+- 已安装的 **mod 在 `agent.spawn` hook 里设了模型** → 顶替第 1 条
+- **`CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`**（v2.1.257+）→ 第 1、2 条不适用，全部 teammate 走 `CLAUDE_CODE_SUBAGENT_MODEL`（非 `inherit` 时）否则走 lead 当前模型
+- **`availableModels` 允许名单拦截**时自动替换：家族别名（`opus`/`sonnet`/`haiku`）在 Anthropic API 与 Claude Platform on AWS 上换成该家族里允许的最新版本；其他被拦值（含别名在不支持替换的 provider 上）回落到 **lead 的模型**（若设了 `CLAUDE_CODE_SUBAGENT_MODEL` 会先试它）
+- **`CLAUDE_CODE_SUBAGENT_MODEL` 的历史差异**：v2.1.251 之前它会**覆盖** per-invocation 模型和 definition 的 `model`；现在不会
+
+**默认行为**：teammate 跑在 lead 模型上时**继承 lead 的 effort level**（split-pane 模式从 v2.1.186 起）。
 
 **实战建议**（综合官方 + vault 知识）：
 - **Lead 给 Opus** — 做正确 plan + 拆任务 + 写 prompt
 - **简单干活 agent 给 Sonnet/Haiku** — 任务清单清楚后不需要顶级模型
 - **可混合** — 关键 backend agent 用 Sonnet，QA agent 用 Haiku 即够
 
-**Opus 4.6 价格**（Round 2 验证）: $5/M input, $25/M output（anthropic-claude-code-agent-teams-docs 上下文推断）。这与 [[misc/web-youtube-com-watch-v-cskoa-ccmq0w]] 提到的 "$10/$37.5" 1M context premium 价不同——后者可能指 1M context premium tier。
+### 当前价格（2026-12-21，Anthropic API，USD / MTok）
+
+| 模型 | 输入 | 5m cache 写 | 1h cache 写 | cache 读 | 输出 |
+|---|---|---|---|---|---|
+| **Opus 5.5** | $4 | $5 | $8 | $0.20 | $20 |
+| Opus 5 / 4.8 / 4.7 / 4.6 / 4.5 | $5 | $6.25 | $10 | $0.50 | $25 |
+| **Sonnet 5.5** | $2 | $2.50 | $4 | $0.10 | $10 |
+| Sonnet 5 | $2 | $2.50 | $4 | $0.20 | $10 |
+| Sonnet 4.6 | $3 | $3.75 | $6 | $0.30 | $15 |
+| **Haiku 5.5**（prompt ≤100K） | $0.10 | $0.125 | $0.20 | $0.01 | $0.50 |
+| Haiku 5.5（prompt >100K） | $0.50 | $0.625 | $1 | $0.05 | $2.50 |
+| Haiku 4.5 | $1 | $1.25 | $2 | $0.10 | $5 |
+
+**修正**：旧版本页写的「Opus 4.6 = $5/M input, $25/M output」**数字本身没错**，但它把出处标成了 agent-teams 文档 —— agent-teams 文档**从不谈价格**，实际出处是 Anthropic 定价页。且 Opus 4.6 已不是 `opus` 别名解析到的模型（Anthropic API 上 `opus` 现在解析到 **Opus 5.5**，$4/$20）。
+
+**两个容易算错账的坑**：
+
+- **Tokenizer 变了**：Claude 4.7 及以后（含 Opus 5.5 / Sonnet 5.5）用新 tokenizer，**同样文本多产约 30% token**（幅度随内容变化）。Sonnet 4.6 及更早是旧 tokenizer。跨代比较单价会低估新模型的实际成本。
+- **Sonnet 4.6 已从 Pro / Max / Ultra 的模型列表移除**（2026-12-17）；`sonnet` 别名解析到 Sonnet 5.5。
+
+## 提示缓存 TTL：teammate 不在主对话的 bucket 里
+
+**这是 agent teams 成本里最被忽略的一条**（官方 Token usage 段）：
+
+> in-process teammate 的请求**落在主对话的 cache TTL bucket 之外**，所以它的缓存默认只保持 **5 分钟**（Claude 订阅也一样）。
+
+要拉到 1 小时，设 `subagentPromptCacheTtl` 为 `"1h"`（settings.json，v2.1.242+；或 env `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h`）。**代价**：API 对 1 小时 cache write 按 **2x 基础输入价**计费（5 分钟是 1.25x）。
+
+优先级（高 → 低）：`FORCE_PROMPT_CACHING_5M` > `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` > `subagentPromptCacheTtl` > `ENABLE_PROMPT_CACHING_1H`。
+
+**盈亏平衡点**（官方）：5 分钟缓存在**读 1 次**后开始省钱，1 小时缓存在**读 2 次**后开始省钱。teammate 跑长任务、反复读同一批上下文时，`1h` 划算；短平快 teammate 用默认 5m。
 
 ## Token 监控
 

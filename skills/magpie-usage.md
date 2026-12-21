@@ -111,7 +111,7 @@ profile 是「每个 agent 当前设置」的快照，适合在「工作 / 个�
 
 - [[entities/magpie]] · [[references/magpie-cli]]
 - [[concepts/llm-subscription-pooling]] · [[concepts/llm-gateway-routing-modes]]
-- [[skills/notebooklm-mcp-setup]] — 另一个「把外部能力接进 agent」的例子
+- [[skills/gemini-notebook-mcp-cli-setup]] — 另一个「把外部能力接进 agent」的例子
 
 ## Sources
 

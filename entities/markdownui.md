@@ -13,7 +13,7 @@ sources:
   - https://github.com/gonzalezreal/swift-markdown-ui/discussions/437
 source_url: https://github.com/gonzalezreal/swift-markdown-ui
 created: 2026-09-03T04:50:00Z
-updated: 2026-09-03T04:50:00Z
+updated: 2026-12-21T09:29:26Z
 summary: gonzalezreal (Guille Gonzalez)开源 SwiftUI native Markdown 渲染库,基于 cmark-gfm,支持 GFM spec、Theme 系统、ImageProvider 扩展。iOS 15+ / macOS 12+。**已宣布 maintenance mode,新开发转向 Textual**。
 provenance:
   extracted: 0.90
@@ -34,8 +34,10 @@ tier: supporting
 - 作者: Guille Gonzalez (@gonzalezreal)
 - License: MIT
 - Repo: 7,669 Swift LOC,Swift tools 5.6
+- 最新 release: **2.4.1**(2024-10-13)——把内嵌 `cmark-gfm` 换成 `swiftlang/swift-cmark`。README 的安装示例仍写 `from: "2.0.2"`,落后于实际 release
 - 平台:macOS 12+ / iOS 15+ / tvOS 15+ / macCatalyst 15+ / watchOS 8+
 - 高级特性: macOS 13+ / iOS 16+ / tvOS 16+ / watchOS 9+(tables + multi-image paragraphs)
+- 文档托管: Swift Package Index(`swiftpackageindex.com/gonzalezreal/swift-markdown-ui/main/documentation/markdownui`),不是 GitHub Pages
 
 ## ⚠️ Maintenance Mode
 
@@ -72,8 +74,9 @@ Markdown(markdownString)
     .markdownTheme(.gitHub)
     .markdownTheme(.docC)
     .markdownTextStyle(\.code) {  // custom TextStyle
-        FontFamily(.monospaced)
-        BackgroundColor(.gray.opacity(0.1))
+        FontFamilyVariant(.monospaced)
+        FontSize(.em(0.85))
+        BackgroundColor(.purple.opacity(0.25))
     }
 ```
 
@@ -81,6 +84,19 @@ Markdown(markdownString)
 - `protocol TextStyle` — font/color/background 的可组合单元
 - `struct Theme: Sendable` — 完整主题(bundled: `.basic` / `.gitHub` / `.docC`)
 - 用户可 override specific styles 或 create entire theme
+
+**`FontFamily` vs `FontFamilyVariant` 容易写错**:两者都存在但接受不同枚举。
+
+| TextStyle | 参数类型 | 取值 |
+|---|---|---|
+| `FontFamily` | `FontProperties.Family` | `.system(Font.Design = .default)` / `.custom(String)` |
+| `FontFamilyVariant` | `FontProperties.FamilyVariant` | `.normal` / `.monospaced` |
+
+写 `FontFamily(.monospaced)` **编译不过**——等宽要用 `FontFamilyVariant(.monospaced)`。另有 `FontCapsVariant`(`FontProperties.CapsVariant`:`.normal` / `.smallCaps` / `.lowercaseSmallCaps` / `.uppercaseSmallCaps`)与 `FontDigitVariant`(`.normal` / `.monospaced`)。
+
+**override 的两条 modifier**:
+- `markdownTextStyle(_:textStyle:)` — 覆盖某个 inline text style(如 `\.code`)
+- `markdownBlockStyle(_:body:)` — 只覆盖某个 block style(如 `\.blockquote`),其余不动
 
 ### ImageProvider 扩展点
 
@@ -107,13 +123,14 @@ Sources/MarkdownUI/
 │   └── TextInlineRenderer.swift
 ├── Theme/                — Theme system
 │   ├── Theme.swift       — Built-in themes
-│   ├── TextStyle/        — Text style protocol + 13 个内置 styles
+│   ├── Theme+Basic.swift / Theme+GitHub.swift / Theme+DocC.swift
+│   ├── TextStyle/        — Text style protocol + 14 个内置 styles
 │   └── BlockStyle/       — Table border, task list marker 等
 ├── DSL/                  — 内部 DSL(MarkdownContent protocol)
 │   └── Blocks/
 └── Extensibility/        — Plugin points
-    ├── ImageProvider.swift / AssetImageProvider.swift
-    ├── InlineImageProvider.swift
+    ├── ImageProvider.swift / AssetImageProvider.swift / DefaultImageProvider.swift
+    ├── InlineImageProvider.swift / AssetInlineImageProvider.swift / DefaultInlineImageProvider.swift
     └── CodeSyntaxHighlighter.swift
 ```
 
@@ -132,6 +149,8 @@ SwiftUI View Tree (Text + Layout)
 - `swift-cmark` (Apple official, GitHub-flavored Markdown C 解析)
 - `NetworkImage` (作者自己的 [gonzalezreal/NetworkImage](https://github.com/gonzalezreal/NetworkImage) — 类似 AsyncImage)
 - `swift-snapshot-testing` (仅测试)
+
+`Package.swift` 精确版本约束:`NetworkImage from: "6.0.0"`、`swift-snapshot-testing from: "1.10.0"`、`swift-cmark from: "0.4.0"`;target 依赖 `cmark-gfm` + `cmark-gfm-extensions`(来自 `swift-cmark`)+ `NetworkImage`。
 
 ## 与 vault 既有研究的关系
 
@@ -184,10 +203,8 @@ MarkdownUI 在 read-only markdown 渲染方案中位置:
 
 ## Verification
 
-- Cloned: `git clone --depth 1 https://github.com/gonzalezreal/swift-markdown-ui.git /tmp/markdownui-clone`
-- 7,669 Swift LOC verified by `find Sources -name "*.swift" -exec wc -l`
-- swift-tools-version 5.6 verified from `Package.swift` first line
-- Maintenance mode confirmed by README `[!NOTE]` blockquote at top
-- Author confirmed as `@gonzalezreal` (Guille Gonzalez)
-- Platform matrix verified from `Package.swift` platforms array
-- Dependency list verified: `swift-cmark` + `NetworkImage` + `swift-snapshot-testing`
+- 2026-12-21 复核:codeload tarball HEAD → `Sources/` 126 个 `.swift` / **7,669 LOC**(与 2026-09-03 一致,无变化)
+- swift-tools-version 5.6、平台矩阵、依赖版本约束逐项核对 `Package.swift`
+- `FontFamily` / `FontFamilyVariant` / `FontProperties` 源码确认枚举归属
+- Maintenance mode 仍由 README 顶部 `[!NOTE]` blockquote 声明
+- Release 2.4.1(2024-10-13)来自 GitHub Releases API
