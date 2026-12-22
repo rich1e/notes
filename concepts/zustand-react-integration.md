@@ -6,7 +6,7 @@ tags:
   - state-management
   - f2e
 sources:
-  - "_raw/zustand.txt (Gitingest export, pmndrs/zustand, 2026-07-02)"
+  - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Zustand React 层基于 React.useSyncExternalStore 实现，通过选择器订阅细粒度状态切片；useShallow 用稳定引用防止对象/数组选择器触发多余重渲染。

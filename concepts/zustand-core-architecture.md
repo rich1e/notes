@@ -6,7 +6,7 @@ tags:
   - react
   - f2e
 sources:
-  - "_raw/zustand.txt (Gitingest export, pmndrs/zustand, 2026-07-02)"
+  - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Zustand 的 vanilla 核心是约 30 行代码：一个闭包持有 state + listeners Set，setState 做浅合并并通知订阅者，StoreApi 是唯一的公共接口。

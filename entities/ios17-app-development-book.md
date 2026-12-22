@@ -2,7 +2,8 @@
 title: iOS 17 App Development for Beginners（书籍）
 category: entities
 tags: [ios, swift, swiftui, book, programming]
-sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
+sources:
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Arpit Kulsreshtha 著，Packt 出版，覆盖 Swift 5.9、SwiftUI、Xcode 15 的 iOS 17 入门开发书，共19章。

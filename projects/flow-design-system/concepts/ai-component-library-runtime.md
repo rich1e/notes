@@ -7,7 +7,7 @@ tags:
   - design-system
   - ai-coding
 sources:
-  - "_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
+  - "gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
 created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: acme-core-goods-ai（BFF）的 AI 组件库 controller 结构：`library/components/<name>/{config,schema}.ts` 双文件、汇总数组 `components/index.ts` 的 `buildComponents(isLimitUser)`、路由前缀 `/public/v1` + controller 装饰器 `@controller('/component-library')` = 完整路径 `/public/v1/component-library/{query-config,components/query-schema}`。

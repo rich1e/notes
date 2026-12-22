@@ -3,7 +3,7 @@ title: SwiftUI 框架
 category: concepts
 tags: [swiftui, ios, design-system, swift, app-architecture]
 sources:
-  - "buckets/books/iOS 17 App Development for Beginners.epub"
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
   - "https://www.youtube.com/watch?v=kCjDulwChRQ"
 created: 2026-07-01T00:00:00Z
 updated: 2026-10-30T00:00:00Z

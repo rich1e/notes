@@ -8,7 +8,7 @@ tags:
   - skill
 sources:
   - https://github.com/thedotmack/claude-mem
-  - "本地插件 v13.12.4 skills/ + settings.json"
+  - "gone:本地插件 v13.12.4 skills/ + settings.json"
 created: 2026-07-29T09:04:00Z
 updated: 2026-10-27T00:00:00Z
 summary: >-

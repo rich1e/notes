@@ -5,7 +5,8 @@ tags: [ios, core-data, swiftdata, persistence]
 relationships:
   - target: "[[projects/dayfold/dayfold]]"
     type: uses
-sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
+sources:
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: iOS 五大持久化方案：UserDefaults（偏好设置）、Property List、SQLite（轻量关系型）、Core Data（ORM）、SwiftData（Swift 原生 ORM）及 CRUD 模式。

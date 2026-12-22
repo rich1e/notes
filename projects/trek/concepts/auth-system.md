@@ -9,7 +9,7 @@ tags:
   - mfa
   - visibility/internal
 sources:
-  - "_raw/trek.txt (Gitingest export, 2026-07-02)"
+  - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Trek 支持 JWT + Cookie、OAuth 2.1、OIDC、WebAuthn Passkeys 和 TOTP MFA 五种认证机制，加密密钥与 JWT 密钥分离设计，支持独立轮转。

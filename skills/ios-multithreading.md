@@ -2,7 +2,8 @@
 title: iOS 多线程
 category: skills
 tags: [ios, concurrency, swift]
-sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
+sources:
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: GCD（Grand Central Dispatch）三种队列类型（主/全局/自定义）、QoS 优先级、DispatchGroup 等待多任务、NSOperation/BlockOperation 高级控制。

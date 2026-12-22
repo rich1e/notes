@@ -228,7 +228,7 @@ generated_by: obsidian-wiki memory index
 - [[entities/chezmoi]] — chezmoi：twpayne 维护的跨平台 dotfile 管理工具，单 Go 二进制分发，三态模型 + 模板 + 加密 + 脚本。 ( #chezmoi #dotfiles #tools #entity)
 - [[entities/claude-code]] — Anthropic 出品的 agentic 编码工具，跑在终端 / IDE 扩展 / 桌面应用 / 浏览器上。承担项目中逻辑、组件架构、代码生成的职责；通过 MCP 接外部服务（设计工具、文档、CI 等），通过提示缓存与上下文管理控制 token。Agent Teams 是默认关闭的实验特性。 ( #anthropic #ai-coding-agent #mcp #claude-code #entity)
 - [[entities/claude-code-agent-teams-feature]] — Claude Code Agent Teams 是 Anthropic 的实验性多 agent 协作功能（v2.1.178+），需 env var CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 启用，4 组件架构 + 5 显示模式 + 9 已知限制。 ( #claude-code #ai-agents #anthropic #agent-teams #entity)
-- [[entities/claude-mem]] — Alex Newman (thedotmack) 出品的 Claude Code 记忆插件，Apache-2.0。用生命周期 hook 把每次 Read/Edit/Bash 压成 observation 存入本地 SQLite+Chroma，下次会话自动注入相关上下文。 ( #claude-code #mcp #memory #open-source)
+- [[entities/claude-mem]] — Alex Newman (thedotmack) 出品的 Claude Code 记忆插件，Apache-2.0，当前 v17.17.0。用 9 个生命周期 hook 把每次 Read/Edit/Bash 压成 observation 存入本地 SQLite（FTS5 + 本地向量索引，无 Chroma）， 下次会话自动注入相关上下文。 ( #claude-code #mcp #memory #open-source)
 - [[entities/cli-loaders]] — TypeScript 终端 loader 集合：78 个 loader / 10 类，导出 {speed,keyframes} 数据与 initCliLoader；v3.0.0 用常量时间查表 + tree shaking，MIT，配套 cliloaders.com。 ( #cli #typescript #open-source #entity)
 - [[entities/cloudflare-imgbed]] — MarSeventh 开发的开源自托管文件/图床：Cloudflare Serverless + Docker 双部署，多存储后端 （Telegram/R2/S3/Discord/HuggingFace/WebDAV），Vue 3 前端，MIT 许可，脱胎自 Telegraph-Image。 ( #cloudflare #image-hosting #serverless #open-source)
 - [[entities/contexts]] — 边栏式 macOS 窗口切换器，自动隐藏边栏按 Space 分组列窗口；触控板边缘滑动 + 多显示器独立边栏；付费，免费试用；macOS Ventura+。 ( #macos #tools #productivity)

@@ -3,7 +3,7 @@ title: "Stitch DESIGN.md 上传操作技巧"
 category: skills
 tags: [stitch, ux, claude-code, mcp, api-key]
 sources:
-  - "dayfold/.stitch/designs/stitch-use.txt"
+  - "gone:dayfold/.stitch/designs/stitch-use.txt"
 summary: "通过 Claude Code 把 DESIGN.md 上传到 Google Stitch 项目的完整操作流程，含 Auto Mode 凭证检测问题的解法。"
 created: "2026-07-28T00:00:00Z"
 updated: "2026-07-28T00:00:00Z"

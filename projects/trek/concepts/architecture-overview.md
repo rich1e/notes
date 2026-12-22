@@ -8,7 +8,7 @@ tags:
   - monorepo
   - full-stack
 sources:
-  - "_raw/trek.txt (Gitingest export, 2026-07-02)"
+  - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Trek 采用前后端分离的 monorepo 架构，NestJS 模块化后端 + React SPA 前端，通过构建脚本将 client/dist 复制到 server/public 实现单容器部署。

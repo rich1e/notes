@@ -7,7 +7,7 @@ tags:
   - oauth
   - api-design
 sources:
-  - "_raw/trek.txt (Gitingest export, 2026-07-02)"
+  - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Trek 内置 MCP 服务器，通过 OAuth 2.1 为 AI 客户端（Claude Desktop、Cursor 等）提供 150+ 工具和 30 个资源，支持完整行程自动化。

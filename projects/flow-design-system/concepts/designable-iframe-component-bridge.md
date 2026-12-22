@@ -8,7 +8,7 @@ tags:
   - protocol-design
   - iframe
 sources:
-  - "_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
+  - "gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
 created: 2026-08-07T15:38:09Z
 updated: 2026-08-07T15:38:09Z
 summary: 核心仓（acme-dplatform-flow-v2-core）通过 `DESIGNABLE_INITIALIZE_MESSAGE` 把组件列表（categories/presets/components）一次性 `postMessage` 给设计器父窗，设计器 `useBroadcastEffect` 收消息 → `engine.resource.from()` → 拖拽面板可显示。CORE 源的核心机制。

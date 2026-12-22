@@ -11,7 +11,8 @@ relationships:
     type: uses
   - target: "[[synthesis/arc-memory-management × swift-concurrency]]"
     type: related_to
-sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
+sources:
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Swift 5.5+ 结构化并发：async/await、Task/TaskGroup、Actor 数据隔离、MainActor UI 更新、与 GCD 的对比。

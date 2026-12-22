@@ -12,7 +12,8 @@ relationships:
     type: related_to
   - target: "[[misc/web-github-com-gsdios-sdautolayout]]"
     type: related_to
-sources: ["buckets/books/iOS 17 App Development for Beginners.epub"]
+sources:
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: iOS 主流架构模式对比：MVC（UIKit 默认）、MVVM（SwiftUI 推荐）、VIPER（大型项目）、Redux/MVI（单向数据流）及反模式速查。

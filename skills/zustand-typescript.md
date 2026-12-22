@@ -7,7 +7,7 @@ tags:
   - react
   - f2e
 sources:
-  - "_raw/zustand.txt (Gitingest export, pmndrs/zustand, 2026-07-02)"
+  - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Zustand TypeScript 的核心是 create<T>()(...)（双括号） 而非 create<T>(...)，因为 State 泛型是不变的（invariant），无法从初始值自动推断。

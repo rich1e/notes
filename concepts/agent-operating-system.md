@@ -3,8 +3,8 @@ title: "Agent Operating System (AOS)"
 category: concepts
 tags: [ai-agents, arc, handoff, compact, llm]
 sources:
-  - "_raw/agent-operating-system.txt"
-source_url: "_raw/agent-operating-system.txt"
+  - "_raw/_archived/agent-operating-system.md"
+source_url: "_raw/_archived/agent-operating-system.md"
 created: "2026-07-31"
 updated: 2026-12-18T02:12:02Z
 summary: "AOS 是支持多会话连续 AI 工作流的 agent 架构框架：五层 memory 分工(Handoff / Auto / claude-mem / ADR / Knowledge Base)+ compact checkpoint 模板 + 事件驱动更新策略。"

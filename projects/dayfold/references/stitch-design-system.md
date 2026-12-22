@@ -3,7 +3,7 @@ title: "Dayfold Stitch 设计系统资产"
 category: references
 tags: [dayfold, stitch, ux, ios, ui-design]
 sources:
-  - "dayfold/.stitch/designs/stitch-use.txt"
+  - "gone:dayfold/.stitch/designs/stitch-use.txt"
 summary: "Dayfold 项目的 Google Stitch 设计系统资产索引：DESIGN.md、设计系统 ID、生成屏幕记录及本地文件布局。"
 created: "2026-07-28T00:00:00Z"
 updated: "2026-07-28T00:00:00Z"

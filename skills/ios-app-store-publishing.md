@@ -3,7 +3,7 @@ title: 发布到 App Store
 category: skills
 tags: [ios, app-store, xcode, security]
 sources:
-  - "buckets/books/iOS 17 App Development for Beginners.epub"
+  - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
   - "https://developer.apple.com/cn/app-store/asset-best-practices/"
   - "repo:github.com/erayendes/app-store-connect-mcp"
 created: 2026-07-01T00:00:00Z
@@ -165,5 +165,5 @@ Waiting for Review → In Review → Approved/Rejected
 
 ## Sources
 
-- 书籍：`buckets/books/iOS 17 App Development for Beginners.epub`
+- 书籍：`buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub`
 - [App Store 素材资源最佳做法和资源 — Apple Developer](https://developer.apple.com/cn/app-store/asset-best-practices/)

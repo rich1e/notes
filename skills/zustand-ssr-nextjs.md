@@ -7,7 +7,7 @@ tags:
   - react
   - state-management
 sources:
-  - "_raw/zustand.txt (Gitingest export, pmndrs/zustand, 2026-07-02)"
+  - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
 updated: 2026-08-03T05:47:33Z
 summary: Next.js 中 Zustand store 是模块级全局变量，必须按请求创建（per-request store）并通过 Context 传递，以避免跨请求状态污染和水化不匹配。
