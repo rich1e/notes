@@ -1780,8 +1780,8 @@
     },
     "journal/nds-flashcard-memories.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:f14461cb6fa5d2bb0181c6289e2e8fb2256b6f0823bcb2a821848ccce39c9732",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:fa80d694e60b25eff8d675adad89984ba7fbb7b3c281ddcbe1a1e1e9468f42ff",
+      "reviewed_at": "2026-12-23T05:34:30Z",
       "reviewed_confidence": 0.55
     },
     "misc/claude-code-agent-teams-ppt-content.md": {
@@ -3694,8 +3694,8 @@
     },
     "synthesis/concepts-agent-team-race-condition-task-claim \u00d7 concepts-deterministic-agent-memory.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:4f8764759b99e813ca14169ee5e91621599e7c7dbeaed13a47fc196d2c79a484",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:50851858c9689e5e4333a6c385f1f4c689776d33d02e2448ce9d486133036f5f",
+      "reviewed_at": "2026-12-23T05:34:30Z",
       "reviewed_confidence": 0.8
     },
     "synthesis/concepts-agentic-design \u00d7 concepts-design-md-shared-memory.md": {
@@ -3748,8 +3748,8 @@
     },
     "synthesis/concepts-bmad-delivery-loop \u00d7 concepts-agent-operating-system.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:6bcf479979df5ccf6b161b9c562b7bed2c4aa11ac04eb6cd1a973533539d9873",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:5ab37da803d2e6510cdf9a2f47675c9783fd38dd79925943a583e8e640c2c21a",
+      "reviewed_at": "2026-12-23T05:34:30Z",
       "reviewed_confidence": 0.62
     },
     "synthesis/concepts-bmad-delivery-loop \u00d7 entities-bmad-party-mode.md": {
@@ -3826,8 +3826,8 @@
     },
     "synthesis/concepts-database-as-platform \u00d7 concepts-no-llm-hot-path.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2965765cb651e19f753c54329b438fa51a3b299e523f9508b926562daa208df9",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:c586221937ec56ddbb039bda08b42b96a364d3832223abc1b9baa4c96650c205",
+      "reviewed_at": "2026-12-23T05:34:30Z",
       "reviewed_confidence": 0.72
     },
     "synthesis/concepts-design-md-format-spec \u00d7 entities-awesome-design-md.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T03:53:00Z",
+  "reviewed_at": "2026-12-23T05:34:30Z",
   "schema_version": 1
 }
