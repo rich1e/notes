@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T05:40:33Z
+updated: 2026-12-23T06:54:50Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=9 pages=2 cluster=synthesis-local-sources ...
 - [2026-12-23] REFRESH batch=10 pages=4 cluster=ique-dsi ...
 - [2026-12-23] REFRESH batch=11 pages=4 cluster=mixed-local-sources ...
+- [2026-12-23] REFRESH batch=12 pages=8 cluster=oh-my-openagent ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 11 刷了 stale 队列里最后 4 页本地可复核页(入链全为 5):3 页合成页 + journal/nds-flashcard-memories,源全是 vault 内页与剪藏,无外部抓取。三页合成页的共现数用 /tmp/cooc_b11.py 重算后全部改正:agent-team-race-condition × deterministic-agent-memory 6→11(含本页)、bmad-delivery-loop × agent-operating-system「3 页」→7(含本页)、database-as-platform × no-llm-hot-path「3 页」→**只有本页 1 页**(两概念在 vault 里几乎无交集)。修掉的硬错误:RPCDriftError 属于 entities/gemini-notebook-mcp-cli / concepts/rpc-drift-hot-patch,不是 OpenLore;OpenLore 介质是 .openlore/ JSON 索引(可 .gitignore、可重建、无锁),不是「git history + 编译产物」;Agent Teams 文件锁的实现官方未公开(源页明说三条可能路径是推测),原页的「POSIX 文件锁 + 原子 rename」与「文件锁 < 1ms/claim」无源;AOS 五层被压成四层(把 Auto Memory 与 claude-mem 合成一行,还把 compact checkpoint 当第五层),compact 模板实为 7 段(Done/Todo/Decisions/Risks/Open Questions/Next Actions/Candidate Long-term Memories)而非「当前目标/已读文件/测试结果/决策理由/失败原因」;bmad-checkpoint-preview 在 v7 已改名 bmad-walkthrough;no-llm-hot-path 的参考实现是 OpenLore,SQLite 是 claude-mem 的后端(bun:sqlite+WAL+FTS5+本地 embedding,Chroma 已移除)。journal 页删掉 4 处无源说法(DS Two 自带缓存模拟 GBA 不卡、HK 内核最优秀/可刷 bl2ck/2017-18 停产/市面基本是假的、横向排序 r4hk > dsone > r4com > r4cn)并纠正 ChisFlash「带时钟」的误读(源里是「或许之后买一张时钟卡」)。
+批 12 刷新 stale 队列里入链最高的簇：oh-my-openagent 8 页（indeg_sum 68），全部对照上游 dev（package 5.1.184 / release v5.1.183）docs 与源码。修掉的硬错误：edition 2→3（新增 OmO Native 独立 omo 命令 + senpi 引擎）；Ultimate agents 11→10（Librarian 已删）；hooks 54+→58 slots；内置 MCP 5→4；category 4→6 且 ultrabrain 已并入 deep（旧页 fallback 与主路由相同是抄错）；Highlights 标题写 17 行实际 20；Light 组件 8→11、plugin-scoped MCP 5→4（codegraph 移除）；/ulw-loop slash command 已删改 /goal；Team Mode lead 不再是 spec 成员、12 个 team_* 工具补全清单；Hephaestus provider 换成员且支持模型扩到 GPT-6 全系；Sisyphus 链首升到 claude-opus-5-6 与 kimi-k3.1-pro；遥测开关改为 omo telemetry off 加 6 个全局 env；49 美元/月价格上游已不列；「Anthropic blocked OpenCode」上游已无此句。补的大缺口：skill MCP 隔离键与 timeout 与 OAuth 2.1、Team Mode 存储布局与 .delivering TTL、plan-gate 三条件、ulw-execute 5 道 gate 与 ledger、model_profile 4 lane。3 条上游文档漂移记入 Open Questions（overview.md 仍写已退休的 capable profile、hyperplan SKILL.md 旧配置路径与过期模型表、hephaestus 错误文案漏 GPT-6）。lint 干净：broken_links 0 / orphan 0 / undated_claims 0，只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 

@@ -735,16 +735,16 @@
       "reviewed_confidence": 0.68
     },
     "concepts/omo-discipline-agents.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:9d1e89f3a91a5fd43316a8e5887c5f2274cc3cc8ce5a2255c19cffdfcf675600",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.7
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:57ed4ec6a65b4bb96466b4729ecfb37c2446288e9184b293bf0f2bc30681f424",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.8
     },
     "concepts/omo-editions-ultimate-vs-light.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:0c2b94c598655553139861d449258eabfa133b4f80574caa4b831a4b736e51cb",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.78
+      "material_fingerprint": "sha256:ebe91447b1c24e00f1e9fbd51214ec29942a711ec8e009b8635b985f07b08971",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.82
     },
     "concepts/omo-hashline-edits.md": {
       "lifecycle": "reviewed",
@@ -759,22 +759,22 @@
       "reviewed_confidence": 0.55
     },
     "concepts/omo-skill-embedded-mcps.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:5d602fb5fd32f76aa33ceb176b9b011030b9145af20cbd682d85ff563b305173",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.6
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:4a7017aabf33b5efbb5b64597c3da59c4d39122a21e6a8dfa2a7ae42ff79f374",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.8
     },
     "concepts/omo-team-mode.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:022c757199f5d0b488e975c8be70f60fd1aed7f3708ff547d6d1416689aa8be7",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.78
+      "material_fingerprint": "sha256:d7081e5222f8081d48e73a2e88fbf4fad3007655b51ae004705966704d2abe91",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.84
     },
     "concepts/omo-ultrawork-mode.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:00276cf6db7e9491e1d41d628cace9ea51687ba7b01e2eb03a664ba3b2300d48",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:f340cb335b05ba1961aedf154521169483df50e31ae45b212f588a54b262991a",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.8
     },
     "concepts/opencode-skill-vs-command.md": {
       "lifecycle": "draft",
@@ -1402,9 +1402,9 @@
     },
     "entities/hephaestus-agent.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2b4b09284f8a1f86bcbfb3115801046ba4d6cc74dc89894a42466a740487b8ab",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.72
+      "material_fingerprint": "sha256:27a1dd528033941b3f036dc0f44edd7a0470634949fafd88538be491437ddbe3",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.8
     },
     "entities/herdr.md": {
       "lifecycle": "reviewed",
@@ -1570,9 +1570,9 @@
     },
     "entities/oh-my-openagent.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:ab120f0fafb28bc1713d538f404798558833a387d74bd3dfb925e5c3fa789741",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.78
+      "material_fingerprint": "sha256:32fd16388e4cb222e64f7b0f84764ead7039ebc1253743a9c70e1289e33e1715",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.82
     },
     "entities/open-codesign.md": {
       "lifecycle": "reviewed",
@@ -1648,9 +1648,9 @@
     },
     "entities/sisyphus-agent.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:e9e7af29bd5b00d2924c508065e0c4b40f57f43f785c87f1e2f06922f849c43c",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.72
+      "material_fingerprint": "sha256:982b5b5ed3b38db888d259275b21c5766ac9dce75c6a96f5068925826082db17",
+      "reviewed_at": "2026-12-23T06:43:40Z",
+      "reviewed_confidence": 0.8
     },
     "entities/smokeless-umaf.md": {
       "lifecycle": "draft",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T05:34:30Z",
+  "reviewed_at": "2026-12-23T06:43:40Z",
   "schema_version": 1
 }
