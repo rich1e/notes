@@ -82,8 +82,8 @@
     },
     "concepts/ai-agent-sandbox.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:20024be75c39d9d7430b319702ff1a69cedc15f0e9c2b7ecf1e8ef266eff9c5b",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:3d0d9641dcb61ef454233987fd56e7d495eb34922049eabcc040900b9aa4c282",
+      "reviewed_at": "2026-12-23T02:56:42Z",
       "reviewed_confidence": 0.83
     },
     "concepts/ai-agent.md": {
@@ -160,8 +160,8 @@
     },
     "concepts/atomic-state-recovery.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:c6042c190a382b1f7e7d8f0d04f6d65515f36d4ce2ef56c7f68f2606883d674e",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:26d84ea6e8557f1daeefe399b1c21140d4ffb82457cd2f64da0ac523ca47c181",
+      "reviewed_at": "2026-12-23T02:56:42Z",
       "reviewed_confidence": 0.83
     },
     "concepts/attribution-shield.md": {
@@ -466,8 +466,8 @@
     },
     "concepts/git-worktree-pool-pattern.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:280f201f233cb7065d5cc208b5d59d011dcf6d73a5a0a4a744e721e8fd1c1927",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:43ac1992614d9fa922d95cd45697273aa2658b0d1d5cc1e480fe7345b6fbf908",
+      "reviewed_at": "2026-12-23T02:56:42Z",
       "reviewed_confidence": 0.85
     },
     "concepts/holiday-date-rule-engine.md": {
@@ -898,8 +898,8 @@
     },
     "concepts/safe-destroy-by-default.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:700407df6f150798eb8c5da10c72d18eb7930a32c52f52de18b272270531a9a1",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:493c603225d8d7c2d845f9acf1045bd35d26969736a8a73e81850ba3a7920e8a",
+      "reviewed_at": "2026-12-23T02:56:42Z",
       "reviewed_confidence": 0.85
     },
     "concepts/scaling-laws.md": {
@@ -1204,8 +1204,8 @@
     },
     "concepts/worktree-durable-lease.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:493fdafc18959572642e95720d8fe6a4e0a3e82b89114eb3cbbab6564900fbf2",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:ccdedbe2a7c648867fe92d1ac12b27e4bc41a986f62592ec99ffed109359fc97",
+      "reviewed_at": "2026-12-23T02:56:42Z",
       "reviewed_confidence": 0.82
     },
     "concepts/zsh-shell-config-patterns.md": {
@@ -1714,8 +1714,8 @@
     },
     "entities/treehouse.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:5493bad875b9537c558be3f03937ac68e51dd0c711f0cda270b91336fc9c59a4",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:052f9c2b2960fbd791deb0b126c317ae2577b8b6e08816bad55f24541a9a02b6",
+      "reviewed_at": "2026-12-23T02:56:42Z",
       "reviewed_confidence": 0.85
     },
     "entities/trusted-shell-platform.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T02:15:18Z",
+  "reviewed_at": "2026-12-23T02:56:42Z",
   "schema_version": 1
 }
