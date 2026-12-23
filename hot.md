@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T07:12:13Z
+updated: 2026-12-23T07:46:42Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=11 pages=4 cluster=mixed-local-sources ...
 - [2026-12-23] REFRESH batch=12 pages=8 cluster=oh-my-openagent ...
 - [2026-12-23] REFRESH batch=13 pages=6 cluster=bmad-method ...
+- [2026-12-23] REFRESH batch=14 pages=7 cluster=ptp-book ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 13 刷新 stale 队列入链和 58 的 BMad 簇 6 页（delivery-loop 17 / named-agent 16 / named-agent-architecture 9 / customize-skill 6 / build-workflow 5 / preventing-agent-conflicts 5），全部对照上游 v7.3.0（2026-12-23 发布）docs 与 6 份 agent customize.toml。修掉的硬错误：命名 agent 5→6（补 Sofia bmad-agent-po）；4 阶段改名为 Clarify / Plan / Build and verify / Learn and adjust 且「活动不是序列」；canonical 实施工作流 bmad-build → bmad-agent-dev（Amelia），两个旧名降级为兼容别名；review 档 none|quick|thorough → none|low|medium(默认)|high；customize 的「两层 override + 4 层解析器（推测）」→ per-skill 5 层栈 + 中心配置 4 层（挂 workspace 时 7 层）；v6 phase 文件夹与 v6.10 lane 都不存在了，v7.3 按模块分 core-tools(11 skill) / method / toolsmith / founder / creative；bmad-document-project 与 bmad-checkpoint-preview 已退役。新增：ticket 是每层 spec（Program/Initiative/Epic/Story + epic inception + 构建永远停在 built）；规模与赌注表（build session ≈500 行）；result file 契约（frontmatter + ## Verification & AC Proof 表格 + ## Review）；ORCHESTRATE（depth-1 worker + 隔离 worktree + merger subagent + DAG frontier）；auto 模式（分支护栏、复现 gate、Ruling:、5 键 JSON）；Winston 只定「两个 builder 会做反」的决策 + agent-readiness 评估 + reviewer 按 baseline_revision 读规则。6 页 lifecycle → reviewed、base_confidence → 0.85；trust-record 6 页；lint 干净只剩 duplicate_stems 2。
+批 14 刷新 stale 队列入链和 50 的 ptp-book 簇 7 页（ptp-bmca 9 / ptp-delay-measurement 9 / ptp-clock-types 8 / ptp-message-types 7 / ptp-port-state-machine 6 / ptp-tlv-extension 6 / white-rabbit 5），全部对照上游 HEAD 4bb6763（2026-12-13，基线 c29f577 之后 20 个 commit）。本地 gitingest 源已过期：2.1/2.5/2.8/2.9/2.12/2.17 被标成 [Binary file]，必须用上游 HEAD。修掉的硬错误：时钟类型从「四种角色 GM/BC/TC/OC」改为「三种类型 OC/BC/TC + 指挥家 GM」（2.1 已改名重写）；clockAccuracy 0x2C 从「>10ms 未知精度」改为「≤25ms 内部振荡器」，未知是 0xFE；clockClass 补 14/58/193，52 与 187 改为降级替代 A/B；BMCA 比较顺序补 stepsRemoved（仅 grandmasterIdentity 相同时）与防环门限 min(255, maxStepsRemoved)，补 foreignMasterList 合格门限（4 个 announceInterval 内 ≥2 条 sequenceId 不同的 Announce，父时钟豁免）与 M1/M2/M3/S1/P1/P2 决策码；12 交换机故障根因从「靠 clockIdentity 决胜」改为「无 priority1 层级 + GPS 楼顶雷雨致 clockClass 6↔7 抖动 + announceReceiptTimeout=2」三因素叠加；bmc.c 从「约 150 行」改为 175 行 4 函数（dscmp/dscmp2/portid_cmp/bmc_state_decision）；状态机从 port.c 改为 fsm.c 337 行（ptp_fsm 200 行），补 PS_GRAND_MASTER 非标准第 10 状态、DISABLED 与 PASSIVE 的报文权限、LISTENING/PASSIVE/UNCALIBRATED/SLAVE 超时直接升级 MASTER、MASTER/PASSIVE 退出必须经 UNCALIBRATED、qualificationTimeout 的 M1/M2 N=0 与 M3 N=stepsRemoved+1、剪枝发生在端口而非链路两端；延迟测量补 correctionField 完整式（one-step/two-step）、delayAsymmetry=(t_ms-t_sm)/2 且只污染 offset 不污染 meanPathDelay、Delay_Req 发送时机（平均 ≥0.9×2^logMinDelayReqInterval，取自最近 Delay_Resp）、P2P Option A/B 与两端各自测量、neighborRateRatio/cumulativeRateRatio 频率比前提；TLV 补 tlvType 分配表与传播属性、Announce 上 Propagate TLV 最迟 3 个 announceInterval、偶数长度理由（标准唯一硬性要求，非以太网帧对齐）、组织扩展 TLV 0x4000/0x8000、删掉上游不存在的 SECURITY_ASSOCIATION_UPDATE、L1_SYNC TLV 改为 L1 同步协商载体而非「携带相位校正信息」；White Rabbit 从 DMTD 10ps 改为 DDMTD（f_PLL=N/(N+1)×f_in，N=2^14，分辨率 8ns/16385≈0.488ps，时间戳精度 ±4ps，准确度亚纳秒），补 SyncE 频率同步、三层延迟测量与 1000BASE-BX10 单纤双向校准、高精度默认 Profile（profileNumber 3，强制 L1Sync/外部配置/时间戳校正/不对称校正，4.6ppm）、实测 L1 带宽 30Hz 与 3.3dB@16Hz。7 页 lifecycle=reviewed、base_confidence=0.85、trust-record 已记；lint 只剩 duplicate_stems 2。遗留：synthesis/concepts-ptp-clock-types × entities-white-rabbit 仍写「四种时钟角色」，skills/ptp-implementation 与 ptp-troubleshooting 及 2 个 ptp synthesis 页仍按旧口径，上游新增 en/ 英文版未摄入。
 
 ## Flagged Contradictions
 

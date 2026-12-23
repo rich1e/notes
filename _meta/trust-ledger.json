@@ -820,21 +820,21 @@
     },
     "concepts/ptp-bmca.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2e38851d06c1d54b7f1cfee96e1fbafc613609ce21a98b7750cf73d0f6bb32ff",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.92
+      "material_fingerprint": "sha256:5fc24a623b296329d959ff69021d23721cc65098c518ada58c6722b7c2c8e2b3",
+      "reviewed_at": "2026-12-23T07:39:29Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ptp-clock-types.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:a008e07317467124bd29734f8e4c6d391968b2e71edd8c47e76a7d3fa285e2a8",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.9
+      "material_fingerprint": "sha256:b409a62c5bda9de95d997fa9201efd67cc0917424d5aeaef8c70f3f139a22ecb",
+      "reviewed_at": "2026-12-23T07:39:29Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ptp-delay-measurement.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:095bd0ef753d23d09cb8e1d73e9adca6e4e099e299044251d805143c6000a2ed",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.92
+      "material_fingerprint": "sha256:3067ea8023ac8d60dda571ab6e81497088f33d1275961e44c4a381399c2c32e6",
+      "reviewed_at": "2026-12-23T07:39:29Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ptp-ieee1588.md": {
       "lifecycle": "reviewed",
@@ -844,21 +844,21 @@
     },
     "concepts/ptp-message-types.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:bfb418bf36294aa6419616f3e3d23b76b07628b7ce9b1bfc5355178fe5586dc3",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.88
+      "material_fingerprint": "sha256:7f3f07a15bb923cd827904b874ebc8fb3f7e14abc43e83f71f3fa1584756afa5",
+      "reviewed_at": "2026-12-23T07:39:29Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ptp-port-state-machine.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:95dd5cda456bab9c73a2226004539f25ee2fccb923c29354299c9ee0440daf79",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.88
+      "material_fingerprint": "sha256:ed56603d76af1f87dad60ba2eb88299abf265a667f5a10582b8a667f9fdf5725",
+      "reviewed_at": "2026-12-23T07:39:29Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ptp-tlv-extension.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:e73e02dcd51fd157a7e868bd62c18c99667230aae98d1b2200a90c7d40c7bb72",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.93
+      "material_fingerprint": "sha256:c960ed47c02930882cf1ff60b47386866777313266820bb41b23889fbef2f433",
+      "reviewed_at": "2026-12-23T07:39:29Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/quantum-computing-foundations.md": {
       "lifecycle": "draft",
@@ -1732,8 +1732,8 @@
     },
     "entities/white-rabbit.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:6b3ffd358fc9f5b53baff11b681fad23813aad63039c861a9f74281e4d517a5f",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:a534867e14e4de3aadb7bff4d957e43a0b2e974cf1a6dc27b1dc5b9b99877d09",
+      "reviewed_at": "2026-12-23T07:39:29Z",
       "reviewed_confidence": 0.85
     },
     "entities/witch.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T07:11:34Z",
+  "reviewed_at": "2026-12-23T07:39:29Z",
   "schema_version": 1
 }
