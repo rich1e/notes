@@ -117,10 +117,10 @@
       "reviewed_confidence": 0.45
     },
     "concepts/alienware-bios-undervolt-unlock.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:cba84bd961eec0161513721279a82a5cbd6ed5a915e40655b99248f377935aab",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.6
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:795a2b201ce19e5bfef18891eb8d96656a81c6fae0fbf38e2db50babd39e6f33",
+      "reviewed_at": "2026-12-23T09:27:35Z",
+      "reviewed_confidence": 0.75
     },
     "concepts/animation-easing-functions.md": {
       "lifecycle": "draft",
@@ -1653,10 +1653,10 @@
       "reviewed_confidence": 0.8
     },
     "entities/smokeless-umaf.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:096bb1246d8f3281282531e6a32612e96ed35cdd09b22a737103f2779c209905",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.5
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:23575e64cdc6bea03534d56b42e1c0b179b36eadcff680efcfe8d8e6d7cd5bc2",
+      "reviewed_at": "2026-12-23T09:27:35Z",
+      "reviewed_confidence": 0.72
     },
     "entities/sqlite.md": {
       "lifecycle": "verified",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T09:16:35Z",
+  "reviewed_at": "2026-12-23T09:27:35Z",
   "schema_version": 1
 }

@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T09:17:01Z
+updated: 2026-12-23T09:28:15Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=18 pages=3 cluster=gemini-notebook-mcp-cli ...
 - [2026-12-23] REFRESH batch=19 pages=3 cluster=cloudflare-imgbed ...
 - [2026-12-23] REFRESH batch=20 pages=3 cluster=figwright ...
+- [2026-12-23] REFRESH batch=21 pages=2 cluster=smokeless-umaf ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 20 刷新 figwright 簇 3 页（references/figwright-tool-taxonomy / concepts/provider-first-codegen / skills/figma-codegen-workflow，队列 indeg 各 5、入链和 15），对照上游 HEAD 390ad88（2026-12-21，@figwright/mcp 0.8.1）。硬错误：① 工具数 **112 → 147**（README「147 MCP tools」与 registry `DECLARED_TOOL_SPECS` 147 项一致）；旧页「Read ~30 / Write ~75 / Grounding ~7」→ 代码权威 `kind` 拆分 **read 25 / write 111 / local 11**（local = server 文件系统侧、无 plugin handler：use_file / save_screenshots / save_image_fills / export_pdf / export_video / analyze_project / scan_components / component_map / token_map / icon_map / design_diff）；② `design_context_guard` 不是 tool（是 `design-context-guard.ts` 导出的 `handleDesignContext`），`component_property` 不存在；③ registry 的 `strictArgs` 把每个 spec 包成 `z.strictObject` → 未声明参数被拒而不是静默丢弃（`additionalProperties: false` 进对外 schema），`WRITE_TOOL_NAMES` 由 `kind === 'write'` 派生、写工具带 server 生成的 `requestId` 供 plugin 去重。新增入页：多文件认领（`MORE THAN ONE FIGMA FILE IS OPEN` → `list_files` / `use_file({fileName|sessionId})` / `release: true`）、`get_component_api`（VARIANT 裸名、BOOLEAN/TEXT/INSTANCE_SWAP 带 `#id`）、`componentPropertyReferences`（characters / visible / mainComponent 接到 prop）、`projectTokens` 等值注解兜底、`ambiguousFrom`（同名不同声明文件）、SCSS `candidate.from` 必须按导入方重新解析 `@use`、`framework-builtin` + `builtin {scale, step}`（Tailwind / UnoCSS）、`colorProfile: DISPLAY_P3`、`design_diff` baseline 落 `.figwright/snapshots/`（`baseline-created` / `diff` / `no-changes` / `update: true`，Motion 摘要不足要重跑 `get_motion_context`）、map 文件 `docs/figma-component-map.md` / `docs/figma-token-map.md`（`source: 'map-file'` / `matchedBy: ['map-file']`、confidence 1、`staleOverrides`）、`profile.styling.classNaming`（ampersand / flat）、`analyze_project` 框架级联只到 next / nuxt / react / vue / svelte / solid-js / @angular/core（无 Astro / Remix / TanStack Start 专门检测）。3 页 draft → reviewed、base_confidence 0.50 / 0.55 / 0.55 → 0.90 / 0.85 / 0.88、trust-record 记 3 页；lint 只剩 duplicate_stems 2。
+批 21 刷新 smokeless-umaf 簇 2 页（concepts/alienware-bios-undervolt-unlock / entities/smokeless-umaf，队列 indeg 7 + 6、入链和 13）。三源对照：notebooktalk 线程（M16R1/M18R1 Smokeless UMAF Bios Options，Naberius，2024-05-15）、techpowerup 线程 Wayback 2024-11-05 快照（仅第 1 页 of 3、贴 #1–#25；live 被 bot check 拦，第 2/3 页无快照）、Smokeless_UMAF 上游 README（repo id 514438596，2026-12-23 读取）。硬错误：① 旧页「BIOS 1.13.0+ 选项消失」——源只说 1.12.1 及更早可用、之后菜单项消失，无 1.13.0；② 旧页整套 U 盘流程（FAT32 / 关 Secure Boot / F12 / Intel Advanced Menu 路径 / 备份 BIOS dump / Backup 功能）与 MSR 0x150 RO 锁、Intel ME check、XTU 无法降压、撞 100°C 跌到 1 GHz 在两个源里零命中，全部删除并移入「源未覆盖」；③ entity 页「基于 AMD Project UMAF 由社区移植 Intel」无源——README 只说 Intel 支持程度较低、下载包名 UniversalAMDFormBrowser；④「Secure Boot 解锁属官方允许的 OEM 维护操作 / TPM」无源，已删。入页要点：unclewebb（TS 作者）——TS 报 Undervolt Protection enabled 时不能降压，必须开机前禁掉；自测用 +5 mV 过压点 Apply，保护开不开都立刻反映在 FIVR 表。notebooktalk 菜单表：CFG Lock / Overclocking Lock / UnderVolt Protection → Disabled，Per Core Ratio Override OCLV2 = 57/57/54/54/52/52/49/49，P-core Voltage Offset -50 一般安全，Ring 与 GT 无公认安全值，Legacy Game Compatibility Mode → Enabled。Windows 侧：Core 与 P Cache 最重要、E Cache 收益小、iGPU 与 iGPU Unslice 一起降、IccMax 230 A vs 240 A、降 CPU Core 的 IccMax 给其余加、kurosagi01 6 步（alienfx-tools + Afterburner + 40x 倍频锁）、OP -120 mV 稳定 / -150 mV 冻结需 reset undervoltage lock、160W 散热上限、Element 31 只在 RTX 4080 及以上、PTM 7950 约 15% 热余量。entity：Loader unregister 原生 FormBrowser 加载自定义 UI，菜单只在从 U 盘启动的那一次开机可访问；变砖风险与 dangerous settings（P0State Vid / Curve Optimizer）；Dell 用户原生 BIOS 不再加载 → 删 BootManager 里的 Misc Option；仓库 2509★ / 165 forks / 1 open issue / main / 无 license。2 页 draft → reviewed、base_confidence 0.60 / 0.50 → 0.75 / 0.72、trust-record 记 2 页；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 
