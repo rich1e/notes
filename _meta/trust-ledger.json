@@ -622,9 +622,9 @@
     },
     "concepts/mcp-multi-tool-installer.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:d9f13ab7a6b1310f1bb5675c6460cca925ce124d07d26dcaf21443ffa1198089",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.85
+      "material_fingerprint": "sha256:75e7089806b4d9175d20cb3e05ee87e6e520bd9a63bfe5b635d156f1bcd4bbeb",
+      "reviewed_at": "2026-12-23T08:40:11Z",
+      "reviewed_confidence": 0.88
     },
     "concepts/mcp-server-protocol-quirks.md": {
       "lifecycle": "draft",
@@ -2452,15 +2452,15 @@
     },
     "references/gemini-notebook-mcp-cli-known-issues.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:3ebd427058a6fce96972215c4639e13d06f32d06067444afb9ae9179cb31d868",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.85
+      "material_fingerprint": "sha256:d4434ab71f4ab7e155d92745fba82989343d5c243e70120ba927de29fe58c3c8",
+      "reviewed_at": "2026-12-23T08:40:11Z",
+      "reviewed_confidence": 0.88
     },
     "references/gemini-notebook-mcp-cli-tools.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:1073485f7a7c1044b190c849e13b2f4ae64b43a7a7d55d1a61d76523ae1f4383",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.9
+      "material_fingerprint": "sha256:a8fcb683904fec532fdf834f2061448a45d1583b036c37ec15225e687a140e9d",
+      "reviewed_at": "2026-12-23T08:40:11Z",
+      "reviewed_confidence": 0.92
     },
     "references/holiday-data-open-source-projects.md": {
       "lifecycle": "draft",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T08:19:22Z",
+  "reviewed_at": "2026-12-23T08:40:11Z",
   "schema_version": 1
 }

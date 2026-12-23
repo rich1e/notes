@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T08:26:09Z
+updated: 2026-12-23T08:46:19Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=15 pages=3 cluster=openlore ...
 - [2026-12-23] REFRESH batch=16 pages=3 cluster=deepseek-harness ...
 - [2026-12-23] REFRESH batch=17 pages=6 cluster=how-to-secure-a-linux-server ...
+- [2026-12-23] REFRESH batch=18 pages=3 cluster=gemini-notebook-mcp-cli ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 17 刷新 How-To-Secure-A-Linux-Server 簇 6 页（checklist 9 / entities 8 / intrusion-detection-stack 6 / fail2ban-setup 6 / ssh-server-hardening 6 / sysctl-hardening-table 5，入链和 40），对照上游 HEAD 2b58e49（2026-09-07，PR #137 fix-ssh-compression-recommendation；根目录仅 4 文件、无子模块）。硬错误：① sysctl **122 → 121 条**（表头不算），115 条有文档链接、6 条无；旧页 9 条 key 上游没有（fs.protected_fifos/regular、kernel.dmesg_restrict、yama.ptrace_scope、unprivileged_bpf_disabled、kexec_load_disabled、perf_event_paranoid、net.ipv6.conf.all/default.disable_ipv6）；补 net.unix 1 + vm 7 + conf.lo 4 + eth0 6（备注改接口名）；应用方式改回上游 sysctl -w → /etc/sysctl.conf → sysctl -p。② ssh：DH 门槛 2048→**3072**（awk '$5 >= 3071'，不重新生成）；MaxAuthTries 3→2、MaxSessions 5→2、Port 2222→22；删上游没有的 Protocol 2 / Banner / PubkeyAuthentication / ChallengeResponseAuthentication；补 HostKey×3、Mozilla Kex/Ciphers/MACs、LogLevel VERBOSE、Subsystem sftp、AllowStreamLocalForwarding/GatewayPorts/PermitTunnel no、IgnoreRhosts/UseDNS yes、TCPKeepAlive no、AllowAgentForwarding no、RequiredRSASize 3072、重复设置 awk、sshd -T、service ssh restart；**Compression yes**（6.7 起仅 post-auth、7.4 移除 pre-auth）；2FA 用 KbdInteractiveAuthentication yes + PAM nullok + 非 root 跑 google-authenticator + 默认仅密码登录要 TOTP；组名 sshusers；pre-flight 引文自造（上游只说留第二个终端）。③ fail2ban：sources 改到 Fail2Ban/CrowdSec 两节；mta sendmail→mail；SSH jail 移到 jail.d/ssh.local + banaction=ufw + logpath=%(sshd_log)s + maxretry 5（自带 action.d/ufw.conf）；启用用 fail2ban-client start/reload/add sshd；自定义 jail 上游仍 TODO。④ CrowdSec：安装改 curl -s https://install.crowdsec.net | sudo sh；自动装 parser/scenario；**只是检测引擎、默认不封**，须另装 crowdsec-firewall-bouncer-iptables/-nftables；验证 cscli metrics、解封 cscli decisions delete --ip。⑤ IDS：AIDE 装 aide+aide-common、用 aide.wrapper --check、CRON_DAILY_RUN=yes；rkhunter 用 rkhunter.conf.local + WEB_CMD="" + USE_LOCKING=1 + -C/--versioncheck/--update/--propupd/--check（无 --sk/--cronjob）；chkrootkit 包名（上游标题误写 chrootkit）；Lynis 走 CISOFY 仓库；OSSEC 源码装 3.7.0（非 atomicorp）+ agent_control + rootkit 每 2 小时；logwatch 改 /etc/cron.daily/00logwatch 执行行（--output mail --format html --mailto root --range yesterday --service all）；ss 用 sudo ss -lntup；三层分法是本页归纳。⑥ checklist/entities：libpam-cracklib→libpam-pwquality；/proc 用 hidepid=2（无 kcore）；诱饵密码 pamduress 跑破坏性脚本（不是封 IP）；NTP 适配 Debian 13（systemd-timesyncd）；新增 Docker And UFW（DNAT+FORWARD 绕过 UFW、loopback 绑 IPv4+IPv6、DOCKER-USER、Docker <28.0.0）；nginx.md 是附录 1,411 B；TODO 实为 7 项。6 页 draft→reviewed、base_confidence 0.85、trust-record 记 6 页；lint 只剩 duplicate_stems 2。
+批 18 刷新 jacob-bd/gemini-notebook-mcp-cli 簇 3 页（concepts/mcp-multi-tool-installer 8 / references/…known-issues 7 / references/…tools 6，入链和 21），对照上游 HEAD 6d3a702（v0.21.2，2026-12-21，requires-python>=3.11）。硬错误：① 工具数 **43 → 55**（`mcp/tool_groups.py` 的 `TOOL_GROUPS` 16 组 55 名覆盖全部注册工具；`docs/MCP_GUIDE.md` 标题写 55，但 "Available groups" 只列 14 组，漏 `aliases` 与 `usage`）；② 版本 v0.9.x → **v0.21.2**；③ tools 页旧表漏 12 个工具（`source_search` 实验性默认关，需 `NOTEBOOKLM_ENABLE_NATIVE_SOURCE_SEARCH=1`；`chat_save_to_note`、`chat_delete`、`collection_*` 5 个、`alias`、`profile`、`usage_get`、`report`），把 `notebook_query_start`/`_status` 的 CLI 等价物写成不存在的 `nlm notebook query --async/--status`（CLI 只有同步 query + `nlm chat start` REPL），并把 download/export 三工具的组错标成 `notebooks_read`（实为 `studio`）；④ installer 页路径表错：Cline 应为 `~/.cline/data/settings/cline_mcp_settings.json`、Antigravity 应为 `~/.gemini/antigravity/mcp_config.json`（原写"各不相同"）、Claude Desktop 的 `Claude/` 与 `Claude-3p/` 是两套并行 profile 而非新旧版本；client 漏 `codex`（`$CODEX_HOME/config.toml`，TOML `mcp_servers`），`opencode` 顶层 key 是 `mcp`，Copilot 新增 `--scope user`；⑤ 行为纠正：只有 claude-desktop 拒绝创建缺失 profile，其余 8 个 client 直接建文件；"进程运行拒写"只针对 Claude Desktop；新增改前备份 + 原子写 + 拒符号链接/JSONC；⑥ known-issues：上游 KNOWN_ISSUES 8 节（新增 Chat/Cowork skill 上传、Protected Mode 与 keystore），debug_page.html 已成 legacy，新增 `nlm auth refresh`（headless / `--http-only`）、自动恢复预算、RPC 漂移现抛 `RPCDriftError` 且 override 需重启 server、`nlm usage` 双窗口查额度；⑦ 新增 v0.21.x 四条安全公告（GHSA-q56g-hvqw-f948 CVSS 7.0 credential helper 隔离 + 0.21.2 三条 confirm 门）。3 页 reviewed、base_confidence 0.88/0.88/0.92、trust-record 记 3 页；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 
