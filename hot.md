@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T08:46:19Z
+updated: 2026-12-23T09:01:24Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=16 pages=3 cluster=deepseek-harness ...
 - [2026-12-23] REFRESH batch=17 pages=6 cluster=how-to-secure-a-linux-server ...
 - [2026-12-23] REFRESH batch=18 pages=3 cluster=gemini-notebook-mcp-cli ...
+- [2026-12-23] REFRESH batch=19 pages=3 cluster=cloudflare-imgbed ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 18 刷新 jacob-bd/gemini-notebook-mcp-cli 簇 3 页（concepts/mcp-multi-tool-installer 8 / references/…known-issues 7 / references/…tools 6，入链和 21），对照上游 HEAD 6d3a702（v0.21.2，2026-12-21，requires-python>=3.11）。硬错误：① 工具数 **43 → 55**（`mcp/tool_groups.py` 的 `TOOL_GROUPS` 16 组 55 名覆盖全部注册工具；`docs/MCP_GUIDE.md` 标题写 55，但 "Available groups" 只列 14 组，漏 `aliases` 与 `usage`）；② 版本 v0.9.x → **v0.21.2**；③ tools 页旧表漏 12 个工具（`source_search` 实验性默认关，需 `NOTEBOOKLM_ENABLE_NATIVE_SOURCE_SEARCH=1`；`chat_save_to_note`、`chat_delete`、`collection_*` 5 个、`alias`、`profile`、`usage_get`、`report`），把 `notebook_query_start`/`_status` 的 CLI 等价物写成不存在的 `nlm notebook query --async/--status`（CLI 只有同步 query + `nlm chat start` REPL），并把 download/export 三工具的组错标成 `notebooks_read`（实为 `studio`）；④ installer 页路径表错：Cline 应为 `~/.cline/data/settings/cline_mcp_settings.json`、Antigravity 应为 `~/.gemini/antigravity/mcp_config.json`（原写"各不相同"）、Claude Desktop 的 `Claude/` 与 `Claude-3p/` 是两套并行 profile 而非新旧版本；client 漏 `codex`（`$CODEX_HOME/config.toml`，TOML `mcp_servers`），`opencode` 顶层 key 是 `mcp`，Copilot 新增 `--scope user`；⑤ 行为纠正：只有 claude-desktop 拒绝创建缺失 profile，其余 8 个 client 直接建文件；"进程运行拒写"只针对 Claude Desktop；新增改前备份 + 原子写 + 拒符号链接/JSONC；⑥ known-issues：上游 KNOWN_ISSUES 8 节（新增 Chat/Cowork skill 上传、Protected Mode 与 keystore），debug_page.html 已成 legacy，新增 `nlm auth refresh`（headless / `--http-only`）、自动恢复预算、RPC 漂移现抛 `RPCDriftError` 且 override 需重启 server、`nlm usage` 双窗口查额度；⑦ 新增 v0.21.x 四条安全公告（GHSA-q56g-hvqw-f948 CVSS 7.0 credential helper 隔离 + 0.21.2 三条 confirm 门）。3 页 reviewed、base_confidence 0.88/0.88/0.92、trust-record 记 3 页；lint 只剩 duplicate_stems 2。
+批 19 刷新 MarSeventh/CloudFlare-ImgBed 簇 3 页（concepts/serverless-image-hosting 6 / entities/cloudflare-imgbed 7 / synthesis/Research: CloudFlare ImgBed 7，入链和 20），对照上游 HEAD 1172e1b（v2.7.10，2026-12-23）。硬错误：① 旧页「内置审查替代停摆的 moderatecontent.com」是错的——`uploadTools.js` 里 moderatecontent.com 仍是一等渠道（POST api.moderatecontent.com/moderate/ 读 rating_label），另加自建 nsfwjs 端点（score ≥0.9 adult / ≥0.7 teen），默认关闭、出错落回 "None" 且图片照常入库；② 血缘措辞改写：ImgBed README §7 明确列出「上游项目 cf-pages/Telegraph-Image」并致谢，而上游 README（34.5 KB）零次提及 ImgBed / MarSeventh → 下游单方面声明；③ C2 部分闭合：binding 名 KV img_url / R2 img_r2 / D1 img_d1、`npm run deploy:worker`、`AI_CONFIG_SECRET` ≥32 字符已在仓库核实，仍缺完整环境变量清单与上传 API 端点格式。最大增量是旧快照完全没有的 AI 子系统：`image.tags` 自动打标（openai-compatible / openai-responses / anthropic 三协议、图片 detail 一律 low、结构化 JSON schema、AES-GCM 凭据 + AI_CONFIG_SECRET、SSRF 要求公网 HTTPS、供应商失败统一 424、20 MiB 与 25s 边界）；另加标签系统、文件有效期、SHA-256 去重（单文件 100 MiB / 预算 30s）、容量配额、拉黑与白名单、公开画廊、npm 资产包（Trusted Publisher / OIDC、assets dist-tag 不可变）与 breaking-updates 守卫。3 页 reviewed、base_confidence 0.78 / 0.82 / 0.85、trust-record 记 3 页；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 

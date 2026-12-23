@@ -909,10 +909,10 @@
       "reviewed_confidence": 0.55
     },
     "concepts/serverless-image-hosting.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:2715d0fa1ae3a76a09829913007afd784b62cd10138925db1e7ddc5ef01febae",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:a3ab2605da014f688354de94b5b2964086bb4c48835064f1ce4bc9166bc88b7e",
+      "reviewed_at": "2026-12-23T09:00:48Z",
+      "reviewed_confidence": 0.78
     },
     "concepts/shell-alias-taxonomy.md": {
       "lifecycle": "draft",
@@ -1323,10 +1323,10 @@
       "reviewed_confidence": 0.75
     },
     "entities/cloudflare-imgbed.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:d260fc70a0ed0f0358bffb53dd62e7aea4eec0685e0ed0ce5a7dd8ab3ea56005",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.62
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:3f93865784006abf314930e629078b33f63796c71ac99cd9404a4e9cba98ac99",
+      "reviewed_at": "2026-12-23T09:00:48Z",
+      "reviewed_confidence": 0.82
     },
     "entities/contexts.md": {
       "lifecycle": "draft",
@@ -3496,9 +3496,9 @@
     },
     "synthesis/Research: CloudFlare ImgBed.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:7fa2e1be77713101a340c038b7d3cfb5dc1b0beb19857e6b772ef2e9b59b3b8e",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.8
+      "material_fingerprint": "sha256:ca7f9e50dfa0c87a190a2d28967ed7c837f1c4eccaa18d91f5c07db24bd1ee6c",
+      "reviewed_at": "2026-12-23T09:00:48Z",
+      "reviewed_confidence": 0.85
     },
     "synthesis/Research: DESIGN.md \u5de5\u4f5c\u6d41.md": {
       "lifecycle": "reviewed",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T08:40:11Z",
+  "reviewed_at": "2026-12-23T09:00:48Z",
   "schema_version": 1
 }
