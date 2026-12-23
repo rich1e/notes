@@ -6,7 +6,7 @@ sources:
   - "[[references/open-codesign-readme]]"
   - "[[references/open-codesign-changelog]]"
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-23T03:06:00Z
 summary: DESIGN.md 是 open-codesign 的 shared memory 文件:不是"模型记忆里的 prompt",而是真实可读可改可版本化的 markdown 文件,内含品牌 token + 设计系统决策 + 组件模式。模型每次生成前读它,提取 token 作为 prompt 一部分。
 base_confidence: 0.80
 provenance:
@@ -24,7 +24,7 @@ relationships:
     type: related_to
   - target: "[[concepts/design-md-format-spec]]"
     type: related_to
-  - target: [[concepts-design-system-as-ai-context × entities-google-stitch]]
+  - target: "[[synthesis/concepts-design-system-as-ai-context × entities-google-stitch]]"
     type: related_to
 ---
 
@@ -33,6 +33,8 @@ relationships:
 ## 核心抽象
 
 DESIGN.md 是 open-codesign 的 **设计决策文件** —— 不是"模型记忆里的某条 prompt",而是真实存在的 markdown 文件。
+
+README 的全部原话只有一句:**"Brand tokens and design-system decisions become editable files, not model memory."** changelog 补一句:workspace 里含 `AGENTS.md` / `DESIGN.md` 作为磁盘上的文件。本页其余细节(读取时机、字段清单、示例内容)都是**推断或示意**,源里没有 DESIGN.md 的 schema。
 
 | 旧模式(prompt-only) | 新模式(DESIGN.md 文件) |
 |---|---|
@@ -44,7 +46,7 @@ DESIGN.md 是 open-codesign 的 **设计决策文件** —— 不是"模型记�
 
 ## 内容形态
 
-典型 DESIGN.md 应包含:
+源**没有**给 DESIGN.md 的 schema。下面是**示意**(自造示例,非上游原文),只用来说明"token 文件长什么样"这类形态:
 
 ```markdown
 # Brand Identity
@@ -80,13 +82,15 @@ DESIGN.md 是 open-codesign 的 **设计决策文件** —— 不是"模型记�
 | 程序员视角 | 设计师视角 |
 
 举例:
-- skill `frontend-design-anti-slop`: "避免 AI 烂品味"
-- DESIGN.md: "我们品牌的烂品味定义为:圆角 < 8px 用 rounded-none,hover 用 transition-200"
+- skill `frontend-design-anti-slop`: 源页(deepwiki 4.2)给的用途是"前端设计'避免 AI 烂品味'清单",但**该表整列都标了「用途(推测)」**
+- DESIGN.md: "我们品牌的烂品味定义为:圆角 < 8px 用 rounded-none,hover 用 transition-200" —— **自造示例**
 
 模型组合使用两者:
 1. 读 DESIGN.md 提取 token
 2. 按 skill 加载的指令组织代码
 3. 输出符合品牌的设计
+
+这三步是**推断**;源只说 skill 按需加载、DESIGN.md 是可编辑文件,没有描述二者的组合顺序。
 
 ## 可版本管理
 
@@ -99,7 +103,7 @@ commit def456 — fix: primary color contrast WCAG AA
 commit 789xyz — docs: clarify heading hierarchy
 ```
 
-设计师改动 → 自动进 git diff → reviewer 可审 → release notes 自动生成。
+上面这段 `git log` 输出是**示意**(自造),源里没有真实 commit。成立的部分只有"DESIGN.md 是磁盘上的文件,因此天然可 git 版本化"。
 
 ## 与 vault 已有概念的关系
 
@@ -123,7 +127,7 @@ commit 789xyz — docs: clarify heading hierarchy
 
 **(J1)** **DESIGN.md 是 prompt engineering 的成熟化** —— 把"对齐品牌指南"从模糊的 prompt 调试变为可编辑、可审计、可版本化的资产。这是 LLM 应用产品化的必经之路。
 
-**(J2)** **DESIGN.md + skills 是 v0.2.0 的"3 大支柱"之一** —— workspace + permission + DESIGN.md(共享记忆)。三者缺一不可:
+**(J2)** **DESIGN.md 是 v0.2.0 的核心主线之一** —— README 的 v0.2.0 主线是**五条**(Design as session / Permissioned agent loop / Design tools on demand / `DESIGN.md` 共享记忆 / v0.1 迁移路径),`DESIGN.md` 是第四条。若按"支柱"归并成 workspace + permission + DESIGN.md 三条,三者缺一不可:
 - 没 workspace → agent 状态不可恢复
 - 没 permission → 安全不可控
 - 没 DESIGN.md → 跨 session 品牌一致性丢失

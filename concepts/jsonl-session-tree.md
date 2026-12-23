@@ -5,8 +5,8 @@ tags: [jsonl, session, pi-coding-agent, compaction, concept]
 sources:
   - "[[references/pi-coding-agent-session-format]]"
 created: 2026-08-24
-updated: 2026-08-24
-summary: pi-coding-agent session 是 JSONL 树:第一行 header(type/version/id/timestamp/cwd/parentSession),后续行是 entries 带 id/parentId 形成树。entry 类型 8 种 + AgentMessage union 7 种。compaction entry 用 firstKeptEntryId 标记 token 边界。open-codesign / dsh / CoDesign 都用此模式或其变体。
+updated: 2026-12-23T03:06:00Z
+summary: pi-coding-agent session 是 JSONL 树:第一行 header(type/version/id/timestamp/cwd/parentSession),后续行是 entries 带 id/parentId 形成树。entry 类型按源枚举是 9 种(源页自称 8 种)+ AgentMessage union 7 种。compaction entry 用 firstKeptEntryId 标记 token 边界。open-codesign / dsh / CoDesign 都用此模式或其变体。
 base_confidence: 0.90
 provenance:
   extracted: 0.80
@@ -43,6 +43,8 @@ Session 是一个 **append-only JSONL 文件**,其内容是一棵以 `id` 链 `p
 - **撤销**: 新增一条 entry 指向旧 entry(parentId 不变),逻辑上"撤销"中间链
 - **压缩**: `compaction` entry 用 summary 替代前段,后段仍以原 parentId 链
 
+> 源只给了 header / entry base / 各 entry 类型的字段,以及"v1 线性 → v2 树形 → v3 重命名 `hookMessage` → `custom`"这条版本演进。上面"分叉 / 撤销 / 压缩"三种能力里,**分叉与压缩有源支撑**(`parentId` 树 + `branch_summary` / `compaction` entry);"撤销"与"编辑"是**推断**,源没有描述 undo 语义。线性 JSONL 与 Claude Code `projects.jsonl` 的对照属**外部对照**,本轮未核。
+
 ## 关键 schema
 
 ### Header
@@ -57,7 +59,7 @@ Session 是一个 **append-only JSONL 文件**,其内容是一棵以 `id` 链 `p
 {"type":"...", "id":"8-char-hex", "parentId":"...", "timestamp":"ISO-8601"}
 ```
 
-### 8 个 entry 类型
+### 9 个 entry 类型(源页自称 8 种,但枚举了 9 个)
 
 | 类型 | 用途 |
 |---|---|
@@ -68,7 +70,10 @@ Session 是一个 **append-only JSONL 文件**,其内容是一棵以 `id` 链 `p
 | `custom_message` | 扩展消息(**进 LLM context**,可显隐) |
 | `label` | 用户 bookmark |
 | `session_info` | session 显示名 |
-| `model_change` / `thinking_level_change` | 配置变更追踪 |
+| `model_change` | 配置变更追踪(`provider` + `modelId`) |
+| `thinking_level_change` | 配置变更追踪(`thinkingLevel`,如 `"high"`) |
+
+源页 `references/pi-coding-agent-session-format.md` 的 summary 写"entry 类型 8 种",但正文枚举了 9 个 type 名。按枚举口径应为 **9**;`custom` / `custom_message` 在 v3 之前叫 `hookMessage`。
 
 ## 压缩机制
 
@@ -89,27 +94,29 @@ compaction entry 的 schema:
 ```
 
 回放时 `buildSessionContext()` 走 leaf → root 路径:
-1. 遇 compaction: emit summary,跳到 `firstKeptEntryId`
-2. 遇 message: emit 完整内容
-3. 遇其他 entry: 跳过或按 type 处理
 
-**好处**: 上下文从 200K tokens 缩到 30K,信息密度提升,但保留原始边界(可定位消息)。
+1. 路径上有 `compaction` entry 时:**先 emit summary**
+2. 然后 emit **`firstKeptEntryId` 到该 compaction 之间**的 message
+3. 然后 emit 压缩之后的新 message
+
+这样既保留上下文边界,又能用 summary 节省 token。旧版本写的"上下文从 200K tokens 缩到 30K"**无源**,已删。
 
 ## Live Event Stream(`--mode json`)
 
-运行时的实时事件流(独立 JSONL):
+运行时的实时事件流(也是 JSONL)。源按 6 类给出事件名:
 
-```
-{"type":"turn_start","turnId":"..."}
-{"type":"message_start","messageId":"..."}
-{"type":"message_update","delta":"..."}     // delta-only
-{"type":"message_end","message":{...}}
-{"type":"tool_execution_start","tool":"bash","args":{...}}
-{"type":"tool_execution_end","result":"..."}
-{"type":"turn_end"}
-```
+| 类别 | 事件 |
+|---|---|
+| Agent lifecycle | `agent_start`, `agent_end` |
+| Turn lifecycle | `turn_start`, `turn_end` |
+| Message lifecycle | `message_start`, `message_update`(delta), `message_end` |
+| Tool execution | `tool_execution_start`, `tool_execution_update`, `tool_execution_end` |
+| Queue | `queue_update`(steering + follow-up) |
+| Compaction | `compaction_start`, `compaction_end` |
 
 **`message_update` 是 delta-only**:不带累积 `partial` 快照,让流大小线性而非二次方。消费端自己做 state machine 累积。
+
+> 旧版本这段给了一组**自造**的事件 payload(`turnId` / `messageId` / `delta` / `args` / `result` 字段),源只给事件名,没有给字段结构 —— 已按源改成事件名清单。
 
 ## 与 vault 已有概念
 
@@ -123,6 +130,8 @@ compaction entry 的 schema:
 ## 跨域判断
 
 **(J1)** **JSONL tree 是 Agent session 的事实标准** —— CoDesign / pi-coding-agent / Claude Code(线性 JSONL)/ dsh / LangSmith 都在用变体。共识方向:**append-only + 树形 + 压缩**。
+
+> J1 里 Claude Code 与 LangSmith 的部分属**外部对照**,本轮源只覆盖 pi-coding-agent;vault 内可核实的同源实现是 open-codesign(直接复用此格式)与 dsh(append-only SessionEvent 变体)。
 
 **(J2)** **Compaction 比 RAG 优雅** —— RAG 是"重召回"的查询时方案;compaction 是"在源头把信息压成更少 token"的写时方案。对长 session,compaction 是正解(查询时无需再做 embedding + vector search)。
 

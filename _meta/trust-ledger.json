@@ -70,8 +70,8 @@
     },
     "concepts/agentic-design.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:41b1fc0b18ca9de46157c8de824536cd22b64c249218b7194d935ee3bdd00f5a",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:eb064d93fe43be845a999154592b03bcc39f6c1a9bc97b7616e37d67dd6a4030",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.85
     },
     "concepts/ai-agent-node-pattern.md": {
@@ -370,8 +370,8 @@
     },
     "concepts/design-md-shared-memory.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:7f77d654c51764c9804f73c48d9e9f49b2b584605d70aa50ed6e4bf7dc3e8757",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:0e925a5c3ac5e14c5eb48ecc1d17beebfae8a753077a1a60b9b4d603adaf7078",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.8
     },
     "concepts/design-md-token-interpolation.md": {
@@ -550,8 +550,8 @@
     },
     "concepts/jsonl-session-tree.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:cbd1b5a30a2c50ce1f32ce6543de52259b5588134a5efd43ac065234dc621274",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:3bb135c69ddd94064f7c6beaf1b6c31742e0a8988d21885e490e53e1af5e5f43",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.9
     },
     "concepts/kimi-delta-attention.md": {
@@ -922,8 +922,8 @@
     },
     "concepts/skill-progressive-disclosure.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:09f7cf1c5e1ed3fb9d9e2ef86c2de1ccf81d04f6e8bf33cb01b579f1b82a7b66",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:12b11c5c6dd77406dcb2fd40e6e8ea01c1d320973af92c572b7a4086a8b5a88b",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.85
     },
     "concepts/spinner-frame-model.md": {
@@ -1576,8 +1576,8 @@
     },
     "entities/open-codesign.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:8bfdd543211b53e9bf77e06a2a19d000feb21f14f131fdd5352c9dadd98361e3",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:c10ab5620916a4d2ac8c02a6bc8351822b37dbc6b88deaa43783b4b9c6148a71",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.9
     },
     "entities/opencoworkai.md": {
@@ -1594,8 +1594,8 @@
     },
     "entities/pi-coding-agent.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:50237d77adb700508fa24b14c9090d1f4f7ab051d3accd9c8674d4396df91f99",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:57ad1ad47029c183ceb857b3ee2d2033155db47f1d8e5546d43834d702850375",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.85
     },
     "entities/postgresql.md": {
@@ -3568,8 +3568,8 @@
     },
     "synthesis/Research: open-codesign.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:a754c3d17968b4161b57a350763e41c673587c329d6667882c50f23d25c50a14",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:c333f0b0bfdf5b6d9cd6978deac41ad8df9fd75ae384c21a2253db2cf7f00490",
+      "reviewed_at": "2026-12-23T03:09:21Z",
       "reviewed_confidence": 0.85
     },
     "synthesis/Research: treehouse.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T02:56:42Z",
+  "reviewed_at": "2026-12-23T03:09:21Z",
   "schema_version": 1
 }
