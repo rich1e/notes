@@ -342,3 +342,4 @@ title: Wiki Log
 - [2026-12-23T09:00:59Z] REFRESH batch=19 pages=3 cluster=cloudflare-imgbed note="对照 MarSeventh/CloudFlare-ImgBed 上游 HEAD 1172e1b (v2.7.10, 2026-12-23) 刷新 3 页"
 - [2026-12-23T09:16:43Z] REFRESH batch=20 pages=3 cluster=figwright note="对照 figwright 上游 HEAD 390ad88 (@figwright/mcp 0.8.1, 2026-12-21) 刷新 3 页"
 - [2026-12-23T09:27:44Z] REFRESH batch=21 pages=2 cluster=smokeless-umaf note="对照 notebooktalk 线程（2024-05-15）+ techpowerup 线程 Wayback 2024-11-05 快照 + Smokeless_UMAF 上游 README 刷新 2 页"
+- [2026-12-23T09:52:32Z] REFRESH batch=22 pages=3 cluster=throttlestop-alienware note="对照 UltrabookReview 2026 指南（r.jina.ai 抓取）+ maketecheasier 2023-07-26 + techpowerup 线程 Wayback 2024-11-05 快照刷新 3 页；Dell KB 双源 403 且无 Wayback 快照，未刷新"

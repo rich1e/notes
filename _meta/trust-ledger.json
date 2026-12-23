@@ -1090,9 +1090,9 @@
     },
     "concepts/throttlestop-options.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:8d2f0ebb30620b73c09021eba9b9add0ca765040ea836fe2010482d263dfe15c",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.8
+      "material_fingerprint": "sha256:b587adca4d11cdc96f2a39a1ce41f9ce6e4597a85f925776822be800115b826f",
+      "reviewed_at": "2026-12-23T09:52:27Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/tmux-config-importance-override.md": {
       "lifecycle": "reviewed",
@@ -2716,9 +2716,9 @@
     },
     "references/techpowerup-m16-r1-undervolt-thread.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:567c9ca59cb9d67c048ad1c387c5c15c68924877fdd34ec2469d7c0dbdb8e4fa",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.75
+      "material_fingerprint": "sha256:631e3b3896ead798b423ad27a9cd152f41f03fcee797974c9f9e51feb4740f78",
+      "reviewed_at": "2026-12-23T09:52:27Z",
+      "reviewed_confidence": 0.78
     },
     "references/textual-package.md": {
       "lifecycle": "reviewed",
@@ -2734,9 +2734,9 @@
     },
     "references/ultrabookreview-throttlestop-guide-2026.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:c4f574659fa93bcb911b5f51eb4b8be5845b833835555efdeae9e303e8acae84",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.82
+      "material_fingerprint": "sha256:870f9d0a6245a3dfe4920f130677d0ba67b7acecea793030b821a7c568419bff",
+      "reviewed_at": "2026-12-23T09:52:27Z",
+      "reviewed_confidence": 0.85
     },
     "references/vault-metrics-2026-11.md": {
       "lifecycle": "draft",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T09:27:35Z",
+  "reviewed_at": "2026-12-23T09:52:27Z",
   "schema_version": 1
 }

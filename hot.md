@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T09:28:15Z
+updated: 2026-12-23T09:52:55Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=19 pages=3 cluster=cloudflare-imgbed ...
 - [2026-12-23] REFRESH batch=20 pages=3 cluster=figwright ...
 - [2026-12-23] REFRESH batch=21 pages=2 cluster=smokeless-umaf ...
+- [2026-12-23] REFRESH batch=22 pages=3 cluster=throttlestop-alienware ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 21 刷新 smokeless-umaf 簇 2 页（concepts/alienware-bios-undervolt-unlock / entities/smokeless-umaf，队列 indeg 7 + 6、入链和 13）。三源对照：notebooktalk 线程（M16R1/M18R1 Smokeless UMAF Bios Options，Naberius，2024-05-15）、techpowerup 线程 Wayback 2024-11-05 快照（仅第 1 页 of 3、贴 #1–#25；live 被 bot check 拦，第 2/3 页无快照）、Smokeless_UMAF 上游 README（repo id 514438596，2026-12-23 读取）。硬错误：① 旧页「BIOS 1.13.0+ 选项消失」——源只说 1.12.1 及更早可用、之后菜单项消失，无 1.13.0；② 旧页整套 U 盘流程（FAT32 / 关 Secure Boot / F12 / Intel Advanced Menu 路径 / 备份 BIOS dump / Backup 功能）与 MSR 0x150 RO 锁、Intel ME check、XTU 无法降压、撞 100°C 跌到 1 GHz 在两个源里零命中，全部删除并移入「源未覆盖」；③ entity 页「基于 AMD Project UMAF 由社区移植 Intel」无源——README 只说 Intel 支持程度较低、下载包名 UniversalAMDFormBrowser；④「Secure Boot 解锁属官方允许的 OEM 维护操作 / TPM」无源，已删。入页要点：unclewebb（TS 作者）——TS 报 Undervolt Protection enabled 时不能降压，必须开机前禁掉；自测用 +5 mV 过压点 Apply，保护开不开都立刻反映在 FIVR 表。notebooktalk 菜单表：CFG Lock / Overclocking Lock / UnderVolt Protection → Disabled，Per Core Ratio Override OCLV2 = 57/57/54/54/52/52/49/49，P-core Voltage Offset -50 一般安全，Ring 与 GT 无公认安全值，Legacy Game Compatibility Mode → Enabled。Windows 侧：Core 与 P Cache 最重要、E Cache 收益小、iGPU 与 iGPU Unslice 一起降、IccMax 230 A vs 240 A、降 CPU Core 的 IccMax 给其余加、kurosagi01 6 步（alienfx-tools + Afterburner + 40x 倍频锁）、OP -120 mV 稳定 / -150 mV 冻结需 reset undervoltage lock、160W 散热上限、Element 31 只在 RTX 4080 及以上、PTM 7950 约 15% 热余量。entity：Loader unregister 原生 FormBrowser 加载自定义 UI，菜单只在从 U 盘启动的那一次开机可访问；变砖风险与 dangerous settings（P0State Vid / Curve Optimizer）；Dell 用户原生 BIOS 不再加载 → 删 BootManager 里的 Misc Option；仓库 2509★ / 165 forks / 1 open issue / main / 无 license。2 页 draft → reviewed、base_confidence 0.60 / 0.50 → 0.75 / 0.72、trust-record 记 2 页；lint 只剩 duplicate_stems 2。
+批 22 刷新 ThrottleStop / Alienware 簇 3 页（references/techpowerup-m16-r1-undervolt-thread 9/21、references/ultrabookreview-throttlestop-guide-2026 9/20、concepts/throttlestop-options 7/11，入链和 47）。源：UltrabookReview 指南原文（直连 403 → r.jina.ai 27,740 B，页面时间 2025-01-01）、maketecheasier（2023-07-26 / 更新 2023-08-16，200）、techpowerup 线程 Wayback 20241105224526 快照（第 1 页 of 3）。**Dell KB 页未刷新**：两源直连 403、r.jina.ai 403、Wayback CDX 空、archive.ph 超时 → 源不可核实，留在队列。硬错误：① FIVR 不是「4 个轨道」，指南写 FIVR control 有 6 个元素，只关心 CPU Core / CPU Cache / Intel GPU；② Speed Shift EPP 取值 **0–255**（0 = 偏好最高频率、255 = 偏好最低基频；插电 0–32、AC profile ≤64、电池 ≥128），旧页「0 最激进 / 128 最保守」错；③ TPL 旧页写成「最高性价比降温按钮」并给 PL1/PL2/Tau/PL4 数值 —— 指南原文说它主要用于在 BIOS 没开 Speed Shift 的机器（XPS 9550/9560）上启用 Speed Shift，有些用户声称能设 PL1/PL2 但**作者本人没能成功**；④ Turn On/Off 改为「实际已无实质作用」，maketecheasier 2023 仍写点 Turn On 属旧口径；⑤ 「mV Boost @ 800 MHz = +100 mV」三处零命中，移入源未覆盖；⑥ 「i9-13980HX 可达 -150 mV 稳定」与源相反（A&P211 在 -155 mV 不稳、保持 -105 mV）；⑦ 平台支持矩阵、MSR 0x150 RO、i5-14500HX 灰显、Surface、Ryzen Controller、Prime95 在指南里全部零命中。新增入页：9.7 与 9.7.3 beta（2025-04，Arrow Lake）、XTU → TS 迁移警告（先重置 XTU、卸载、重启，否则 TS 把 XTU 改过的寄存器当默认值）、重置 = 删 ThrottleStop.ini 后冷关机、MFC120u.dll → 2013 VC++ redist、Limit Reasons（TDP Throttle / PROCHOT [#]C，ThinkPad X1E Gen 2 设为 92°C）、底部 6 按钮 FIVR/TPL/BCLK/C#/DTS/CLR、Options 的 profile 与 DTS 告警（作者用 DTS 20 = 80°C）、failsafe profile 降最大倍频、maketecheasier 实测 90°C → 70–75°C、Windows 11 虚拟化 / WSL 2 导致 TS 失效、Unlock Adjustable Voltage 灰显 = 该机不支持 TS 降压 + FIVR 菜单 "Locked" 标记。3 页 base_confidence 0.75 / 0.82 / 0.80 → 0.78 / 0.85 / 0.85，trust-record 记 3 页；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 
