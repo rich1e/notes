@@ -994,8 +994,8 @@
     },
     "concepts/swiftui-rich-text-rendering-comparison.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:0ce85619db52c76d8599005367eb36732f517303515889ad23d5763ea62459c6",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:5e666c0f08ab24e3d52726c114ce29618b075d00be9bb73f6144e7ab349e95a9",
+      "reviewed_at": "2026-12-23T03:16:18Z",
       "reviewed_confidence": 0.75
     },
     "concepts/swiftui-safeareabar-vs-safeareainset-pattern.md": {
@@ -3226,8 +3226,8 @@
     },
     "skills/uiviewrepresentable-uitextview-rich-text.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:bee7cfc1f5656e590b1e614d222affc7daa6501155566ee480369d4a9cddc40a",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:2ec6f173972a45636421e654e34f4169d15095c1d152bad69a9c58cd1bc83adf",
+      "reviewed_at": "2026-12-23T03:16:18Z",
       "reviewed_confidence": 0.78
     },
     "skills/vault-audit-pitfalls.md": {
@@ -3538,8 +3538,8 @@
     },
     "synthesis/Research: SwiftUI \u56fe\u6587\u6df7\u6392.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:3662ccf817eed4d897efea07df9531f3b48c84d2648d9d4943c310af2d25dcf0",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:a9a124119c276907eef1f28a5f4fbc8c38f21cabbde607ce9dad02e8374aa35a",
+      "reviewed_at": "2026-12-23T03:16:18Z",
       "reviewed_confidence": 0.78
     },
     "synthesis/Research: T3 Code.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T03:09:21Z",
+  "reviewed_at": "2026-12-23T03:16:18Z",
   "schema_version": 1
 }
