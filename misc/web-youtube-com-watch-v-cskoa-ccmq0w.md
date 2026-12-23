@@ -11,18 +11,19 @@ sources:
   - "https://www.youtube.com/watch?v=cSkoaCCmq0w"
 source_url: "https://www.youtube.com/watch?v=cSkoaCCmq0w"
 created: "2026-08-05T03:30:00Z"
-updated: "2026-08-05T03:30:00Z"
-summary: "视频教程：Claude Code Opus 4.6 引入 Agent Teams 新模式，与 Default / Subagents 形成三模式分工；含 tmux 配置、team leader 委派、race-condition 任务锁、模型分级调度、shared memory MD 等工程细节。"
+updated: "2026-12-23T10:00:35Z"
+summary: "视频教程：讲 Claude Code 的 Default / Subagents / Agent Teams 三种工作模式分工（Opus 4.6 语境）；含 tmux 配置、team leader 委派、任务锁、模型分级调度、shared memory MD 等工程细节——字幕不可得，正文断言未核实。"
 affinity: {}
 promotion_status: misc
 stub: false
 provenance:
-  extracted: 0.78
-  inferred: 0.18
-  ambiguous: 0.04
-base_confidence: 0.45
-lifecycle: draft
-lifecycle_changed: "2026-08-05"
+  extracted: 0.40
+  inferred: 0.35
+  ambiguous: 0.25
+base_confidence: 0.6
+lifecycle: reviewed
+lifecycle_changed: "2026-12-23"
+lifecycle_reason: "2026-12-23 刷新：页面元数据与描述可核实，字幕/转录 8 条路径全部失败；据此修正正文的视频标题与频道，其余正文断言无法核实故保持不动，并在末尾追加源不可核实小节"
 tier: supporting
 ---
 
@@ -30,7 +31,7 @@ tier: supporting
 
 ## Overview
 
-某英文 YouTube 频道（视频标题：*Claude Code Agent Teams Masterclass*）实操讲解 Claude Code 三种工作模式的本质区别：**Default 单会话**、**Subagents 主会话 + 短命子任务**、**Agent Teams 多会话团队**（Opus 4.6 引入）。重点不是按键操作，而是"哪种任务适合哪种模式"的判断逻辑 + tmux split-pane 工程化 + race-condition 防双扣 + shared memory MD 跨会话桥梁。
+频道 Bart Slodyczka（视频标题：*Learn 90% Of Claude Code Agent Teams in 22 Minutes (Opus 4.6)*，2026-02-13 发布）实操讲解 Claude Code 三种工作模式的本质区别：**Default 单会话**、**Subagents 主会话 + 短命子任务**、**Agent Teams 多会话团队**。重点不是按键操作，而是"哪种任务适合哪种模式"的判断逻辑 + tmux split-pane 工程化 + race-condition 防双扣 + shared memory MD 跨会话桥梁。
 
 视频本身是单源二手教程（YouTube 创作者，未必是 Anthropic 官方），下面的判断标注 `^[inferred]` 表示是从视频语言推断出的工程含义，`^[ambiguous]` 表示视频里说模糊或与 vault 已知内容冲突。
 
@@ -150,3 +151,53 @@ tier: supporting
 - [[skills/tmux]] — 通用 tmux 速查；本文是 tmux 在 AI agent 场景的具体应用
 - [[skills/zellij-terminal-multiplexer]] — Zellij 也能实现类似 split-pane per agent，是否兼容 Agent Teams 模式未验证 ^[inferred]
 - [[concepts/tmux-pane-maximize-stateful]] — gpakosz 实现的 pane maximize；Agent Teams 下可能想 maximize 当前 working agent 的 pane
+
+## 源不可核实（2026-12-23 实测）
+
+**本页正文的全部实质断言（三模式差异、隧道视野判据、6 个工程机制、tmux 配置与启动顺序、Opus 4.6 定价与 effort 档位、shared memory MD、Skill-as-Team-Template、成本可观测性数字）在本次刷新中都无法核实**，因为该视频的字幕 / 转录拿不到。按 vault 规则，除可核实的视频标题与频道外，正文保持原样未改。
+
+### 已失败的抓取路径（逐条实测）
+
+| # | 路径 | 结果 |
+|---|---|---|
+| 1 | `curl` 直连 `https://www.youtube.com/watch?v=cSkoaCCmq0w` | HTTP 200 但 `playabilityStatus.status = LOGIN_REQUIRED`，reason「ログインして bot ではないことを確認してください」；无 `captionTracks` |
+| 2 | `https://www.youtube.com/api/timedtext?v=cSkoaCCmq0w&lang=en&kind=asr&fmt=json3` | HTTP 200，**0 字节**（无签名不返回内容） |
+| 3 | innertube `/youtubei/v1/player`，`clientName=ANDROID` / `clientVersion=19.44.38` | HTTP 400 `FAILED_PRECONDITION` |
+| 4 | innertube `/youtubei/v1/player`，`clientName=TVHTML5_SIMPLY_EMBEDDED_PLAYER` | HTTP 403 `PERMISSION_DENIED` |
+| 5 | `https://api.kome.ai/api/tools/youtube-transcripts?video_id=cSkoaCCmq0w&format=true` | 522 Connection timed out |
+| 6 | `https://youtubetranscript.com/?server_vid2=cSkoaCCmq0w` | 只返回 JS app shell，无转录 |
+| 7 | Wayback `http://web.archive.org/web/20260608065231id_/https://www.youtube.com/watch?v=cSkoaCCmq0w` | 快照里有 `captionTracks`，但 baseUrl 的 `expire=1780926752`（≈2026-06-08）已过期，实时请求返回 404；Wayback CDX 查 `youtube.com/api/timedtext?v=cSkoaCCmq0w*` 返回 `[]` |
+| 8 | `https://r.jina.ai/https://www.youtube.com/watch?v=cSkoaCCmq0w` | HTTP 200，拿到页面骨架 + 描述 + 章节 + AI 摘要，但「Transcript / Show transcript」是按钮，静态 HTML 里没有转录正文 |
+
+### 可核实的元数据（来自路径 1/7/8）
+
+- **视频标题**：`Learn 90% Of Claude Code Agent Teams in 22 Minutes (Opus 4.6)`
+- **频道**：Bart Slodyczka（`channelId` = `UC8F7X90NDmMr1mGx8897r_A`，2026-12-23 显示 95.1K subscribers）
+- **发布时间**：`publishDate` / `uploadDate` = `2026-02-13T04:28:05-08:00`（页面显示 `Feb 13, 2026`）
+- **时长**：`lengthSeconds = 1322`（22:02）
+- **播放量**：114,453 views（2026-12-23 实测）；Wayback 2026-06-08 快照为 105,962
+- **点赞 / 评论 / hype**：2,103 likes、144 comments、570 hype points（2026-12-23）
+- **制作方式**：页面 `How this was made` 标注 **Auto-dubbed**
+- **字幕轨**：Wayback 2026-06-08 快照里只有 1 条 `captionTracks`，`languageCode = en`、`kind = asr`（自动生成）
+- **描述原文**（含时间戳）：
+
+  > In this video, I explain the three modes in Claude Code — Default, Subagents, and Agent Teams — and how they differ. I walk through setup, TMUX configuration, session management, shutdown behavior, and cost tracking. You'll see exactly how Agent Teams work and how to use them properly.
+
+- **7 个章节**（与描述时间戳一致）：`Intro` 0:00 / `Claude Code Mode Overview` 0:54 / `When to use Sub Agents` 2:41 / `When to use Agent Teams` 4:23 / `How to use TMUX` 7:10 / `How To Manage Sessions` 9:58 / `How to Use Skills To Manage Agent Teams` 19:27
+- **YouTube AI 生成摘要**（页面自带，标注「AI can make mistakes」）：「Bart Slodyczka guides users through setting up and managing agent teams using Opus 4.6, including configuration via T-Mox for split-pane views. Learn to differentiate between default, sub-agent, and team modes, and effectively delegate tasks to improve efficiency and token usage.」
+
+### 因此无法核实的正文断言（逐条点名）
+
+- **Overview 里的视频标题原先写错**：正文原写「视频标题：*Claude Code Agent Teams Masterclass*」，本轮已按页面元数据改为实际标题 `Learn 90% Of Claude Code Agent Teams in 22 Minutes (Opus 4.6)`，并补上频道与发布日期。
+- 「Opus 4.6 引入 Agent Teams」——描述与 AI 摘要只确认视频讲 Opus 4.6 下的 Agent Teams，**没有**确认「Opus 4.6 引入」这一因果。
+- 视频原话引用（"Technically speaking, everything you can do in agent team mode…"、"you can actually deploy each of these agents…"、"whenever I take the task…"、"you could create a shared memory MD file…"、"every time you actually run the skill…"）——全部无法核对，逐字引用可能是二手转写。
+- 「Opus 4.6 价格约 $10/$37.5 per M input/output」、「200K vs 1M 上下文」、「effort 五档」——无法核实。
+- 「`tmux.splitPanes` / `experimentalAgents: on` 是 settings.json 字段」、「tmux 不在 VS Code/Cursor 内工作，必须在原生终端」、「必须先 tmux 再 claude」——无法核实。
+- 「$1.15 / 4 分钟 / 5 agent / API duration 约 5 分钟」这组成本数字——无法核实。
+- 「Anthropic 内置任务锁（race-condition 防双扣）」——无法核实。
+- 「Graceful shutdown + 保留 idle agent」的具体行为——无法核实。
+- 「Skill-as-Team-Template 存到 `.claude/skills/research/`」——无法核实。
+
+### 建议
+
+要真正核实本页，需要拿到 `en` / `asr` 字幕轨（需登录态或可用的转录服务）。在拿到转录之前，本页正文应视为**未核实的二手教程笔记**，`base_confidence: 0.6` 已反映这一点。

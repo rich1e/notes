@@ -75,10 +75,10 @@
       "reviewed_confidence": 0.85
     },
     "concepts/ai-agent-node-pattern.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:e32cf0e654c9774b95c32e131cfaf45e4fc11947e059d0e1a13809a5c291bf4c",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.7
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:5024012ee3b95600538228de742629dee1d9f9dc76444853c9a78df3b1a90947",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ai-agent-sandbox.md": {
       "lifecycle": "reviewed",
@@ -405,10 +405,10 @@
       "reviewed_confidence": 0.55
     },
     "concepts/dstwo-plugin-system.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:29ae836c3f21583124cee248f80f5279fbb109ea278e13dad020403c89c631ec",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:6d87a248ec71f600ca4faa0d372d6a0085cbd9fe074d054011ee8e9f828c1e8d",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.82
     },
     "concepts/dual-loop-agent-delivery.md": {
       "lifecycle": "draft",
@@ -447,10 +447,10 @@
       "reviewed_confidence": 0.6
     },
     "concepts/fair-code-license.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:2db10aad524c29b56ea2f25e755d44cc68e01e6aee1b5156582d2e2029916996",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:8e2a03a9d9b3985f1421826449134f26bc5cb48ef4ce32c0a58130526cc06479",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/fourier-series.md": {
       "lifecycle": "reviewed",
@@ -615,10 +615,10 @@
       "reviewed_confidence": 0.62
     },
     "concepts/mame-rom-to-neods-conversion.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:9804b57f344184863811781f7967be6d7fcb9faed54766f25fa35a29e4fe7545",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.5
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:81da2e77f1d22b9879cf4ea7fa58fb11cb6b148d885b5ed79dc4a55dc85e7bf2",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/mcp-multi-tool-installer.md": {
       "lifecycle": "reviewed",
@@ -790,9 +790,9 @@
     },
     "concepts/postgres-extensions-ecosystem.md": {
       "lifecycle": "verified",
-      "material_fingerprint": "sha256:f3557254ac53e4f852498278b23d261727ff9f7645ab4343c98fd05bc2edde65",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.82
+      "material_fingerprint": "sha256:1c0beb5825b2ee833806790f6d6dfb130f9f0b81e4a1508ec284aefc93423f0b",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "concepts/privacy-masking-local-redaction.md": {
       "lifecycle": "draft",
@@ -903,10 +903,10 @@
       "reviewed_confidence": 0.85
     },
     "concepts/scaling-laws.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:ad279d79d967d59367c310e7e8f1e4fffa530522ddcbca64b98ec1f56fa1476f",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:c536f091cf2e4e0fdfc50f4138280f9758d14988ddac7d7fa04a81cfd4a3911e",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "concepts/serverless-image-hosting.md": {
       "lifecycle": "reviewed",
@@ -945,10 +945,10 @@
       "reviewed_confidence": 0.68
     },
     "concepts/sqlite-as-file-format.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:e972fec2855685428c4141390ef218a4e716f392542da55953795de2ed745d32",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.7
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:30fcbb040673f5a12d6b6d068bc902017eb8251eff21bba1d8ad14e9b813d8e3",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.84
     },
     "concepts/static-analysis-knowledge-graph.md": {
       "lifecycle": "reviewed",
@@ -1053,10 +1053,10 @@
       "reviewed_confidence": 0.87
     },
     "concepts/telegram-as-blob-storage.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:1b25a8d95b8959c0c2e03883677ffc0d8a7636bafbb7af1a6e708ac07d53d4ff",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:d952b34dc14195ce9b4645f04c74a46d764f2fe8b35e52203489e40143813164",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.83
     },
     "concepts/terminal-carriage-return-animation.md": {
       "lifecycle": "draft",
@@ -1132,9 +1132,9 @@
     },
     "concepts/tmux-pane-maximize-stateful.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:4e7c6b12efaba6ac85e991270bd522e636d0670b24561067cc1e725029b714e1",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.82
+      "material_fingerprint": "sha256:0bca78c47081c81afce1c0dcfd58b0a460ccbb2d9ff7e2b61421b162bdc903e5",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/tmux-pane-split-for-agents.md": {
       "lifecycle": "reviewed",
@@ -1161,10 +1161,10 @@
       "reviewed_confidence": 0.88
     },
     "concepts/transformer-architecture.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:99564c322d2682d178f5a9fe231ec2eb83e3e2165982d4e6d3d94fa1f0f603d7",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:b01e5f1fddcd25fe093a8c97dd64466fdef80e115a78a0796a6e567f298ffa81",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.87
     },
     "concepts/turn-step-flow.md": {
       "lifecycle": "reviewed",
@@ -1198,9 +1198,9 @@
     },
     "concepts/workflow-automation-platform.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:ac64322a8a1bc67203cedbcd398c58627e99cfa2e841192bd124d1115707f639",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.75
+      "material_fingerprint": "sha256:b483b2b9c710168692af6df798313ef6e8fdeecf78b7e21b2d94faf68234100f",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/worktree-durable-lease.md": {
       "lifecycle": "reviewed",
@@ -1449,10 +1449,10 @@
       "reviewed_confidence": 0.8
     },
     "entities/kevin-glynn.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:4a3fda619f64a3dd64033fb84ab74f161dc7c880c3e63b2bf49a93a605e4ecab",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.6
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:148323c618ae5895177052034093f9900c9e527534898055c402248c5ff81183",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.68
     },
     "entities/kimi-k3.md": {
       "lifecycle": "draft",
@@ -1510,9 +1510,9 @@
     },
     "entities/markdownview.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:e2804ae182d32148804d95b1e1f1f4a5938ca98c41900b9dc9160f31a3330712",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.88
+      "material_fingerprint": "sha256:60e2b0b92fc1ae72f487a2a865f9da802d214ebdc5cf2547a2195ecebdc0ae38",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "entities/mason-nvim.md": {
       "lifecycle": "draft",
@@ -1545,10 +1545,10 @@
       "reviewed_confidence": 0.5
     },
     "entities/neogeo-mame.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:5ce844e9322a4c659d577903b2a6cc74169983df56e6b95fa4b4158919c178ce",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:d80cb5c3b4cbb0cdec75b9dba0e82bbacc6a04e663adb9995084a70e16990e8c",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.84
     },
     "entities/nintendo-wansui.md": {
       "lifecycle": "draft",
@@ -1821,10 +1821,10 @@
       "reviewed_confidence": 0.62
     },
     "misc/web-gbatemp-net-threads-dstwo-not-making-proper-contact-with-my-ds-lite-634036.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:1145dd7cc7fc32fc5c00243874643cf280a306b43504450b808f528e4b4a3aa2",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.42
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:0bd9e98c9194ab37bf2672d77bff26297f3c7fd834616c745b117f49fb626045",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "misc/web-gbatemp-net-threads-help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds-612585.md": {
       "lifecycle": "draft",
@@ -1923,10 +1923,10 @@
       "reviewed_confidence": 0.37
     },
     "misc/web-youtube-com-watch-v-cskoa-ccmq0w.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:c8f68a1c8eeed48bf1551516f3ade4492168b1aae5f7401c95a1464b371e504d",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.45
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:ad9cf0e437ff7272824f74f10b1c05971b1571054d7afbf15f3c5ccb9a53c3e0",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.6
     },
     "misc/web-youtube-com-watch-v-iolpclpxgsy.md": {
       "lifecycle": "draft",
@@ -2344,9 +2344,9 @@
     },
     "references/apple-developer-nstextattachment-docs.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:bbb50ca20929a850ea8f55c0746a5ae6ea81daa17d907a3cc81af6eebf256231",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.85
+      "material_fingerprint": "sha256:0a758c42f10be3642a89a70ed44e0dc6d62212b064b8b61aaa3c34df1d1ad07f",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.88
     },
     "references/bmad-method-github-readme.md": {
       "lifecycle": "reviewed",
@@ -2422,9 +2422,9 @@
     },
     "references/daniill12321-customtoolbar-ios26-package.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2a4ad3224ea80ecedd65b2998c6bf6faf31ae2a3e8f95ad213723dae1fd18078",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.82
+      "material_fingerprint": "sha256:729cb6cfe6d86e425dce1ffbdfc18d6a9b1861cf61154faf1f782ddcaf5be854",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "references/dell-kb-alienware-high-cpu-temp.md": {
       "lifecycle": "draft",
@@ -2446,9 +2446,9 @@
     },
     "references/fatbobman-swiftui-rich-text-layout.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:41e44ba528cb81ef3b819c4d6d6c95ad6b083deae07acf02a15bcef9e12ad3d9",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.82
+      "material_fingerprint": "sha256:f5c98a35de284db574b87a71e9b145659f5a574f7d8cfa1b5353b7a13e44f547",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "references/gemini-notebook-mcp-cli-known-issues.md": {
       "lifecycle": "reviewed",
@@ -2620,9 +2620,9 @@
     },
     "references/open-codesign-prompt-system-deepwiki.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:9376f97f3bcb15c5402d0e27f5ef9e5c7c6198d87accad8c901c53a6f32e6204",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.8
+      "material_fingerprint": "sha256:636cd5d41cddcc2523fd92b1d4c82b40a03f9947182caadca11f75dd95794f10",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "references/open-codesign-readme.md": {
       "lifecycle": "reviewed",
@@ -2643,10 +2643,10 @@
       "reviewed_confidence": 0.9
     },
     "references/postgresql-for-everything.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:8748b2376f9a5dcd014db1082f44725cca51d4957e549aefcb7b1a7ab3e424f2",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:334291f719c4fb29148c0979accb6927c63d0e388bf15eaf0f849c2e95a5e247",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "references/previewmd-architecture.md": {
       "lifecycle": "draft",
@@ -2673,10 +2673,10 @@
       "reviewed_confidence": 0.78
     },
     "references/sqlite-for-everything.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:4e0fa5d77308da4b0cea744025a37ae2ae83ad66ea2bf322b537ced087e1bad7",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:f38c97b640141c5c3d12589a33d6a8b816843ca1b9235d91a330120537bb297a",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "references/swift-markdown-package.md": {
       "lifecycle": "reviewed",
@@ -2745,10 +2745,10 @@
       "reviewed_confidence": 0.9
     },
     "references/volcengine-swiftui-keyboard-toolbar-zstack-offset.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:b92021a5c51b20a1d3752966d8a062066bbf4dc3621eb7c06eb889f90d4c2123",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:ac7d6033e7c570749bbaebbd6384ea2a7004252ed52f94cb56d5d046dc5ce669",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.8
     },
     "skills/agent-engineering-guardrails.md": {
       "lifecycle": "draft",
@@ -2991,10 +2991,10 @@
       "reviewed_confidence": 0.85
     },
     "skills/neods-bios-menu-access.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:35edaa4cde4ddf44e897f5a99a766d11a5fe0fc2f98acf8a912121e5a6c782b0",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.55
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:6e53a1f334c6ca41c1d71b9e7a88a8c6b6c58b4afa5f2074bcfbf8747147f829",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "skills/notebooklm-mcp-setup.md": {
       "lifecycle": "archived",
@@ -3165,10 +3165,10 @@
       "reviewed_confidence": 0.65
     },
     "skills/terminal-music.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:176dd46bed057597175873bfabcc7b90afc952961edf6184c29bc5c220c20ea4",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.67
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:aa559a891bc73e02a4d11b0f44c5326e3d951250b2f780f04592e0ace72ad546",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "skills/throttlestop-alienware-thermals.md": {
       "lifecycle": "reviewed",
@@ -3177,10 +3177,10 @@
       "reviewed_confidence": 0.7
     },
     "skills/tmux-agent-teams-pane-workflow.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:3258a80ba6ca18d8288505c912e13e46cc901a67ba53f461ea444927a5f36797",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.6
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:8a3937114a58972daa7a1eb233eae079b4685f7a4718be56fbd253b5cecbfa66",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.78
     },
     "skills/tmux-display-menu-command-semantics.md": {
       "lifecycle": "draft",
@@ -3297,10 +3297,10 @@
       "reviewed_confidence": 0.87
     },
     "sources/andrej-karpathy-zero-to-hero.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:a32673cda9f778e769dfa6ebafa5f612e65c2f790c43f1ffa8c80e77ac72f5db",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.85
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:254f6b19c650513f14fa2d7a7008f3e7c5cf4e56b8ed817c06fdaec8109ff67d",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.8
     },
     "sources/anthropic-claude-code-agent-teams-docs.md": {
       "lifecycle": "reviewed",
@@ -3417,10 +3417,10 @@
       "reviewed_confidence": 0.55
     },
     "sources/sebastian-raschka-llms-from-scratch-book.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:75fb0adc929206fbc6be433a4fa905128e109a4189a918b5b37243dc968d2058",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.9
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:5f16eaa6d715006f9e8aff4b74c79e3b4a808a8edc70004722be8c1ecc83345f",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.86
     },
     "sources/stanford-cs336-spring2025.md": {
       "lifecycle": "draft",
@@ -3490,8 +3490,8 @@
     },
     "synthesis/Research: Claude Code Agent Teams.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:95fd9b177cc8b9379eda9c424827e65d0442ba4340d6bb3288b2ecdd5691a7bc",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:76176d1d106b9c4e94064d80bcdb31b4d77edc1b525d06fe200edf145e3d9930",
+      "reviewed_at": "2026-12-23T10:33:49Z",
       "reviewed_confidence": 0.78
     },
     "synthesis/Research: CloudFlare ImgBed.md": {
@@ -3514,9 +3514,9 @@
     },
     "synthesis/Research: Kimi K3.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:fc1dfd86c7294f3c8ce7f6c518b42edafa368a5a2ff45adeb206654a5196233f",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.73
+      "material_fingerprint": "sha256:8a8461c4c046f7aa0b157b4c3ed96706092b2382b9e285097a407254c6e620e9",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.7
     },
     "synthesis/Research: Neovim \u65b0\u624b\u914d\u7f6e\u4e0e\u4f7f\u7528.md": {
       "lifecycle": "draft",
@@ -3549,10 +3549,10 @@
       "reviewed_confidence": 0.9
     },
     "synthesis/Research: chezmoi.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:1d29d4d887c93a8d497fcc8e5bd14b93be081018f649c315a93984a8e0cfb9c1",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.66
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:7aa833e0032dc2e2af6b0dfba82779481f5f7351c36a766164044afa7a83b625",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.85
     },
     "synthesis/Research: claude-mem \u957f\u671f\u8bb0\u5fc6.md": {
       "lifecycle": "draft",
@@ -3580,9 +3580,9 @@
     },
     "synthesis/Research: \u5b66\u4e60AI\u5927\u6a21\u578b.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:fbbce89ba37bb8fe67e54d7c3c0dff219d507ee06f16c7bb5f2601608249ed11",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.82
+      "material_fingerprint": "sha256:864bb13fde8e57b15dcfa039c305e5ef64f11ccb97f510e769a4a7ec7da33ae1",
+      "reviewed_at": "2026-12-23T10:33:49Z",
+      "reviewed_confidence": 0.68
     },
     "synthesis/Science for AI \u00d7 AI for Science.md": {
       "lifecycle": "draft",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T09:52:27Z",
+  "reviewed_at": "2026-12-23T10:33:49Z",
   "schema_version": 1
 }

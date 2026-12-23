@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T09:52:55Z
+updated: 2026-12-23T10:34:52Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=20 pages=3 cluster=figwright ...
 - [2026-12-23] REFRESH batch=21 pages=2 cluster=smokeless-umaf ...
 - [2026-12-23] REFRESH batch=22 pages=3 cluster=throttlestop-alienware ...
+- [2026-12-23] REFRESH batch=23 pages=32 cluster=stale-core-queue ...
 
 ## Active Threads
 
@@ -27,7 +27,11 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 22 刷新 ThrottleStop / Alienware 簇 3 页（references/techpowerup-m16-r1-undervolt-thread 9/21、references/ultrabookreview-throttlestop-guide-2026 9/20、concepts/throttlestop-options 7/11，入链和 47）。源：UltrabookReview 指南原文（直连 403 → r.jina.ai 27,740 B，页面时间 2025-01-01）、maketecheasier（2023-07-26 / 更新 2023-08-16，200）、techpowerup 线程 Wayback 20241105224526 快照（第 1 页 of 3）。**Dell KB 页未刷新**：两源直连 403、r.jina.ai 403、Wayback CDX 空、archive.ph 超时 → 源不可核实，留在队列。硬错误：① FIVR 不是「4 个轨道」，指南写 FIVR control 有 6 个元素，只关心 CPU Core / CPU Cache / Intel GPU；② Speed Shift EPP 取值 **0–255**（0 = 偏好最高频率、255 = 偏好最低基频；插电 0–32、AC profile ≤64、电池 ≥128），旧页「0 最激进 / 128 最保守」错；③ TPL 旧页写成「最高性价比降温按钮」并给 PL1/PL2/Tau/PL4 数值 —— 指南原文说它主要用于在 BIOS 没开 Speed Shift 的机器（XPS 9550/9560）上启用 Speed Shift，有些用户声称能设 PL1/PL2 但**作者本人没能成功**；④ Turn On/Off 改为「实际已无实质作用」，maketecheasier 2023 仍写点 Turn On 属旧口径；⑤ 「mV Boost @ 800 MHz = +100 mV」三处零命中，移入源未覆盖；⑥ 「i9-13980HX 可达 -150 mV 稳定」与源相反（A&P211 在 -155 mV 不稳、保持 -105 mV）；⑦ 平台支持矩阵、MSR 0x150 RO、i5-14500HX 灰显、Surface、Ryzen Controller、Prime95 在指南里全部零命中。新增入页：9.7 与 9.7.3 beta（2025-04，Arrow Lake）、XTU → TS 迁移警告（先重置 XTU、卸载、重启，否则 TS 把 XTU 改过的寄存器当默认值）、重置 = 删 ThrottleStop.ini 后冷关机、MFC120u.dll → 2013 VC++ redist、Limit Reasons（TDP Throttle / PROCHOT [#]C，ThinkPad X1E Gen 2 设为 92°C）、底部 6 按钮 FIVR/TPL/BCLK/C#/DTS/CLR、Options 的 profile 与 DTS 告警（作者用 DTS 20 = 80°C）、failsafe profile 降最大倍频、maketecheasier 实测 90°C → 70–75°C、Windows 11 虚拟化 / WSL 2 导致 TS 失效、Unlock Adjustable Voltage 灰显 = 该机不支持 TS 降压 + FIVR 菜单 "Locked" 标记。3 页 base_confidence 0.75 / 0.82 / 0.80 → 0.78 / 0.85 / 0.85，trust-record 记 3 页；lint 只剩 duplicate_stems 2。
+批 23 一次性刷新 stale core 队列全部 32 个可核实页（4 路并行：主 agent 5 页 n8n / chezmoi / terminal-music、AI-DB 10 页、Swift-UI 9 页、games-misc 8 页），队列 56 → 24；Dell KB 403 页未动。
+
+主 agent 5 页：① workflow-automation-platform 三处硬错误——n8n 集成数官方三处口径不一（repo description 400+ / 官网首页 500+ native / README 1500+），旧页「Zapier 7000+、Make 500+ 并发 +23%、n8n 200+ 并发 ~800ms」里的并发与延迟数字全部无源删除；n8n 官方明确按 OSI 定义不算开源，旧页与 C# Corner 对比文都写成 open-source；n8n 3.0（2026-10-27）起自托管必须 Docker、npm/npx 停用，queue mode 属 Business 档起，定价改用官网 EUR 口径（Starter €20 / 2.5K executions、Pro €50 / 10K、Business €667 / 40K 仅自托管、Enterprise 200+ 并发）。② ai-agent-node-pattern 推翻重写：n8n 只有 1 个 AI Agent 节点，agent type 自 1.82.0 deprecated、3.0 移除 v1 与 SQL / Conversational / OpenAI Functions / Plan and Execute / ReAct 五种模式，全部等同 Tools Agent；另有 project 内一等 Agent 制品（Preview，Cloud 全档 + 自托管 2.32.3+），带 channels / schedules / sub-agents / guardrails（3.7.0 起，6 种默认类型 + Block / Redact / Send to review）；Data Tables 默认 200 MiB 上限、project 隔离、Code 节点不可直读；LangChain Code、Zep、Motorhead、Insert/Load 分离节点在 3.0 移除。③ fair-code-license：旧页「禁止做竞品」是错的，SUL 1.0 三条限制实为「仅内部业务或非商业/个人使用」「仅免费非商业分发」「不得改许可声明」；咨询与支持收费限制 2022 年已解除；旧记的 404 路径 /reference/license/ 现 301 到 /n8n-community-license，blog/fair-code/ 仍 404 已从 sources 移除。④ chezmoi：属性前缀 17 → 18，版本 2.71.1 → 2.75.0（2026-12-09，默认后量子 age 加密），stars 20.8k → 22,665、commits 5,700+ → 6,076；推翻三条「官方缺文档」断言（comparison table、architecture、externals 指南都存在），v3 讨论帖 #2673 原文是 may or may not happen。⑤ terminal-music：代码与 2018-04-10 原文逐函数一致，修正只在 zsh 能解析的 `&;`（bash / sh 报 syntax error），补原文 7 步迭代路径与除零、文件名空格、多播放器三条限制。
+
+三个 subagent 的 27 页删掉数十条无源断言，最重的三处：scaling-laws 整段 Chinchilla 结论与 Kaplan 2020 原文方向相反（算力应主要花在更大模型上，数据只需 ~C^0.27）；Claude Code Agent Teams 的「5 种显示模式」官方只有 auto / tmux / iterm2，「15+ 不推荐」是误读；Kimi K3「代码评测第一」实为 9 项里只领先 2 项。YouTube 页字幕 8 条路径全失败，正文断言逐条标注不可核实。32 页 trust-record @2026-12-23T10:33:49Z；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 

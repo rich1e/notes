@@ -10,66 +10,56 @@ sources:
   - "https://speech.ee.ntu.edu.tw/~hylee/genai/2025-spring.php"
   - "https://github.com/Dakingrai/awesome-mechanistic-interpretability-lm-papers"
 created: 2026-07-27T07:30:00Z
-updated: 2026-07-27T07:30:00Z
+updated: 2026-12-23T10:00:35Z
 summary: >-
-  3 轮研究综合：LLM 学习不是单一直线而是「工程师 vs 研究员」双轨 + 四阶段路径；三套顶级资源（Karpathy 视频 / Raschka 书 / CS336 课程）形成完整坐标系；2025 关键转向是 Test-Time Compute 与 RLVR。
+  2026-12-23 对照五个上游源刷新的资源地图：Karpathy 8 讲视频仓库、Raschka 书与仓库、Stanford CS336 Spring 2025 课程构成三套互补资源；mech-interp 论文清单提供「打开黑箱」方向。其中 NTU 2025 春季课程页 404 不可核实，薪资、RAG/FT 决策顺序、四阶段时间预算等断言无源已移入源未覆盖小节。
 provenance:
-  extracted: 0.75
-  inferred: 0.18
-  ambiguous: 0.07
-base_confidence: 0.82
+  extracted: 0.72
+  inferred: 0.22
+  ambiguous: 0.06
+base_confidence: 0.68
 lifecycle: reviewed
-lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.82"
-lifecycle_changed: 2026-07-27
+lifecycle_reason: "对照 karpathy / rasbt 仓库 README、CS336 官网与 mech-interp 清单刷新；NTU 2025 课程页 404 不可核实，删除薪资、RAG-FT 决策顺序、四阶段时间预算、o1/DeepSeek-R1 等无源断言并移入源未覆盖小节"
+lifecycle_changed: "2026-12-23"
 ---
 
 # Research: 学习 AI 大模型 — 系统化路径与资源地图
 
 ## Overview
 
-学习 AI 大模型在 2025 年已是一个**清晰可解**的问题。核心结论有三条：(1) 学习路径不是直线而是**双轨**——工程师（用模型搭产品）vs 研究员（改进模型本身），资源与目标完全不同；(2) 三套顶级资源（Karpathy 视频、Raschka 书/CS336 课程）形成完整的**坐标系**——任一认真走完都能达到"中级 LLM 从业者"水平；(3) 2024 末–2025 的**关键范式转向**是 Test-Time Compute（推理时多想一会儿）+ RLVR（用可验证奖励而非人类反馈），代表作为 DeepSeek-R1 与 OpenAI o1/o3，理解这个转向是判断"前沿"的分水岭。
+本页在 2026-12-23 对照五个上游源重新核实。**四个源可完整核实**（Karpathy 仓库 README、Raschka 仓库 README + Manning 书页、Stanford CS336 Spring 2025 官网、mechanistic interpretability 论文清单仓库），**一个源不可达**（NTU 2025 春季生成式 AI 课程页返回 404，且 Wayback 无快照）。因此本轮只保留源能支撑的结论；原页里大量「共识性」断言（薪资区间、Prompt→RAG→FT 决策顺序、四阶段时间预算、o1/DeepSeek-R1 等）在本轮源内**找不到依据**，已移入 `## 源未覆盖（勿当结论用）`。
 
 ## Key Findings
 
-### F1. 三阶段训练流程是所有现代 LLM 的标准（共识）
+### F1. 三阶段训练流程在课程侧被反复当作主框架（源支持）
 
-**Pretraining → SFT → RLHF/RLVR** 是从 GPT 到 Claude 到 Qwen 到 DeepSeek 的**通用 pipeline**。理解这三阶段（特别是它们各自消耗多少算力、解决什么问题）是入门的最深锚点——见 [[concepts/llm-training-pipeline]]。Karpathy 2025 的"教科书"类比（读课本→做例题→做练习）已成为这一框架的标准解释方式。
+CS336 Spring 2025 的日程里，Alignment 主题占三讲：**Alignment - SFT/RLHF**（5/20）、**Alignment - RL**（5/22）、**Alignment - RL**（5/27）；作业 5 名为 **Alignment and Reasoning RL**，要求「用监督微调与强化学习训练 LM 在解数学题时进行推理」，可选 Part 2 是实现并应用 DPO 之类的安全对齐方法。NTU 2024 春季《生成式AI導論》把 LLM 训练史讲成三阶段——「第一階段：自我學習，累積實力」「第二階段：名師指點，發揮潛力」「第三階段：參與實戰，打磨技巧（RLHF）」。两条独立课程线索都把 **预训练 → SFT → RL** 当作主干。
 
-### F2. 三套顶级资源形成完整坐标系（共识）
+### F2. 三套资源构成互补坐标系（源支持）
 
-- **Karpathy "Zero to Hero"** ——视频/手写直觉，8 讲从 micrograd 到 GPT；先修最轻
-- **Raschka "LLMs from Scratch"** ——书+GitHub 仓库，工程化 PyTorch 实现，普通笔记本可跑；覆盖面最广
-- **Stanford CS336 Spring 2025** ——Hashimoto & Liang 主讲，研究级实现密集课，含 5 次作业（Basics/Systems/Scaling/Data/Alignment）；门槛最高
+- **Karpathy「Neural Networks: Zero to Hero」**——视频 + notebook，共 **8 讲**，从 micrograd 手写反向传播到 GPT 与 BPE tokenizer；先修最轻（第 1 讲原话：Python 基础 + 高中微积分的模糊记忆）。仓库 26,666 stars / 3,864 forks，**最近推送 2024-08-18**（README 是 2024 快照，结尾标 Ongoing...）。详见 [[sources/andrej-karpathy-zero-to-hero]]。
+- **Raschka《Build a Large Language Model (From Scratch)》**——Manning 2024-09 出版，368 页，ISBN 9781633437166；仓库 110,414 stars / 17,084 forks（2026-12-23 实测）。Ch 1–7 + 附录 A–E，**正文代码设计为常规笔记本可跑、无需专门硬件、有 GPU 时自动用 GPU**；先修最重要的是**扎实的 Python**。另有 17 小时 15 分钟配套视频课、每章练习 + 170 页免费自测 PDF。详见 [[sources/sebastian-raschka-llms-from-scratch-book]]。
+- **Stanford CS336 Spring 2025「Language Modeling from Scratch」**——Hashimoto 与 Liang 主讲，**5 学分、极度实现密集**（官方原话：学生要写的代码量至少比其他课多一个数量级，且给的脚手架极少）。5 次作业：**Basics**（tokenizer / 模型架构 / optimizer + 训一个最小 LM）、**Systems**（profile 与 benchmark、**自己用 Triton 实现 FlashAttention2**、做内存高效的分布式训练）、**Scaling**（理解 Transformer 各组件作用、查询训练 API 拟合 scaling law）、**Data**（把 Common Crawl 原始 dump 转成可用预训练数据，做过滤与去重）、**Alignment and Reasoning RL**。19 次课从 2025-04-01 到 2025-06-03，覆盖 tokenization、PyTorch 与 resource accounting、架构与超参、MoE、GPU、Kernels/Triton、Parallelism（两讲）、Scaling laws（两讲）、Inference、Evaluation、Data（两讲）、Alignment（两讲）与两场客座讲。详见 [[sources/stanford-cs336-spring2025]]。
 
-三者**互不替代**：Karpathy 给直觉、Raschka 给工程、CS336 给系统视角。中文学习者可以加 **李宏毅 2025《生成式AI导论》** 作为概念地图（覆盖多模态、Agent、Test-Time Compute、AI 安全）。
+三者**互不替代**：Karpathy 给手写直觉，Raschka 给可运行的工程实现，CS336 给系统视角（并行、Triton kernel、scaling law 拟合、数据清洗）。
 
-### F3. Engineer vs Scientist 是首要分叉（共识）
+### F3. 「打开黑箱」方向有现成的论文地图（源支持）
 
-不同来源反复强调的**第一个选择**：
-- **LLM Engineer**（应用方向）：LangChain、LlamaIndex、vLLM、HuggingFace——构建产品
-- **LLM Scientist**（研究方向）：PyTorch、Triton、TransformerLens——改进模型
+mechanistic interpretability 论文清单仓库按**分类法（taxonomy，Figure 1）**组织论文，并另给一份**新手路线图（Beginner's Roadmap，Figure 2）**，配套综述是 arXiv:2407.02646《A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models》。清单分区为：Techniques、Evaluation、Findings and Applications（features / circuits / universality / model capabilities / learning dynamics / applications of MI）、Tools。
 
-2025 薪资范围：Engineer $130K-$300K，Scientist $180K-$400K+。**常见错误**是只学 API 调用或只啃理论——CS336 风格的"系统视角"（推理优化、KV 缓存、Triton kernel）是高阶工程师与"普通 API 调用者"的分水岭。
+- **技术**一栏收录：logit lens、tuned lens、sparse probing、**SAE**（Towards Monosemanticity 的字典学习训练建议）、自动特征解释、mean-ablation 与 **path patching**、causal scrubbing、activation patching、ACDC、attribution patching（AtP / AtP*）、edge attribution patching（EAP）。
+- **评估**一栏用 faithfulness / completeness / minimality / plausibility 四类指标。
+- **induction heads 与 ICL**：清单把《In-context learning and induction heads》同时收在 circuits、universality、model capabilities、learning dynamics 四处——它论证了 induction heads 对 ICL 的重要性、跨多个 LM 的普遍性，以及训练早期 induction heads 形成与 ICL 能力同时陡升的「phase change」。
+- **工具**一栏直接列出：**TransformerLens**、**CircuitsVis**、Neuronpedia、Transformer Debugger、LM Debugger、Neuroscope、Pyvene、nnsight、Penzai。
+- 仓库事实（2026-12-23 实测）：279 stars / 20 forks，创建 2024-06-28，最近推送 2024-11-22；README 的 Updates 记「2024-07 完成第一轮论文收集」与「2024-06 仓库上线」。
 
-### F4. Prompt → RAG → Fine-tuning 的决策顺序（共识）
+### F4. 推理能力有一条从零实现的续作路径（源支持）
 
-2025 年改造 LLM 的**默认顺序**：先用 Prompt Engineering（免费）；不行加 RAG（注入新事实）；最后才 Fine-tuning（改风格/格式/技能）。**关键概念区分**：Fine-tuning 改的是**行为**，RAG 改的是**知识**——想要模型"知道新事实"用 RAG，想要"用某种风格回答"用 FT。生产系统通常三者组合。
+Raschka 仓库 README 明确《**Build A Reasoning Model (From Scratch)**》是本书的**续作**：从预训练模型出发，从零实现 **inference-time scaling、强化学习、蒸馏**。其配套仓库的 bonus 按主题分为 Qwen3 基础、**Evaluation**（verifier-based MATH-500、MMLU、LLM 榜单、LLM-as-a-Judge）、**Inference Scaling**（self-consistency、self-refinement）、**Reinforcement Learning**（**RLVR with GRPO**）。
 
-### F5. Test-Time Compute 是 2024 末–2025 关键转向（共识）
+### F5. 系统视角的门槛在 CS336 是明写的（源支持）
 
-代表：OpenAI o1/o3、DeepSeek-R1。核心思想：**让模型在推理时"多想一会儿"**（长 CoT + verifier 引导搜索），而不是单纯靠训练时把模型做大。配套训练范式 **RLVR**（Reinforcement Learning from Verifiable Rewards）用可客观验证的奖励（数学题答案、单元测试通过率）取代 RLHF 的人类反馈——更便宜、更稳定、更开源友好。这是 2025 年所有前沿 LLM 都在卷的方向——见 [[concepts/test-time-compute]]。
-
-### F6. 四阶段路径 + 时间预算（综合推荐）
-
-按 6 个月业余时间（约 800 小时）：
-- **阶段 1（基础 4-8 周）**：数学（线代/微积分/概率）+ Python + NumPy
-- **阶段 2（深度学习 + Transformer 8-12 周）**：Karpathy Zero to Hero Lecture 1-6
-- **阶段 3（LLM 全栈 12-16 周）**：Raschka Ch 2-7 + Karpathy Deep Dive + HuggingFace Course
-- **阶段 4（专业深化 持续）**：CS336（系统视角）+ Mech Interp（理解方向）
-
-### F7. Mechanistic Interpretability 是"打开黑箱"路径（小众但深刻）
-
-研究神经网络内部的电路：用 SAE（稀疏自编码器）找单义特征、用 path patching 因果定位、用 induction heads 解释 ICL……代表工具：TransformerLens、CircuitsVis、Neuronpedia。是**研究科学家方向**而非应用工程师——但理解"为什么 LLM 能 ICL"等问题时绕不开——见 [[concepts/mechanistic-interpretability]]。
+CS336 的先修要求逐条列出：**Python 熟练**（作业以 Python 为主，脚手架极少）、**深度学习与系统优化经验**（要求对 PyTorch 强熟悉、懂内存层次这类系统概念）、**大学微积分与线性代数**、**基础概率统计**、**机器学习基础**。官方还给出自学 GPU 参考价（单张 H100 80GB，**2025-06-06** 的报价）：RunPod $1.99–$2.99/小时、Lambda Labs $2.49–$3.29/小时、Paperspace $2.24/小时、Together $2.85/小时（最少 8 卡）；并建议先在 CPU 上验证实现正确性，再上 GPU 做训练（A1/A4/A5）或 benchmark（A2）。课程算力由 Together AI 赞助。
 
 ## Core Concepts
 
@@ -79,47 +69,29 @@ lifecycle_changed: 2026-07-27
 - [[concepts/test-time-compute]] — 2025 范式转向：推理时扩展 + RLVR
 - [[concepts/mechanistic-interpretability]] — SAE、induction heads、circuit discovery
 - concepts/transformer-architecture — 通用 Transformer 概念（已存在于 vault）
-- [[concepts/mixture-of-experts]] — MoE 架构（已存在）
-- concepts/scaling-laws — Chinchilla 等 scaling law（应作为补充概念引用）
+- [[concepts/mixture-of-experts]] — MoE 架构（已存在；CS336 第 4 讲与 Raschka bonus 均覆盖）
+- concepts/scaling-laws — scaling law（CS336 第 9、11 讲与作业 3 覆盖）
 
 ## Entities & Tools
 
 - [[entities/andrej-karpathy]] — Karpathy，Zero to Hero 系列作者
 - [[entities/sebastian-raschka]] — Raschka，LLMs from Scratch 书/仓库作者
 - [[entities/li-hongyi]] — 李宏毅，中文 ML/GenAI 课程主讲
-- 工具（应单独建实体页但本轮未建，下次补）：
-  - HuggingFace Transformers / Datasets
-  - vLLM（推理服务）
-  - TensorRT-LLM（NVIDIA 推理优化）
-  - LangChain / LlamaIndex（RAG/Agent 框架）
-  - TransformerLens（可解释性）
+- 工具（本轮源内可核实的部分）：
+  - **TransformerLens** / **CircuitsVis** / **Neuronpedia** — mech-interp 清单 Tools 一栏明确列出
+  - **PyTorch** / **Triton** — CS336 先修与第 6 讲（Kernels, Triton）、作业 2 明确要求
+  - **Ollama** — Raschka Ch 7 bonus 用它做指令回复评估与数据集生成
+  - HuggingFace Transformers / Datasets、vLLM、TensorRT-LLM、LangChain / LlamaIndex — **本轮四个可达源均未提及**，仅在此留名
 
 ## Contradictions & Open Questions
 
-### C1. "先学数学还是先动手"的两派分歧
+### C1. NTU 课程年份与内容无法核实
 
-- **派 A（先数学）**：CS336、传统 ML 教育路径——没有数学理解后期寸步难行
-- **派 B（先动手）**：Karpathy 系列、Medium "How I Would Learn LLMs in 2026"——先跑通再补数学
+frontmatter 里的 `https://speech.ee.ntu.edu.tw/~hylee/genai/2025-spring.php` **返回 404**，Wayback CDX 对该精确 URL 无任何 statuscode:200 快照。同域下 `2024-spring.php`（Introduction to Generative AI 2024 Spring）可访问，其站内课程导航列出的是 **GenAI-ML 2025 Fall** 与 **Generative AI 2024 Spring**——**导航里没有「Generative AI 2025 Spring」这一项**。详见下方 `## 源不可核实（2026-12-23 实测）`。
 
-**判断**：取决于目标。如果目标是**做应用**，派 B 更高效（2 周内就能跑通 RAG demo）。如果目标是**改模型/做研究**，派 A 不可省。**反模式**：两者都不做（既不学数学也不动手）。
+### C2. 二手来源可信度判据（方法论，保留）
 
-### C2. "用 API 还是本地跑开源"的经济边界
-
-- **API 派**（OpenAI/Anthropic API）：零启动成本，按调用付费，无运维
-- **本地派**（开源 Llama/Qwen/DeepSeek）：数据隐私、可微调、单次推理便宜
-
-**2025 边界**：消费级 4090（24GB）能 FT 7B 模型 + QLoRA → 中小公司开始拥有"专属模型"。但**新模型首发往往只在 API 上**（如 o1）——存在 3-12 个月的"开源滞后"。
-
-### C3. "CoT 是否真在'推理'"的学术争议
-
-- **正方**：CoT + verifier 引导搜索在数学/代码上明显更强（OpenAI o1、DeepSeek-R1 实证）
-- **反方**（Anthropic interpretability 团队等）：模型经常"伪装思考"，实际靠 pattern matching；真正的 reasoning 需要新架构
-
-**目前无法定论**——这是 2025–2026 最活跃的研究辩论之一。
-
-### C4. 某些网络来源的可信度问题
-
-本次研究中部分 WebSearch 返回了**虚构 URL / 错误年代 / 一致性差**的内容（例如声称 2026 年的 roadmap.sh/llm-2026）。判断准则：与多个独立来源交叉验证；优先 GitHub 仓库、Manning/Stanford 等可验证一手来源；对模糊二手汇编降低权重。
+原页记录的判据仍成立：与多个独立来源交叉验证；优先 GitHub 仓库、Manning / Stanford 等可验证一手来源；对模糊二手汇编降低权重。本轮刷新本身就是按这条做的——凡是四个可达源里找不到的断言，一律移入源未覆盖小节。
 
 ## Sources Consulted
 
@@ -132,26 +104,57 @@ lifecycle_changed: 2026-07-27
 
 ### 中文与教学来源（中等置信度）
 
-- [[sources/li-hongyi-genai-2025|li-hongyi-genai-2025]] — 李宏毅 2025《生成式AI导论》课程大纲
+- [[sources/li-hongyi-genai-2025|li-hongyi-genai-2025]] — 李宏毅 2025《生成式AI导论》课程大纲 —— **本轮 404 不可核实**，见 C1
 
 ### 二手汇编（低置信度，仅作背景）
 
 - 知乎、CSDN、搜狐等中文社区的"大模型学习路线"文章——反复出现的**共识信息**已纳入正文；**独有信息**因无法一手验证未单独引用
 
-## 学习路线总图
+## 学习路线总图（仅保留源可核实的资源映射）
 
 ```
-[零基础] → Python + 数学基础（4-8 周）
+[零基础] → Python + 数学基础
           ↓
-        深度学习 + Transformer（8-12 周）
-          ↓ Karpathy Zero to Hero 1-6
-        LLM 全栈（12-16 周）
-          ↓ Raschka LLMs from Scratch + HuggingFace
-        [分叉] ─── Engineer 路径 ─── Scientist 路径
-        应用：CS336 系统部分    研究：CS336 全部 + Mech Interp
-        + vLLM/TensorRT-LLM   + TransformerLens
-        + LangChain/LlamaIndex + arXiv 每日读
+        深度学习 + Transformer
+          ↓ Karpathy Zero to Hero（8 讲，micrograd → makemore → GPT → tokenizer）
+        LLM 全栈
+          ↓ Raschka Ch 2-7（数据 → 注意力 → GPT → 预训练 → 分类微调 → 指令微调）
+          ↓ + Raschka 附录 A（PyTorch 入门，含 DDP 脚本）/ 附录 E（LoRA）
+        [分叉] ─── 工程 / 应用路径 ──── 研究路径
+          CS336 作业 2（Systems：Triton FlashAttention2、分布式）
+          + CS336 作业 4（Data：Common Crawl 过滤去重）
+          + CS336 作业 1（Basics）
+                            CS336 全部 5 次作业
+                            + 作业 3（Scaling：拟合 scaling law）
+                            + mech-interp 清单（SAE / path patching / induction heads）
+                            + Raschka 续作（RLVR with GRPO、inference scaling）
 ```
+
+## 源未覆盖（勿当结论用）
+
+以下断言在本次可达的四个源里**找不到依据**，已从正文删除，仅在此留档（原页 F3/F4/F5/F6 与 C1–C3 的内容）：
+
+- **「LLM Engineer vs LLM Scientist 是首要分叉」**：四个源都没有做这种双轨划分；CS336 只说明先修与实现强度。
+- **「2025 薪资范围：Engineer $130K-$300K，Scientist $180K-$400K+」**：无源。
+- **「LangChain / LlamaIndex / vLLM / HuggingFace / TensorRT-LLM」作为工具清单**：四个源均未提及。
+- **「Prompt → RAG → Fine-tuning 的默认顺序；Fine-tuning 改行为、RAG 改知识」**：四个源均无。Raschka 仓库有 Ch 6 分类微调与 Ch 7 指令微调，CS336 有 SFT/RL，但**没有**这个决策顺序或「行为 vs 知识」的区分。
+- **「Test-Time Compute 是 2024 末–2025 关键转向；代表 OpenAI o1/o3、DeepSeek-R1」**：o1 / o3 / DeepSeek-R1 在四个源里**完全没有出现**。可核实的只有 Raschka 续作覆盖 inference-time scaling / RL / 蒸馏 / RLVR with GRPO，以及 CS336 作业 5 的「Alignment and Reasoning RL」。
+- **「RLVR 用可客观验证的奖励取代 RLHF 的人类反馈——更便宜、更稳定、更开源友好」**：四个源只有「RLVR with GRPO」这个条目名，没有这套优劣论证。
+- **「四阶段路径 + 6 个月 800 小时时间预算（4-8 周 / 8-12 周 / 12-16 周）」**：无源，属原页自拟推荐。
+- **「2025 边界：消费级 4090（24GB）能 FT 7B 模型 + QLoRA；新模型首发往往只在 API 上，存在 3-12 个月开源滞后」**：无源。
+- **「CoT 是否真在推理」的学术争议（正方 o1/DeepSeek-R1 实证，反方 Anthropic interpretability 团队）**：四个源均无。
+- **「中文学习者可以加 李宏毅 2025《生成式AI导论》作为概念地图（覆盖多模态、Agent、Test-Time Compute、AI 安全）」**：2025 页面 404；2024 春季课程确实覆盖 Agent（第 9 講）、AI 安全（第 13/14 講）、多模态（第 17/18 講影像生成 + GPT-4o 語音），但**未检索到 Test-Time Compute**，且年份不是 2025。
+- **「Karpathy 2025 的『教科书』类比（读课本→做例题→做练习）已成为标准解释方式」**：Karpathy 仓库 README 停在 2024-08，无此内容。
+- **「本次研究中部分 WebSearch 返回了虚构 URL / 错误年代（例如声称 2026 年的 roadmap.sh/llm-2026）」**：无法从本轮源核实，保留为方法论提醒而非事实。
+
+## 源不可核实（2026-12-23 实测）
+
+- `https://speech.ee.ntu.edu.tw/~hylee/genai/2025-spring.php` —— **HTTP 404**（http / https 两种协议均 404）。
+- `https://r.jina.ai/<同上>` —— 代理返回 "Warning: Target URL returned error 404: Not Found"。
+- `http://web.archive.org/cdx/search/cdx?url=speech.ee.ntu.edu.tw/~hylee/genai/2025-spring.php&output=json&filter=statuscode:200` —— 返回空数组 `[]`，**无任何快照**。
+- 同域 `https://speech.ee.ntu.edu.tw/~hylee/genai/` 返回 **403**；`https://speech.ee.ntu.edu.tw/~hylee/` 返回 200（站点存活）。
+- 因此**无法核实**的断言：NTU 2025 春季《生成式AI导论》是否存在、其课程大纲内容、是否覆盖多模态 / Agent / Test-Time Compute / AI 安全。
+- 替代可核实线索（**不同年份，不能当作 2025 的证据**）：`https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php` 返回 200，标题为「Introduction to Generative AI 2024 Spring」，主讲 李宏毅；其站内导航列出 **GenAI-ML 2025 Fall** 与 **Generative AI 2024 Spring**，未见 2025 Spring。
 
 ## 关联
 
