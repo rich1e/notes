@@ -337,3 +337,4 @@ title: Wiki Log
 - [2026-12-23T07:46:15Z] REFRESH batch=14 pages=7 cluster=ptp-book note="对照 ptp-book 上游 HEAD 4bb6763 (2026-12-13) 刷新 ptp 簇 7 页"
 - [2026-12-23T07:58:08Z] REFRESH batch=15 pages=3 cluster=openlore note="对照 OpenLore 上游 v3.11.2 (HEAD 77eefd6, 2026-12-22) 刷新 3 页"
 - [2026-12-23T08:08:29Z] REFRESH batch=16 pages=3 cluster=deepseek-harness note="对照 deepseek-harness 上游 HEAD 9e7a095 (2026-12-17) 刷新 3 页"
+- [2026-12-23T08:25:15Z] REFRESH batch=17 pages=6 cluster=how-to-secure-a-linux-server note="对照 imthenachoman/How-To-Secure-A-Linux-Server 上游 HEAD 2b58e49 (2026-09-07) 刷新 6 页"

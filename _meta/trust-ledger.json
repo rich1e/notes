@@ -513,10 +513,10 @@
       "reviewed_confidence": 0.55
     },
     "concepts/intrusion-detection-stack.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:466fc950a803af61adc37585aa18d4aa78c3e49e1f1871179b5de8e88548ee4f",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.6
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:7ea23e2c5906a6c2c9bc28ec3bc1f66a987612011bb07bb85fcc8ca373c0b6d3",
+      "reviewed_at": "2026-12-23T08:19:22Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/ios-app-architecture.md": {
       "lifecycle": "reviewed",
@@ -561,10 +561,10 @@
       "reviewed_confidence": 0.6
     },
     "concepts/linux-server-hardening-checklist.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:2a6c2da79ec7fa4e756818fc590cce04c4dde26563b3180fca80d9352accdcf5",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:b7428bb42b7436809dedda3b4811650f3cc9307d4e73ab8641f01e2784a50f06",
+      "reviewed_at": "2026-12-23T08:19:22Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/llm-gateway-middleware-hooks.md": {
       "lifecycle": "draft",
@@ -1425,10 +1425,10 @@
       "reviewed_confidence": 0.54
     },
     "entities/imthenachoman-how-to-secure-a-linux-server.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:9828a76e0198fa77ef3164eba6b5be9dc3f2f8283165faba72ad50a182d8fc17",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:5fb22e6bb0f320ce496c3624f714a5dd032029af3f9dd42e4e651b240632788b",
+      "reviewed_at": "2026-12-23T08:19:22Z",
+      "reviewed_confidence": 0.85
     },
     "entities/ios17-app-development-book.md": {
       "lifecycle": "reviewed",
@@ -2709,10 +2709,10 @@
       "reviewed_confidence": 0.85
     },
     "references/sysctl-hardening-table.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:78d519dfd6176250c8701e946d07b20b9125b619aa217cb62d5686073fa468b8",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.6
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:43bca945715cbd58b6c11be8bb25e4983c3aff8c587a3262f0ccf95f7954382a",
+      "reviewed_at": "2026-12-23T08:19:22Z",
+      "reviewed_confidence": 0.85
     },
     "references/techpowerup-m16-r1-undervolt-thread.md": {
       "lifecycle": "reviewed",
@@ -2865,10 +2865,10 @@
       "reviewed_confidence": 0.75
     },
     "skills/fail2ban-setup.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:fc2f3dc14ba8eca23fd70afdbd5938cbed6673fd1918ba9b78b63ccde08a0428",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:1172f76b676c75a22b00dc4ca6706bdd9a297b4b5f0a09bd0a866233fed9ff31",
+      "reviewed_at": "2026-12-23T08:19:22Z",
+      "reviewed_confidence": 0.85
     },
     "skills/gemini-notebook-mcp-cli-setup.md": {
       "lifecycle": "reviewed",
@@ -3129,10 +3129,10 @@
       "reviewed_confidence": 0.7
     },
     "skills/ssh-server-hardening.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:64dcb0ed17af1c77cc428665b49bb506a752a093e6099f6fc53d163c5f1be3ce",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:06875a30db26ef1facb63533123320d395e33a91505e6c7d727a8fea14e00e8a",
+      "reviewed_at": "2026-12-23T08:19:22Z",
+      "reviewed_confidence": 0.85
     },
     "skills/statusline-template-injection-defense.md": {
       "lifecycle": "reviewed",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T08:06:09Z",
+  "reviewed_at": "2026-12-23T08:19:22Z",
   "schema_version": 1
 }
