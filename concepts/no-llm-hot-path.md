@@ -9,14 +9,14 @@ tags:
   - safety
 sources:
   - https://github.com/clay-good/OpenLore
-  - _raw/_archived/github-clay-good-OpenLore.txt (gitingest export, clay-good/OpenLore, 2026-08-03)
+  - _raw/_archived/github-clay-good-OpenLore.txt
 created: 2026-08-03T12:20:00Z
-updated: 2026-08-03T12:20:00Z
+updated: 2026-12-23T07:54:03Z
 summary: 把昂贵 / 非确定性 / 依赖网络的 LLM 调用挪出 hot path(每次 agent 都跑):确定性算法跑 hot,LLM 只在生成 / 验证 / 整合等冷路径 opt-in 介入。
 tier: supporting
 lifecycle: reviewed
-lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.85"
-lifecycle_changed: 2026-08-03
+lifecycle_reason: "refreshed against OpenLore upstream v3.11.2 (HEAD 77eefd6, 2026-12-22)"
+lifecycle_changed: 2026-12-23
 base_confidence: 0.85
 provenance:
   extracted: 0.95
@@ -49,7 +49,7 @@ hot path = agent **每次会话每次任务**都会走的那条路(orientation /
 |---|---|---|---|
 | **Hot path** | 每个任务 N 次 | 确定性 + 廉价 + 离线 | 静态分析图 + BM25 + 签名比对 + git diff |
 | **Cold path**(可选) | 项目级一次或人工触发 | 可消耗 token、引入语义理解 | `generate` (LLM spec 抽取) / `verify` / `consolidate` |
-| **Decision gate** | commit 时一次 | 显式 yes/no + Evidence | `certify_public_surface` / `change_impact_certificate` |
+| **Decision gate** | commit 时一次 | 显式 yes/no + Evidence | `certify_public_surface` / `change_impact_certificate`（**都在 full surface，不在 lean default**） |
 
 OpenLore 的 `docs/ci-cd.md` 直接列了对照表:
 
@@ -57,10 +57,21 @@ OpenLore 的 `docs/ci-cd.md` 直接列了对照表:
             | Deterministic (Default) | LLM-Enhanced
 API key     | No                       | Yes
 Speed       | Milliseconds             | Seconds per LLM call
-Commands    | analyze / drift / init   | generate / verify / drift --use-llm
+Commands    | analyze / drift / init / test / digest | generate / verify / drift --use-llm
 Reproducibility | Identical every run | May vary
 Best for    | CI / pre-commit / quick  | Initial generation / 减少 false positive
 ```
+
+**版本基线**：本页原按 gitingest 快照 **v2.1.8**（2026-08-03）写，2026-12-23 对照上游 **v3.11.2**（HEAD `77eefd6`，2026-12-22，`package.json` `engines.node = ^22.22.0 || >=23.5.0`）重核。
+
+**两个 pre-commit hook 方向相反、互不替代**（v3 新增的完整口径）：
+
+| Hook | 方向 | 速度 | 安装 |
+|------|------|------|------|
+| **Drift** | Reactive——代码改了 spec 没改 | 毫秒，无 API key | `openlore drift --install-hook` |
+| **Decisions gate** | Proactive——pending 决策等人审 | 瞬时，无 LLM | `openlore setup --tools claude` |
+
+drift hook 只看 spec coverage（不知道有哪些决策）；decisions gate 只看决策是否人审过（不知道哪些 spec 覆盖哪些源文件）。纯重构会撞 drift 但没有 pending 决策；同步了决策也不代表满足 drift。**两个都要装**。详见 [[concepts/commit-gate-guardrails]]。
 
 ## 为什么 hot path 必须确定性
 
@@ -99,7 +110,14 @@ per-file save → batched flush(400ms debounce)→ patched signatures 直接进 
                 → 超过 INCREMENTAL_CLOSURE_BUDGET(40 files)→ 显式 stale
 ```
 
-零 API key、零网络、毫秒级。
+零 API key、零网络、毫秒级。`--watch-debounce <ms>` 默认 **400**，`INCREMENTAL_CLOSURE_BUDGET` 默认 **40**（`src/constants.ts:842`）。
+
+**v3 的两处修正**：
+
+1. `--watch-auto` 增量重索引的是 **签名 + call-graph 边**（不只是签名）——`search_code` / `orient` / 图查询能反映最新编辑而不必等下一次 commit
+2. **watcher 不重算全局指标**：`pageRank` / `betweenness` 是 O(graph)，留给下一次全量 `openlore analyze`；增量路径只保证签名与调用边新鲜（`src/core/services/mcp-watcher.ts` 明确注释）
+
+默认（不加 `--watch-auto`）MCP server 只读上一次 `analyze` 产出的 `llm-context.json`，不监听文件变化。
 
 ### 2. 无 embedding 时 BM25 自动兜底
 
@@ -107,9 +125,19 @@ per-file save → batched flush(400ms debounce)→ patched signatures 直接进 
 
 ### 3. capability family 隔离
 
-`--preset navigation`(10 tools)/ `--preset substrate`(13,默认) / `--preset memory` / `--preset full`(73 tools)。
+**默认 surface 是 `substrate`（15 tools）**——navigation 图遍历核心 + 3 个最高价值 governance 读（`recall` / `verify_claim` / `blast_radius`）+ `prepare_spec_generation` / `prepare_spec_repair`。只含读：无内部 LLM 调用、无文件写、无 `remember` / `record_decision` 写、无 commit gate。
 
-每次 MCP `tools/list` 客户端会取全部 tool schema。默认 `substrate` 让 schema prefix ~22k tokens → 优化后大幅缩小。schema 顺序固定、deterministic,provider KV-cache 可命中。
+| preset | tools | 说明 |
+|--------|-------|------|
+| `navigation` | **10** | navigate-only 核心（`orient` / `search_code` / `get_subgraph` / `trace_execution_path` / `analyze_impact` / `suggest_insertion_points` / `get_function_skeleton` / `get_landmarks` / `get_map` / `find_path`），是默认之下的**一键逃生口**，不含 governance 工具 |
+| `substrate` | **15**（默认） | 保持低于 **21,000 字节** schema 预算 |
+| `plugin` | — | Claude Code 插件需要的证据集 |
+| `memory` / `verify` / `federation` / `coordination` / `minimal` | — | 各自 opt-in 的写能力或专用面 |
+| `full`（或 `--all-tools`） | **84** | 全量，含 test selection、dead-code detection 等 |
+
+要恢复旧的「全工具默认」：`openlore install --preset full`。
+
+每次 MCP `tools/list` 客户端会取全部 tool schema，所以优化手段是**砍 surface 与 tool 数量**（`--preset`），不是压字节。schema 顺序固定、deterministic，provider KV-cache 可命中。默认 surface 激活时，server 通过 `instructions` 通道**一次性**声明广度（不额外发 tool schema），避免 agent 误判能力缺失。
 
 ### 4. Optional LLM 走冷路径
 
@@ -118,6 +146,16 @@ per-file save → batched flush(400ms debounce)→ patched signatures 直接进 
 - `generate` / `verify`:**必须** LLM,且只跑一次(项目级)
 
 LLM 从不在 hot path,但 cold path 可用,绝不被强制。
+
+`drift --use-llm` 的精确语义：只**后处理 `gap` 类**问题——把每个文件的 diff 与匹配 spec 交给 LLM，判为 relevant 就保留告警、判为不 relevant 就降级到 `info`，用来压 false positive。
+
+### 5. v3 新增的确定性加速路径
+
+| 手段 | 作用 |
+|------|------|
+| `.openlore/index-bundle.olbundle` + `openlore import` | CI 顶部把冷索引换成**验证导入**：import 会对着 checkout 的 commit 校验、追一段有界的 clean-ancestor delta，证明不了安全就透明回退到 rebuild，所以可以无条件跑 |
+| `openlore analyze --shard <pkg>`（可重复） | monorepo 分片：保留整张图并重解跨包 caller，但**不发布仓库级 freshness 指纹**、不重建仓库级产物；分片新鲜度与显式 stale 前沿记在 `.openlore/analysis/workspace-shards.json`；无既有索引时改为**披露式全量分析** |
+| `verify_change`（opt-in `--preset verify`） | pre-commit **action receipt**：把 diff 信号压成一份按严重度排序的清单，每项点名主体、产出它的 check、严重度与事实（`nextAction`）外加要跑的测试。**advisory、grader-not-author**：只说该修什么、该跑什么，不跑不改 |
 
 ## 反面:LLM 在 hot path 的危害
 
@@ -145,9 +183,13 @@ LLM 从不在 hot path,但 cold path 可用,绝不被强制。
 
 ## 与 vault 已有架构的关系
 
-- **claude-mem**:PostToolUse **async** hook(不阻塞主交互)+ 失败可降级 + 本地 [[entities/sqlite|SQLite]] / Chroma——已经是 async 旁路而非 hot path 阻塞。OpenLore 是把同一原则推到更底层(graph)。
+- **claude-mem**:PostToolUse **async** hook(不阻塞主交互)+ 失败可降级 + 本地 [[entities/sqlite|SQLite]]（bun:sqlite + WAL + FTS5 + 本地 embedding，**Chroma 已移除**）——已经是 async 旁路而非 hot path 阻塞。OpenLore 是把同一原则推到更底层(graph)。
 - **treehouse**:`get --lease` / `prune` / `destroy` 全是 hot path 操作,纯文件系统,无网络依赖。同源思路。
 - **agent-os 五层**:Knowledge Memory 层应该是确定性 fact layer(OpenLore);Semantic Memory 可以是 claude-mem 这种轻量概率层;二者在 hot/cold 上的取舍不同。
+
+## 上游自身的一处不一致（2026-12-23 核实）
+
+`docs/ci-cd.md` 的 GitHub Actions 示例写 `node-version: '20'`，但 `package.json` 的 `engines.node` 是 `^22.22.0 || >=23.5.0`。照抄示例会装不上。**未抄进本页的 CI 片段**。
 
 详见 [[concepts/deterministic-agent-memory]] 与 [[concepts/static-analysis-knowledge-graph]]。
 

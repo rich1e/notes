@@ -9,15 +9,15 @@ tags:
   - openlore
 sources:
   - https://github.com/clay-good/OpenLore
-  - _raw/_archived/github-clay-good-OpenLore.txt (gitingest export, clay-good/OpenLore, 2026-08-03)
+  - _raw/_archived/github-clay-good-OpenLore.txt
 created: 2026-08-03T12:25:00Z
-updated: 2026-08-03T12:25:00Z
+updated: 2026-12-23T07:54:03Z
 summary: 在 commit 前用确定性工具拦住"不该过的提交":drift hook(代码改了 spec 没改)+ decision gate(决策未经人审)+ 架构不变量 guardrail(新 import 违反 layer 规则),失败显式可追。
 tier: supporting
 lifecycle: reviewed
-lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.83"
-lifecycle_changed: 2026-08-03
-base_confidence: 0.83
+lifecycle_reason: "refreshed against OpenLore upstream v3.11.2 (HEAD 77eefd6, 2026-12-22)"
+lifecycle_changed: 2026-12-23
+base_confidence: 0.85
 provenance:
   extracted: 0.93
   inferred: 0.07
@@ -47,23 +47,40 @@ commit gate = 一个**确定性 + 显式 + 默认安全**的拦截器,在 commit
 
 ## 三大类别(参考 OpenLore + treehouse 思路)
 
+**版本基线**：本页原按 gitingest 快照 **v2.1.8**（2026-08-03）写，2026-12-23 对照上游 **v3.11.2**（HEAD `77eefd6`，2026-12-22）重核。
+
 ### 类别 A:**Drift / 覆盖门** —— 代码改了 spec 没改
 
 工具:`openlore drift` —— 比较 git-changed files ↔ 每个 spec 的 source-file 列表。
 
 - **方向**:Reactive(代码改了 spec 没改)
 - **速度**:毫秒级,无 API key
-- **检测 5 类问题**:
-  - `gap`:代码改了 spec 没改
-  - `stale`:spec 引用了已删 / 重命名的文件
-  - `uncovered`:新文件没有 spec domain 覆盖
-  - `orphaned`:spec 声明的文件已不存在
-  - `adr_gap` / `adr_orphaned`:ADR ↔ spec ↔ source 三方不一致
+- **检测 8 类问题**(`src/types/index.ts:593-601` 的 `DriftIssueKind`,**连字符不是下划线**):
+
+| kind | 含义 |
+|------|------|
+| `gap` | 代码改了,spec 没覆盖 |
+| `stale` | spec 描述的行为代码已不再实现 |
+| `uncovered` | 新文件 / 新函数没有任何匹配 spec |
+| `orphaned-spec` | spec 引用的文件已不存在(**不是** `orphaned`) |
+| `adr-gap` | 代码在 ADR 引用的 domain 里变了(**不是** `adr_gap`) |
+| `adr-orphaned` | ADR 引用的 domain 在 specs 里已不存在(**不是** `adr_orphaned`) |
+| `memory-drifted` | 代码锚定的 memory,其主体自记录以来已变 |
+| `memory-orphaned` | 代码锚定的 memory,其主体已不存在 |
+
+后两类是 v3 新增的 memory 维度,配合 `--memory-scope changed-files|repository` 使用。
+
+- **严重度** `DriftSeverity = error | warning | info`:示例输出里 `gap` 是 `[ERROR]`、`uncovered` 是 `[WARNING]`、**`adr-gap` 是 `[INFO]`**
+- **ADR 类固定 `info`**:代码改动很少真的推翻架构决策。**superseded 与 deprecated 的 ADR 被排除**
+- `--use-llm` **只后处理 `gap` 类**:把每个文件的 diff 与匹配 spec 交给 LLM,判 relevant 就保留告警、判不 relevant 就降级到 `info`,用来压 false positive(静态 drift 分不清变量重命名与真行为变更)
 
 ```bash
 openlore drift --install-hook     # 装
 openlore drift --fail-on error --json   # CI 模式
+openlore drift --suggest-tests    # 列覆盖受影响 domain 的测试文件
 ```
+
+`--suggest-tests` 不跑测试、不用 coverage 工具:它扫 `openlore test` 写下的 `// openlore: {}` 元数据标签,把路径列给你,自己交给项目测试跑。某个 domain 还没有带标签的测试时,上游建议跑 `openlore-write-tests` skill 去写。
 
 ### 类别 B:**Decision gate** —— 决策未经人审
 
@@ -82,6 +99,10 @@ openlore drift --fail-on error --json   # CI 模式
 
 哨兵文件 `.git/OPENLORE_GATE_RAN`(pre-commit 写) + post-commit 检查;`--no-verify` 绕过会被 post-commit hook 报警。
 
+pending 决策存在 `.openlore/decisions/pending.json`,安装时自动加进 `.gitignore`。
+
+**为什么 commit 时无 LLM**:每次 agent 调 `record_decision` 时 consolidation 已在后台跑完,等 hook 触发时决策早已 verified。
+
 ### 类别 C:**架构不变量 guardrail** —— 新 import 违反 layer
 
 工具:`check_architecture`(SPEC 23)。
@@ -98,7 +119,17 @@ check_architecture({ directory, from: "src/core/thing.ts", to: "src/cli/view.ts"
 // → { allowed: false, rule: { kind: "forbidden", reason: "core stays UI-agnostic" }, ... }
 ```
 
-未声明规则时工具**完全 inert** —— 无输出、无副作用、不干扰现有 CI。
+三条规则的精确语义:
+
+| 规则 | 形状 | 语义 |
+|------|------|------|
+| `layers` | 有序 `{ layer: pathPrefix[] }` | **键序是 top → bottom**;下层依赖上层即违规。编译到 analyzer 已在用的 `classifyLayerEdge` 原语(与 `CODEBASE.md` 同源) |
+| `forbidden` | `{ from, to, reason? }` | `from` 下的文件不得依赖 `to` 下的文件 |
+| `allowedOnly` | `{ module, mayDependOn[], reason? }` | `module` 下的文件只能依赖列出的前缀(模块内依赖始终允许) |
+
+未声明规则时工具**完全 inert** —— 无输出、无副作用、不干扰现有 CI。上游原话:**Opt-in and inert until a repo declares rules**。
+
+`orient` 会额外挂一个 additive 的 `architectureViolations` caution block,并建议调 `check_architecture`。
 
 ## 共同设计原则
 
@@ -155,6 +186,10 @@ jobs:
 ```
 
 `--json` 让 CI 解析方便,`--no-color` 让日志干净。Bootstrap 用共享 bundle:`openlore import .openlore/index-bundle.olbundle` 验证导入,失败 fallback 到 `openlore analyze`。
+
+monorepo 可在恢复 / 建好一份完整索引后只更新自己负责的包:`openlore analyze --shard payments --shard shared-contracts`。它保留整张图并重解跨包 caller,但**不发布仓库级 freshness 指纹、不重建仓库级产物**;保留分片的新鲜度与显式 stale 前沿记在 `.openlore/analysis/workspace-shards.json`。没有既有索引时改为**披露式全量分析**。
+
+**上游示例自身有一处不一致**：`docs/ci-cd.md` 写 `node-version: '20'`,但 `package.json` 的 `engines.node` 是 `^22.22.0 || >=23.5.0`。上面片段照抄上游,实际部署要改成 22.22+。
 
 ## 反面案例(让 gate 失效的反模式)
 

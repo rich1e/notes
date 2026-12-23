@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T07:46:42Z
+updated: 2026-12-23T07:58:28Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=12 pages=8 cluster=oh-my-openagent ...
 - [2026-12-23] REFRESH batch=13 pages=6 cluster=bmad-method ...
 - [2026-12-23] REFRESH batch=14 pages=7 cluster=ptp-book ...
+- [2026-12-23] REFRESH batch=15 pages=3 cluster=openlore ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 14 刷新 stale 队列入链和 50 的 ptp-book 簇 7 页（ptp-bmca 9 / ptp-delay-measurement 9 / ptp-clock-types 8 / ptp-message-types 7 / ptp-port-state-machine 6 / ptp-tlv-extension 6 / white-rabbit 5），全部对照上游 HEAD 4bb6763（2026-12-13，基线 c29f577 之后 20 个 commit）。本地 gitingest 源已过期：2.1/2.5/2.8/2.9/2.12/2.17 被标成 [Binary file]，必须用上游 HEAD。修掉的硬错误：时钟类型从「四种角色 GM/BC/TC/OC」改为「三种类型 OC/BC/TC + 指挥家 GM」（2.1 已改名重写）；clockAccuracy 0x2C 从「>10ms 未知精度」改为「≤25ms 内部振荡器」，未知是 0xFE；clockClass 补 14/58/193，52 与 187 改为降级替代 A/B；BMCA 比较顺序补 stepsRemoved（仅 grandmasterIdentity 相同时）与防环门限 min(255, maxStepsRemoved)，补 foreignMasterList 合格门限（4 个 announceInterval 内 ≥2 条 sequenceId 不同的 Announce，父时钟豁免）与 M1/M2/M3/S1/P1/P2 决策码；12 交换机故障根因从「靠 clockIdentity 决胜」改为「无 priority1 层级 + GPS 楼顶雷雨致 clockClass 6↔7 抖动 + announceReceiptTimeout=2」三因素叠加；bmc.c 从「约 150 行」改为 175 行 4 函数（dscmp/dscmp2/portid_cmp/bmc_state_decision）；状态机从 port.c 改为 fsm.c 337 行（ptp_fsm 200 行），补 PS_GRAND_MASTER 非标准第 10 状态、DISABLED 与 PASSIVE 的报文权限、LISTENING/PASSIVE/UNCALIBRATED/SLAVE 超时直接升级 MASTER、MASTER/PASSIVE 退出必须经 UNCALIBRATED、qualificationTimeout 的 M1/M2 N=0 与 M3 N=stepsRemoved+1、剪枝发生在端口而非链路两端；延迟测量补 correctionField 完整式（one-step/two-step）、delayAsymmetry=(t_ms-t_sm)/2 且只污染 offset 不污染 meanPathDelay、Delay_Req 发送时机（平均 ≥0.9×2^logMinDelayReqInterval，取自最近 Delay_Resp）、P2P Option A/B 与两端各自测量、neighborRateRatio/cumulativeRateRatio 频率比前提；TLV 补 tlvType 分配表与传播属性、Announce 上 Propagate TLV 最迟 3 个 announceInterval、偶数长度理由（标准唯一硬性要求，非以太网帧对齐）、组织扩展 TLV 0x4000/0x8000、删掉上游不存在的 SECURITY_ASSOCIATION_UPDATE、L1_SYNC TLV 改为 L1 同步协商载体而非「携带相位校正信息」；White Rabbit 从 DMTD 10ps 改为 DDMTD（f_PLL=N/(N+1)×f_in，N=2^14，分辨率 8ns/16385≈0.488ps，时间戳精度 ±4ps，准确度亚纳秒），补 SyncE 频率同步、三层延迟测量与 1000BASE-BX10 单纤双向校准、高精度默认 Profile（profileNumber 3，强制 L1Sync/外部配置/时间戳校正/不对称校正，4.6ppm）、实测 L1 带宽 30Hz 与 3.3dB@16Hz。7 页 lifecycle=reviewed、base_confidence=0.85、trust-record 已记；lint 只剩 duplicate_stems 2。遗留：synthesis/concepts-ptp-clock-types × entities-white-rabbit 仍写「四种时钟角色」，skills/ptp-implementation 与 ptp-troubleshooting 及 2 个 ptp synthesis 页仍按旧口径，上游新增 en/ 英文版未摄入。
+批 15 刷新 stale 队列 OpenLore 簇 3 页（no-llm-hot-path 17 / static-analysis-knowledge-graph 13 / commit-gate-guardrails 8，入链和 38），对照上游 v3.11.2（HEAD 77eefd6，2026-12-22，engines.node ^22.22.0 || >=23.5.0）；本地 gitingest 快照是 v2.1.8（2026-08-03），跨了大版本。修掉的硬错误：preset substrate 13→15 tools、full 73→84 tools（README:70），schema 预算 ~22k tokens→21,000 字节；PageRank 从「~20 iterations 收敛」改为 PAGERANK_MAX_ITERATIONS=100 + CONVERGENCE_TOLERANCE=1e-6（damping 0.85 不变）；significance 打分表补全（Name 漏 api/route/endpoint=25、store/reducer/action=22、index=15，util/helper 要带 constant、test/spec 要带 mock；Path 漏 src/api+src/routes=20、src/components=18、lib/+packages/=15，且 src/models 要带 src/entities、src/services 要带 src/core；Structure 补三项 max 15/12/10 与 import 数量因子）；drift issue kind 从「5 类」改为 8 类且名字写错——orphaned 应为 orphaned-spec、adr_gap/adr_orphaned 应为连字符 adr-gap/adr-orphaned，另补 v3 新增的 memory-drifted / memory-orphaned（配 --memory-scope changed-files|repository），并补严重度（gap=ERROR、uncovered=WARNING、adr-gap=INFO，ADR 类固定 info 且排除 superseded/deprecated）；删掉「大仓 >5000 源文件 live embedding 自动降级 signature-only」——上游 signature-only symbols 指索引里只有签名没有函数体的符号，不是大仓降级；删掉 claude-mem 仍用 Chroma 的说法（已改 bun:sqlite + WAL + FTS5 + 本地 embedding）。补的大缺口：两个 pre-commit hook 方向相反互不替代（drift reactive vs decisions gate proactive，sentinel .git/OPENLORE_GATE_RAN，pending 在 .openlore/decisions/pending.json 且自动 gitignore）；watch 语义更正——默认只读上次 analyze 的 llm-context.json 不监听，--watch-auto 才增量，且增量重索引含 call-graph 边，但 watcher 不重算 pageRank/betweenness（O(graph)，留给下次全量 analyze）；--use-llm 只后处理 gap 类；--suggest-tests 扫 // openlore: {} 标签不跑测试；v3 新增 .olbundle + openlore import 的 CI bootstrap、openlore analyze --shard（不发布仓库级 freshness 指纹，状态记在 .openlore/analysis/workspace-shards.json）、verify_change（pre-commit action receipt，advisory、grader-not-author，--preset verify）、report_coverage_gaps（select_tests 的结构逆，只报「没有可达测试」）、briefing_since（tier surprising-change > hub-change > chokepoint-change > ordinary-change，全部来自既有 classifier，无加权分）；architecture-invariants 三规则精确语义（layers 键序 top→bottom 且下层依赖上层即违规，编译到 classifyLayerEdge；forbidden；allowedOnly 模块内依赖始终允许），上游原话 Opt-in and inert until a repo declares rules，orient 另挂 architectureViolations caution block。另记上游自身不一致：docs/ci-cd.md 示例写 node-version 20 但 engines 要求 22.22+，未抄进 vault。3 页 sources 第二条去掉尾部括号注释（原写法让框架判 missing），lifecycle=reviewed、base_confidence→0.85、trust-record 已记；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 
