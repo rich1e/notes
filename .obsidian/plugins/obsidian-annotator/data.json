@@ -16,5 +16,94 @@
     "includePrefix": true,
     "highlightHighlightedText": true,
     "includePostfix": true
+  },
+  "nativeLegacySnapshot": {
+    "deafultDarkMode": false,
+    "darkReaderSettings": {
+      "brightness": 150,
+      "contrast": 85,
+      "sepia": 0
+    },
+    "debugLogging": false,
+    "customDefaultPath": "buckets/books",
+    "epubSettings": {
+      "readingMode": "pagination",
+      "fontSize": 100
+    },
+    "annotationMarkdownSettings": {
+      "annotationModeByDefault": true,
+      "includePrefix": true,
+      "highlightHighlightedText": true,
+      "includePostfix": true
+    }
+  },
+  "nativeMigrationSeen": true,
+  "nativeSettingsVersion": 1,
+  "associations": {},
+  "reader": {
+    "brightness": 150,
+    "contrast": 85,
+    "sepia": 0,
+    "readingMode": "pagination",
+    "fontSize": 100,
+    "theme": "system",
+    "bookFont": "publisher",
+    "lineSpacing": 0,
+    "measure": "normal",
+    "justify": false,
+    "darkFigures": false
+  },
+  "positions": {},
+  "targetCopies": {},
+  "nativeProgress": {},
+  "localVaultTargets": {},
+  "appLinkPaths": {},
+  "archiveFiles": {},
+  "remoteSources": {},
+  "approvedSources": [],
+  "remoteHistory": {},
+  "nativeDrafts": [],
+  "autoOpen": true,
+  "nativeInks": {
+    "last": "yellow",
+    "style": "highlight",
+    "textSize": "medium",
+    "labels": {}
+  },
+  "nativeSelectionKeys": {
+    "mark": "h",
+    "note": "a",
+    "style": "s"
+  },
+  "nativeSummary": {
+    "style": "callout",
+    "links": true,
+    "template": ""
+  },
+  "nativeDisplay": {
+    "compact": false,
+    "alwaysActions": false,
+    "composer": "page",
+    "sidebarOnOpen": true,
+    "foldData": true,
+    "embeddedHighlights": true,
+    "embeddedAnnotate": true,
+    "targetAlias": "",
+    "writeTargetAlias": false,
+    "zoteroFolder": "",
+    "calibreLibraries": "",
+    "linkTemplate": "",
+    "noteHeading": "# Annotations",
+    "writeUnder": "",
+    "annotationHeadings": false,
+    "headingLevel": 3,
+    "progressProperty": false,
+    "noteTemplate": "",
+    "tabletDocked": false,
+    "referenceFolder": "",
+    "copySources": false,
+    "copyFolder": "Annotator sources",
+    "copyFoldersUsed": [],
+    "titleProperty": ""
   }
 }

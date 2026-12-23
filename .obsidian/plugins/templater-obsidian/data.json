@@ -1,23 +1,23 @@
 {
+  "data_version": 2,
   "command_timeout": 5,
   "templates_folder": "buckets/templater",
-  "templates_pairs": [
-    [
-      "",
-      ""
-    ]
-  ],
-  "trigger_on_file_creation": true,
+  "templates_pairs": [],
+  "trigger_on_file_creation_mode": "none",
+  "only_trigger_for_matching_files": false,
   "auto_jump_to_cursor": true,
-  "enable_system_commands": false,
+  "jump_to_cursor_after_file_name": false,
   "shell_path": "",
   "user_scripts_folder": "buckets/script",
-  "enable_folder_templates": false,
   "folder_templates": [],
+  "file_templates": [],
   "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
   "enabled_templates_hotkeys": [
     "buckets/templater/update-time.md"
   ],
   "startup_templates": [],
+  "intellisense_render": "1",
+  "ignore_folders_on_creation": [],
   "enable_ribbon_icon": true
 }

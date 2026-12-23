@@ -4,7 +4,7 @@
   "apiKey": "c44fe22b-7f62-412c-8e4d-2f3787f87fc9",
   "filter": "HIGHLIGHTS",
   "syncAt": "2024-01-17T21:38:46",
-  "customQuery": "",
+  "customQuery": "in:all has:highlights",
   "template": "---\nid: {{{id}}}\ntitle: >\n  {{{title}}}\n{{#author}}\nauthor: >\n  {{{author}}}\n{{/author}}\n{{#labels.length}}\ntags:\n{{#labels}} - {{{name}}}\n{{/labels}}\n{{/labels.length}}\ndate_saved: {{{dateSaved}}}\n{{#datePublished}}\ndate_published: {{{datePublished}}}\n{{/datePublished}}\n---\n\n# {{{title}}}\n#Omnivore\n\n[Read on Omnivore]({{{omnivoreUrl}}})\n[Read Original]({{{originalUrl}}})\n\n{{{ content }}}\n\n",
   "highlightOrder": "LOCATION",
   "syncing": false,
@@ -14,10 +14,19 @@
   "filename": "{{{title}}}",
   "filenameDateFormat": "yyyy-MM-dd",
   "attachmentFolder": "Omnivore/attachments",
-  "version": "1.9.1",
+  "version": "1.10.4",
   "isSingleFile": true,
   "frequency": 0,
   "intervalId": 0,
   "frontMatterVariables": [],
-  "frontMatterTemplate": ""
+  "frontMatterTemplate": "",
+  "syncOnStart": true,
+  "enableHighlightColorRender": false,
+  "highlightManagerId": "omni",
+  "highlightColorMapping": {
+    "yellow": "#fff3a3",
+    "red": "#ff5582",
+    "blue": "#adccff",
+    "green": "#bbfabb"
+  }
 }
