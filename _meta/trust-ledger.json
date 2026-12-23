@@ -183,10 +183,10 @@
       "reviewed_confidence": 0.65
     },
     "concepts/bmad-build-workflow.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:ab867021029b15ae3d4e80e159853c8b8fe1e681272b92b005f68cf43e4a3d43",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.68
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:873439d2cc6cf4bf683f7a4c2854c9b7448ebc6b706dd8fe97c6a07642c0852b",
+      "reviewed_at": "2026-12-23T07:11:34Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/bmad-clarify-analyze-plan.md": {
       "lifecycle": "draft",
@@ -195,16 +195,16 @@
       "reviewed_confidence": 0.62
     },
     "concepts/bmad-delivery-loop.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:307c235b0701c27f95d966a325099695ac2709dcec792c611ef8153756ffea4f",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.68
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:9c0ef96efd29fdbc57b22824633312f30a8384b4287696b2f888a9ce4fd8db94",
+      "reviewed_at": "2026-12-23T07:11:34Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/bmad-named-agent-architecture.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:caea2977437da6ef1b08f09920db09130541b5e18b8999d50bdc4b171c522760",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.72
+      "material_fingerprint": "sha256:aeb44bcdb1f80f2b48d6411deca903c9c011e29a3f2aba08f54787859ae39d66",
+      "reviewed_at": "2026-12-23T07:11:34Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/bmad-party-mode-modes.md": {
       "lifecycle": "reviewed",
@@ -213,10 +213,10 @@
       "reviewed_confidence": 0.75
     },
     "concepts/bmad-preventing-agent-conflicts.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:23ab7914a401298981f898c86359b04b08374e755efa1dd60430c3557d201723",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.65
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:58fa47d147779824a11cfe05fb93767455fa59aafd6affb043dad32ba34845a8",
+      "reviewed_at": "2026-12-23T07:11:34Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/browser-process-model.md": {
       "lifecycle": "draft",
@@ -1282,9 +1282,9 @@
     },
     "entities/bmad-named-agent.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:d4e96022116a0f5918aefe6b5a8f7d9dedbd1d1e3ba7bcc2afc66818d2cfb910",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.72
+      "material_fingerprint": "sha256:a02dc196fd8f2c548d060d2f170739af8f3d3c3aaf95ce6f2e11d1edc3ded8d1",
+      "reviewed_at": "2026-12-23T07:11:34Z",
+      "reviewed_confidence": 0.85
     },
     "entities/bmad-party-mode.md": {
       "lifecycle": "draft",
@@ -2757,10 +2757,10 @@
       "reviewed_confidence": 0.5
     },
     "skills/bmad-customize-skill.md": {
-      "lifecycle": "draft",
-      "material_fingerprint": "sha256:c9d636ff52b360c2c83df543a4cd3fef3112b537dfa98cd38b2d9259771be2e0",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.68
+      "lifecycle": "reviewed",
+      "material_fingerprint": "sha256:61630d374d299ec0e2779de6ba9b897803584a94f34b702a88ffb2ba6f5ef8da",
+      "reviewed_at": "2026-12-23T07:11:34Z",
+      "reviewed_confidence": 0.85
     },
     "skills/bmad-install-and-setup.md": {
       "lifecycle": "reviewed",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T06:43:40Z",
+  "reviewed_at": "2026-12-23T07:11:34Z",
   "schema_version": 1
 }

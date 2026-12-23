@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T06:54:50Z
+updated: 2026-12-23T07:12:13Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=10 pages=4 cluster=ique-dsi ...
 - [2026-12-23] REFRESH batch=11 pages=4 cluster=mixed-local-sources ...
 - [2026-12-23] REFRESH batch=12 pages=8 cluster=oh-my-openagent ...
+- [2026-12-23] REFRESH batch=13 pages=6 cluster=bmad-method ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 12 刷新 stale 队列里入链最高的簇：oh-my-openagent 8 页（indeg_sum 68），全部对照上游 dev（package 5.1.184 / release v5.1.183）docs 与源码。修掉的硬错误：edition 2→3（新增 OmO Native 独立 omo 命令 + senpi 引擎）；Ultimate agents 11→10（Librarian 已删）；hooks 54+→58 slots；内置 MCP 5→4；category 4→6 且 ultrabrain 已并入 deep（旧页 fallback 与主路由相同是抄错）；Highlights 标题写 17 行实际 20；Light 组件 8→11、plugin-scoped MCP 5→4（codegraph 移除）；/ulw-loop slash command 已删改 /goal；Team Mode lead 不再是 spec 成员、12 个 team_* 工具补全清单；Hephaestus provider 换成员且支持模型扩到 GPT-6 全系；Sisyphus 链首升到 claude-opus-5-6 与 kimi-k3.1-pro；遥测开关改为 omo telemetry off 加 6 个全局 env；49 美元/月价格上游已不列；「Anthropic blocked OpenCode」上游已无此句。补的大缺口：skill MCP 隔离键与 timeout 与 OAuth 2.1、Team Mode 存储布局与 .delivering TTL、plan-gate 三条件、ulw-execute 5 道 gate 与 ledger、model_profile 4 lane。3 条上游文档漂移记入 Open Questions（overview.md 仍写已退休的 capable profile、hyperplan SKILL.md 旧配置路径与过期模型表、hephaestus 错误文案漏 GPT-6）。lint 干净：broken_links 0 / orphan 0 / undated_claims 0，只剩 duplicate_stems 2。
+批 13 刷新 stale 队列入链和 58 的 BMad 簇 6 页（delivery-loop 17 / named-agent 16 / named-agent-architecture 9 / customize-skill 6 / build-workflow 5 / preventing-agent-conflicts 5），全部对照上游 v7.3.0（2026-12-23 发布）docs 与 6 份 agent customize.toml。修掉的硬错误：命名 agent 5→6（补 Sofia bmad-agent-po）；4 阶段改名为 Clarify / Plan / Build and verify / Learn and adjust 且「活动不是序列」；canonical 实施工作流 bmad-build → bmad-agent-dev（Amelia），两个旧名降级为兼容别名；review 档 none|quick|thorough → none|low|medium(默认)|high；customize 的「两层 override + 4 层解析器（推测）」→ per-skill 5 层栈 + 中心配置 4 层（挂 workspace 时 7 层）；v6 phase 文件夹与 v6.10 lane 都不存在了，v7.3 按模块分 core-tools(11 skill) / method / toolsmith / founder / creative；bmad-document-project 与 bmad-checkpoint-preview 已退役。新增：ticket 是每层 spec（Program/Initiative/Epic/Story + epic inception + 构建永远停在 built）；规模与赌注表（build session ≈500 行）；result file 契约（frontmatter + ## Verification & AC Proof 表格 + ## Review）；ORCHESTRATE（depth-1 worker + 隔离 worktree + merger subagent + DAG frontier）；auto 模式（分支护栏、复现 gate、Ruling:、5 键 JSON）；Winston 只定「两个 builder 会做反」的决策 + agent-readiness 评估 + reviewer 按 baseline_revision 读规则。6 页 lifecycle → reviewed、base_confidence → 0.85；trust-record 6 页；lint 干净只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 
