@@ -2482,20 +2482,20 @@
     },
     "references/ique-dsi-menu-software.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:3727aabaa1f2cdec410ca1edc421b04a8be6d9bfd7da6c83bee539a31d164d4c",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:c9748bb4be20f71470f9e5749c2de227591c18b38b38802b5c042aa787f7fae8",
+      "reviewed_at": "2026-12-23T03:53:00Z",
       "reviewed_confidence": 0.83
     },
     "references/ique-dsi-shop.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:44ed862dd0257e59482293a5d60359d7fd70f4cbf005b9da80f5449deba0b8a4",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:1cb2192e5f87d5604e6f5dff49731701fb8e33ff5227cffdacab5221c0eaf30f",
+      "reviewed_at": "2026-12-23T03:53:00Z",
       "reviewed_confidence": 0.83
     },
     "references/ique-dsi-system-settings.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:e0a9f4b354cccc0ec2fd1c9bc062374098c1ffac31f88ad1c67126301f6b3dd5",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:b4bde809f8d76ada4164fb5c402090ada838ea91c41f9c954042c2b1bbb5caac",
+      "reviewed_at": "2026-12-23T03:53:00Z",
       "reviewed_confidence": 0.83
     },
     "references/ique-dsi-wifi-glossary.md": {
@@ -2950,8 +2950,8 @@
     },
     "skills/ique-dsi-parental-control.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:156ee743f90682489125a659db99860b8f34a799fa1f8517ea0b88f892884a36",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:92b576f287cfb46d796ce9c6e61d3f3e0ed79c752f53284cbc5aefe3b0946633",
+      "reviewed_at": "2026-12-23T03:53:00Z",
       "reviewed_confidence": 0.83
     },
     "skills/ique-dsi-sound.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T03:28:14Z",
+  "reviewed_at": "2026-12-23T03:53:00Z",
   "schema_version": 1
 }

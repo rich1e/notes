@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T03:30:47Z
+updated: 2026-12-23T03:53:58Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] MAINTENANCE action=refresh_stale_core_batch7 pages_updated=7 pages_verified_against_source=7 ...
 - [2026-12-23] REFRESH batch=8 pages=3 cluster=swiftui-rich-text ...
 - [2026-12-23] REFRESH batch=9 pages=2 cluster=synthesis-local-sources ...
+- [2026-12-23] REFRESH batch=10 pages=4 cluster=ique-dsi ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 9 刷了两页 vault 页作源的合成页(AOS × 确定性 agent 记忆、设计系统作为 AI 上下文 × Google Stitch),源全是 vault 内已 review 页。修掉的硬错误:AOS 已在 2026-12-18 重写成五层 memory 分工 + compact 同步点 + 事件驱动,不再是「进程 / 文件锁 / 系统调用」哲学框架;OpenLore 索引是 .openlore/ JSON(无锁),SQLite 属 claude-mem;「vault 唯一走完 哲学→实体→skill→合成 四层」不成立(claude-mem、treehouse 同样四层);Stitch 是 Google Labs 的 Web 工具,输出结构化 HTML/CSS + DESIGN.md,不是 Figma plugin 也不产出 Figma 原型;figwright 是独立的 Figma 双向 MCP server,与 Stitch 可串联而非复用协议;「MCP 鉴权 token 与 AI 生成 token 的双层经济」把凭证 token 与 LLM token 成本混为一谈。共现页按框架重算:AOS×DAM 13→25、设计系统×Stitch 10→14。Agent Teams 的「tmux pane 隔离域」也已过时(2 种显示模式 / 4 个 teammateMode 值,默认 in-process)。
+批 10 刷了 iQue DSi 簇 4 页(菜单软件一览、商店与点数、亲子管理、主机设置),源是 buckets/books/DSiSoftware.pdf(《iQue DSi 操作篇 使用说明书》,神游科技,TWL-CHN(B),TWL-001(CHN);PDF 39 物理页每页含 2 页手册内容,手册页码 p.02–p.72)。修掉的硬错误:菜单页「超级力欢兄弟」→「NEW 超级马力欧兄弟」(原文是「插图左侧图标为…」);「剩余盒子数量与软件数量相同」→「只可添加与此图标数量相同的软件」;「按 [内]/[外] 键切换至照相机模式」把进入照相机模式与模式内内外照相机切换混为一谈;商店页「补充」→「补换」、软件限制漏了「退货」、亲子管理把「仅对使用进行限制,无法限制购买点数」写成「无法购买」;亲子管理页「秘密问题」应为「秘密问答」、「部分分用户制作」应为「部分用户制成」、设置流程漏「下一步→确定」、验证密码用途漏「临时」;主机设置页触摸屏校准漏了「左上」、「颜色不变即麦克风故障」是无源推断、亮度「4 档」源里没有、软件管理无法复制由 6 条压成 7 条、闹钟屏幕变暗发生在设置完成时而非响铃时。方法论收获:该手册的按键与图标大量是字形/图片,pdftotext 取不到,凡涉及键名(照相机模式按键、PictoChat 主机按键操作键盘、主机设置页面切换图标)一律标 ^[inferred]/^[ambiguous],不猜键名;方位类断言(用户名左上角、电池右上角)同样只能标图示推断。
 
 ## Flagged Contradictions
 
