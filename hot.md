@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T09:01:24Z
+updated: 2026-12-23T09:17:01Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=17 pages=6 cluster=how-to-secure-a-linux-server ...
 - [2026-12-23] REFRESH batch=18 pages=3 cluster=gemini-notebook-mcp-cli ...
 - [2026-12-23] REFRESH batch=19 pages=3 cluster=cloudflare-imgbed ...
+- [2026-12-23] REFRESH batch=20 pages=3 cluster=figwright ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-批 19 刷新 MarSeventh/CloudFlare-ImgBed 簇 3 页（concepts/serverless-image-hosting 6 / entities/cloudflare-imgbed 7 / synthesis/Research: CloudFlare ImgBed 7，入链和 20），对照上游 HEAD 1172e1b（v2.7.10，2026-12-23）。硬错误：① 旧页「内置审查替代停摆的 moderatecontent.com」是错的——`uploadTools.js` 里 moderatecontent.com 仍是一等渠道（POST api.moderatecontent.com/moderate/ 读 rating_label），另加自建 nsfwjs 端点（score ≥0.9 adult / ≥0.7 teen），默认关闭、出错落回 "None" 且图片照常入库；② 血缘措辞改写：ImgBed README §7 明确列出「上游项目 cf-pages/Telegraph-Image」并致谢，而上游 README（34.5 KB）零次提及 ImgBed / MarSeventh → 下游单方面声明；③ C2 部分闭合：binding 名 KV img_url / R2 img_r2 / D1 img_d1、`npm run deploy:worker`、`AI_CONFIG_SECRET` ≥32 字符已在仓库核实，仍缺完整环境变量清单与上传 API 端点格式。最大增量是旧快照完全没有的 AI 子系统：`image.tags` 自动打标（openai-compatible / openai-responses / anthropic 三协议、图片 detail 一律 low、结构化 JSON schema、AES-GCM 凭据 + AI_CONFIG_SECRET、SSRF 要求公网 HTTPS、供应商失败统一 424、20 MiB 与 25s 边界）；另加标签系统、文件有效期、SHA-256 去重（单文件 100 MiB / 预算 30s）、容量配额、拉黑与白名单、公开画廊、npm 资产包（Trusted Publisher / OIDC、assets dist-tag 不可变）与 breaking-updates 守卫。3 页 reviewed、base_confidence 0.78 / 0.82 / 0.85、trust-record 记 3 页；lint 只剩 duplicate_stems 2。
+批 20 刷新 figwright 簇 3 页（references/figwright-tool-taxonomy / concepts/provider-first-codegen / skills/figma-codegen-workflow，队列 indeg 各 5、入链和 15），对照上游 HEAD 390ad88（2026-12-21，@figwright/mcp 0.8.1）。硬错误：① 工具数 **112 → 147**（README「147 MCP tools」与 registry `DECLARED_TOOL_SPECS` 147 项一致）；旧页「Read ~30 / Write ~75 / Grounding ~7」→ 代码权威 `kind` 拆分 **read 25 / write 111 / local 11**（local = server 文件系统侧、无 plugin handler：use_file / save_screenshots / save_image_fills / export_pdf / export_video / analyze_project / scan_components / component_map / token_map / icon_map / design_diff）；② `design_context_guard` 不是 tool（是 `design-context-guard.ts` 导出的 `handleDesignContext`），`component_property` 不存在；③ registry 的 `strictArgs` 把每个 spec 包成 `z.strictObject` → 未声明参数被拒而不是静默丢弃（`additionalProperties: false` 进对外 schema），`WRITE_TOOL_NAMES` 由 `kind === 'write'` 派生、写工具带 server 生成的 `requestId` 供 plugin 去重。新增入页：多文件认领（`MORE THAN ONE FIGMA FILE IS OPEN` → `list_files` / `use_file({fileName|sessionId})` / `release: true`）、`get_component_api`（VARIANT 裸名、BOOLEAN/TEXT/INSTANCE_SWAP 带 `#id`）、`componentPropertyReferences`（characters / visible / mainComponent 接到 prop）、`projectTokens` 等值注解兜底、`ambiguousFrom`（同名不同声明文件）、SCSS `candidate.from` 必须按导入方重新解析 `@use`、`framework-builtin` + `builtin {scale, step}`（Tailwind / UnoCSS）、`colorProfile: DISPLAY_P3`、`design_diff` baseline 落 `.figwright/snapshots/`（`baseline-created` / `diff` / `no-changes` / `update: true`，Motion 摘要不足要重跑 `get_motion_context`）、map 文件 `docs/figma-component-map.md` / `docs/figma-token-map.md`（`source: 'map-file'` / `matchedBy: ['map-file']`、confidence 1、`staleOverrides`）、`profile.styling.classNaming`（ampersand / flat）、`analyze_project` 框架级联只到 next / nuxt / react / vue / svelte / solid-js / @angular/core（无 Astro / Remix / TanStack Start 专门检测）。3 页 draft → reviewed、base_confidence 0.50 / 0.55 / 0.55 → 0.90 / 0.85 / 0.88、trust-record 记 3 页；lint 只剩 duplicate_stems 2。
 
 ## Flagged Contradictions
 
