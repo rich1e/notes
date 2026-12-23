@@ -11,7 +11,7 @@ tags:
 sources:
   - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Trek 支持 JWT + Cookie、OAuth 2.1、OIDC、WebAuthn Passkeys 和 TOTP MFA 五种认证机制，加密密钥与 JWT 密钥分离设计，支持独立轮转。
 tier: supporting
 lifecycle: reviewed
@@ -36,6 +36,8 @@ snapshots:
 ---
 
 # Trek 认证与安全系统
+
+> 核对基准：源快照根 `package.json` 的 `version` 为 **3.1.4**（Gitingest 2026-07-02）。
 
 ## 认证方式总览
 
@@ -78,6 +80,7 @@ Trek 将**加密密钥**和 **JWT 密钥**分离，支持独立轮转：
 
 - 不勾选"记住我"：使用浏览器会话 cookie（关闭浏览器后自动清除）
 - 勾选"记住我"：使用持久化 cookie，浏览器重启后依然有效
+- 两个变量都接受 ms 风格字符串（`1h` / `12h` / `7d` / `30d` / `90d`）；非法值启动时告警并回落到默认值
 
 ### password_version 机制
 
@@ -139,14 +142,14 @@ Token 轮转策略：
 
 - 管理员可设置全局"要求 MFA"策略（`app_settings` 表中 `require_mfa` 键）
 - 设置后，未启用 MFA 的用户被拒绝访问（包括 WebSocket 连接）
-- 支持 TOTP + 备份码（备份码存储加密后的 hash）
+- 支持 TOTP + 备份码（备份码用 bcrypt hash 存储，`hashBackupCodeBcrypt`）
 
 ## SSRF 防护
 
 `server/src/utils/ssrfGuard.ts` 防止服务端请求伪造：
 - 默认阻止所有出站请求到私有/RFC-1918 IP 段
 - `ALLOW_INTERNAL_NETWORK=true` 可允许局域网访问（用于 Immich 等本地服务）
-- 回环地址和链路本地地址始终被阻止
+- 回环地址（`127.x`）与链路本地/元数据地址（`169.254.x`）始终被阻止
 
 ## 安全相关 HTTP 头
 

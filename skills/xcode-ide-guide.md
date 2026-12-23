@@ -6,8 +6,8 @@ sources:
   - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
   - "https://www.youtube.com/watch?v=kCjDulwChRQ"
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
-summary: Xcode 15 核心功能：界面导航区/编辑区/调试区、Preview Canvas 实时预览（比模拟器更高效）、项目配置、Swift Playground、Organizer、Xcode Cloud CI/CD。
+updated: 2026-12-23T02:15:18Z
+summary: Xcode 15 核心功能：界面导航区/编辑区/调试区、Preview Canvas 实时预览（比模拟器更高效）、项目配置、多平台单 target、Swift Playground、Organizer 四个分区、Xcode Cloud CI/CD。
 base_confidence: 0.86
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
@@ -21,7 +21,9 @@ provenance:
 
 # Xcode IDE 入门
 
-Xcode 15 是 Apple 官方 IDE，支持 Swift 5.9、iOS 17、macOS Sonoma SDK。
+Xcode 15 是 Apple 官方 IDE，包含 Xcode IDE、Swift、SwiftUI、C/C++/Objective-C 编译器、Instruments 分析工具、模拟器与最新 SDK。
+
+**Xcode 15 随附**：Swift 5.9，以及 iOS 17 / iPadOS 17 / tvOS 17 / watchOS 10 / visionOS 1.0 / macOS Sonoma 的 SDK。watchOS 与 tvOS 的模拟器 runtime 自 Xcode 14 起不再随包分发，需按需从 Xcode → Settings → Platforms 下载。
 
 ## 下载安装
 
@@ -84,9 +86,26 @@ Xcode 15 是 Apple 官方 IDE，支持 Swift 5.9、iOS 17、macOS Sonoma SDK。
 |---|---|
 | `AppDelegate.swift` | App 生命周期（UIKit），通常无需修改 |
 | `SceneDelegate.swift` | 窗口/Scene 管理（iOS 13+） |
-| `ContentView.swift` | SwiftUI 入口视图 |
-| `Assets.xcassets` | 图片/颜色资源管理 |
+| `ViewController.swift` | 默认视图控制器，负责该视图的生命周期与函数 |
+| `Main.storyboard` | 主界面，承载 ViewController 的 UI |
+| `Assets.xcassets` | 1x / 2x / 3x 多分辨率图片资源 |
 | `Info.plist` | App 权限声明（相机/位置/通知等） |
+
+书 ch1 的项目模板选的是 **Storyboard** 界面，所以默认生成的是上面这套。选 **SwiftUI** 界面时改为 `ContentView.swift` 入口视图；新建时还要在 **Life Cycle** 里二选一：SwiftUI App Lifecycle 或 UIKit App Delegate（选 Storyboard 时默认后者）。
+
+### Assistant Editor
+
+`Editor → Assistant` 打开双栏视图，让 Storyboard 画面与其对应的 view controller 文件并排显示，便于把界面元素连线到代码。书 ch1 还提到 assistant editor 会显示 build log timeline，用来定位运行时构建性能问题。
+
+### 多平台单 target（Xcode 15）
+
+Xcode 15 起可以用**一个 multiplatform target** 在 iOS / iPadOS / tvOS / macOS 之间共享项目设置与代码；**watchOS 仍需独立 target**。加 Mac destination 时三选一：
+
+- **Mac**：新写 macOS App，可用 AppKit + SwiftUI 全部 API（多平台 App 默认项）
+- **Mac Catalyst**：已有 iPad App 搬到 Mac，系统会改造 UIKit 组件外观，可能需要调整布局
+- **Designed for iPad**：iPad App 不想改动，直接在 Apple silicon Mac 上跑，保留 UIKit 组件原样
+
+跨平台代码里用到平台专属 API 时要用条件编译包起来，Xcode 构建时会报出这类 build-time 问题。
 
 ## 模拟器
 
@@ -104,6 +123,8 @@ Cmd+R → 启动模拟器运行 App
 | 模拟位置 | Debug → Simulate Location |
 | 模拟摇晃 | Device → Shake |
 | 清除 App 数据 | Device → Erase All Content |
+
+⚠️ **模拟器限制**：不支持网络通话、网络短信、蓝牙通信等依赖真实硬件的能力，这类功能必须上真机验证。
 
 ## Preview Canvas — 实时预览（推荐工作流）
 
@@ -170,6 +191,8 @@ Window → Organizer（Cmd+Opt+Shift+O）
 
 - **Archives**：所有 Archive 版本，可直接上传 App Store 或导出 IPA
 - **Crashes**：用户设备上传的崩溃报告（需 App Store 分发）
+- **Energy**：前台 CPU 占用超过 80% 且持续 3 分钟以上、或后台持续 1 分钟以上时，这里出现能耗日志
+- **Metrics**：用同一个 Apple ID 上传后，可在此查看 App Store 上的运行指标
 
 ## Xcode Cloud（CI/CD）
 

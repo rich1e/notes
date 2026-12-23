@@ -11,7 +11,7 @@ tags:
 sources:
   - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Trek 是一个自托管、实时协同旅行计划器，支持地图、预算、行李清单、日志和 AI MCP 接口，采用 NestJS + React + SQLite 技术栈。
 tier: core
 lifecycle: reviewed
@@ -38,6 +38,8 @@ snapshots:
 ---
 
 # Trek — 自托管实时协同旅行计划器
+
+> 核对基准：源快照根 `package.json` 的 `version` 为 **3.1.4**（Gitingest 2026-07-02）。
 
 **Trek** 是一个开源、自托管的实时协同旅行计划器。用户可以在自己的服务器上运行它，与团队成员实时协作管理旅行行程，支持地图、预算、行李清单、旅行日志和 AI 自动化（通过 MCP）。
 
@@ -102,7 +104,7 @@ ENCRYPTION_KEY=$(openssl rand -hex 32) docker run -d -p 3000:3000 \
   -v ./data:/app/data -v ./uploads:/app/uploads mauriceboe/trek
 ```
 
-首次启动后，访问 `http://localhost:3000`，Trek 会自动创建管理员账户（凭据输出到容器日志）。
+首次启动后，访问 `http://localhost:3000`，Trek 会自动创建管理员账户：若设置了 `ADMIN_EMAIL` / `ADMIN_PASSWORD` 就用它们，否则凭据打印到容器日志（`docker logs trek`）。
 
 ## 数据存储
 

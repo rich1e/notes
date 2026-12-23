@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-22T02:30:07Z
+updated: 2026-12-23T02:20:57Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-21] MAINTENANCE action=refresh_stale_core_batch2 pages_updated=39 files_modified=40 ...
-- [2026-12-21] QUERY query=magpie 中哪些设计比较有价值 result_pages=10 mode=normal ...
-- [2026-12-21] MAINTENANCE action=fix_broken_provenance_batch3 pages_repointed=28 pages_marked_gone=11 ...
+- [2026-12-22] MAINTENANCE action=trust_ledger_record_batch1 pages_recorded=4 reviewed_at=2026-12-21T17:12:39+08:00 ...
+- [2026-12-23] MAINTENANCE action=refresh_stale_core_batch4 pages_updated=10 pages_verified_against_source=10 ...
+- [2026-12-23] MAINTENANCE action=refresh_stale_core_batch5 pages=9 source=epub_ios17_app_development_for_beginners ...
 
 ## Active Threads
 

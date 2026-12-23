@@ -9,7 +9,7 @@ tags:
 sources:
   - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Trek 的插件系统允许管理员按需启用/禁用功能模块，每个插件有独立的数据库表、API 路由和前端组件，通过 addons 表中的 enabled 标志控制。
 tier: supporting
 lifecycle: reviewed
@@ -33,21 +33,27 @@ snapshots:
 
 # Trek 插件系统（Addon System）
 
+> 核对基准：源快照根 `package.json` 的 `version` 为 **3.1.4**（Gitingest 2026-07-02）；插件清单以 `seedAddons()` 的 `defaultAddons` 为准。
+
 Trek 采用**插件（Addon）架构**将可选功能模块化。管理员可在管理面板的 **Admin > Addons** 页面按需启用或禁用插件。
 
 ## 内置插件列表
 
-| 插件 | 功能 | 类型 |
-|---|---|---|
-| **Lists** | 行李清单 + 待办事项（含模板、成员分配、可选行李追踪） | global |
-| **Costs** | 费用追踪，含分摊和结算（谁欠谁）、多货币 | global |
-| **Documents** | 行程/地点/预订的文件附件 | global |
-| **Collab** | 群聊、笔记、投票、每日出行确认 | global |
-| **Vacay** | 个人假期规划，含日历、100+ 国家假日、结转追踪 | global |
-| **Atlas** | 已访问国家世界地图、愿望清单、旅行统计、连续追踪、液态玻璃 UI | global |
-| **Journey** | 杂志风格旅行日志，含条目、照片（Immich/Synology）、地图、心情 | global |
-| **AirTrail** | 连接自托管 AirTrail 实例，将航班导入并同步到预订 | global |
-| **MCP** | 通过 OAuth 2.1 将 Trek 暴露给 AI 助手（150+ 工具，30 个资源） | global |
+`seedAddons()` 写入 10 个默认插件，另有一次迁移补入 `memories`（显示名 **Photos**），合计 11 个：
+
+| id | 显示名 | 功能 | 类型 | 默认启用 | sort_order |
+|---|---|---|---|---|---|
+| `packing` | Lists | 行李清单 + 待办事项（含模板、成员分配、可选行李追踪） | trip | 是 | 0 |
+| `budget` | Costs | 费用追踪，含分摊和结算（谁欠谁）、多货币 | trip | 是 | 1 |
+| `documents` | Documents | 行程/地点/预订的文件附件 | trip | 是 | 2 |
+| `collab` | Collab | 群聊、笔记、投票、每日出行确认 | trip | 是 | 6 |
+| `memories` | Photos | 照片集成（由迁移补入，不在 `defaultAddons` 里） | trip | 否 | 7 |
+| `vacay` | Vacay | 个人假期规划，含日历、100+ 国家假日、结转追踪 | global | 是 | 10 |
+| `atlas` | Atlas | 已访问国家世界地图、愿望清单、旅行统计、连续追踪 | global | 是 | 11 |
+| `mcp` | MCP | 通过 OAuth 2.1 将 Trek 暴露给 AI 助手（150+ 工具，30 个资源） | integration | 否 | 12 |
+| `naver_list_import` | Naver List Import | 从共享的 Naver Maps 列表导入地点 | trip | 是 | 13 |
+| `airtrail` | AirTrail | 连接自托管 AirTrail 实例，把航班导入并同步到预订 | integration | 否 | 14 |
+| `journey` | Journey | 杂志风格旅行日志，含条目、照片（Immich/Synology）、地图、心情 | global | 否 | 35 |
 
 ## 数据库实现
 
@@ -72,8 +78,8 @@ CREATE TABLE addons (
 
 后端通过专用 Guard 实施插件门控：
 
-- `journey-addon.guard.ts` — Journey 插件门控
-- `airtrail-addon.guard.ts` — AirTrail 插件门控
+- `server/src/nest/journey/journey-addon.guard.ts` — Journey 插件门控
+- `server/src/nest/integrations/airtrail-addon.guard.ts` — AirTrail 插件门控
 
 Guard 在请求到达 Controller 之前检查 `addons` 表的 `enabled` 状态，插件未启用时返回 `404` 或 `403`。
 

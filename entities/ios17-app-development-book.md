@@ -5,8 +5,8 @@ tags: [ios, swift, swiftui, book, programming]
 sources:
   - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
-summary: Arpit Kulsreshtha 著，Packt 出版，覆盖 Swift 5.9、SwiftUI、Xcode 15 的 iOS 17 入门开发书，共19章。
+updated: 2026-12-23T02:15:18Z
+summary: Arpit Kulsreshtha 著，BPB Publications 出版（2024），覆盖 Swift 5.9、SwiftUI、Xcode 15 的 iOS 17 入门开发书，共19章。
 base_confidence: 0.83
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
@@ -39,8 +39,11 @@ relationships:
 # iOS 17 App Development for Beginners
 
 - **作者**：Arpit Kulsreshtha
+- **出版社**：BPB Publications（`dc:rights` = 2024 BPB Online）
 - **技术栈**：Swift 5.9、SwiftUI、Xcode 15
 - **系统要求**：macOS 13 Ventura 或更高；Apple ID；iOS 设备可选
+
+Xcode 15 随附 Swift 5.9，以及 iOS 17 / iPadOS 17 / tvOS 17 / watchOS 10 / visionOS 1.0 / macOS Sonoma 的 SDK。
 
 ## 章节结构
 
@@ -64,7 +67,7 @@ relationships:
 | Ch16 | [[references/ios-design-patterns|架构模式与反模式]] |
 | Ch17 | [[skills/ios-app-store-publishing|发布到 App Store]] |
 | Ch18 | Xcode Cloud CI/CD |
-| Ch19 | 新框架（RealityKit/VisionKit/ActivityKit） |
+| Ch19 | 新框架（RealityKit/VisionKit/ActivityKit/Symbols） |
 
 ## 关联页面
 

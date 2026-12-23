@@ -5,8 +5,8 @@ tags: [ios, concurrency, swift]
 sources:
   - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
-summary: GCD（Grand Central Dispatch）三种队列类型（主/全局/自定义）、QoS 优先级、DispatchGroup 等待多任务、NSOperation/BlockOperation 高级控制。
+updated: 2026-12-23T02:15:18Z
+summary: GCD（Grand Central Dispatch）三种队列类型（主/全局/自定义）、QoS 优先级、DispatchGroup 等待多任务、DispatchWorkItem、进程与线程、Run Loop 调度、Thread 类、NSOperation/BlockOperation 高级控制。
 base_confidence: 0.87
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
@@ -77,6 +77,8 @@ serialQueue.async { print("Task 1") }
 serialQueue.async { print("Task 2") }   // 等 Task 1 完成后执行
 ```
 
+`async` 把任务加入队列后**立即返回**；`sync` 则**等任务完成**才返回。往自定义并发队列派发用 `DispatchQueue(label:attributes:)` 传 `.concurrent`。
+
 ## Quality of Service（QoS）
 
 | 级别 | 用途 | 优先级 |
@@ -91,6 +93,8 @@ serialQueue.async { print("Task 2") }   // 等 Task 1 完成后执行
 let queue = DispatchQueue(label: "com.app.background", qos: .background)
 queue.async { analyticsService.flush() }
 ```
+
+⚠️ QoS 是给系统的**建议**，不是执行顺序的保证。系统如果判定更高效，仍可能先跑低优先级任务。
 
 ## DispatchGroup（等待多任务完成）
 
@@ -114,6 +118,22 @@ group.notify(queue: .main) {
     self.tableView.reloadData()
 }
 ```
+
+`enter()` / `leave()` 必须成对：请求开始前 `enter()`，完成回调里 `leave()`。除网络请求外也常用于文件操作、图片处理。
+
+## DispatchWorkItem
+
+把一段可异步执行的工作封装成对象，便于取消、等待、监听完成：
+
+```swift
+let workItem = DispatchWorkItem {
+    // 后台任务
+}
+let queue = DispatchQueue.global(qos: .background)
+queue.async(execute: workItem)
+```
+
+创建后既可调 `perform()` 直接执行，也可交给队列用 `async` / `sync` 调度；还支持取消、等待完成、监听完成。
 
 ## DispatchSemaphore（限制并发数）
 
@@ -148,6 +168,50 @@ func write(_ item: String) {
 }
 ```
 
+## 进程与线程
+
+- **进程（process）**：操作系统正在执行的程序，有独立内存空间。iOS 上每个 App 是独立进程，**不能访问其他 App 的内存**
+- **线程（thread）**：进程内的轻量执行单元。一个进程可有多个线程，各自独立运行，各有自己的栈与程序计数器，由操作系统随时调度
+
+## Run Loop 调度
+
+Run loop 负责管理任务与事件的执行：它不断监听用户输入、通知、定时器等事件，事件发生时组织对应的任务去处理。主线程上跑的是主 run loop，由 `CFRunLoop` 管理，通过 `CFRunLoopGetMain()` 获取。
+
+```swift
+let timer = Timer.scheduledTimer(timeInterval: 1, target: self,
+                                 selector: #selector(updateTimeLabel),
+                                 userInfo: nil, repeats: true)
+RunLoop.main.add(timer, forMode: .common)
+```
+
+`forMode:` 指定 run loop 模式，`.common` 是主 run loop 的默认模式。也可以自建线程 + run loop：
+
+```swift
+class MyThread: Thread {
+    override func main() {
+        let runLoop = RunLoop.current
+        runLoop.add(Port(), forMode: .default)
+        runLoop.run()
+    }
+}
+MyThread().start()
+```
+
+## Thread 类
+
+需要绕过 GCD 直接控制线程时用 `Thread`：
+
+```swift
+let newThread = Thread { print("Task running on new thread") }
+newThread.start()
+newThread.join()      // 等线程跑完再继续
+```
+
+注意事项：
+
+- `Thread` **不自动管理生命周期**，需要自己 start / stop；用 `isExecuting`、`isFinished` 查状态
+- 线程**退出后不能重启**，重复执行同一任务必须新建线程
+
 ## NSOperation / NSOperationQueue
 
 比 GCD 更高层的 API，支持**依赖关系**和**取消**：
@@ -165,6 +229,23 @@ queue.addOperations([op1, op2], waitUntilFinished: false)
 // 取消所有操作
 queue.cancelAllOperations()
 ```
+
+除了 `BlockOperation`，也可以继承 `NSOperation` 并重写 `main()`：
+
+```swift
+class CustomOperation: NSOperation {
+    var name: String
+    init(name: String) { self.name = name }
+
+    override func main() {
+        print("Starting operation: \(name)")
+        // 实际工作
+        print("Finished operation: \(name)")
+    }
+}
+```
+
+`NSOperationQueue` 负责为每个 operation 创建并管理线程细节。**同一时刻一个 operation 只能属于一个队列**，正在执行或已完成的 operation 不能再加入。
 
 ## GCD vs Swift Concurrency vs NSOperation
 

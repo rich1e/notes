@@ -5,8 +5,8 @@ tags: [ios, app-architecture, swift]
 sources:
   - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
-summary: iOS/Swift 设计模式速查：创建型（5种）、结构型（7种）、行为型（11种）GoF 23种模式 + iOS 常见反模式清单。
+updated: 2026-12-23T02:15:18Z
+summary: iOS/Swift 设计模式速查：GoF 23 种模式（创建型 5 / 结构型 7 / 行为型 11）+ iOS 反模式清单。书 ch16 只覆盖其中 14 种（5/4/5）与 7 个反模式，其余为 GoF 补充。
 base_confidence: 0.85
 lifecycle: reviewed
 lifecycle_changed: 2026-08-03
@@ -19,6 +19,8 @@ provenance:
 ---
 
 # iOS 设计模式速查
+
+**来源口径**：书 ch16 只讲 **14 种**——创建型 5（Prototype / Factory / Abstract factory / Builder / Singleton）、结构型 4（Facade / Adapter / Bridge / Decorator）、行为型 5（Template / State / Observer / Mediator / Iterator）。本页补齐了 GoF 的其余 9 种（结构型 Composite / Proxy / Flyweight，行为型 Delegate / Strategy / Command / Chain of Responsibility / Memento / Visitor），标注为 `^[GoF 补充，书未覆盖]`。
 
 ## 创建型模式（Creational）— 如何创建对象
 
@@ -80,6 +82,8 @@ struct AlertBuilder {
 
 ## 结构型模式（Structural）— 如何组合对象
 
+书 ch16 结构型只有 4 种：Facade、Adapter、Bridge、Decorator。下面 Composite / Proxy / Flyweight 为 GoF 补充。
+
 ### Adapter（适配器）
 
 将现有接口转换为客户端期望的接口：
@@ -123,11 +127,11 @@ class MediaManager {
 
 ### Composite（组合）
 
-将对象组合成树形结构，统一处理单个对象与组合：SwiftUI 的 `View` 体系就是 Composite。
+将对象组合成树形结构，统一处理单个对象与组合：SwiftUI 的 `View` 体系就是 Composite。^[GoF 补充，书未覆盖]
 
 ### Proxy（代理）
 
-为对象提供代理/占位符控制访问：
+为对象提供代理/占位符控制访问：^[GoF 补充，书未覆盖]
 
 ```swift
 // Lazy 加载代理
@@ -146,11 +150,13 @@ class LazyImageLoader {
 
 ### Flyweight（享元）
 
-共享大量细粒度对象：`UITableViewCell` 的重用池（`dequeueReusableCell`）。
+共享大量细粒度对象：`UITableViewCell` 的重用池（`dequeueReusableCell`）。^[GoF 补充，书未覆盖]
 
 ---
 
 ## 行为型模式（Behavioral）— 如何通信和协作
+
+书 ch16 行为型只有 5 种：Template、State、Observer、Mediator、Iterator。下面 Delegate / Strategy / Command / Chain of Responsibility / Memento / Visitor 为 GoF 补充。
 
 ### Observer（观察者）
 
@@ -159,7 +165,7 @@ class LazyImageLoader {
 ```swift
 // NotificationCenter（传统方式）
 NotificationCenter.default.addObserver(self, selector: #selector(handle),
-    name: .UIApplicationDidBecomeActive, object: nil)
+    name: UIApplication.didBecomeActiveNotification, object: nil)
 
 // Combine/SwiftUI（现代方式）
 @Published var items: [Item] = []   // items 变化时自动通知订阅者
@@ -167,7 +173,7 @@ NotificationCenter.default.addObserver(self, selector: #selector(handle),
 
 ### Delegate（委托）
 
-协议委托是 iOS 中最常见的通信模式：
+协议委托是 iOS 中最常见的通信模式：^[GoF 补充，书未覆盖]
 
 ```swift
 protocol TableDataDelegate: AnyObject {
@@ -186,7 +192,7 @@ class TableView {
 
 ### Strategy（策略）
 
-定义算法族，封装可互换：
+定义算法族，封装可互换：^[GoF 补充，书未覆盖]
 
 ```swift
 protocol SortStrategy {
@@ -204,7 +210,7 @@ class Sorter {
 
 ### Command（命令）
 
-将请求封装为对象，支持撤销/重做：
+将请求封装为对象，支持撤销/重做：^[GoF 补充，书未覆盖]
 
 ```swift
 protocol Command { func execute(); func undo() }
@@ -225,7 +231,7 @@ Swift `Sequence` 协议实现迭代器模式。
 
 ### Chain of Responsibility（责任链）
 
-请求沿链传递直到被处理：UIKit 的 **Responder Chain** 即此模式。
+请求沿链传递直到被处理：UIKit 的 **Responder Chain** 即此模式。^[GoF 补充，书未覆盖]
 
 ### State（状态）
 
@@ -242,11 +248,11 @@ enum CallState { case idle, ringing, active, onHold }
 
 ### Memento（备忘录）
 
-保存/恢复对象状态：iOS `UndoManager`。
+保存/恢复对象状态：iOS `UndoManager`。^[GoF 补充，书未覆盖]
 
 ### Visitor（访问者）
 
-在不修改类的情况下增加新操作：Swift `extension` 是一种类似机制。
+在不修改类的情况下增加新操作：Swift `extension` 是一种类似机制。^[GoF 补充，书未覆盖]
 
 ---
 
@@ -261,6 +267,20 @@ enum CallState { case idle, ringing, active, onHold }
 | Force Unwrap 泛滥 | `!` 遍布代码，运行时崩溃 | 可选绑定、guard let、`??` 默认值 |
 | Magic Number | 代码中硬编码数字/字符串 | 命名常量、枚举、Config 文件 |
 | God Object | 一个类知道太多/做太多 | 拆分职责，遵循单一职责原则 |
+
+### 书 ch16 的反模式清单
+
+ch16 列了 7 个反模式（正文写「mainly five」，实际列了 7 个；其中 Spaghetti 只列名、未展开）：
+
+- **God Object**：知道太多、做太多的对象，常充当整个代码的中心枢纽，导致高耦合。对策：封装、关注点分离、单一职责原则
+- **Singleton 反模式**：单例用不好会造成类间紧耦合、难以测试、扩展时成为瓶颈、牵一发动全身。对策：谨慎使用，先确认它真是合适解法
+- **Blob**：缺乏模块化、灵活性与复用性的单体设计，一个巨大类/模块承载大量功能且职责边界模糊。对策：拆成职责清晰的小组件
+- **Spaghetti**（书只列名，未展开）
+- **Golden Hammer**：团队对单一方案或工具过度依赖，对所有问题都用它，即使并不合适。后果是技术债累积、方案过时。对策：保持开放，定期重新评估工具
+- **Boat Anchor**：组织被过时或笨重的遗留系统/流程/技术拖住，效率下降、成本上升、敏捷性受限，还可能形成抗拒变化的文化。对策：定期评估并淘汰
+- **Dead Code**：不再使用或不再相关的代码。占用空间与内存、拖慢性能、让代码库难读，还可能藏着可被利用的旧漏洞。对策：定期 review 清理，配合清晰文档避免重复或遗留
+
+ch16 的判断口径：**过度使用任何模式都会让它变成反模式**（选择题答案指向 Singleton 与 Golden Hammer）。
 
 ---
 

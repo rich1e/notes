@@ -9,7 +9,7 @@ tags:
 sources:
   - _raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)
 created: 2026-07-02T01:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Zustand 是 pmndrs 出品的小型 React 状态管理库，基于简化 Flux 原则，无需 Provider，以 Hook 为核心 API，支持 Vanilla/React 双模式。
 tier: core
 lifecycle: reviewed
@@ -49,7 +49,7 @@ snapshots:
 - **选择器订阅** — 组件只订阅关心的 state 切片，其他部分变化不触发重渲染
 - **React 外可用** — 通过 `createStore()` 创建无 React 依赖的 vanilla store
 - **中间件系统** — 通过类型安全的中间件链扩展能力（persist、devtools、immer 等）
-- **极小体积** — bundle size 约 1KB（gzip）
+- **极小体积** — README 只承诺 “Tiny bundle size with zero config”，未给具体字节数
 
 ## 解决的问题
 
@@ -61,8 +61,12 @@ Zustand 明确处理了 React 状态管理的三个经典难题：
 
 ## 版本历史要点
 
-- **v4** — 引入 `useStore` hook 用于 vanilla store；推荐用 `createStore` 替代 `createContext`
-- **v5** — 默认移除自定义 equality function；`createWithEqualityFn` 作为显式替代
+> 核对基准：源快照 `package.json` 的 `version` 为 **5.0.14**（Gitingest 2026-07-02）。
+
+- **v4** — 破坏性变更只在类型：`create<T, ...>(...)` 改为 `create<T>()(...)`，`StateCreator` 的类型参数换成 `Mis` / `Mos` mutator 元组；`useStore` hook 自 v4 起可配 vanilla store 使用
+- **v5** — `create` 不再支持自定义 equality function，改用 `zustand/traditional` 的 `createWithEqualityFn`（或 `useShallow`）；同时 drop default exports、React 18 最低、`use-sync-external-store` 变 peer dependency、TypeScript 4.5 最低、去掉 UMD/SystemJS 与 ES5、重组 package.json entry points、收紧 `setState` replace 类型、persist 行为变更、选择器必须返回稳定引用（否则可能无限循环）
+
+`createContext` 并未被 v4/v5 废弃：官方 `initialize-state-with-props` 与 `nextjs` 指南仍用 vanilla store + Context 做按请求隔离。
 
 ## 与同类库对比
 

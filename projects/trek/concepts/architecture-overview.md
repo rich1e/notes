@@ -10,7 +10,7 @@ tags:
 sources:
   - "_raw/_archived/trek.md (Gitingest export, 2026-07-02)"
 created: 2026-07-02T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Trek 采用前后端分离的 monorepo 架构，NestJS 模块化后端 + React SPA 前端，通过构建脚本将 client/dist 复制到 server/public 实现单容器部署。
 tier: core
 lifecycle: reviewed
@@ -37,6 +37,8 @@ snapshots:
 ---
 
 # Trek 架构概览
+
+> 核对基准：源快照根 `package.json` 的 `version` 为 **3.1.4**（Gitingest 2026-07-02）。
 
 ## Monorepo 布局
 
@@ -87,7 +89,7 @@ http.Server
 | journey | `journey.module` | 旅行日志 |
 | atlas | `atlas.module` | 已访问国家地图 |
 | vacay | `vacay.module` | 假期规划 |
-| mcp | MCP 服务器 | AI 接口（OAuth 2.1） |
+| mcp | 无独立 module | MCP 走路由挂载（`app.post('/mcp', mcpHandler)` 等），OAuth 2.1 鉴权 |
 | oauth | `oauth.module` | OAuth 2.1 授权服务器 |
 | oidc | `oidc.module` | OIDC 提供商集成 |
 | files | `files.module` | 文件上传管理 |
@@ -98,16 +100,18 @@ http.Server
 | notifications | `notifications.module` | 邮件/Webhook/ntfy/应用内通知 |
 | admin | `admin.module` | 管理面板 API |
 
+快照里 `server/src/nest/` 下共 **34** 个 `*.module.ts`，上表未列出的还有：`addons`、`airports`、`assignments`、`booking-import`、`categories`、`config`、`database`、`integrations/airtrail`、`photos`、`settings`、`share`、`system-notices`、`tags`、`todo`。
+
 ### 中间件 Pipeline
 
 ```
 请求
-  ↓ globalMiddleware (CORS, CSP, HSTS, 日志)
-  ↓ auth.guard (JWT 验证 / Cookie / OIDC)
-  ↓ mfaPolicy.guard (MFA 执行)
-  ↓ tripAccess.guard (行程权限验证)
-  ↓ idempotency.interceptor (幂等性键去重)
-  ↓ validate.pipe (Zod schema 验证)
+  ↓ server/src/middleware/globalMiddleware.ts（CORS、CSP、HSTS、日志）
+  ↓ server/src/nest/auth/{jwt-auth,cookie-auth,optional-jwt}.guard.ts（JWT / Cookie 验证）
+  ↓ server/src/middleware/mfaPolicy.ts（enforceGlobalMfaPolicy，MFA 执行）
+  ↓ server/src/middleware/tripAccess.ts（行程权限验证）
+  ↓ server/src/nest/common/idempotency.interceptor.ts（幂等性键去重）
+  ↓ server/src/nest/common/zod-validation.pipe.ts（Zod schema 验证）
   ↓ Controller
   ↓ Service（业务逻辑）
   ↓ better-sqlite3（同步 SQLite）
@@ -128,7 +132,7 @@ store/          # Zustand 状态管理（tripStore / authStore / ...）
 repo/           # API 调用层 + 离线降级（withOfflineFallback）
 sync/           # 离线同步引擎（mutationQueue/tripSyncManager）
 hooks/          # 跨组件共享 hooks
-i18n/           # 国际化（20 种语言）
+i18n/           # 国际化（21 种语言；语言注册表在 @trek/shared）
 db/             # Dexie IndexedDB（离线存储）
 ```
 

@@ -10,7 +10,7 @@ tags:
 sources:
   - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Zustand 推荐的模式：Slices 拆分大型 store、Flux 风格 colocate actions、外部 actions 模式、状态重置、Map/Set 使用、URL hash 同步等。
 tier: supporting
 lifecycle: reviewed
@@ -79,7 +79,7 @@ export const setText = (text) => useBoundStore.setState({ text })
 ```
 
 **优势：** 无需 Hook 就能调用（非 React 环境、事件处理器中）；方便代码分割。  
-**劣势：** 封装性差，状态和行为分离，代码分散。
+**取舍：** 官方 `practice-with-no-store-actions` 明确写「this pattern doesn't offer any downsides」，只是有人偏好共置带来的封装性。
 
 ## Slices 模式 — 拆分大型 Store
 
@@ -139,37 +139,47 @@ export const createBearSlice = persist((set) => ({ bears: 0 }), { name: 'bears' 
 
 ### 单 Store 重置
 
-```js
-const initialState = { salmon: 0, tuna: 0 }
+官方 `how-to-reset-state` 的写法是读 `store.getInitialState()`，不必自己复制一份初始状态：
 
-const useFishStore = create((set) => ({
-  ...initialState,
-  reset: () => set(initialState),  // 重置到初始值
+```ts
+const useSomeStore = create<State & Actions>()((set, get, store) => ({
+  // your code here
+  reset: () => set(store.getInitialState()),
 }))
 ```
 
 ### 重置所有 Store（多 store 场景）
 
-```js
-// 维护所有 store 的重置函数列表
-const resetters = []
+官方做法是包装 `create`，把每个 store 的重置函数收进一个 `Set`：
 
-// 每个 store 注册自身的重置函数
-export const useBearStore = create((set) => {
-  const initialState = { bears: 0 }
-  resetters.push(() => set(initialState))
-  return { ...initialState, addBear: () => set(s => ({ bears: s.bears + 1 })) }
-})
+```ts
+import type { StateCreator } from 'zustand'
+import { create: actualCreate } from 'zustand'
 
-// 全局重置
-export const resetAllStores = () => resetters.forEach(reset => reset())
+const storeResetFns = new Set<() => void>()
+
+const resetAllStores = () => {
+  storeResetFns.forEach((resetFn) => {
+    resetFn()
+  })
+}
+
+export const create = (<T>() => {
+  return (stateCreator: StateCreator<T>) => {
+    const store = actualCreate(stateCreator)
+    storeResetFns.add(() => {
+      store.setState(store.getInitialState(), true)
+    })
+    return store
+  }
+}) as typeof actualCreate
 ```
 
 ### 使用 replace=true 完全重置
 
 ```js
-// ⚠️ 会清除 actions，只在确认状态结构一致时使用
-store.setState(initialState, true)
+// replace=true = 整体替换、不做浅合并；配合 getInitialState() 时 actions 本来就在初始状态里，不会被清掉
+store.setState(store.getInitialState(), true)
 ```
 
 ## Map 和 Set 的使用

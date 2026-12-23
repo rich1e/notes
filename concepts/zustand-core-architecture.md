@@ -8,7 +8,7 @@ tags:
 sources:
   - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Zustand 的 vanilla 核心是约 30 行代码：一个闭包持有 state + listeners Set，setState 做浅合并并通知订阅者，StoreApi 是唯一的公共接口。
 tier: supporting
 lifecycle: reviewed
@@ -40,12 +40,14 @@ Zustand 的代码分为两层：
 
 ```
 zustand/
+├── index.ts        ← 入口：re-export vanilla.ts + react.ts
 ├── vanilla.ts      ← 核心：无 React 依赖，纯 JS store 引擎
 ├── react.ts        ← React 层：将 vanilla store 绑定到 React Hook
 ├── traditional.ts  ← 传统层：支持自定义 equalityFn 的版本
 ├── shallow.ts      ← re-export vanilla/shallow + react/shallow
+├── types.d.ts      ← 仅声明 ImportMeta.env，非公开类型
 ├── middleware.ts   ← re-export 所有中间件
-└── middleware/
+├── middleware/
     ├── combine.ts
     ├── devtools.ts
     ├── immer.ts
@@ -53,13 +55,19 @@ zustand/
     ├── redux.ts
     ├── ssrSafe.ts
     └── subscribeWithSelector.ts
+├── react/
+│   └── shallow.ts  ← useShallow
+└── vanilla/
+    └── shallow.ts  ← shallow 比较函数
 ```
 
-导入路径映射：
-- `zustand` → `react.ts`（带 React 绑定）
+导入路径映射（`package.json` 的 `exports` 用 `"./*"` 通配，按文件路径解析）：
+- `zustand` → `index.ts` → 同时 re-export `vanilla.ts` 与 `react.ts`（`createStore` / `create` / `useStore` 都可从根导入）
 - `zustand/vanilla` → `vanilla.ts`（无 React 依赖）
 - `zustand/middleware` → `middleware.ts`
-- `zustand/react/shallow` → `react/shallow.ts`
+- `zustand/traditional` → `traditional.ts`（`createWithEqualityFn` / `useStoreWithEqualityFn`）
+- `zustand/react/shallow` → `react/shallow.ts`（`useShallow`）
+- `zustand/vanilla/shallow` → `vanilla/shallow.ts`（`shallow`）
 
 ## StoreApi 接口
 

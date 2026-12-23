@@ -6,7 +6,7 @@ sources:
   - "buckets/books/iOS 17 App Development for Beginners Get started with iOS app development using Swift 5.9, SwiftUI, and Xcode 15 (Arpit Kulsreshtha) (z-library.sk, 1lib.sk, z-lib.sk).epub"
   - "https://www.youtube.com/watch?v=kCjDulwChRQ"
 created: 2026-07-01T00:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:15:18Z
 summary: Swift 5.9 核心特性：类型系统、变量声明、集合类型、控制流、闭包、可选值与协议导向编程（函数式语言，非 OOP）。
 base_confidence: 0.90
 lifecycle: reviewed
@@ -187,7 +187,7 @@ Swift 的设计哲学与传统 OOP（Java/Python）有根本区别：
 
 - **主要数据结构是 `struct`**，而非 `class`。`struct` 是值类型，赋值时复制而非共享引用。
 - **"获得能力"通过遵从协议（conforming to protocols）实现**，而非通过继承父类。遵从一个协议可自动获得数百个附属函数（来自标准库的协议扩展）。
-- 函数式风格：`map/filter/reduce` + 不可变优先（`let` 优于 `var`）。^[inferred from CS193P Lecture 1]
+- 函数式风格：`map/filter/reduce` + 不可变优先（`let` 优于 `var`）。^[inferred from CS193P Lecture 1；书 ch4 另有「Protocol oriented programming」小节可佐证]
 
 SwiftUI 本身就是这个设计的集中体现：每个视图是遵从 `View` 协议的 `struct`，而不是继承 `UIView`。
 
@@ -211,7 +211,7 @@ struct Circle: Drawable {
 }
 ```
 
-遵从 `View` 协议的 `struct` 即可获得 SwiftUI 所有布局、动画、状态管理函数，无需继承任何基类。这正是 Paul Hegarty（CS193P）强调"SwiftUI 不是 OOP"的原因。^[inferred]
+遵从 `View` 协议的 `struct` 即可获得 SwiftUI 所有布局、动画、状态管理函数，无需继承任何基类。这正是 Paul Hegarty（CS193P）强调"SwiftUI 不是 OOP"的原因。^[inferred；书 ch4「Protocols, Extensions, and Error Handling」同样以协议扩展作为获得默认实现的主要手段]
 
 ## 关联页面
 

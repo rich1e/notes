@@ -9,7 +9,7 @@ tags:
 sources:
   - "_raw/_archived/zustand.md (Gitingest export, pmndrs/zustand, 2026-07-02)"
 created: 2026-07-02T01:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-23T02:03:52Z
 summary: Zustand 中间件通过高阶函数包装 StateCreator，用 StoreMutators 接口在类型层面注册变换，支持任意链式组合，内置 persist/devtools/immer/redux 等。
 tier: supporting
 lifecycle: reviewed
@@ -60,8 +60,8 @@ const myMiddleware = (config) => (set, get, api) => {
 Zustand 使用 **module augmentation** 让中间件在类型层面注册自身：
 
 ```typescript
-// 每个中间件在 vanilla.ts 中扩展全局接口
-declare module 'zustand/vanilla' {
+// 每个中间件文件各自扩展全局接口（源码里写的是相对路径 '../vanilla'）
+declare module '../vanilla' {
   interface StoreMutators<S, A> {
     'zustand/persist': WithPersist<S, A>
     'zustand/devtools': WithDevtools<S>
