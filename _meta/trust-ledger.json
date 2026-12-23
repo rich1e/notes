@@ -3634,8 +3634,8 @@
     },
     "synthesis/concepts-agent-operating-system \u00d7 concepts-deterministic-agent-memory.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:3671d90939a91cc186437d90a8e4463061e638097fdd77eb29d83fc5cb175097",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:0481b6eefd535654b01ad3fcf7aa2b5b4a1ec560b1d031404d3b75b432b8bedf",
+      "reviewed_at": "2026-12-23T03:28:14Z",
       "reviewed_confidence": 0.55
     },
     "synthesis/concepts-agent-operating-system \u00d7 concepts-worktree-durable-lease.md": {
@@ -3844,8 +3844,8 @@
     },
     "synthesis/concepts-design-system-as-ai-context \u00d7 entities-google-stitch.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:c9630eb74efe70529a96a4ff5731446068a5fad87b1ce2d168b1089f3c8f9ebc",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:cdb34c2956ee269e6f9b00b389712366fe4f2481faf97ea66b1db66371db816d",
+      "reviewed_at": "2026-12-23T03:28:14Z",
       "reviewed_confidence": 0.55
     },
     "synthesis/concepts-deterministic-agent-memory \u00d7 concepts-claude-mem-memory-architecture.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T03:16:18Z",
+  "reviewed_at": "2026-12-23T03:28:14Z",
   "schema_version": 1
 }

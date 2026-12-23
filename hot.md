@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-23T03:21:01Z
+updated: 2026-12-23T03:30:47Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] MAINTENANCE action=refresh_stale_core_batch6 pages_updated=6 pages_verified_against_source=6 ...
 - [2026-12-23] MAINTENANCE action=refresh_stale_core_batch7 pages_updated=7 pages_verified_against_source=7 ...
 - [2026-12-23] REFRESH batch=8 pages=3 cluster=swiftui-rich-text ...
+- [2026-12-23] REFRESH batch=9 pages=2 cluster=synthesis-local-sources ...
 
 ## Active Threads
 
@@ -27,7 +27,7 @@ generated_by: obsidian-wiki memory hot
 
 ## Key Takeaways
 
-SwiftUI 图文混排 3 页已按本地源复核。dayfold 的 attachment 宽度修复是把 containerWidth 从 bounds.width 换成 textContainer.size.width(兜底 bounds.width - insetH - padding),不是旧页写的 bounds.width = textContainer.size.width - padding*2;但姊妹页明令「绝不回读 textContainer.size.width」,两页同为 2026-09-02,冲突未解决,已记为 Contradiction 3。Text(AttributedString) 只读,旧矩阵把可编辑标成 ✅ 是硬错误。MarkdownUI 已 maintenance mode(Open Question #4 闭合),继任 Textual 需 iOS 18+。dayfold 阶段 H 最终态:intrinsicContentSize 横向锁 noIntrinsicMetric、ScrollViewReader 整段移除、最小高度 320→120、返工 5 轮前 4 轮都改错了方向(上游宽度),只有拦住向 SwiftUI 汇报宽度才止住。
+批 9 刷了两页 vault 页作源的合成页(AOS × 确定性 agent 记忆、设计系统作为 AI 上下文 × Google Stitch),源全是 vault 内已 review 页。修掉的硬错误:AOS 已在 2026-12-18 重写成五层 memory 分工 + compact 同步点 + 事件驱动,不再是「进程 / 文件锁 / 系统调用」哲学框架;OpenLore 索引是 .openlore/ JSON(无锁),SQLite 属 claude-mem;「vault 唯一走完 哲学→实体→skill→合成 四层」不成立(claude-mem、treehouse 同样四层);Stitch 是 Google Labs 的 Web 工具,输出结构化 HTML/CSS + DESIGN.md,不是 Figma plugin 也不产出 Figma 原型;figwright 是独立的 Figma 双向 MCP server,与 Stitch 可串联而非复用协议;「MCP 鉴权 token 与 AI 生成 token 的双层经济」把凭证 token 与 LLM token 成本混为一谈。共现页按框架重算:AOS×DAM 13→25、设计系统×Stitch 10→14。Agent Teams 的「tmux pane 隔离域」也已过时(2 种显示模式 / 4 个 teammateMode 值,默认 in-process)。
 
 ## Flagged Contradictions
 
