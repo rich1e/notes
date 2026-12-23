@@ -226,9 +226,9 @@
     },
     "concepts/capability-seam.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:757ab5e1f2018f37c4a6211ab65ae9a617ddc27a82947270012045271647bc65",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.75
+      "material_fingerprint": "sha256:c50b0baffdf675066c8dc9adc621188a512200679dfc630927024655dc004b8d",
+      "reviewed_at": "2026-12-23T08:06:09Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/cdp-cookie-extraction.md": {
       "lifecycle": "reviewed",
@@ -418,9 +418,9 @@
     },
     "concepts/durable-session-log.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2acba406edf60e42b473c79491c64062746aeaac47c57dfe1029de19d970f8de",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.78
+      "material_fingerprint": "sha256:64904d6bdf6b6320815f9da5d60464cfd1f0af5fd0bf7a9d51bf660af048c851",
+      "reviewed_at": "2026-12-23T08:06:09Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/emotion-wave-visualization.md": {
       "lifecycle": "reviewed",
@@ -1168,9 +1168,9 @@
     },
     "concepts/turn-step-flow.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:94fa1a3a12b7cf85710ada2e1489f893541801f2bcfc804d49783e19cbac4901",
-      "reviewed_at": "2026-12-22T06:30:17Z",
-      "reviewed_confidence": 0.78
+      "material_fingerprint": "sha256:eb180ce83cbbaccce592437c82ae4d06b15eb5d2781ac2793279e9169c581de2",
+      "reviewed_at": "2026-12-23T08:06:09Z",
+      "reviewed_confidence": 0.85
     },
     "concepts/twelve-emotion-energy-valence-grid.md": {
       "lifecycle": "reviewed",
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T07:54:03Z",
+  "reviewed_at": "2026-12-23T08:06:09Z",
   "schema_version": 1
 }
