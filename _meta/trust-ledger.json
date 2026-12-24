@@ -2176,44 +2176,44 @@
     },
     "projects/flow-design-system/concepts/ai-component-library-runtime.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:bb31887e69ba77fd7f329d4c29a156a3b81adef4e61009601ec451007291eea3",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:96db61b868e48ea1f87215557f86d3858379822c752ed3dadd4085b9db118ecf",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.88
     },
     "projects/flow-design-system/concepts/ai-vs-core-component-source-routing.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2d2f8771cbdd663c241f5921e149f4d29ccf6f408db29d937e511810a8b19acb",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:ba0546597b1e1dd1a7950644775b2c02239a66ee77916246f96573068ced0d40",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/concepts/designable-iframe-component-bridge.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:10980e402b77ff87a2a498d8522179ebaf98b4e2b1860e26c25a47d6c458b18e",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:5433f67defe68464cf1f44730185ae3bd1c18c3fbb25ee095389350ed16dde8d",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2ad5612850dbab1be2995f300fafa2a89cafbf05cf2af4d4be554c7377a69db5",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:84259ced51fcf99c2ca8ee0013e55ab36bd32cc01c32f67a1fd2dfb4522795f9",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/concepts/triple-repo-component-contract.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:6028b3760ac2e54a2ea2119de993c490c6c6e89d96184cdb93c2b09a491cb6ba",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:8e8c47707ff4c48addc4cd20edc1ab2e3964bc3e1aafafdc58c7982bfb8594d3",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.88
     },
     "projects/flow-design-system/flow-design-system.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:b8fcad56ba0fba1947e18e370ceabe4e8550ccd7f166a16e830f019ce8c91e64",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:2c1426b62f52ceab08ddb0ac28121ba0a3c2dc700573a95f30365ce97c0d6c78",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2ee83819aa243d8ed4866afaaedc102b27e3a26b7cd9c0e9dc9bcb8e58f104e9",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:d3df7c3a8deee7ba8597bd4c3464b99bab218af3a93790a3b4eba6d3518a2254",
+      "reviewed_at": "2026-12-24T03:10:55Z",
       "reviewed_confidence": 0.88
     },
     "projects/jrfed-zaxd-mediation-tool/concepts/chrome-extension-architecture.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-23T10:33:49Z",
+  "reviewed_at": "2026-12-24T03:10:55Z",
   "schema_version": 1
 }

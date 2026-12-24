@@ -8,9 +8,9 @@ tags:
   - formily
   - ai-coding
 sources:
-  - "gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
+  - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-08-07T15:38:09Z
+updated: 2026-12-24T03:09:45Z
 summary: 在ACME 司 商品中心新增一个 display 类业务组件（如 terms-card）的 9 步可执行清单：核心仓建目录与 6 文件、注册到 preview/config.ts、tsc 校验、BFF 仓建 config+schema、注册到 components/index.ts、curl 验证 query-config、改 proxy target 联调、强制刷新验证、改回 target。
 tier: core
 lifecycle: reviewed
@@ -34,6 +34,8 @@ relationships:
     type: related_to
   - target: "[[projects/flow-design-system/concepts/dynamic-require-resolveweak-loading]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/2026-08-07-153809-flowimage-1|2026-08-07-153809-flowimage-1]]"
 ---
 
 # 新增业务组件三仓 SOP — 实操清单

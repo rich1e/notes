@@ -8,9 +8,9 @@ tags:
   - ai-coding
   - protocol-design
 sources:
-  - "gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
+  - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-08-07T15:38:09Z
+updated: 2026-12-24T03:09:45Z
 summary: ACME 司 商品中心新增一个 display 业务组件的 9 步 SOP：核心仓建目录+config/schema/tsx/index/样式、设计器仓注册+索引+分类、AI 后端仓建 config/schema+汇总、最终 ts/curl 验证。三方 `name` 字段与目录名严格对齐。
 tier: core
 lifecycle: reviewed
@@ -34,6 +34,8 @@ relationships:
     type: related_to
   - target: "[[concepts/ai-tool-specialization]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/2026-08-07-153809-flowimage-1|2026-08-07-153809-flowimage-1]]"
 ---
 
 # 三仓组件注册契约 — 新增业务组件的 9 步 SOP

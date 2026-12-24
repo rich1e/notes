@@ -8,9 +8,9 @@ tags:
   - f2e
   - protocol-design
 sources:
-  - "gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
+  - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-08-07T15:38:09Z
+updated: 2026-12-24T03:09:45Z
 summary: acme-dplatform-flow-v2-core 运行时通过 `require.resolveWeak('@/modules/template/builtin-components/<name>')` 按目录名动态加载业务组件的 `index.ts`，新增组件无需改运行时入口；与 `preview/config.ts` 的 `components` 白名单（设计器可见性）配合实现「零注册中心」组件系统。
 tier: core
 lifecycle: reviewed
@@ -32,6 +32,8 @@ relationships:
     type: related_to
   - target: "[[entities/chezmoi]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/2026-08-07-153809-flowimage-1|2026-08-07-153809-flowimage-1]]"
 ---
 
 # 动态 require.resolveWeak 加载 — 业务组件按目录名发现

@@ -29,7 +29,7 @@
       "topic": "外星人笔记本 ThrottleStop 降压降温"
     }
   ],
-  "last_updated": "2026-12-21T07:58:04Z",
+  "last_updated": "2026-12-24T03:09:45Z",
   "notes": {
     "last_updated_bump_2026-10-22": "last_updated 手工推进到本次 ingest 之后。此字段没有任何代码写入(cache-update / memory sync 均不碰它),而 daily-update.sh 的「有新源了吗」探测器恰恰以它为基准 —— 字段不推进就会把已摄入的源误报成 stale。本仓库里 daily-update.sh 的路径解析是相对当前工作目录的,而 launchd 任务的 CWD 是 /,所以 manifest 从未被真正读过,探测器一直报「up to date」。2026-10-22 同时把全局 config 的 OBSIDIAN_VAULT_PATH 从 '.' 改成绝对路径,探测器这才真正开始工作;两者必须一起修,否则会从「永远说没变化」变成「永远说有 10 个变化」。下一次 cache-update 后仍需手工推进本字段。",
     "manifest_drift_2026-09-06": "Drift detected: stats.total_pages was 458 but vault has 524 real-content pages. Cause: pages added externally between sessions (cross_vault_import, manual write, ai-cli / git pull of _meta/ templates) without going through wiki-ingest cache-update. Action: stats reconciled to real_pages on 2026-09-06; sources dict continues to track ingest provenance for the 105 sources it has, but does NOT claim to enumerate all 524 pages. Future ingests will continue to record sources as before; orphan drift will recur until explicit reconciliation runs."
@@ -128,7 +128,7 @@
         "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading",
         "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop"
       ],
-      "source": "_raw/2026-08-07-153809-flowimage-1.txt"
+      "source": "_raw/_archived/2026-08-07-153809-flowimage-1.md"
     },
     "https://gbatemp.net/threads/help-wanted-how-to-access-the-bios-menu-of-neods-neogeo-for-ds.612585/": {
       "content_hash": "sha256:0be77a8a0a961f8674d3832c7eb5d7a59f563db4067722c0d3bdc4cf621ed1e1",
@@ -2111,10 +2111,12 @@
       ],
       "project": null
     },
-    "gone:_raw/2026-08-07-153809-flowimage-1.txt": {
-      "archived_to": null,
+    "_raw/_archived/2026-08-07-153809-flowimage-1.md": {
+      "archived_to": "_raw/_archived/2026-08-07-153809-flowimage-1.md",
+      "anonymized": true,
       "capture_source": "claude-session",
-      "content_hash": "sha256:3eb2a358157367999a909b1732776d415fb46864df42b557a2d6e4fbe6086dd2",
+      "content_hash": "sha256:ce5a9bb82f5a7bc0e54d3ac178e1cca626253f90efa3ddccd19237bebdd275f2",
+      "original_content_hash": "sha256:3eb2a358157367999a909b1732776d415fb46864df42b557a2d6e4fbe6086dd2",
       "ingested_at": "2026-08-07T15:38:09Z",
       "last_ingested": "2026-08-07T15:38:09Z",
       "modified_at": "2026-08-07T15:38:09Z",
@@ -2136,11 +2138,11 @@
         ".manifest.json"
       ],
       "project": "flow-design-system",
-      "raw_missing_after_ingest": "原始 transcript 在 2026-08-07 ingest 后无法定位到磁盘（疑似外力删除/移动）；content_hash 仍保留以证明 distillation 真实发生过；wiki 页 7 张已完整保留。",
-      "size_bytes": 88745,
+      "restored_at": "2026-12-24T03:09:45Z",
+      "size_bytes": 89168,
+      "original_size_bytes": 87580,
       "source_type": "user_draft",
-      "source_unavailable": true,
-      "note": "源文件为临时目录里的 gitingest 转储，已不可恢复；知识页与项目条目 projects.flow-design-system 均保留 provenance。改用伪键以避免被 cache-check 误报为 vault 内文件丢失。"
+      "note": "2026-12-24 恢复：原始 transcript 在 vault 外 ~/workspace/file/ 找到，sha256 与本条原 content_hash 逐字节一致；按 log.md 2026-08-07 的脱密映射入库为 _raw/_archived/2026-08-07-153809-flowimage-1.md（脱密副本 + 1 处 Figma key 屏蔽），原 hash 与原 size 保留在 original_* 字段。7 张 wiki 页 sources 已从 gone: 改指归档路径并补 snapshots。"
     },
     "_raw/_archived/2026-10-22-shell-tooling-shellcheck-shfmt-bats.md": {
       "content_hash": "99d6fabbc976507e1407d953fe35fd333d23a3837f1a70c1aa4f72d68c78a90d",

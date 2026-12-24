@@ -8,9 +8,9 @@ tags:
   - designable
   - ai-coding
 sources:
-  - gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)
+  - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-08-07T15:38:09Z
+updated: 2026-12-24T03:09:45Z
 summary: ACME 司 商品中心（保单投保页/落地页）模板组件系统：3 仓协作——核心运行时（flow-v2-core）+ 设计器（flow-v2）+ AI 组件库后端（goods-ai）。新增一个 display 类业务组件需在 3 仓分别注册，组件名与 schema 三方严格对齐。
 tier: core
 lifecycle: reviewed
@@ -36,6 +36,8 @@ relationships:
     type: related_to
   - target: "[[concepts/design-system-as-ai-context]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/2026-08-07-153809-flowimage-1|2026-08-07-153809-flowimage-1]]"
 ---
 
 # 商品中心模板组件系统

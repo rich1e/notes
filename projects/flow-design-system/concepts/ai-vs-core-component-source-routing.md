@@ -7,9 +7,9 @@ tags:
   - f2e
   - design-system
 sources:
-  - "gone:_raw/2026-08-07-153809-flowimage-1.txt (Claude Code 多仓会话, 2026-08-07)"
+  - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-11-13T04:27:55Z
+updated: 2026-12-24T03:09:45Z
 summary: 设计器侧组件面板的数据源由 `shouldUseAiComponentLibrary()` 决定：tenantFrom ∈ {tenantA, tenantB} 且 versionNum≠3 且 gcVersion≠v3 → 走 AI 后端 query-config；否则走 iframe postMessage 的 CORE 源。`engine.resource.from()` 透明消费两源。
 tier: core
 lifecycle: reviewed
@@ -31,6 +31,8 @@ relationships:
     type: related_to
   - target: "[[concepts/auth-status-semantics]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/2026-08-07-153809-flowimage-1|2026-08-07-153809-flowimage-1]]"
 ---
 
 # AI 源 vs CORE 源 — 设计器组件面板的双源路由
