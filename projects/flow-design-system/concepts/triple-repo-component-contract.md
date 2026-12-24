@@ -10,8 +10,8 @@ tags:
 sources:
   - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-12-24T03:09:45Z
-summary: ACME 司 商品中心新增一个 display 业务组件的 9 步 SOP：核心仓建目录+config/schema/tsx/index/样式、设计器仓注册+索引+分类、AI 后端仓建 config/schema+汇总、最终 ts/curl 验证。三方 `name` 字段与目录名严格对齐。
+updated: 2026-12-24T06:35:26Z
+summary: ACME 司 商品中心新增一个 display 业务组件的 SOP：核心仓 9 步（建目录 + config/schema/tsx/index/样式、preview/config.ts 注册、llm-wiki 文档 + 索引 + 分类、tsc 校验），AI 后端仓建 config/schema + 汇总，设计器仓无注册入口；最终 ts/curl 验证。三方 `name` 字段与目录名严格对齐。
 tier: core
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -40,7 +40,7 @@ snapshots:
 
 # 三仓组件注册契约 — 新增业务组件的 9 步 SOP
 
-> CLAUDE.md 第 274 行「新增业务组件需在 `src/modules/template/builtin-components/` 注册，并保证组件类型与设计器侧一致」只有一句话，但**实际涉及的工位跨 3 个工程、共 9 步**。本页是这 9 步的展开版。
+> CLAUDE.md 第 274 行「新增业务组件需在 `src/modules/template/builtin-components/` 注册，并保证组件类型与设计器侧一致」只有一句话。源里给出的 9 步表**全部在核心仓**，第 9 步 = Lint / 类型校验；设计器仓与 AI 后端在源里是「情况 A / 情况 B」，不计入这 9 步。本页是「核心仓 9 步 + 设计器 / AI 后端追加动作」的展开版，步骤编号与源不同。
 
 ## 完整 9 步
 
@@ -143,11 +143,11 @@ curl -s -X POST http://localhost:8080/public/v1/component-library/query-config \
 
 ## 三处 schema 副本的对齐原则
 
-**字面完全相同是错的**（因为 schema 里有 `categories: [CATEGORIES_KEY.DISPLAY]` 这种枚举引用，在三个仓的 `constants.ts` 都各自定义）。正确原则是**字段语义一一对应**：
+**字面完全相同是错的**（因为 `categories: [CATEGORIES_KEY.DISPLAY]` 这种枚举引用在两仓各自定义——注意它在 **config.ts** 不在 schema.ts；AI 仓的 `CategoriesKey` 来自 `library/types`，源明确说「不是前端项目的 CATEGORIES_KEY」，核心仓 `terms-card/config.ts` 也是 `from '../types'`；只有 `preview/config.ts` 的 `categories: CATEGORIES` 归到 `constants.ts`）。正确原则是**字段语义一一对应**：
 
 - `properties.*.type` / `title` / `description` 完全相同
 - `x-component` 引用同名字符串（在三个仓的 `@formily/json-schema` 解析层都认识）
-- `categories` 数组的元素必须是各仓 `CATEGORIES_KEY.DISPLAY` 的字符串值（'display'）—— 不是枚举 import
+- `categories` 数组的元素在两仓都用**枚举 import**（核心仓 `categories: [CATEGORIES_KEY.DISPLAY]`、AI 仓 `categories: [CategoriesKey.DISPLAY]`），运行时解析值才是 `'display'`
 
 ## 失败模式速查
 
@@ -167,3 +167,20 @@ curl -s -X POST http://localhost:8080/public/v1/component-library/query-config \
 - [[projects/flow-design-system/concepts/dynamic-require-resolveweak-loading]] — 运行时按目录名动态加载
 - [[projects/flow-design-system/concepts/ai-vs-core-component-source-routing]] — CORE/AI 双源判定
 - [[projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop]] — 9 步 SOP 的实操清单版
+
+## 复核记录（2026-12-24，对照 transcript）
+
+对照 `_raw/_archived/2026-08-07-153809-flowimage-1.md`（1847 行）逐条核对，本页修正 4 条：
+
+- 「实际涉及的工位跨 3 个工程、共 9 步。本页是这 9 步的展开版」→ 源里 9 步表全部在核心仓、第 9 步 = Lint / 类型校验；设计器仓与 AI 后端在源里是「情况 A / 情况 B」，不计入 9 步；本页编号与源不同（源 L1224-1266、L1268-1288、L1307-1310）
+- 「schema 里有 `categories: [CATEGORIES_KEY.DISPLAY]` 枚举引用，在三个仓的 `constants.ts` 都各自定义」→ `categories` 在 config.ts 不在 schema.ts；AI 仓 `CategoriesKey` 来自 `library/types`（源明确「不是前端项目的 CATEGORIES_KEY」），核心仓也是 `from '../types'`；只有 `preview/config.ts` 的 `categories: CATEGORIES` 归到 `constants.ts`（源 L312-317、L1376-1381、L1355、L1373、L310、L700-701、L729、L822）
+- 「`categories` 元素必须是字符串值（'display'）—— 不是枚举 import」→ 两仓都用枚举 import，运行时解析值才是 `'display'`（源 L316、L1380、L1033、L1601）
+- frontmatter summary「设计器仓注册+索引+分类」→ 索引 / 分类在核心仓（`llm-wiki/wiki/index.md`、`llm-wiki/wiki/categories.md`），设计器仓无注册入口（源 L445-469、L561-562、L974-975、L1143）
+
+源里查不到、保留但标注为推断 / 待核的断言（5 条）：
+
+- 步骤 3 的 `Input` x-component（源里查不到）
+- 步骤 7「`categories.md` 按 `categories: [DISPLAY]` 对应到展示组件分类」（推断；源只给分类法枚举与 `| name | 中文名 |` 表）
+- 步骤 7 标为「可选但推荐」（源里第 7/8 步是正式步骤）
+- 「`properties.*.type` / `title` / `description` 完全相同」「`x-component` 引用同名字符串」（源只给「字段一一对应」「内容等价」）
+- 失败模式「`npx tsc --noEmit` 加 `--strict` 失败再排查」（源里查不到 `--strict`）

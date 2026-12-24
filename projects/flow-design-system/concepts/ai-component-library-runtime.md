@@ -9,7 +9,7 @@ tags:
 sources:
   - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-12-24T03:09:45Z
+updated: 2026-12-24T06:35:26Z
 summary: acme-core-goods-ai（BFF）的 AI 组件库 controller 结构：`library/components/<name>/{config,schema}.ts` 双文件、汇总数组 `components/index.ts` 的 `buildComponents(isLimitUser)`、路由前缀 `/public/v1` + controller 装饰器 `@controller('/component-library')` = 完整路径 `/public/v1/component-library/{query-config,components/query-schema}`。
 tier: core
 lifecycle: reviewed
@@ -128,7 +128,7 @@ export function buildComponents(isLimitUser = false): DesignableComponent[] {
 | 路由前缀 | `/public/v1` | `app/router/public.ts` | 把所有公开接口挂到统一前缀 |
 | Controller 装饰器 | `@controller('/component-library')` | `app/controller/component-library/controller/index.ts:13` | 标注路由段名 |
 | Endpoint 1 | `POST /public/v1/component-library/query-config` | `ComponentLibraryController.queryConfig` | 返回 `{ data: { globalConfig, presets, categories, components } }` |
-| Endpoint 2 | `POST /public/v1/component-library/components/query-schema` | `ComponentLibraryController.querySchema` | 单组件 schema 查询（懒加载场景） |
+| Endpoint 2 | `POST /public/v1/component-library/components/query-schema` | `ComponentLibraryController.querySchema` | 端点存在但当前没有被调用（只有 service 定义）；AI 后端只通过 `query-config` 一个接口把组件列表 + schema 一次性返回，不存在懒加载场景 |
 
 > **路径拼装小坑**：`/public/v1`（路由前缀）+ `/component-library`（controller 装饰器）+ `/query-config`（方法路径）= **`POST /public/v1/component-library/query-config`**。前端 fetch 走 `/ai/public/v1/component-library/query-config`，开发代理剥掉 `/ai` 前缀才命中本路径。
 
@@ -174,3 +174,20 @@ curl -s -X POST http://localhost:8080/public/v1/component-library/components/que
 - [[projects/flow-design-system/concepts/triple-repo-component-contract]] — 9 步 SOP
 - [[projects/flow-design-system/concepts/designable-iframe-component-bridge]] — iframe 上送机制
 - [[projects/flow-design-system/concepts/ai-vs-core-component-source-routing]] — CORE/AI 双源判定
+
+## 复核记录（2026-12-24，对照 transcript）
+
+对照 `_raw/_archived/2026-08-07-153809-flowimage-1.md`（1847 行）逐条核对，本页修正 1 条：
+
+- Endpoint 2 的用途由「单组件 schema 查询（懒加载场景）」改为「端点存在但当前没有被调用（只有 service 定义）；AI 后端只通过 `query-config` 一个接口把组件列表 + schema 一次性返回，不存在懒加载场景」（源 L1126-1131）
+
+源里查不到、保留但标注为推断 / 待核的断言（8 条）：
+
+- 目录树 `library/categories/`（可选）分类的 schema 副本 —— 源里查不到（源 L1358 只提 `constants/categories` 的定义）
+- Endpoint 2 → `ComponentLibraryController.querySchema` 方法名 —— 源里查不到（源只有 `ComponentLibraryController.queryConfig`，L1721）
+- query-config 响应体的 `presets` / `categories` 两个字段 —— transcript 该段被折叠（`data.globalConfig` L1570、`components` L982/L1616 有据）
+- 验证脚本用 `d['data']['component']` 取组件 —— transcript 该段被折叠（L1606-1607 只给输出）
+- `config.ts` 末尾的 `export default config;` —— transcript 该段被折叠（12 行文件只展开前 10 行，L1370-1382）
+- schema 里 `title: { type: 'string', … }` 的 `type: 'string'` —— transcript 该段被折叠（schema.ts 正文被 `+144 lines` 折叠）
+- `isLimitUser` = 「是否受限用户」开关 / 「内部灰度组件」基于它有条件返回 —— 源里查不到（源未解释语义）
+- 目录树未列 `library/index.ts` —— 源 L1346 提到该文件参与注册，页面目录树缺项

@@ -6,7 +6,7 @@ sources:
   - "gone:dayfold/.stitch/designs/stitch-use.txt"
 summary: "通过 Claude Code 把 DESIGN.md 上传到 Google Stitch 项目的完整操作流程，含 Auto Mode 凭证检测问题的解法。"
 created: "2026-07-28T00:00:00Z"
-updated: "2026-07-28T00:00:00Z"
+updated: 2026-12-24T06:30:41Z
 tier: peripheral
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -26,6 +26,8 @@ relationships:
 ---
 
 # Stitch DESIGN.md 上传操作技巧
+
+> ⚠ **源不可恢复（2026-12-24 核实）**：本页唯一源 `dayfold/.stitch/designs/stitch-use.txt` 已不在磁盘上 —— dayfold 仓库 `.stitch/` 下现在只有 `DESIGN.md`，git 历史里也没有该路径。正文结论**无法回放核对**，保留本页仅作线索；引用前请按上游 Google Stitch 文档复核。
 
 ## 目标
 

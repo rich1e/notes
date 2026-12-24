@@ -10,7 +10,7 @@ sources:
   - https://github.com/thedotmack/claude-mem
   - "gone:本地插件 v13.12.4 skills/ + settings.json"
 created: 2026-07-29T09:04:00Z
-updated: 2026-10-27T00:00:00Z
+updated: 2026-12-24T06:30:41Z
 summary: >-
   claude-mem 实操手册：插件市场装（别用 npm -g）→ 第二次会话起自动注入记忆 → 用 search/timeline/
   get_observations 3 层查历史 → /knowledge-agent 建知识大脑 → settings.json 调优。
@@ -28,6 +28,8 @@ relationships:
     type: related_to
 ---
 # 在 Claude 中用 claude-mem 管理长期记忆
+
+> ⚠ **部分源不可恢复（2026-12-24 核实）**：`sources` 里的本地插件路径（v13.12.4 的 `skills/` + `settings.json`）随插件卸载消失（`~/.claude/plugins/cache/thedotmack/` 不存在）。本页正文仍是 v13.12.4 口径，可核对源只有 <https://github.com/thedotmack/claude-mem>，待按上游 v17.17.0 刷新。
 
 回答「如何在 Claude 中用 [[entities/claude-mem]] 管理长期记忆」的完整操作指南。原理见 [[concepts/claude-mem-memory-architecture]]，hook 机制见 [[concepts/claude-code-hooks-lifecycle]]。
 

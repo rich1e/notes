@@ -6,7 +6,7 @@ sources:
   - "gone:dayfold/.stitch/designs/stitch-use.txt"
 summary: "Dayfold 项目的 Google Stitch 设计系统资产索引：DESIGN.md、设计系统 ID、生成屏幕记录及本地文件布局。"
 created: "2026-07-28T00:00:00Z"
-updated: "2026-07-28T00:00:00Z"
+updated: 2026-12-24T06:30:41Z
 tier: supporting
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -26,6 +26,8 @@ relationships:
 ---
 
 # Dayfold Stitch 设计系统资产
+
+> ⚠ **源不可恢复（2026-12-24 核实）**：本页唯一源 `dayfold/.stitch/designs/stitch-use.txt` 已不在磁盘上 —— dayfold 仓库 `.stitch/` 下现在只有 `DESIGN.md`，git 历史里也没有该路径。正文结论**无法回放核对**，保留本页仅作线索；引用前请按上游 Google Stitch 文档复核。
 
 Dayfold 项目通过 Google Stitch MCP 建立的视觉设计系统，用于驱动所有 iOS 屏幕的生成。
 

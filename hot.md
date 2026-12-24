@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-24T03:11:20Z
+updated: 2026-12-24T06:35:42Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-23] REFRESH batch=22 pages=3 cluster=throttlestop-alienware ...
-- [2026-12-23] REFRESH batch=23 pages=32 cluster=stale-core-queue ...
 - [2026-12-24] RESTORE source=_raw/_archived/2026-08-07-153809-flowimage-1.md pages_updated=7 project=flow-design-system ...
+- [2026-12-24] REDACT target=log.md line=32 reason=彻底脱密 ...
+- [2026-12-24] VERIFY pages_updated=11 project=flow-design-system mode=source_recheck ...
 
 ## Active Threads
 

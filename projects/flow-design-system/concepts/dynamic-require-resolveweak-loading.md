@@ -10,7 +10,7 @@ tags:
 sources:
   - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-12-24T03:09:45Z
+updated: 2026-12-24T06:35:26Z
 summary: acme-dplatform-flow-v2-core 运行时通过 `require.resolveWeak('@/modules/template/builtin-components/<name>')` 按目录名动态加载业务组件的 `index.ts`，新增组件无需改运行时入口；与 `preview/config.ts` 的 `components` 白名单（设计器可见性）配合实现「零注册中心」组件系统。
 tier: core
 lifecycle: reviewed
@@ -64,7 +64,7 @@ const Component = require.resolveWeak(componentPath);  // 解析路径，不立�
 | 运行时加载 | `render/utils.ts:53` `require.resolveWeak` | **能不能渲染** | **不需要**（按目录名自动发现） |
 | 设计器可见 | `preview/config.ts` `components` 数组 | **设计器面板里能不能看到** | **需要**（追加 `TermsCardConfig`） |
 | AI 源可见 | `library/components/index.ts` `buildComponents()` | **AI 源设计器面板里能不能看到** | **需要**（追加 `TermsCardConfig`） |
-| schema 兜底 | `dnOpenSchema/compents/<name>.ts` | **tenant=tenantA 时的 schema 副本** | **可选**（兜底用） |
+| schema 兜底 | `dnOpenSchema/compents/<name>.ts` | **tenantFrom = tenantA 或 tenantB 时的 schema 副本** | **可选**（兜底用） |
 
 > 三个白名单是**三个独立维度** —— 任一缺漏只会影响该维度对应的功能，**不会**全盘崩。诊断时要按"运行时报错 vs 面板看不到 vs 配置面板空白"分情况。
 
@@ -111,3 +111,19 @@ const Component = require.resolveWeak(componentPath);  // 解析路径，不立�
 - [[projects/flow-design-system/concepts/designable-iframe-component-bridge]] — iframe 上送机制
 - [[concepts/extensibility]] — 通用插件系统对比
 - [[entities/chezmoi]] — 命名即元数据的另一范式
+
+## 复核记录（2026-12-24，对照 transcript）
+
+对照 `_raw/_archived/2026-08-07-153809-flowimage-1.md`（1847 行）逐条核对，本页修正 1 条：
+
+- 「schema 兜底」行的适用条件由「tenant=tenantA 时的 schema 副本」改为「tenantFrom = tenantA 或 tenantB 时的 schema 副本」（源 L894-896、L942、L949-950；仅 L1279 单处写 tenantA）
+
+源里查不到、保留但标注为推断 / 待核的断言（7 条）：
+
+- `name` 来自 `templateJson.componentType` —— 源里查不到（源 L258 只写 `${name}`）
+- `require.resolveWeak(path)` → `require(path)` 两步 —— 源里查不到（源只说 resolveWeak 按目录名命中 index.ts）
+- 弱引用好处（webpack 不打进首屏 bundle / 按需懒加载 / 不打乱 chunk 切分） —— 源里查不到
+- 「3 个白名单」这一计数 —— 源里查不到（源 L231-235 另提 `modules/mixture` 也有类似注册）
+- 「重命名组件时需要同步改 5 处」 —— 源里查不到（源未给重命名清单；源自身 9 步 SOP 还含 `llm-wiki/docs`、wiki/index.md、wiki/categories.md）
+- plugin-system 对照表与「`require.resolveWeak` 返回 null → 渲染 fallback」 —— 源里查不到
+- 调试表 4 条报错串（`Cannot find module …` / `Component is not a function` / `Module not found`） —— 源里查不到

@@ -9,7 +9,7 @@ tags:
 sources:
   - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-12-24T03:09:45Z
+updated: 2026-12-24T06:35:26Z
 summary: 设计器侧组件面板的数据源由 `shouldUseAiComponentLibrary()` 决定：tenantFrom ∈ {tenantA, tenantB} 且 versionNum≠3 且 gcVersion≠v3 → 走 AI 后端 query-config；否则走 iframe postMessage 的 CORE 源。`engine.resource.from()` 透明消费两源。
 tier: core
 lifecycle: reviewed
@@ -184,3 +184,15 @@ CORE 源（核心仓）的 schema 来自 `builtin-components/<name>/schema.ts`�
 - [[projects/flow-design-system/concepts/designable-iframe-component-bridge]] — iframe 上送机制
 - [[projects/flow-design-system/concepts/ai-component-library-runtime]] — AI 后端 controller 结构
 - [[concepts/auth-status-semantics]] — 状态语义设计的更抽象视角
+
+## 复核记录（2026-12-24，对照 transcript）
+
+对照 `_raw/_archived/2026-08-07-153809-flowimage-1.md`（1847 行）逐条核对，本页无与源冲突的断言。
+
+源里查不到、保留但标注为推断 / 待核的断言（5 条）：
+
+- `tenantFrom`「必传」 —— 源里查不到（源 L1273 显式处理 `tenantFrom ≠ tenantA / tenantB` 的 CORE 分支）
+- `versionNum` / `gcVersion` 来自「URL query 或全局配置」中的「或全局配置」 —— 源里查不到（源 L1109-1110 只说 URL 里没这俩参数）
+- `tenantFrom=tenantB` 是「产品/保单路径的默认场景」 —— 源里查不到（源只给出单条 URL，L1096 / L1292）
+- `git checkout config/config.ts` —— 源里查不到（源 L1828-1837 只给 `git stash` / `git stash pop`）
+- DevTools 调试片段 `new URLSearchParams(location.search).get(...)` 与「浏览器里 import 不到」 —— 源里查不到（源给的是 L736-745 的 `message` 监听法与 L1823-1826 的 Network 观察法）

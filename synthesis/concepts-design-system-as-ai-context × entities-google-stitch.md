@@ -21,7 +21,7 @@ sources:
   - "[[concepts/design-md-format-spec]]"
   - "[[entities/google-labs-code-design]]"
 created: 2026-09-05T07:00:00Z
-updated: 2026-12-23T03:28:14Z
+updated: 2026-12-24T06:30:41Z
 summary: 设计系统作为 AI 上下文(把 design tokens 外化成 agent 可读的 DESIGN.md 硬约束,并落进提示缓存前缀)× Google Stitch(Google Labs 的 Web 工具 stitch.withgoogle.com,Gemini 2.5 Pro,输出结构化 HTML/CSS + DESIGN.md,经远程 MCP 或 OAuth proxy 接入 agent)。2026-12-23 复核:Stitch 不是 Figma plugin 也不产出 Figma 原型;figwright 与 Stitch 是可串联而非复用协议;共现页 10→14。
 provenance:
   extracted: 0.20
@@ -52,7 +52,7 @@ tier: supporting
 - **AI 工具专业化分工**(concepts/ai-tool-specialization)把 Stitch 定位为视觉侧代表:Stitch = 视觉、Claude Code = 逻辑,通过 MCP 做协议级协作;两个上下文重叠越少 token 利用率越高,`DESIGN.md` 是这条原则的具体实现(共享一份硬约束文件,各自会话上下文保持精简)。
 - **Awesome Design.md**(entities/awesome-design-md)是 DESIGN.md 范式的下游样本集:**74 个真实站点**的 DESIGN.md "inspired interpretation"(VoltAgent 维护,MIT,配套 getdesign.md 目录站),是 Stitch DESIGN.md 规范的最大下游样本集。
 - **Claude Code Token 优化**(skills/claude-code-token-optimization):真实约束是**提示缓存**与 **MCP 工具定义本身占 token**(命令行优先于 MCP);Sachin Sharma 的经验值是 4–5 个会话烧光上下文、几乎全花在 padding / 间距 / 猜字体上,对策是让 DESIGN.md 落进缓存前缀。旧页写的「MCP 鉴权 token 与 AI 生成 token 的双层经济」把**凭证 token(API key / OAuth)**与 **LLM token 成本**混为一谈,源页没有这个说法。
-- **Stitch 上传 DESIGN.md**(skills/stitch-upload-design-md)是该范式的具体 skill 化:把本地 `.stitch/DESIGN.md` 上传到 Stitch 项目(API Key `AQ.` 前缀,含 Auto Mode 凭证检测的绕过办法);但它的源已丢(`sources: gone:dayfold/.stitch/designs/stitch-use.txt`),`tier: peripheral`。
+- **Stitch 上传 DESIGN.md**(skills/stitch-upload-design-md)是该范式的具体 skill 化:把本地 `.stitch/DESIGN.md` 上传到 Stitch 项目(API Key `AQ.` 前缀,含 Auto Mode 凭证检测的绕过办法);但它的源已丢(`sources: gone:dayfold/.stitch/designs/stitch-use.txt`),`tier: peripheral`（2026-12-24 核实：dayfold `.stitch/` 下仅剩 `DESIGN.md`，git 历史无该路径，源不可恢复）。
 
 ## Strongest Objection
 

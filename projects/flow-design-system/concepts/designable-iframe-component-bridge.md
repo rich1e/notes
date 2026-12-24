@@ -10,7 +10,7 @@ tags:
 sources:
   - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-12-24T03:09:45Z
+updated: 2026-12-24T06:35:26Z
 summary: 核心仓（acme-dplatform-flow-v2-core）通过 `DESIGNABLE_INITIALIZE_MESSAGE` 把组件列表（categories/presets/components）一次性 `postMessage` 给设计器父窗，设计器 `useBroadcastEffect` 收消息 → `engine.resource.from()` → 拖拽面板可显示。CORE 源的核心机制。
 tier: core
 lifecycle: reviewed
@@ -104,7 +104,7 @@ useBroadcastEffect（acme-dplatform-flow-v2/src/components/dn/effects/useBroadca
 
 | 维度 | CORE 源（iframe） | AI 源（fetch） |
 |------|------------------|----------------|
-| 数据发送方 | iframe `DESIGNABLE_INITIALIZE_MESSAGE` | 后端 `POST /ai/public/v1/component-library/query-config` |
+| 数据发送方 | iframe `DESIGNABLE_INITIALIZE_MESSAGE` | 后端 `POST /public/v1/component-library/query-config`（`/ai` 是前端自加的代理前缀，不是路由前缀） |
 | 接收点 | `useBroadcastEffect` 的 `message` listener | `useBroadcastEffect` 的 `applyLibrary` 直传 `coreLibrary` / `aiLibCache` |
 | 失效条件 | iframe 缓存 + dev server 未重启 | 后端没同步 + 运营表漏配 |
 | 何时生效 | 重启核心仓 + 强制刷新设计器 | 后端改完发版后强制刷新 |
@@ -141,3 +141,21 @@ window.addEventListener('message', e => {
 - [[projects/flow-design-system/concepts/ai-vs-core-component-source-routing]] — CORE/AI 双源判定
 - [[projects/flow-design-system/concepts/ai-component-library-runtime]] — AI 后端的 controller 结构
 - [[concepts/ai-tool-specialization]] — AI 工具栈分工的更抽象视角
+
+## 复核记录（2026-12-24，对照 transcript）
+
+对照 `_raw/_archived/2026-08-07-153809-flowimage-1.md`（1847 行）逐条核对，本页修正 1 条：
+
+- AI 源「数据发送方」由后端 `POST /ai/public/v1/component-library/query-config` 改为后端真实路由 `POST /public/v1/component-library/query-config`，并注明 `/ai` 是前端自加的代理前缀（源 L1559、L1646-1654、L1726-1728）
+
+源里查不到、保留但标注为推断 / 待核的断言（9 条）：
+
+- `presets` 释义「设计器侧 designable 内置元素（容器/布局）」— 源里查不到
+- categories 条目结构 `{ name: 'basic', ... }` — 源里查不到（源只给 `categories: CATEGORIES`）
+- 「设计器侧不会主动 `postMessage` 反向请求组件库（只接收）」— 源里查不到
+- 「设计器面板缓存了 `applyLibrary` 的 `library` 对象」— 源里查不到（源只说缓存了旧的初始化消息）
+- 排序表「基础业务组件（terms / image / button）」里的 button — 源里查不到
+- 「紧跟同前缀不是强制规则」— 源里查不到
+- 调试入口 `fetch(...).then(r => r.json())` 写法 — 源为 `fetch.post(...)`
+- 脆性 1「没有 HMR 路径」— 源里查不到
+- 脆性 2「设计器侧没有重新拉取按钮」— 源里查不到

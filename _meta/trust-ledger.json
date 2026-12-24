@@ -2014,8 +2014,8 @@
     },
     "projects/dayfold/references/stitch-design-system.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:dcdfecd54b5f3125f34e9f273936185dc47130a72a3131bfae0b492552f94d01",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:aeb6664f4b90eca6e12ed3d254571bc6dfa5c3b3ab58977fc40b120c6576cdb1",
+      "reviewed_at": "2026-12-24T06:30:49Z",
       "reviewed_confidence": 0.85
     },
     "projects/dayfold/skills/auto-expanding-texteditor-scroll.md": {
@@ -2176,44 +2176,44 @@
     },
     "projects/flow-design-system/concepts/ai-component-library-runtime.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:96db61b868e48ea1f87215557f86d3858379822c752ed3dadd4085b9db118ecf",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:74a4498ac8be149cf8f7c71a47f0449fe8d0406ac7048fb041288f66d16ca737",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.88
     },
     "projects/flow-design-system/concepts/ai-vs-core-component-source-routing.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:ba0546597b1e1dd1a7950644775b2c02239a66ee77916246f96573068ced0d40",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:35330d78a25f3544104c2e848ad611759c3aa7eb927a5b3f188dbf23540b6202",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/concepts/designable-iframe-component-bridge.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:5433f67defe68464cf1f44730185ae3bd1c18c3fbb25ee095389350ed16dde8d",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:d8bfdc4c9bd6dbc356b60d123d5cad93ea668522c5a7c87e3d2b4760e38dd2a2",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/concepts/dynamic-require-resolveweak-loading.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:84259ced51fcf99c2ca8ee0013e55ab36bd32cc01c32f67a1fd2dfb4522795f9",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:1703964b0a0240af1d2c77acf1caac998e679c5b1067e7930b2f25d4b42b778f",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/concepts/triple-repo-component-contract.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:8e8c47707ff4c48addc4cd20edc1ab2e3964bc3e1aafafdc58c7982bfb8594d3",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:82e135164eebb2f37eb56e77ee24dd5d9c478811b9622024f612ead5c208dafc",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.88
     },
     "projects/flow-design-system/flow-design-system.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2c1426b62f52ceab08ddb0ac28121ba0a3c2dc700573a95f30365ce97c0d6c78",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:35343658cd2b2f10b580522f045664381701bdf43c1d795c1c5032184ffa28c3",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.85
     },
     "projects/flow-design-system/skills/add-new-builtin-component-three-repo-sop.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:d3df7c3a8deee7ba8597bd4c3464b99bab218af3a93790a3b4eba6d3518a2254",
-      "reviewed_at": "2026-12-24T03:10:55Z",
+      "material_fingerprint": "sha256:40e20f38da151395699c839699ffc6a7e3f27dd5ce48a6933892b6424984a830",
+      "reviewed_at": "2026-12-24T06:35:26Z",
       "reviewed_confidence": 0.88
     },
     "projects/jrfed-zaxd-mediation-tool/concepts/chrome-extension-architecture.md": {
@@ -2824,8 +2824,8 @@
     },
     "skills/claude-mem-memory-usage.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:da9d3d015c15a757d66e8f5b4d78299997400da4d730377b9fc337eea2b4e9cc",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:48cb6dc1f5c0c17f0d92c507bf2ae9d22f4fbdb040c4fe9efbebb0d555f3a2c2",
+      "reviewed_at": "2026-12-24T06:30:49Z",
       "reviewed_confidence": 0.7
     },
     "skills/cli-loader-in-shell.md": {
@@ -3142,8 +3142,8 @@
     },
     "skills/stitch-upload-design-md.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:294f6a24afeebbb042cfc18daeaa90c7bd7fc0554bb914f588b2f42bacc8cd9e",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:2fd2342d5db83b7fe68d296342ecb15d0d930cc3e5c1c81addff36cca086b513",
+      "reviewed_at": "2026-12-24T06:30:49Z",
       "reviewed_confidence": 0.9
     },
     "skills/swift-lunar-calendar-usage.md": {
@@ -3844,8 +3844,8 @@
     },
     "synthesis/concepts-design-system-as-ai-context \u00d7 entities-google-stitch.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:cdb34c2956ee269e6f9b00b389712366fe4f2481faf97ea66b1db66371db816d",
-      "reviewed_at": "2026-12-23T03:28:14Z",
+      "material_fingerprint": "sha256:9aa344f0796b6a89734196b1a5f826962d6a9b57a76e40230ba9a67464b22bca",
+      "reviewed_at": "2026-12-24T06:30:49Z",
       "reviewed_confidence": 0.55
     },
     "synthesis/concepts-deterministic-agent-memory \u00d7 concepts-claude-mem-memory-architecture.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-24T03:10:55Z",
+  "reviewed_at": "2026-12-24T06:35:26Z",
   "schema_version": 1
 }

@@ -10,8 +10,8 @@ tags:
 sources:
   - "_raw/_archived/2026-08-07-153809-flowimage-1.md (Claude Code 多仓会话, 2026-08-07, 脱密副本)"
 created: 2026-08-07T15:38:09Z
-updated: 2026-12-24T03:09:45Z
-summary: 在ACME 司 商品中心新增一个 display 类业务组件（如 terms-card）的 9 步可执行清单：核心仓建目录与 6 文件、注册到 preview/config.ts、tsc 校验、BFF 仓建 config+schema、注册到 components/index.ts、curl 验证 query-config、改 proxy target 联调、强制刷新验证、改回 target。
+updated: 2026-12-24T06:35:26Z
+summary: 在ACME 司 商品中心新增一个 display 类业务组件（如 terms-card）的可执行清单。源 9 步全部在核心仓 —— 1 新建组件目录 / 2 写 config.ts / 3 写 schema.ts / 4 写 index.ts / 5 写组件主体+样式 / 6 在 preview/config.ts 注册 / 7 写组件文档 / 8 同步更新组件索引 / 9 Lint·类型校验；本页在其后追加设计器侧重启验证与 BFF 后端（建 config+schema、注册到 components/index.ts、curl 验证 query-config、改 proxy target 联调、强制刷新验证、改回 target）。
 tier: core
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
@@ -56,6 +56,8 @@ COMP_TITLE="保险条款卡片"
 COMP_CATEGORY=DISPLAY   # CATEGORIES_KEY.DISPLAY = 'display'
 ```
 
+> 源 9 步只覆盖核心仓（1 新建组件目录 / 2 写 config.ts / 3 写 schema.ts / 4 写 index.ts / 5 写组件主体+样式 / 6 在 `preview/config.ts` 注册 / 7 写组件文档 / 8 同步更新组件索引 / 9 Lint·类型校验）。本页在其后把设计器侧重启验证与 BFF 后端单列为第 8 / 9 步，并把 Lint 校验移到「验证」段；下方步骤编号沿用本页原有编排。
+
 ## 步骤 1-5：核心仓（运行时）
 
 ```bash
@@ -83,10 +85,11 @@ EOF
 # 3. 写 schema.ts（按业务需求手写 Formily schema）
 
 # 4. 写 index.ts
+# 组件名用 <PascalCase>（terms-card → TermsCard），主体文件是 <PascalCase>.tsx
 cat > src/modules/template/builtin-components/$COMP_NAME/index.ts <<EOF
 import './style.scss';
-import ${COMP_NAME//-/_} from './${COMP_NAME//-/_}';  # PascalCase
-export default ${COMP_NAME//-/_};
+import TermsCard from './TermsCard';
+export default TermsCard;
 EOF
 
 # 5. 写 组件主体（PascalCase.tsx）+ style.scss + types.ts
@@ -185,7 +188,7 @@ EOF
 
 # 9d. 在汇总数组里追加
 # 编辑 app/controller/component-library/library/components/index.ts：
-#   - import { ... } from './$COMP_NAME/config';
+#   - 默认导入：import TermsCardConfig from './terms-card/config';
 #   - 在 buildComponents() 数组里紧跟同前缀组件追加
 ```
 
@@ -273,3 +276,25 @@ git stash pop
 - [[projects/flow-design-system/concepts/ai-component-library-runtime]] — BFF controller
 - [[projects/flow-design-system/concepts/ai-vs-core-component-source-routing]] — 双源路由
 - [[projects/flow-design-system/concepts/dynamic-require-resolveweak-loading]] — 运行时加载机制
+
+## 复核记录（2026-12-24，对照 transcript）
+
+对照 `_raw/_archived/2026-08-07-153809-flowimage-1.md`（1847 行）逐条核对，本页修正 4 条：
+
+- 步骤 4 `index.ts` 由 `import ${COMP_NAME//-/_} from './${COMP_NAME//-/_}'` 改为源里的 PascalCase 写法 `import './style.scss';` + `import TermsCard from './TermsCard';` + `export default TermsCard;`，shell 变量写法换成「`<PascalCase>` 组件名」说明（源 L368-375、L353、L550）
+- 步骤 9d 由 `import { ... } from './$COMP_NAME/config'` 改为默认导入 `import TermsCardConfig from './terms-card/config';`（源 L1408、L1496）
+- frontmatter summary 的「9 步可执行清单」改为与源 9 步表一致的口径（源 9 步全在核心仓，源 L1224-1266），并说明本页在其后追加设计器侧与 BFF 侧动作
+- 步骤区开头加说明：源 9 步只覆盖核心仓，本页把设计器侧重启与 BFF 后端单列为第 8 / 9 步，并把 Lint 校验移到「验证」段（源 L1224-1266）
+
+源里查不到、保留但标注为推断 / 待核的断言（10 条）：
+
+- 「组件三要素（决定目录名 + name + title）」— 源三要素为 name / title / categories
+- 步骤 7 标注「可选但推荐」— 源 9 步表列为必做第 7、8 步
+- tsc 过滤 `grep -E "$COMP_NAME\|${COMP_NAME//-/_}"` — 源为 `"terms-card\|preview/config\.ts\|error TS"`
+- 单组件返回 `d['data']['component']` 路径 — transcript 该段 python 被折叠
+- 收尾 `git checkout config/config.ts` — 源里查不到（源给 commit 标注 revert 或 `git stash`）
+- 速查 a「核心仓 tsc 报错 ← `index.ts` default export 错 / `types.ts` 漏 export」— 源里查不到
+- 速查 c「接口通了但组件不在列表 ← `components/index.ts` 数组没追加」— 源里查不到
+- 速查 f 修法 `git checkout config/config.ts` — 源里查不到
+- 「目录名 = name = componentType 的 5 处一致性」— 本页无此断言，源里也无「5 处」字样
+- 「三处 schema 副本路径」— 本页未枚举，源里也无「三处」字样
