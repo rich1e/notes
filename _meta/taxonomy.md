@@ -109,6 +109,14 @@ Hub tags: `github`, `open-source`, `programming`, `design-patterns`, `cli`, `deb
 | `image-hosting` | — | Self-hosted image hosting /图床 |
 | `n8n` | — | n8n workflow-automation platform (entity cluster anchor) |
 
+### Web3 / Naming
+
+| Canonical | Aliases | Usage |
+|-----------|---------|-------|
+| `dns` | `nameserver`, `resolver` | DNS resolution, record types, authoritative servers — both the protocol and debugging it |
+| `web3` | `blockchain`, `crypto` | On-chain identity, naming, and self-custodial data |
+| `solana` | `sol` | Solana chain and its ecosystem (SNS, programs, wallets) |
+
 ### AI / LLM
 
 | Canonical | Aliases | Usage |

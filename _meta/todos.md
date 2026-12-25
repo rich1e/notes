@@ -3,8 +3,8 @@ title: Todo Index
 category: _meta
 tags: [meta/todos]
 sources: [conversation]
-created: 2026-12-21
-updated: 2026-12-21
+created: 2026-12-25
+updated: 2026-12-25
 generated_by: obsidian-wiki memory todo
 ---
 
@@ -63,6 +63,7 @@ safe to edit by hand — the table round-trips. An open item untouched for
 | t50 | open | 按 claude-mem v17.17.0 刷新旧口径页:entities/claude-mem.md、synthesis/Research: claude-mem 长期记忆.md、skills/claude-code-stop-hook-auto-capture.md(仍写 6 个 hook),以及仍写 Chroma 的 concepts/ai-agent-node-pattern.md、concepts/no-llm-hot-path.md、synthesis/concepts-deterministic-agent-memory × concepts-claude-mem-memory-architecture.md、synthesis/concepts-claude-code-hooks-lifecycle × concepts-deterministic-agent-memory.md |  | 2026-12-21 | 2026-12-21 |
 | t51 | open | 按 BMad v7.2.1 刷新 v6 口径兄弟页:skills/bmad-install-and-setup.md、skills/bmad-customize-skill.md、references/bmad-method-github-readme.md、entities/bmad-named-agent.md、concepts/bmad-delivery-loop.md、entities/bmad-party-mode.md、synthesis/concepts-deterministic-agent-memory × entities-bmad-method.md、synthesis/concepts-agent-team-mailbox-protocol × entities-bmad-named-agent.md |  | 2026-12-21 | 2026-12-21 |
 | t52 | open | 按 OpenLore v3.11.0 刷新旧数字页:skills/openlore-cli.md、concepts/no-llm-hot-path.md、synthesis/Research: OpenLore.md、synthesis/concepts-deterministic-agent-memory × entities-openlore.md(仍写 73 工具 / Node 22.13) |  | 2026-12-21 | 2026-12-21 |
+| t53 | open | 复查 rich-1e.sol.site 的 CNAME 是否已被 SNS 发布：链上记录已写入，权威 NS 仍返回通配 A（TTL 6h） | concepts/sol-site-dns-bridge.md | 2026-12-25 | 2026-12-25 |
 | t1 | done | Agent Teams 簇深化:5 个 synthesis 页已覆盖 cost/display-modes/race-condition × feature 三角,下一步可考虑 concepts/claude-code-three-modes × entities/claude-code-agent-teams-feature(正交 vs 替代),或 9 个已知限制的集中页面(lint 候选) | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t2 | done | DESIGN.md 校准回路:format-spec × awesome-design-md 已建,邻近候选 concepts/design-md-format-spec × entities/google-stitch(co=6 同未覆盖)或 concepts/design-system-as-ai-context × entities/google-stitch(co=6)可继续延伸生态图 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
 | t3 | done | 确定性哲学的子系统全集:deterministic-agent-memory ↔ OpenLore + Agent Teams race 已覆盖;下一步候选 concepts/agent-operating-system × concepts/deterministic-agent-memory(co=9 顶级未覆盖对),以解释 AOS 作为哲学的全集框架 | hot.md 2026-08-31 WIKI_SYNTHESIZE | 2026-10-20 | 2026-10-20 |
