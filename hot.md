@@ -1,7 +1,7 @@
 ---
 title: Hot Cache
-updated: 2026-12-25T05:42:19Z
-pages: 699
+updated: 2026-12-25T07:35:17Z
+pages: 701
 generated_by: obsidian-wiki memory hot
 ---
 
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-24] VERIFY pages_updated=11 project=flow-design-system mode=source_recheck ...
 - [2026-12-25] VERIFY pages_updated=20 mode=stale_core_queue notes=stale core 队列 20 页全部定案。dayfold 6 页对照仓库 HEAD cf93476e 重写（arc...
 - [2026-12-25] WIKI_UPDATE pages_created=5 pages_updated=1 source_repo=session/2026-12-24-sns
+- [2026-12-25] INGEST_URL url=https://x.com/addyosmani/status/2132737146096353512 page=misc/web-x-com-addyosmani-status-2132737146096353512.md affinity={} ...
 
 ## Active Threads
 

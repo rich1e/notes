@@ -220,6 +220,7 @@ generated_by: obsidian-wiki memory index
 
 ## Entities
 
+- [[entities/addy-osmani]] — 本 vault 目前只从 Addy Osmani 的 X 长帖「Claude Code 十条用法」取过料（2026-12-25）；职业身份等其他信息尚未从来源核实。 ( #ai-agents #claude-code #llm)
 - [[entities/alttab]] — 开源 macOS 窗口切换器（lwouis 出品），免费版已覆盖核心需求，Pro 解锁多组快捷键与高级功能；兼容 macOS 10.13+，支持 21 种语言。 ( #macos #tools #productivity)
 - [[entities/andrej-karpathy]] — Andrej Karpathy：前 Tesla AI 总监、OpenAI 创始成员，现独立教育者。以「Neural Networks: Zero to Hero」视频系列、nanoGPT、nanochat 著称——LLM 教育的事实标准制定者。 ( #llm #education #research)
 - [[entities/Ar9av]] — GitHub 用户 Ar9av(X: @_ar9av),obsidian-wiki SKILL-based 知识库框架的作者,基于 Karpathy 的 LLM Wiki gist 演化而来,MIT 协议,PyPI 包名 `obsidian-wiki`。 ( #person #open-source #ai-tools #obsidian-wiki)
@@ -669,6 +670,7 @@ generated_by: obsidian-wiki memory index
 
 ## Misc
 
+- [[misc/web-x-com-addyosmani-status-2132737146096353512]] — Addy Osmani 用自己做的 3D 滑雪游戏 Shred The Halls 讲 Claude Code 的 10 条用法：整段提需求、让 app 可被 Claude 自验证、artifact 做口味决策、subagent 分三档、TLA+ 查状态机、云端长跑、本地会话当收件箱、放心 compact、让 Claude 造工具。 ( #claude-code #ai-agents #ai-coding #workflow)
 - [[misc/web-adamchanadam-github-io-agent-handoff-kit]] — Adam Chan 的 npm 工具 @adamchanadam/agent-handoff-kit（v0.3.56）:一句 init 在项目文件夹铺好交接文件 + 分任务工作规则包,让本地 AI agent(Claude Code/Codex/Gemini CLI 等)跨会话「开工/收工」接力,高风险操作强制停手确认。 ( #ai-tools #ai-agents #claude-code #arc)
 - [[misc/web-developer-apple-com-app-store-asset-guide]] — Apple 官方指南：App Store 素材应聚焦核心体验、符合全球与 4+ 年龄分级，以图标、顶部横幅、搜索结果、App 内活动、截屏和 App 预览组成一致的预下载叙事。 ( #ios #app-store #ux #media #reference)
 - [[misc/web-ifanr-com-1686832]] — ACM Web Conference 2026 论文用 GDPR 数据访问权拿到 80 名真实用户的 2050 条 ChatGPT 记忆,发现 95.9% 由系统单方面写入、52% 含心理状态推断；研究还反向复刻了记忆提取器并造出「归因护盾」在发送前改写查询。 ( #ai-agents #llm #research #security #alignment)
