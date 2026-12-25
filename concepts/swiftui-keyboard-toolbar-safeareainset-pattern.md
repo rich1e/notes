@@ -9,7 +9,7 @@ tags:
   - ios
 sources: []
 created: 2026-09-06T17:00:00Z
-updated: 2026-09-06T15:20:00Z
+updated: 2026-12-25T03:26:14Z
 summary: "编辑器下方工具栏跟随键盘上移的正确做法是把工具栏放进 ScrollView/容器的 safeAreaInset(edge: .bottom)；ZStack 浮层 + padding(.bottom, keyboardHeight) 只能平移工具栏，不能同步让 ScrollView 内容收缩，会出现『工具栏漂浮在中间 + 内容覆盖』。"
 base_confidence: 0.82
 lifecycle: reviewed
@@ -101,3 +101,13 @@ ZStack(alignment: .bottom) {
 - [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]] — **反模式对照**：火山引擎/字节跳动旗下教程推荐的 ZStack + offset 路径，与本页 safeAreaInset 主张直接冲突；保留以备社区对比
 - [[references/swiftui-ios26-toolbar-transitions-morphing]] — **主题区分**：iOS 26 屏幕间工具栏变形（navigation-driven morph）vs 键盘工具栏（keyboard-driven follow），是不同问题但同代 API
 - [[concepts/swiftui-safeareabar-vs-safeareainset-pattern]] — **姊妹概念**：iOS 26 `.safeAreaBar(edge: .bottom)` 是本页 safeAreaInset 的非滚动容器版本；List / 固定内容用 safeAreaBar，ScrollView 用 safeAreaInset
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：无归档源：wiki-capture 产物（log.md:199），会话记录已清理
+- 修正 0 条：无（无归档源可比对；候选 `_raw/_archived/2026-09-06-kavsoft-toolbar-video-frames.md:13`、`:49` 自述归属 `references/kavsoft-swiftui-custom-keyboard-toolbar.md`，非本页源）
+- 无法核实 5 条：
+  - 「ZStack 浮层 + padding(.bottom, keyboardHeight) 只平移工具栏、ScrollView 不收缩」— kavsoft 快照无 ZStack/padding 内容（`:45` 只有 safeAreaInset + BaseActions）
+  - 「ScrollView 内 Spacer().frame(height: 56) 双倍占位」— 无任何快照提及 56pt 占位
+  - 「safeAreaInset 在 iOS 14 不自动跟键盘安全区，需保留 KeyboardAdaptiveModifier」— 快照无 iOS 14 / KeyboardAdaptiveModifier
+  - 「.overlay(alignment: .bottom) 不让内容避让」— 无源
+  - 「safeAreaInset 会让容器可滚动区域收缩」— 快照无机制描述

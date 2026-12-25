@@ -22,7 +22,7 @@ tier: supporting
 lifecycle_changed: 2026-08-03
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 created: 2026-07-01T12:00:00Z
-updated: 2026-08-03T05:47:33Z
+updated: 2026-12-25T03:26:14Z
 relationships:
   - target: "[[projects/xk-ai-talk-desk-ui/concepts/agent-state-machine]]"
     type: related_to
@@ -77,8 +77,8 @@ Content Script 禁止使用 `localStorage` / `sessionStorage`。项目通过 `sr
 
 神策 SDK 需要在页面主世界（MAIN world）中运行，但 React UI 在隔离世界（isolated world）中。解决方案：
 
-- `sa-main-world.ts`：`world: "MAIN"` 注入，在页面 `window` 上初始化神策实例
-- `main.tsx`：隔离世界主逻辑，通过 `postMessage` 或 `window.sensorsDataAnalytic201505` 触发埋点
+- `sa-main-world.ts`：`world: "MAIN"` 注入，在页面 `window` 上初始化神策实例，监听 `__sa_init__` / `__sa_track__` 两个 `CustomEvent`
+- `main.tsx`：隔离世界主逻辑，通过 `CustomEvent` 跨世界通信 —— `main.tsx:18` 派发 `__sa_init__`（带 SDK URL）、`src/content/utils/sa.ts:16` 派发 `__sa_track__`，由主世界脚本调 `window.sensorsDataAnalytic201505`（`src/` 全仓无 `postMessage`）
 
 ### 权限管控体系
 
@@ -86,7 +86,7 @@ Content Script 禁止使用 `localStorage` / `sessionStorage`。项目通过 `sr
 
 ### 划词浮窗的跨 frame 注入
 
-扩展将 content script 注入到所有 frame（`all_frames: true`），但划词浮窗 UI 只在顶层页面渲染。iframe 内的 content script 监听 `mouseup` 事件、识别选中文本并通过 `postMessage` 传给顶层页面处理。
+扩展将 content script 注入到所有 frame（`all_frames: true`），但划词浮窗 UI 只在顶层页面渲染。iframe 内的 content script 在自己的 `doc` 上监听 `mouseup` / `selectionchange`、识别选中文本，选区坐标用同源 `win.frameElement` + `getBoundingClientRect()` 逐级累加到 `window.top`（`selectionFloatingWindow/index.tsx:128-149`），浮窗在主文档渲染；`main.tsx:26,31` 用 `isTopFrame` 只让顶层渲染浮球。
 
 ## 项目核心文件
 
@@ -109,3 +109,8 @@ Content Script 禁止使用 `localStorage` / `sessionStorage`。项目通过 `sr
 ## Related
 
 - [[projects/xk-ai-talk-desk-ui/concepts/agent-state-machine]] — >-
+
+## 复核记录（2026-12-25）
+- 源：`package.json:4,22-50`（version 1.1.5、react ^18.3.1 / antd ^5.0.0 / pro-components ^2.x / axios ^1.13.2 / zustand ^5.0.8 / @crxjs/vite-plugin ^2.0.3 / typescript ~5.8.3 / vite ^7.0.5）；`manifest.config.ts:27-34,42,49-50,62`（`Ctrl+B` / `Command+B`、神策 `world: "MAIN"`、两处 `all_frames: true`）；`src/content/config/routes.ts:11-69`（9 个 route key 与 5 个分组逐条一致）；`src/content/main.tsx:18,26,30-31` + `src/content/utils/sa.ts:16` + `src/content/sa-main-world.ts:24,44,55` + `src/content/components/selectionFloatingWindow/index.tsx:128-149,249-260,320-321`（CustomEvent 通信、isTopFrame、同源坐标累加、划词识别手机号/身份证号）
+- 修正 2 条：神策跨世界通信由「`postMessage` 或 `window.sensorsDataAnalytic201505`」改为 `CustomEvent`（`__sa_init__` / `__sa_track__`）；划词跨 frame 由「通过 `postMessage` 传给顶层页面」改为同源 `win.frameElement` 坐标累加 + 主文档渲染（`rg -n 'postMessage' src` 全仓 0 命中）
+- 无法核实 0 条：无

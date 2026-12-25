@@ -5,7 +5,7 @@ tags: [chezmoi, dotfiles, secrets, env-injection, concept]
 sources:
   - "rich1e session (2026-08-24)"
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-25T03:26:14Z
 summary: chezmoi dotfile 用 `{{ keyring ... }}` 模板注入密钥到 env 时,若 dotfile 未被 `chezmoi apply` 渲染,字面模板字符串会作为"密钥"被下游消费者读到,导致 API 1004 login fail 或其它凭据相关错误。核心抽象:chezmoi 的 source-of-truth 渲染态 与 runtime env 是两层。
 base_confidence: 0.85
 provenance:
@@ -22,6 +22,8 @@ relationships:
     type: extends
   - target: "[[skills/statusline-template-injection-defense]]"
     type: derived_from
+snapshots:
+  - "[[_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection|2026-08-24-statusline-chezmoi-template-env-injection]]"
 ---
 
 ## 核心抽象
@@ -84,3 +86,14 @@ add → edit → diff → apply
 - [[skills/chezmoi-keyring-template]] — `{{ keyring ... }}` 在 chezmoi 中的具体配置
 - [[skills/macos-keychain-getBase64Key]] — macOS keychain 读取 + base64 解码细节
 - [[entities/chezmoi]] — chezmoi 项目实体
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection.md:18`（1004 / `MINIMAX │ unavailable`）；`:22-25`（长度与 status_code 对照表）；`:27`（env 优先于 keychain）；`:47`（fail-closed 启发式）
+- 修正 0 条：正文与快照无冲突
+- 无法核实 6 条：
+  - 「chezmoi 模板语法错 → 可能整行原样输出或空字符串」— 快照无
+  - 「API key 通常 32+ 字节」— 快照无长度区间
+  - 「回环验证：用候选 key 发轻量 ping（如 /v1/user/balance）」— 快照 `:47` 第三层是「已知错误前缀」，非网络回环
+  - 「本地启发式拦 99%」— 无源
+  - 「~/.local/share/chezmoi/dot_zsh-extend.sh.tmpl」源路径 — 快照 `:18` 只给 `~/.zsh-extend.sh`
+  - 「add → edit → diff → apply」四动词 — 无源

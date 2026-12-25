@@ -29,7 +29,7 @@ lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 created: 2026-09-02
-updated: 2026-09-02
+updated: 2026-12-25T03:26:14Z
 tier: supporting
 snapshots:
   - "[[_raw/_archived/2026-09-02-nstextattachment-bounds-overflow|2026-09-02-nstextattachment-bounds-overflow]]"
@@ -121,3 +121,11 @@ ScrollView {
 - [[projects/dayfold/skills/uitextview-intrinsic-width-overflow]] — 同一阶段 H 的姊妹 bug（intrinsic 宽度撑宽）
 - [[projects/dayfold/skills/nstextattachment-bounds-overflow]] — 同一 session 的图片尺寸 bug
 - [[projects/dayfold/concepts/architecture-overview]] — Dayfold 架构概览
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-09-02-swiftui-editor-scrollview-vs-attachment.md:19`（结构）；`:23`（反行为）；`:27-46`（移除三段代码）；`:50-62`（替代行为 + 适用条件 + commit `1f07c0e`）
+- 修正 0 条：正文与快照无冲突
+- 无法核实 3 条：
+  - 根因段「scrollTo(anchor: .bottom) 把目标 view 底部对齐到可见区域底部」（已标 `^[inferred]`）— 快照 `:23` 只描述现象
+  - 「对应 auto-expanding-texteditor-scroll 阶段 H 第 2 条」— 无源
+  - 「纯文本场景可保留 scrollTo(anchor: .bottom)」— 快照 `:21` 只说纯文本场景是「合理优化」

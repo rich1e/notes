@@ -12,8 +12,8 @@ sources:
   - https://www.dell.com/support/article/en-us/sln308057
 source_url: https://www.dell.com/support/kbdoc/en-us/000131532
 created: 2026-08-23
-updated: 2026-08-23T08:45:00Z
-summary: Dell 官方支持文档：外星人笔记本（13 R3/15 R3-R7/17 R4-R5/m15/m15 R2-R3 等）CPU 100°C 是正常 TCC 工作机制；提供 AWCC 散热模式建议、BIOS/驱动更新、SupportAssist 压力测试步骤。不直接讲 ThrottleStop。
+updated: 2026-12-25T03:26:14Z
+summary: Dell 官方支持文档：外星人笔记本（13 R3/15 R3-R4/17 R4-R5/m15/m15 R2-R3 等）CPU 100°C 是正常 TCC 工作机制；提供 AWCC 散热模式建议、BIOS/驱动更新、SupportAssist 压力测试步骤。不直接讲 ThrottleStop。
 provenance:
   extracted: 0.7
   inferred: 0.2
@@ -29,7 +29,7 @@ lifecycle_changed: 2026-08-23
 
 ## 涵盖内容
 
-- 总结多个旧/新外星人 SKU 的 TCC 阈值（多数 100°C，13 R3 / 15 R3-R4 / 17 R4-R5 为 97°C）
+- 总结多个旧/新外星人 SKU 的 TCC 阈值（多数 100°C，13 R3 / 15 R3-R4 / 17 R4-R5 为 97°C）（未核实）
 - 提供 AWCC 散热模式建议（Performance / Balance / Cool / Quiet / Full Speed）
 - 建议 BIOS、驱动、Windows 更新
 - SupportAssist 跑压测 + Fusion 页监控
@@ -58,4 +58,15 @@ lifecycle_changed: 2026-08-23
 ## Related
 
 - [[entities/smokeless-umaf|Smokeless_UMAF]] — shares #alienware (entities)
+
+## 来源核实记录（2026-12-25）
+
+两个源 URL 均无法自动核实：
+
+- 直连 `https://www.dell.com/support/kbdoc/en-us/000131532` 与 `https://www.dell.com/support/article/en-us/sln308057` 均返回 HTTP 403「Access Denied」，响应头 `server: AkamaiGHost`、`x-akamai-erpolicy: NIMBUS-POLICY-F-AC-2178579-155814`；补完整浏览器头（UA / Accept / Accept-Language / Sec-Fetch-* / sec-ch-ua）与 `--http1.1` 仍 403
+- `r.jina.ai` 代理同样 403（正文为 `Title: Access Denied` / `Warning: Target URL returned error 403: Forbidden`）
+- Wayback `archive.org/wayback/available` 对两个 URL 均返回空 `archived_snapshots`；CDX 精确 URL 与前缀查询无结果（Internet Archive 当时返回「Temporarily Offline」）
+- vault 内无快照：`_raw/` 与 `Clippings/` 无相关文件，`.manifest.json` 无该源 key，`~/workspace/experience/references/` 为空
+
+→ 本页全部源断言未核实：各 SKU 的 TCC 阈值（100°C / 97°C）、AWCC 散热模式清单、BIOS/驱动/Windows 更新建议、SupportAssist 压测与 Fusion 页监控、「100°C 不损坏 CPU」的 FAQ、消费 Z 系列 95-105°C 对比、BIOS 1.1.0+ 把 PL1 从 115W 调到 75W、AWCC TCC Offset 滑块未在此 KB 介绍。源未被删除，只是本机被边缘节点拦截，故不标 `gone:`。
 

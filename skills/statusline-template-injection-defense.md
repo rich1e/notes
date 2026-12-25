@@ -5,7 +5,7 @@ tags: [claude-code, statusline, chezmoi, macos-keychain, gotcha]
 sources:
   - "rich1e session (2026-08-24)"
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-25T03:26:14Z
 summary: statusline 用 env-first + keychain-fallback 读密钥时,若 ~/.zsh-extend.sh 通过 chezmoi `{{ keyring ... }}` 模板注入密钥但未被 `chezmoi apply` 渲染,字面模板字符串会成为 Bearer token;修复靠 env 启发式 (`grep -q "{{"`) 重置并让 keychain 回退接管。
 base_confidence: 0.85
 provenance:
@@ -24,6 +24,8 @@ relationships:
     type: related_to
   - target: "[[synthesis/concepts-chezmoi-templating × skills-statusline-template-injection-defense]]"
     type: related_to
+snapshots:
+  - "[[_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection|2026-08-24-statusline-chezmoi-template-env-injection]]"
 
 ---
 
@@ -75,7 +77,7 @@ if [ -n "$minimax_api_key_value" ] \
 fi
 ```
 
-`grep -q "{{"` 只匹配字面双花括号,所以真实密钥里偶然出现 `{{` 也不会误触发(API token 含双花括号的概率极低)。
+`grep -q "{{"` 只匹配字面双花括号;API token 含双花括号的概率极低,即便误触发也只是 fail-closed 回落 keychain。
 
 ## 为什么修复必须在 statusline,不在 chezmoi
 
@@ -101,3 +103,10 @@ fi
 - [[skills/chezmoi-keyring-template]] — chezmoi `{{ keyring ... }}` 模板用法
 - [[skills/macos-keychain-getBase64Key]] — macOS keychain `security` 命令 + base64 解码细节
 - [[skills/claude-code-settings]] — Claude Code settings.json 作用域与权限
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection.md:18`（端点 / 1004 / `MINIMAX │ unavailable`）；`:22-25`（长度与 status_code 对照表）；`:29-43`（守卫代码，与本页修复段逐字一致）；`:47`（fail-closed 泛化）
+- 修正 1 条：「真实密钥里偶然出现 `{{` 也不会误触发」→「API token 含双花括号的概率极低,即便误触发也只是 fail-closed 回落 keychain」（快照 `:43` 同表述，逻辑上含 `{{` 会触发重置）
+- 无法核实 2 条：
+  - 「编辑器插件（VSCode / Cursor / Zed）」「gh auth / aws sso」「CI runner」清单 — 快照 `:47` 只泛化到「任何 env-first + keychain-fallback 的 statusline」
+  - 「security find-generic-password -s MINIMAX_API_KEY -w」具体参数 — 快照 `:25` 只到 `go-keyring-base64:` 前缀剥离 + `base64 -d`

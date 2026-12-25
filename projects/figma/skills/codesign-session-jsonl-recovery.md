@@ -5,19 +5,21 @@ tags: [codesign, recovery, jsonl, figma, debugging]
 sources:
   - store/project for X/figma session (2026-08-23)
 created: 2026-08-23T16:15:00Z
-updated: 2026-08-23T16:15:00Z
+updated: 2026-12-25T03:26:14Z
 base_confidence: 0.9
 lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 summary: CoDesign artifact.jsx 被某次 create 覆盖成占位时,可从 ~/Library/Application Support/@open-codesign/desktop/sessions/<designId>.jsonl 按顺序回放 create + str_replace + insert 完整重建上一版源码
+snapshots:
+  - "[[_raw/_archived/2026-08-23-codesign-session-jsonl-recovery|2026-08-23-codesign-session-jsonl-recovery]]"
 ---
 
 # 从 CoDesign session JSONL 恢复 artifact.jsx
 
 ## 适用场景
 
-CoDesign desktop 客户端的某次 `create` 操作把 artifact.jsx(通常在 `~/store/project for X/<name>/figma/App.jsx`)从完整基线覆盖成了几行的 recovery placeholder,而磁盘本身、Claude 当前会话 JSONL、superpowers 归档都没有源码副本。
+CoDesign desktop 客户端的某次 `create` 操作把 artifact.jsx(通常在 `~/store/project for X/<name>/figma/App.jsx`)从约 2000 行的 7 屏基线覆盖成了 81 行的 recovery placeholder,而磁盘本身、Claude 当前会话 JSONL、superpowers 归档都没有源码副本。
 
 ## 关键发现
 
@@ -100,3 +102,15 @@ CoDesign artifact 末尾自带 `ReactDOM.createRoot(document.getElementById("roo
 - [[projects/figma/figma]] — 项目概览
 - [[projects/figma/skills/codesign-artifact-vite-scaffold]] — 恢复后如何本地启动
 - [[concepts/atomic-state-recovery]] — 类似思路:状态文件 corrupt 时的二次证据
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-08-23-codesign-session-jsonl-recovery.md:25`（约 2000 行 7 屏基线 → 81 行 placeholder）；`:29`（designId + 8MB 日志）；`:33-35`（payload 字段 / 起点 / 回放 + 时间窗过滤）；`:36`（`createRoot` → `export default App`）
+- 修正 1 条：「从完整基线覆盖成了几行的 recovery placeholder」→「从约 2000 行的 7 屏基线覆盖成了 81 行的 recovery placeholder」（证据快照 `:25`）
+- 无法核实 7 条：
+  - 「日志 ~1500 行」— 快照 `:29` 只给 8MB
+  - 「custom.data.payload / type === "custom" + data.kind === "tool_call"」键路径 — 快照 `:33` 只说「custom 类型的 tool_call payload」
+  - 判别字样「Recovery in progress / Recovery placeholder」— 快照 `:25`、`:41` 仅描述「recovery placeholder / 占位回滚」
+  - 时间窗「L783 ~ L1192」「L1279 之后围绕 // === END SCREEN 08 ===」— 快照 `:35` 只说需按时间窗过滤，无行号
+  - 「三次失败后 CoDesign harness 会锁住本回合工具调用」— 快照 `:42` 给的是另一根因（未清早期残留无效 anchor）
+  - 「被替换文件可能有 BOM」「repr(old[:50])」— 无源
+  - 「函数计数 35+」「3172 个 DOM 元素 + 15893px 页面高度」— 快照 `:25` 只给约 2000 行 / 7 屏

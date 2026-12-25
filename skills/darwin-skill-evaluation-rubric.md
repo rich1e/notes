@@ -5,10 +5,14 @@ category: skills
 tags: [darwin-skill, evaluation, rubric, skill-optimization, dim8]
 sources:
   - conversation:2026-08-31
+  - ~/.claude/skills/darwin-skill/SKILL.md
+  - ~/.claude/skills/darwin-skill/references/skilllens-evidence.md
+  - ~/.claude/skills/darwin-skill/results.tsv
+  - ~/.claude/skills/darwin-skill/README.md
 created: 2026-08-31T13:50:00Z
-updated: 2026-08-31T13:50:00Z
+updated: 2026-12-25T03:26:14Z
 summary: >-
-  darwin-skill 的 9 维评分框架速查 — 6 个结构维度 + 1 个实测维度 + 1 个反例维度 + 1 个 meta 维度,权重总和 100,实测维度(dim8)权重最大(23)。
+  darwin-skill 的 9 维评分框架速查 — 6 个结构维度(1-6) + 2 个效果维度(7 整体架构 / 8 实测表现) + 1 个 meta-skill 维度(9 反例与黑名单),表内权重合计 99,实测维度(dim8)权重最大(23)。
 provenance:
   extracted: 0.5
   inferred: 0.5
@@ -45,6 +49,8 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 - **总分 = Σ(维度分 × 权重) / 10**,满分 100
 - 改进后总分必须**严格高于**改进前才保留
 
+表内权重合计 99(结构维度 7+12+12+6+17+4 = 58、效果维度 12+23 = 35、Meta-skill 维度 6)。源 `SKILL.md` 的分节标题写「结构维度（59分）」「效果维度（35分）」「Meta-skill 维度（6分）」与「总分 100」,与表内数值差 1 分;上表权重逐条与源一致。
+
 ## HL 操作精髓(High-Leverage)
 
 - **HL-1(dim4)**:显性视觉标记(🔴 CHECKPOINT / 🛑 STOP)是杠杆。靠「必须」措辞不行——LLM 解析时扫描视觉标记。4 行改动撬动 dim4 +3 分
@@ -62,7 +68,7 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 
 ## 配套工具
 
-- **Runtime 红线扫描**:`grep -nE "(在 Claude Code|Claude Code skill|...)"` SKILL.md
+- **Runtime 红线扫描**:`grep -nE "(在 Claude Code|Claude Code skill|...)"` SKILL.md README.md
 - **test-prompts.json**:每个 skill 目录存 2-3 个测试 prompt,用于 dim8 实测
 - **results.tsv**:每次优化的基线/keep/revert 记录
 
@@ -72,3 +78,8 @@ lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence
 - [[concepts/darwin-ratchet-mechanism]] — HL-4 的机制
 - [[synthesis/darwin-skill-brew-weekly-blog-optimization]] — 实战示例
 - [[journal/2026-08-31-darwin-brew-weekly-optimization]] — 本次 session
+
+## 复核记录（2026-12-25）
+- 源：`~/.claude/skills/darwin-skill/SKILL.md:29-61`（9 维表 + 评分规则,权重逐条一致,源 mtime 2026-07-20 早于本页且之后未改）；`~/.claude/skills/darwin-skill/SKILL.md:96,295-298`（runtime 红灯 grep 原文含 `SKILL.md README.md`、HL-1..HL-4）；`~/.claude/skills/darwin-skill/references/skilllens-evidence.md:132,134,136`（claude-design +16.5 / huashu-weread-advisor +14.9 / huashu-gpt-image +10.85）；`~/.claude/skills/darwin-skill/results.tsv:6-8`（brew-weekly-blog 78.0 → 85.7 → 86.5,2 轮 keep）
+- 修正 3 条：维度分组改为「6 结构(1-6) + 2 效果(7 整体架构 / 8 实测表现) + 1 meta-skill(9)」——原文把 dim9 同时算作反例维度与 meta 维度并漏掉 dim7；「权重总和 100」改为「表内权重合计 99」并在正文标注源分节标题(59/35/6=100)与表内数值(58/35/6)差 1 分；Runtime 红线扫描命令补 `README.md`
+- 无法核实 0 条：无

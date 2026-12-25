@@ -5,7 +5,7 @@ tags: [chezmoi, keyring, template, macos-keychain, secret-management]
 sources:
   - "rich1e session (2026-08-24)"
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-25T03:26:14Z
 summary: chezmoi `{{ keyring "service" "account" }}` 模板在渲染时从 OS keychain(macOS Security / Linux secret-service / Windows Credential Manager)读取密码替换进文件。用于把密钥/Token 注入 dotfile 而不入 git。坑:dotfile 未 `chezmoi apply` 时,字面模板字符串会进入 env —— 见 [[concepts/unrendered-chezmoi-template-env-leak]]。
 base_confidence: 0.6
 provenance:
@@ -14,6 +14,8 @@ provenance:
 lifecycle: draft
 lifecycle_changed: 2026-08-24
 tier: supporting
+snapshots:
+  - "[[_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection|2026-08-24-statusline-chezmoi-template-env-injection]]"
 ---
 
 ## 用法
@@ -41,3 +43,12 @@ export MINIMAX_API_KEY="{{ keyring "minimax-api-key" "rich1e" }}"
 - [[concepts/chezmoi-workflow]] — chezmoi 工作流(`apply` 是渲染桥梁)
 - [[skills/macos-keychain-getBase64Key]] — macOS keychain 读取细节(base64 解码)
 - [[concepts/unrendered-chezmoi-template-env-leak]] — 未渲染模板的 env 泄漏概念
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-08-24-statusline-chezmoi-template-env-injection.md:18`（`{{ keyring "minimax-api-key" "rich1e" }}` 实例）；`:52`（Related 直接链 `[[chezmoi-keyring-template]]`）；`.manifest.json:371-380`（`pages_produced` 含本页）
+- 修正 0 条：正文与快照无冲突
+- 无法核实 4 条：
+  - 「chezmoi 调用 OS keychain API（macOS `security find-generic-password`）读取 service/account」— 快照 `:25` 只描述 statusline 侧 keychain 回退 + `go-keyring-base64:` 前缀剥离
+  - 「macOS Security / Linux secret-service / Windows Credential Manager 都有原生 keychain」— 无源
+  - 「不想用 1Password CLI / Bitwarden CLI 之类的额外依赖」— 无源
+  - 「文件落地后是明文密钥 + export」— 无源

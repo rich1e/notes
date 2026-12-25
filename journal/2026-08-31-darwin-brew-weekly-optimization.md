@@ -5,8 +5,13 @@ category: journal
 tags: [darwin-skill, brew-weekly-blog, homebrew, session-summary, skill-optimization]
 sources:
   - conversation:2026-08-31
+  - ~/workspace/Homebrew Weekly Blog/homebrew-weekly-20260831.md
+  - ~/.claude/skills/darwin-skill/results.tsv
+  - ~/.config/magpie/library/skills/brew-weekly-blog/SKILL.md
+  - ~/.config/magpie/library/skills/brew-weekly-blog/SKILL.md.bak.20260831-1
+  - ~/.config/magpie/library/skills/brew-weekly-blog/README.md
 created: 2026-08-31T13:40:00Z
-updated: 2026-08-31T13:40:00Z
+updated: 2026-12-25T03:26:14Z
 summary: >-
   一次 session 完成两件事:生成第 0831 期 Homebrew 周报(主题「客户端被各种方向重做」),并用 darwin-skill 优化 brew-weekly-blog 技能(+8.5 分,2 轮 keep 0 回滚)。
 provenance:
@@ -73,8 +78,8 @@ curl "https://api.github.com/search/issues?q=repo:Homebrew/homebrew-core+is:pr+i
 
 **Round 2 = 86.5** (Δ=+0.8)
 - Runtime 红线清除(README "在 Claude Code 中调用此 skill" → "兼容任何支持 Agent Skills 标准的 runtime")
-- 文件结构描述修正(`brew-weekly-template.md` 在根目录不是 assets/)
-- 触发 HL-4:Round 2 Δ < 2,**见好就收,break 进 Phase 3**
+- 文件结构描述修正(模版路径改为 `brew-weekly-template.md`;指周报项目根目录 `~/workspace/Homebrew Weekly Blog/brew-weekly-template.md`,skill 自身仍带一份 `assets/brew-weekly-template.md`)
+- Round 2 Δ=+0.8 属触顶信号,但未满足 HL-4 的「连续 2 轮 Δ < 2」条件(Round 1 Δ=+7.7),本次为提前 break 进 Phase 3
 
 ### 4. wiki-switch 状态确认
 
@@ -88,10 +93,10 @@ curl "https://api.github.com/search/issues?q=repo:Homebrew/homebrew-core+is:pr+i
 |---|---|
 | 第 0831 期主题定为「客户端被各种方向重做」 | 跨期线索最强、且本期 4 个重点工具都有同一观察角度 |
 | readwise-cli 放第一 | 它代表「产品对 agent 态度在变」——这是 2026 年稀有的、值得记的产品设计决策 |
-| crisp 不配图,降级 ASCII | 官网只有单屏截图,ASCII 描述更紧凑 |
+| crisp 不配图,降级 ASCII | 官网与 README 无单独截图,改用 ASCII 示意图 |
 | betterglobekey 降级 ASCII | 键盘配置类工具,文字说明已足够 |
 | 不为凑数硬写第 5 个重点 | 反例黑名单 #2 明确禁止 |
-| Round 2 见好就收 | HL-4 触顶信号,Δ < 2 → break |
+| Round 2 见好就收 | 触顶信号:Δ=+0.8 < 2,但未达 HL-4 的「连续 2 轮」条件,提前 break |
 | Runtime 红线归类为 P0 | darwin-skill 强制 gate 项,不是可选改进 |
 
 ## Open Questions
@@ -109,3 +114,8 @@ curl "https://api.github.com/search/issues?q=repo:Homebrew/homebrew-core+is:pr+i
 - [[entities/homebrew-weekly-blog-skill]] — 被优化的 skill
 - [[skills/darwin-skill-evaluation-rubric]] — 9 维评分框架
 - homebrew-weekly-20260831 — 本次生成的周报(若 vault 已索引)
+
+## 复核记录（2026-12-25）
+- 源：`~/workspace/Homebrew Weekly Blog/homebrew-weekly-20260831.md:13,70,74,100,122,159,236`（标题「客户端这件事,正在被各种方向重做」、「只挑 4 个」、四个重点工具、ASCII 降级与图片来源注记）；`~/.claude/skills/darwin-skill/results.tsv:6-8`（78.0 / 85.7 / 86.5,status 全 keep,无 revert 行）；`~/.config/magpie/library/skills/brew-weekly-blog/SKILL.md:122,170,408,475,480`（3a/3b 步骤编号、发布前 8 条 CHECKPOINT、反例黑名单 #2 与 #7）；`~/.config/magpie/library/skills/brew-weekly-blog/README.md:14`（runtime 中性化后的现文案,mtime 2026-08-31 12:56）
+- 修正 3 条：HL-4 触发改为「触顶信号但未满足连续 2 轮条件,提前 break」（源定义 `darwin-skill/SKILL.md:298` 为连续 2 轮 Δ < 2,Round 1 Δ=+7.7）；crisp 降级 ASCII 的理由改为「官网与 README 无单独截图」；模版路径修正补限定「指周报项目根目录,skill 自身仍有 `assets/` 副本」
+- 无法核实 3 条：「最低维度 dim3 = 6/10」— `results.tsv:6` note 仅「初始 9 维评估」,无逐维分数；「`brew update` 当周无新增段 / `fetch_brew_activity.py` token 401」— 脚本存在,当次运行状态无落盘记录；「betterglobekey 降级 ASCII 因文字说明已足够」— 期刊只记「README 与官网无单独截图」

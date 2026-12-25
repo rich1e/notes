@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-25T02:30:05Z
+updated: 2026-12-25T03:26:36Z
 pages: 694
 generated_by: obsidian-wiki memory hot
 ---
@@ -11,9 +11,9 @@ generated_by: obsidian-wiki memory hot
 
 ## Recent Activity
 
-- [2026-12-24] RESTORE source=_raw/_archived/2026-08-07-153809-flowimage-1.md pages_updated=7 project=flow-design-system ...
 - [2026-12-24] REDACT target=log.md line=32 reason=彻底脱密 ...
 - [2026-12-24] VERIFY pages_updated=11 project=flow-design-system mode=source_recheck ...
+- [2026-12-25] VERIFY pages_updated=20 mode=stale_core_queue notes=stale core 队列 20 页全部定案。dayfold 6 页对照仓库 HEAD cf93476e 重写（arc...
 
 ## Active Threads
 
@@ -35,6 +35,6 @@ generated_by: obsidian-wiki memory hot
 
 ## Flagged Contradictions
 
+- [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]
 - [[synthesis/entities-magpie × concepts-ai-tool-specialization]] contradicts [[concepts/ai-tool-specialization]]
 - [[concepts/swiftui-safeareabar-vs-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]
-- [[concepts/swiftui-keyboard-toolbar-safeareainset-pattern]] contradicts [[references/volcengine-swiftui-keyboard-toolbar-zstack-offset]]

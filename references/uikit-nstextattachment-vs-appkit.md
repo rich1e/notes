@@ -23,7 +23,7 @@ lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 created: 2026-09-02
-updated: 2026-09-02
+updated: 2026-12-25T03:26:14Z
 tier: supporting
 snapshots:
   - "[[_raw/_archived/2026-09-02-nstextattachment-bounds-overflow|2026-09-02-nstextattachment-bounds-overflow]]"
@@ -93,3 +93,12 @@ Apple 文档推荐用 `NSTextAttachmentLayout` 协议族做自定义 attachment 
 - [[projects/dayfold/skills/nstextattachment-bounds-overflow]] — 同 session 触发的 bounds 计算修复
 - [[projects/dayfold/skills/uitextview-intrinsic-width-overflow]] — 同一根因的「下游尺寸汇报」修复
 - [[projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment]] — 同一 session 的外层滚动反行为
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-09-02-uikit-nstextattachment-imagebounds-api-gap.md:19`（关键事实）；`:21-31`（头文件证据 + `imageBounds` 默认 = `attachmentBounds`）；`:35-42`（编译报错）；`:46-50`（`NSTextAttachmentLayout` 三方法 + iOS 15+ + 工程含义）
+- 修正 0 条：正文与快照无冲突
+- 无法核实 4 条：
+  - 「macOS AppKit + iOS UIKit 共用一套 NSTextAttachment 子类」— 快照无
+  - 「通过 NSTextAttachment.textAttachmentView 或实现协议接入」+「行为模型与 AppKit imageBounds(for:) 并不一一对应」— 快照 `:46` 只列三个协议方法与 iOS 15+
+  - 「或升级到 iOS 15+ 并实现 NSTextAttachmentLayout 协议」作为处置建议 — 快照 `:50` 只给「别去搜 imageBounds」
+  - 「在 AppKit 项目中 override → 编译通过且运行时按容器尺寸渲染」— 快照无 Verification 节

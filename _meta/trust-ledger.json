@@ -988,8 +988,8 @@
     },
     "concepts/swiftui-keyboard-toolbar-safeareainset-pattern.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:901b98ceea0284b3fe1255b87c3fe03844483546619f393f2701f40fa9cace90",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:67daafa9ee81f2be7b19e1e998ffe0427c2812059b067ebf78c1b4a820a60b71",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.82
     },
     "concepts/swiftui-rich-text-rendering-comparison.md": {
@@ -1072,8 +1072,8 @@
     },
     "concepts/three-segment-fallback-table.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:996f10fd17c8c08394543d9322ff27c182bc8cb489adaa8edf604695712bfdd1",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:e4384bf572ad886272a2be9adda45bbb42bed13e3e4623c1d43bb9aed159f4ec",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.75
     },
     "concepts/three-strikes-promotion-rule.md": {
@@ -1180,8 +1180,8 @@
     },
     "concepts/unrendered-chezmoi-template-env-leak.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:ac06d7ea6cdd44db3975b55d534b14c6302c3b084f19702f6421a33db4e200bc",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:5111550fbe4e2b4b79cbea21590687af06f0d701c9249cdcf418c78a73020220",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.85
     },
     "concepts/weak-rng-key-generation.md": {
@@ -1762,8 +1762,8 @@
     },
     "journal/2026-08-31-darwin-brew-weekly-optimization.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:8fef79fe30201034409dc81a3260afd9c0e4c6f82c0e6d6964b7b3e1d78ca0fd",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:eabd859db7797edc0602512c600266055d0b98e020246fe9020e6b870042e476",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.9
     },
     "journal/fire-emblem-mystery-chapter1.md": {
@@ -1954,8 +1954,8 @@
     },
     "projects/dayfold/concepts/architecture-overview.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:91c629cdd9d74344491bd669f946552b5cc2790efc24df3484a124b051efe200",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:3f71678202ce2cae1d6b668dd24e1b50d73e94c3b0d838cf9140cebc706e883a",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.8
     },
     "projects/dayfold/concepts/core-data-cloudkit-fallback.md": {
@@ -1984,8 +1984,8 @@
     },
     "projects/dayfold/concepts/swiftui-context-propagation.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:64f905f1605872ab658221cc30584e6fe3481a1cbb29e0e7adb2b0b6addfa7b0",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:34111bbedeb7ac60e09fc503559894aabe1a0aa71d73674916b9ad1fad51bb7c",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.82
     },
     "projects/dayfold/dayfold.md": {
@@ -2020,14 +2020,14 @@
     },
     "projects/dayfold/skills/auto-expanding-texteditor-scroll.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:38800bff20226ea12be0ccc697ea744b73a62e011e2fcb4ca99ef08ee4d3b522",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:2a76f697a00921a6e6d8bcaf33ef8867bf79681115314e48c9c1314ceaaa0489",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.88
     },
     "projects/dayfold/skills/dayone-photo-library-picker.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:2f3e833e06112218239d400c5acdcf07237517e88174844abfd055812e9bf80b",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:91e8479d3512c1350a42367b02c2609be662ae194405ab941c0989149eac5d48",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.9
     },
     "projects/dayfold/skills/emotion-wave-component-design.md": {
@@ -2038,8 +2038,8 @@
     },
     "projects/dayfold/skills/entry-editor-image-dirty-tracking.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:4cc0ffbb1bad95f090c6036262b9ffb1443adf3bb04cf9c3054041cc9a065181",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:933cb459ed9246343e9f821053e9baf5b47150ee526ad964a4f09833f225f445",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.85
     },
     "projects/dayfold/skills/ios-bundle-id-case-sensitivity.md": {
@@ -2056,8 +2056,8 @@
     },
     "projects/dayfold/skills/nstextattachment-bounds-overflow.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:9c1e45fcd0938d5d0fadda554b4854889eddd2b5fb31af43f16fe1f2aa64b8df",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:28290c99aaab1f01dfa184413e6eab285b03b54a19d089c6e227e746de204386",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.78
     },
     "projects/dayfold/skills/simulator-runtime-log-capture.md": {
@@ -2074,8 +2074,8 @@
     },
     "projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:404b69847959aeac0427e9c95e5e58733e0ab6cf06775d6ef1df96b6f1287163",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:f0094a3335d332ca9543ebc9b90b1b7c201f76c2cd4ef82a54833b533aa577d2",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.75
     },
     "projects/dayfold/skills/swipe-to-delete-row.md": {
@@ -2086,8 +2086,8 @@
     },
     "projects/dayfold/skills/uitextview-intrinsic-width-overflow.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:02b7d58ff1b509005b926bc67f9d87a324a605a78e5b842b9cceca36b0d43b0e",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:90b6d5ab7c9bc8c29a4de976bdf5136f175ccaa1182f27d54ba311b9e3d1f439",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.9
     },
     "projects/dayfold/skills/warm-theme-tokens.md": {
@@ -2104,8 +2104,8 @@
     },
     "projects/figma/figma.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:16d42892268b9df8bb53884e66e026df00bcb5aa390f7a65f4d0dffec4c20f31",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:6f4644492a6836596b06c97dba6577bc6095c9c054f86d8a4d08857fa3013734",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.85
     },
     "projects/figma/skills/codesign-artifact-vite-scaffold.md": {
@@ -2116,8 +2116,8 @@
     },
     "projects/figma/skills/codesign-session-jsonl-recovery.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:69e4c70cb7087482b07d3396c5279f1009aadbd5144b2b3b80107be446beaa15",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:4b64a59cd0c46abbf353e1d55194b68775949ec96a9aeaabe93c366e277e4526",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.9
     },
     "projects/figwright/concepts/design-context-grounding.md": {
@@ -2230,8 +2230,8 @@
     },
     "projects/jrfed-zaxd-mediation-tool/jrfed-zaxd-mediation-tool.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:5d3d121e8fa7973a7cebecc7682a4732c2973d07fb37f3990918b21dcf4b3e42",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:8afb00cded0b02c693cd55962aa0a9d9cd4e198ee9cefc497d50151017c3a0de",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.88
     },
     "projects/jrfed-zaxd-mediation-tool/references/source-tree.md": {
@@ -2428,8 +2428,8 @@
     },
     "references/dell-kb-alienware-high-cpu-temp.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:0e38050a88bdb80a5865fa0fcfeb61418dd58bb6357acc1edb5300198ee0f2b5",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:be2afda2ed62f7d703f22e0a93f36d3bbcae09c83f5656501fdd95c87ff28fa3",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.65
     },
     "references/dot-cli-commands.md": {
@@ -2728,8 +2728,8 @@
     },
     "references/uikit-nstextattachment-vs-appkit.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:d9eab8abc0e695b6120fd66ee21ebf7172bcb7e6f6f0313373cf2871e40e6ccf",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:8da02fe213ad05473de90af048e41a95d03d1520d0caea2194dfe62bfd3fd1bc",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.92
     },
     "references/ultrabookreview-throttlestop-guide-2026.md": {
@@ -2776,8 +2776,8 @@
     },
     "skills/chezmoi-keyring-template.md": {
       "lifecycle": "draft",
-      "material_fingerprint": "sha256:4829c1399adc7cf6da74862c94893ef8cd224d77111980216676d5854d5ad123",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:92232e76253ae5475a15b88834d1fef5b9abc43723965cb91236c101039b7729",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.6
     },
     "skills/chezmoi-vscode-integration.md": {
@@ -2848,8 +2848,8 @@
     },
     "skills/darwin-skill-evaluation-rubric.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:d76d56cadb3f9ff414a751af2bf4e42207bdbeb9359412130e0dd2b0e57eab54",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:9deed7b607335676005213702724f5a2bf5df6400038999715d4c2c45b87c71a",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.8
     },
     "skills/deepseek-harness-dev-loop.md": {
@@ -3136,8 +3136,8 @@
     },
     "skills/statusline-template-injection-defense.md": {
       "lifecycle": "reviewed",
-      "material_fingerprint": "sha256:1a5a5b90b2bf0b93e4f237bd08b7ad0cb70c989a1d2cee13168574dc98925574",
-      "reviewed_at": "2026-12-22T06:30:17Z",
+      "material_fingerprint": "sha256:eae65ea34e2db9fe3368a868426102e4c126d4fb6e28553a659267ad94c218f6",
+      "reviewed_at": "2026-12-25T03:26:14Z",
       "reviewed_confidence": 0.85
     },
     "skills/stitch-upload-design-md.md": {
@@ -4169,6 +4169,6 @@
   },
   "removed_ignored": 0,
   "removed_not_applicable": [],
-  "reviewed_at": "2026-12-24T06:35:26Z",
+  "reviewed_at": "2026-12-25T03:26:14Z",
   "schema_version": 1
 }

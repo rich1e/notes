@@ -33,7 +33,7 @@ lifecycle: reviewed
 lifecycle_changed: "2026-10-20"
 lifecycle_reason: "auto-promoted by wiki-lint --consolidate: age>30d, confidence>0.7"
 created: 2026-09-02
-updated: 2026-09-02
+updated: 2026-12-25T03:26:14Z
 tier: supporting
 snapshots:
   - "[[_raw/_archived/2026-09-02-nstextattachment-bounds-overflow|2026-09-02-nstextattachment-bounds-overflow]]"
@@ -106,3 +106,10 @@ iOS UIKit 的 `NSTextAttachment` **没有** `imageBounds(for: ContentModeType: c
 - [[projects/dayfold/skills/swiftui-editor-scrollview-vs-attachment]] — 同一 session 的姊妹 bug（外层滚动反行为）
 - [[references/uikit-nstextattachment-vs-appkit]] — UIKit 与 AppKit 的 NSTextAttachment API 差异
 - [[projects/dayfold/skills/auto-expanding-texteditor-scroll]] — 编辑器外层 ScrollView 复合滚动的整体架构
+
+## 复核记录（2026-12-25，对照归档快照）
+- 源：`_raw/_archived/2026-09-02-nstextattachment-bounds-overflow.md:19`（现象 4032×3024 → ≈393×710）；`:23-30`（四步放大链 + 393/32/≈361 阈值）；`:36-48`（`effectiveWidth` 代码块）；`:54-62`（关键事实 + 验证 commit `2843f9c`）
+- 修正 0 条：正文与快照无冲突
+- 无法核实 2 条：
+  - 「与 uitextview-intrinsic-width-overflow 是同一 bug 另一种面孔」— 快照 `:66-67` 只链姊妹页，无跨页对照
+  - 「适用条件」段 — 快照无该节，属归纳
