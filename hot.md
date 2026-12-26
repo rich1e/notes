@@ -1,6 +1,6 @@
 ---
 title: Hot Cache
-updated: 2026-12-25T07:35:17Z
+updated: 2026-12-26T02:30:02Z
 pages: 701
 generated_by: obsidian-wiki memory hot
 ---
